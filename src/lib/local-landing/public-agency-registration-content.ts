@@ -467,7 +467,7 @@ export const publicAgencyRegistrationContent: PublicAgencyRegistrationContent = 
     "9단계: 등기 완료 후 결과보고 자료 정리",
   ],
   inquiryProcessIntro:
-    "기관마다 계약·조달 절차가 다르므로, 아래는 과장 없는 일반적인 문의·수행 흐름입니다. 특정 계약법이 모든 기관에 동일하게 적용된다고 단정하지 않습니다.",
+    "기관마다 계약·조달 절차가 다르므로, 아래는 과장 없는 일반적인 문의·수행 흐름입니다. 특정 계약법이 모든 기관에 동일하게 적용된다고 볼 수는 없습니다.",
   inquiryProcessSteps: [
     "업무 문의(기관명·부서·업무 종류)",
     "대상 및 범위 확인(법인/부동산, 건수, 기한)",

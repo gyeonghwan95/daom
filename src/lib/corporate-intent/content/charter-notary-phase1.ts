@@ -395,7 +395,7 @@ export const charterNotaryPhase1Pages: CorporatePageContent[] = [
     whenAndDeadline: [
       "등기 기한이 있는 변경은 공증 일정을 등기 접수 일정 안에 넣어야 합니다.",
       "공증기관마다 예약·대리촉탁·준비서류가 다를 수 있어 사전 확인이 필요합니다.",
-      "모든 사건에 동일한 서류가 필요하다고 단정하지 않습니다.",
+      "모든 사건에 동일한 서류가 필요하다고 볼 수는 없습니다.",
     ],
     decisionBodies: [
       "설립 정관 인증과 변경 의사록 인증은 대상 문서·당사자가 다릅니다.",

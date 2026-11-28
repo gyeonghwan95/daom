@@ -122,7 +122,7 @@ function pushUrl(urls: string[], href: string, current: string) {
 }
 
 function districtRotation(current: string): string[] {
-  const ordered = BUSAN_DISTRICT_HUBS.map((hub) => hub.href);
+  const ordered: string[] = BUSAN_DISTRICT_HUBS.map((hub) => hub.href);
   const index = ordered.indexOf(current);
   if (index < 0) return [...HOME_SERP_CAROUSEL_URLS];
   return [...ordered.slice(index + 1), ...ordered.slice(0, index)];

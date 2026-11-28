@@ -73,7 +73,8 @@ function buildDistrictTree(): CaseRegionEntry[] {
         parentDistrictKey: district.key,
         traits: district.traits.slice(0, 3),
         keywords: [dong, withRegionLabel("부산", dong), `${dong} 업무 사례`],
-        context: `${district.name} ${dong} 일대는 ${district.context}`,
+        // "${dong} 일대는 명지·… 일대는"처럼 주어가 겹쳐 문장이 깨졌다 — 구 설명을 소속 표기 뒤에 붙인다(2026-11-28)
+        context: `${dong}(${district.name}) — ${district.context}`,
         indexable: true,
       });
     }

@@ -685,7 +685,7 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
       {
         question: "증여와 상속 중 무엇이 맞나요?",
         answer:
-          "피상속인 생존 여부·의사·세금·담보 상태에 따라 다릅니다. 단정하지 않고 자료를 보고 검토합니다.",
+          "피상속인 생존 여부·의사·세금·담보 상태에 따라 다릅니다. 섣불리 판단하지 않고 자료를 보고 검토합니다.",
       },
       { question: "안락동 상담 방법은?", answer: office },
     ],

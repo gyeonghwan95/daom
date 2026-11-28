@@ -303,8 +303,9 @@ export function buildSearchIntentContent(
   seed: SearchIntentSeed,
 ): SearchIntentContent {
   const title = seed.label;
-  const metaTitle = `${seed.label}｜다옴법무사사무소`;
-  const metaDescription = `${seed.label} 상담 전 확인 안내. ${seed.focus} 기준의 준비서류·절차·자주 하는 실수·FAQ를 정리했습니다. 해운대·센텀 다옴법무사사무소.`;
+  // 업무명이 짧으면(예: "취득세") 제목이 10자 남짓이라 Bing이 "Title too short"로 지적했다 — H1과 같은 말을 붙인다(2026-11-28)
+  const metaTitle = `${seed.label.length < 8 ? `${seed.label} 상담 전 확인 가이드` : seed.label}｜다옴법무사사무소`;
+  const metaDescription = `${seed.label}, 상담 전에 확인하세요. ${seed.focus}에 필요한 서류와 진행 순서, 자주 하는 실수와 질문을 정리했습니다. 해운대·센텀 다옴법무사사무소.`;
 
   return {
     slug: seed.slug,

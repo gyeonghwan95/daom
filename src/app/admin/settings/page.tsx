@@ -24,6 +24,8 @@ export default function AdminSettingsPage() {
   const [reviewsFetchedAt, setReviewsFetchedAt] = useState<string | null>(null);
 
   useEffect(() => {
+    // 로컬 미리보기 여부는 브라우저 포트로만 알 수 있어 마운트 때 한 번 읽는다
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocalPreview(
       window.location.port === "8788" || window.location.port === "8787",
     );

@@ -1,0 +1,5728 @@
+{
+ "사상구|삼락동": {
+  "dong": "삼락동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "삼락동",
+    "center": "사상구 낙동대로1310번길 19",
+    "population": 5742,
+    "populationAsOf": "2022년 3월",
+    "area": 6.68,
+    "legalDongs": [
+     "삼락동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 6.68,
+  "source": {
+   "title": "삼락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|덕포동": {
+  "dong": "덕포동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "덕포1동",
+    "center": "사상구 사상로292번길 12",
+    "population": 8606,
+    "populationAsOf": "2022년 3월",
+    "area": 0.56,
+    "legalDongs": [
+     "덕포동"
+    ]
+   },
+   {
+    "name": "덕포2동",
+    "center": "사상구 사상로333번길 17",
+    "population": 12826,
+    "populationAsOf": "2022년 3월",
+    "area": 1.6,
+    "legalDongs": [
+     "덕포동"
+    ]
+   }
+  ],
+  "apartments": [
+   "덕포 벽산신익타운",
+   "덕포 벽산늘푸른",
+   "덕포 벽산블루밍",
+   "사상 중흥-S클래스 그랜드센트럴"
+  ],
+  "transport": [],
+  "facilities": [
+   "도로교통공단 부산북부운전면허시험장",
+   "부산도서관",
+   "KT 덕포지점 (구 덕포전화국)"
+  ],
+  "schools": [
+   "사상초등학교",
+   "덕상초등학교",
+   "덕포초등학교",
+   "신라중학교",
+   "덕포여자중학교"
+  ],
+  "areaKm2": 0.56,
+  "source": {
+   "title": "덕포동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8D%95%ED%8F%AC%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "수영구|민락동": {
+  "dong": "민락동",
+  "gu": "수영구",
+  "districtKey": "suyeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "민락동",
+    "center": "수영구 광안해변로295번길 20",
+    "population": 24487,
+    "populationAsOf": "2022년 3월",
+    "area": 1.52,
+    "legalDongs": [
+     "민락동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [
+   "부산 도시철도 2호선: 수영역, 민락역",
+   "부산 도시철도 3호선: 수영역"
+  ],
+  "facilities": [
+   "부산문화방송"
+  ],
+  "schools": [],
+  "areaKm2": 1.52,
+  "source": {
+   "title": "민락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%AF%BC%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "수영구|남천동": {
+  "dong": "남천동",
+  "gu": "수영구",
+  "districtKey": "suyeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "남천1동",
+    "center": "수영구 남천동로 13",
+    "population": 13878,
+    "populationAsOf": "2022년 3월",
+    "area": 0.99,
+    "legalDongs": [
+     "남천동"
+    ]
+   },
+   {
+    "name": "남천2동",
+    "center": "수영구 광안해변로 99",
+    "population": 12026,
+    "populationAsOf": "2022년 3월",
+    "area": 0.66,
+    "legalDongs": [
+     "남천동"
+    ]
+   }
+  ],
+  "apartments": [
+   "남천파크아파트 - 130세대",
+   "삼익비치타운 - 3,060세대",
+   "남천 자이 - 913세대(건축기획중 그랑자이를 제외함)",
+   "우성보라아파트 - 192세대",
+   "협진태양아파트 - 210세대",
+   "남천동원로얄듀크 - 422세대",
+   "힐스테이트 남천역 더 퍼스트 - 217세대 (완공함)",
+   "백산아파트 - 120세대"
+  ],
+  "transport": [
+   "부산 도시철도 2호선 남천역",
+   "황령터널"
+  ],
+  "facilities": [],
+  "schools": [
+   "광남초등학교",
+   "남천초등학교",
+   "남천중학교",
+   "부산동여자고등학교"
+  ],
+  "areaKm2": 0.99,
+  "source": {
+   "title": "남천동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%EC%B2%9C%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "연제구|연산동": {
+  "dong": "연산동",
+  "gu": "연제구",
+  "districtKey": "yeonje",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "연산1동",
+    "center": "연제구 연동로8번길 66",
+    "population": 16790,
+    "populationAsOf": "2022년 3월",
+    "area": 0.85,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산2동",
+    "center": "연제구 중앙대로1038번길 39",
+    "population": 20279,
+    "populationAsOf": "2022년 3월",
+    "area": 1.51,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산3동",
+    "center": "연제구 연수로208번길 3",
+    "population": 10725,
+    "populationAsOf": "2022년 3월",
+    "area": 0.59,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산4동",
+    "center": "연제구 쌍미천로151번길 42",
+    "population": 15963,
+    "populationAsOf": "2022년 3월",
+    "area": 0.92,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산5동",
+    "center": "연제구 거제천로124번길 15",
+    "population": 16567,
+    "populationAsOf": "2022년 3월",
+    "area": 0.52,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산6동",
+    "center": "연제구 쌍미천로52번길 2",
+    "population": 16601,
+    "populationAsOf": "2022년 3월",
+    "area": 1.16,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산8동",
+    "center": "연제구 과정로251번길 33",
+    "population": 13949,
+    "populationAsOf": "2022년 3월",
+    "area": 0.7,
+    "legalDongs": [
+     "연산동"
+    ]
+   },
+   {
+    "name": "연산9동",
+    "center": "연제구 연제로 2",
+    "population": 34856,
+    "populationAsOf": "2022년 3월",
+    "area": 1.63,
+    "legalDongs": [
+     "연산동"
+    ]
+   }
+  ],
+  "apartments": [
+   "센텀 푸르지오",
+   "센텀 수영강 푸르지오",
+   "센텀리버 SK VIEW",
+   "센텀파크 SK VIEW",
+   "연산 더샵 파크시티",
+   "연산 더샵",
+   "연제 롯데캐슬 데시앙",
+   "연산 롯데캐슬 골드포레"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "부산경상대학교"
+  ],
+  "areaKm2": 0.85,
+  "source": {
+   "title": "연산동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%97%B0%EC%82%B0%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|가락동": {
+  "dong": "가락동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "가락동",
+    "center": "강서구 가락대로 1476",
+    "population": 2323,
+    "populationAsOf": "2022년 3월",
+    "area": 19.22,
+    "legalDongs": [
+     "죽림동",
+     "식만동",
+     "죽동동",
+     "봉림동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "김해 죽도왜성: 기념물 제47호"
+  ],
+  "schools": [
+   "가락초등학교 (죽림동)",
+   "부산소프트웨어마이스터고등학교 (봉림동)"
+  ],
+  "areaKm2": 19.22,
+  "source": {
+   "title": "가락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|화전동": {
+  "dong": "화전동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|죽림동": {
+  "dong": "죽림동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가락동",
+    "center": "강서구 가락대로 1476",
+    "population": 2323,
+    "populationAsOf": "2022년 3월",
+    "area": 19.22,
+    "legalDongs": [
+     "죽림동",
+     "식만동",
+     "죽동동",
+     "봉림동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "가락초등학교"
+  ],
+  "areaKm2": 19.22,
+  "source": {
+   "title": "가락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|성북동": {
+  "dong": "성북동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가덕도동",
+    "center": "강서구 천가길338번길 1",
+    "population": 4008,
+    "populationAsOf": "2022년 3월",
+    "area": 24.5,
+    "legalDongs": [
+     "동선동",
+     "성북동",
+     "눌차동",
+     "천성동",
+     "대항동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "천가초등학교",
+   "덕문중학교",
+   "덕문고등학교"
+  ],
+  "areaKm2": 24.5,
+  "source": {
+   "title": "가덕도동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%8D%95%EB%8F%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|봉림동": {
+  "dong": "봉림동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가락동",
+    "center": "강서구 가락대로 1476",
+    "population": 2323,
+    "populationAsOf": "2022년 3월",
+    "area": 19.22,
+    "legalDongs": [
+     "죽림동",
+     "식만동",
+     "죽동동",
+     "봉림동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "부산소프트웨어마이스터고등학교"
+  ],
+  "areaKm2": 19.22,
+  "source": {
+   "title": "가락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|명지동": {
+  "dong": "명지동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "명지1동",
+    "center": "강서구 영강길19번길 58",
+    "population": 35992,
+    "populationAsOf": "2022년 3월",
+    "area": 12.4,
+    "legalDongs": [
+     "명지동"
+    ]
+   },
+   {
+    "name": "명지2동",
+    "center": "강서구 명지오션시티11로 33",
+    "population": 30357,
+    "populationAsOf": "2022년 3월",
+    "area": 3.25,
+    "legalDongs": [
+     "명지동"
+    ]
+   }
+  ],
+  "apartments": [
+   "명지 롯데캐슬",
+   "명지오션시티 극동스타클래스",
+   "명지오션시티11로 51 (아인슈타인타운)",
+   "명지오션시티10로 16 (링컨타운)",
+   "명지 두산위브 포세이돈",
+   "명지 1차 대방노블랜드 오션뷰",
+   "명지 2차 대방노블랜드 오션뷰",
+   "명지 엘크루 블루오션 4단지"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "신명초등학교",
+   "명원초등학교",
+   "명지초등학교",
+   "명호초등학교",
+   "오션초등학교"
+  ],
+  "areaKm2": 12.4,
+  "source": {
+   "title": "명지동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%AA%85%EC%A7%80%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|동선동": {
+  "dong": "동선동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가덕도동",
+    "center": "강서구 천가길338번길 1",
+    "population": 4008,
+    "populationAsOf": "2022년 3월",
+    "area": 24.5,
+    "legalDongs": [
+     "동선동",
+     "성북동",
+     "눌차동",
+     "천성동",
+     "대항동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 24.5,
+  "source": {
+   "title": "가덕도동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%8D%95%EB%8F%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|강동동": {
+  "dong": "강동동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "강동동",
+    "center": "강서구 제도로 1171",
+    "population": 4212,
+    "populationAsOf": "2022년 3월",
+    "area": 18.52,
+    "legalDongs": [
+     "강동동"
+    ]
+   }
+  ],
+  "apartments": [
+   "호반써밋 스마트시티",
+   "에코델타 스마트시티 수자인",
+   "에코델타시티 푸르지오 린",
+   "에코델타시티 푸르지오 센터파크",
+   "에코델타시티 푸르지오 트레파크",
+   "e편한세상 에코델타 센터포인트",
+   "에코델타시티 아테라",
+   "강서자이 에코델타"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "대저중앙초등학교",
+   "대사초등학교",
+   "가락중학교"
+  ],
+  "areaKm2": 18.52,
+  "source": {
+   "title": "강동동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%8F%99%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|청룡동": {
+  "dong": "청룡동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "청룡노포동",
+    "center": "금정구 청룡로 25",
+    "population": 9741,
+    "populationAsOf": "2022년 3월",
+    "area": 10.91,
+    "legalDongs": [
+     "노포동·청룡동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [
+   "노포역 (부산 도시철도 1호선)",
+   "노포 나들목"
+  ],
+  "facilities": [],
+  "schools": [
+   "삼육초등학교 (청룡동)",
+   "청룡초등학교 (청룡동)"
+  ],
+  "areaKm2": 10.91,
+  "source": {
+   "title": "청룡노포동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B2%AD%EB%A3%A1%EB%85%B8%ED%8F%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|오륜동": {
+  "dong": "오륜동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "부곡1동",
+    "center": "금정구 동부곡로6번길 29",
+    "population": 8193,
+    "populationAsOf": "2022년 3월",
+    "area": 0.71,
+    "legalDongs": [
+     "부곡동"
+    ]
+   },
+   {
+    "name": "부곡2동",
+    "center": "금정구 부곡로156번길 7",
+    "population": 17874,
+    "populationAsOf": "2022년 3월",
+    "area": 1.2,
+    "legalDongs": [
+     "부곡동"
+    ]
+   },
+   {
+    "name": "부곡3동",
+    "center": "금정구 기찰로 107",
+    "population": 15584,
+    "populationAsOf": "2022년 3월",
+    "area": 8.16,
+    "legalDongs": [
+     "오륜동",
+     "부곡동"
+    ]
+   },
+   {
+    "name": "부곡4동",
+    "center": "금정구 부곡로18번안길 37",
+    "population": 12692,
+    "populationAsOf": "2022년 3월",
+    "area": 0.67,
+    "legalDongs": [
+     "부곡동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 8.16,
+  "source": {
+   "title": "부곡동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EA%B3%A1%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|선동": {
+  "dong": "선동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "선두구동",
+    "center": "금정구 두구 죽전1길 13",
+    "population": 2302,
+    "populationAsOf": "2022년 3월",
+    "area": 12.05,
+    "legalDongs": [
+     "두구동",
+     "선동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 12.05,
+  "source": {
+   "title": "선두구동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%84%A0%EB%91%90%EA%B5%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|서동": {
+  "dong": "서동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "서1동",
+    "center": "금정구 서부로69번길 17",
+    "population": 5234,
+    "populationAsOf": "2022년 3월",
+    "area": 0.36,
+    "legalDongs": [
+     "서동"
+    ]
+   },
+   {
+    "name": "서2동",
+    "center": "금정구 서동중심로 33",
+    "population": 9104,
+    "populationAsOf": "2022년 3월",
+    "area": 0.4,
+    "legalDongs": [
+     "서동"
+    ]
+   },
+   {
+    "name": "서3동",
+    "center": "금정구 서곡로33번길 9",
+    "population": 11106,
+    "populationAsOf": "2022년 3월",
+    "area": 0.92,
+    "legalDongs": [
+     "서동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "금사초등학교",
+   "동상초등학교",
+   "서동초등학교",
+   "금사중학교",
+   "금정여자고등학교"
+  ],
+  "areaKm2": 0.36,
+  "source": {
+   "title": "서동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|부곡동": {
+  "dong": "부곡동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "부곡1동",
+    "center": "금정구 동부곡로6번길 29",
+    "population": 8193,
+    "populationAsOf": "2022년 3월",
+    "area": 0.71,
+    "legalDongs": [
+     "부곡동"
+    ]
+   },
+   {
+    "name": "부곡2동",
+    "center": "금정구 부곡로156번길 7",
+    "population": 17874,
+    "populationAsOf": "2022년 3월",
+    "area": 1.2,
+    "legalDongs": [
+     "부곡동"
+    ]
+   },
+   {
+    "name": "부곡3동",
+    "center": "금정구 기찰로 107",
+    "population": 15584,
+    "populationAsOf": "2022년 3월",
+    "area": 8.16,
+    "legalDongs": [
+     "오륜동",
+     "부곡동"
+    ]
+   },
+   {
+    "name": "부곡4동",
+    "center": "금정구 부곡로18번안길 37",
+    "population": 12692,
+    "populationAsOf": "2022년 3월",
+    "area": 0.67,
+    "legalDongs": [
+     "부곡동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.71,
+  "source": {
+   "title": "부곡동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EA%B3%A1%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|남산동": {
+  "dong": "남산동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "남산동",
+    "center": "금정구 중앙대로2097번길 4",
+    "population": 28498,
+    "populationAsOf": "2022년 3월",
+    "area": 3.64,
+    "legalDongs": [
+     "남산동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 3.64,
+  "source": {
+   "title": "남산동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%EC%82%B0%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|금성동": {
+  "dong": "금성동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "금성동",
+    "center": "금정구 산성로 452",
+    "population": 1021,
+    "populationAsOf": "2022년 3월",
+    "area": 8.41,
+    "legalDongs": [
+     "금성동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 8.41,
+  "source": {
+   "title": "금성동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%84%B1%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|신평동": {
+  "dong": "신평동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "신평1동",
+    "center": "사하구 신산로 173",
+    "population": 16678,
+    "populationAsOf": "2022년 3월",
+    "area": 1.65,
+    "legalDongs": [
+     "신평동"
+    ]
+   },
+   {
+    "name": "신평2동",
+    "center": "사하구 하신번영로 137",
+    "population": 17486,
+    "populationAsOf": "2022년 3월",
+    "area": 2.65,
+    "legalDongs": [
+     "신평동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "신평초등학교",
+   "신촌초등학교",
+   "신남초등학교",
+   "대동중학교",
+   "대동고등학교"
+  ],
+  "areaKm2": 1.65,
+  "source": {
+   "title": "신평동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%ED%8F%89%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|다대동": {
+  "dong": "다대동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "다대1동",
+    "center": "사하구 다대로530번길 7",
+    "population": 46602,
+    "populationAsOf": "2022년 3월",
+    "area": 6.5,
+    "legalDongs": [
+     "다대동"
+    ]
+   },
+   {
+    "name": "다대2동",
+    "center": "사하구 다대로429번길 30",
+    "population": 26955,
+    "populationAsOf": "2022년 3월",
+    "area": 2.69,
+    "legalDongs": [
+     "다대동"
+    ]
+   }
+  ],
+  "apartments": [
+   "롯데캐슬 몰운대"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "다송중학교",
+   "다대초등학교",
+   "다대중학교",
+   "응봉초등학교",
+   "다선중학교"
+  ],
+  "areaKm2": 6.5,
+  "source": {
+   "title": "다대동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EB%8C%80%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|괴정동": {
+  "dong": "괴정동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "괴정1동",
+    "center": "사하구 낙동대로250번안길 3",
+    "population": 19263,
+    "populationAsOf": "2022년 3월",
+    "area": 1.09,
+    "legalDongs": [
+     "괴정동"
+    ]
+   },
+   {
+    "name": "괴정2동",
+    "center": "사하구 까치고개로 14-1",
+    "population": 15232,
+    "populationAsOf": "2022년 3월",
+    "area": 1.03,
+    "legalDongs": [
+     "괴정동"
+    ]
+   },
+   {
+    "name": "괴정3동",
+    "center": "사하구 낙동대로171번길 30-5",
+    "population": 12224,
+    "populationAsOf": "2022년 3월",
+    "area": 1.9,
+    "legalDongs": [
+     "괴정동"
+    ]
+   },
+   {
+    "name": "괴정4동",
+    "center": "사하구 낙동대로309번길 9",
+    "population": 12066,
+    "populationAsOf": "2022년 3월",
+    "area": 0.87,
+    "legalDongs": [
+     "괴정동"
+    ]
+   }
+  ],
+  "apartments": [
+   "사하역 비스타동원",
+   "힐스테이트 사하역",
+   "사하 한신더휴",
+   "괴정역 푸르지오 더 센트럴"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "괴정초등학교",
+   "승학초등학교",
+   "사하중학교",
+   "사하초등학교",
+   "낙동초등학교"
+  ],
+  "areaKm2": 1.09,
+  "source": {
+   "title": "괴정동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B4%B4%EC%A0%95%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|구평동": {
+  "dong": "구평동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "구평동",
+    "center": "사하구 서포로 48",
+    "population": 12862,
+    "populationAsOf": "2022년 3월",
+    "area": 3.48,
+    "legalDongs": [
+     "구평동"
+    ]
+   }
+  ],
+  "apartments": [
+   "e편한세상 사하",
+   "e편한세상 사하 2차"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "구평초등학교"
+  ],
+  "areaKm2": 3.48,
+  "source": {
+   "title": "구평동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%ED%8F%89%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|반송동": {
+  "dong": "반송동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "반송1동",
+    "center": "해운대구 아랫반송로 16",
+    "population": 13650,
+    "populationAsOf": "2022년 3월",
+    "area": 6.76,
+    "legalDongs": [
+     "반송동",
+     "석대동"
+    ]
+   },
+   {
+    "name": "반송2동",
+    "center": "해운대구 신반송로 173",
+    "population": 23034,
+    "populationAsOf": "2022년 3월",
+    "area": 4.59,
+    "legalDongs": [
+     "반송동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 6.76,
+  "source": {
+   "title": "반송동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EC%86%A1%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|중동": {
+  "dong": "중동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "중1동",
+    "center": "해운대구 중동1로37번길 20",
+    "population": 27921,
+    "populationAsOf": "2022년 3월",
+    "area": 1.06,
+    "legalDongs": [
+     "중동"
+    ]
+   },
+   {
+    "name": "중2동",
+    "center": "해운대구 좌동순환로433번길 34",
+    "population": 15858,
+    "populationAsOf": "2022년 3월",
+    "area": 1.84,
+    "legalDongs": [
+     "중동"
+    ]
+   }
+  ],
+  "apartments": [
+   "해운대 롯데캐슬 마린",
+   "해운대 롯데캐슬 마스터 2차",
+   "해운대 롯데캐슬 스타",
+   "해운대 엘시티 더샵",
+   "중동 경동메르빌",
+   "해운대신시가지 경동메르빌",
+   "해운대 두산위브"
+  ],
+  "transport": [
+   "해운대역",
+   "중동역"
+  ],
+  "facilities": [],
+  "schools": [
+   "해운대초등학교",
+   "동백초등학교",
+   "동백중학교"
+  ],
+  "areaKm2": 1.06,
+  "source": {
+   "title": "중동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|우동": {
+  "dong": "우동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "우1동",
+    "center": "해운대구 해운대로 612",
+    "population": 23787,
+    "populationAsOf": "2025년 12월",
+    "area": 6.96,
+    "legalDongs": [
+     "우동"
+    ]
+   },
+   {
+    "name": "우2동",
+    "center": "해운대구 해운대로383번가길 7",
+    "population": 29644,
+    "populationAsOf": "2025년 12월",
+    "area": 3.21,
+    "legalDongs": [
+     "우동"
+    ]
+   },
+   {
+    "name": "우3동",
+    "center": "해운대구 마린시티1로 6",
+    "population": 27947,
+    "populationAsOf": "2025년 12월",
+    "area": 0.83,
+    "legalDongs": [
+     "우동"
+    ]
+   }
+  ],
+  "apartments": [
+   "해운대 더샵 아델리스",
+   "대우마리나 3차",
+   "해운대 센트럴 푸르지오",
+   "동부올림픽타운",
+   "센텀 센시빌",
+   "센텀 현대",
+   "현대 베네시티",
+   "해운대 반도보라빌"
+  ],
+  "transport": [],
+  "facilities": [
+   "동백섬",
+   "해리단길",
+   "해운대해수욕장"
+  ],
+  "schools": [
+   "강동초등학교",
+   "해강초등학교",
+   "해동초등학교",
+   "해림초등학교",
+   "해원초등학교"
+  ],
+  "areaKm2": 6.96,
+  "source": {
+   "title": "우동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "북구|만덕동": {
+  "dong": "만덕동",
+  "gu": "북구",
+  "districtKey": "buk",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "만덕1동",
+    "center": "북구 만덕1로 1",
+    "population": 16657,
+    "populationAsOf": "2022년 3월",
+    "area": 4.76,
+    "legalDongs": [
+     "만덕동"
+    ]
+   },
+   {
+    "name": "만덕2동",
+    "center": "북구 만덕2로44번길 10",
+    "population": 26317,
+    "populationAsOf": "2022년 3월",
+    "area": 2.25,
+    "legalDongs": [
+     "만덕동"
+    ]
+   },
+   {
+    "name": "만덕3동",
+    "center": "북구 만덕3로 52",
+    "population": 18532,
+    "populationAsOf": "2022년 3월",
+    "area": 1.76,
+    "legalDongs": [
+     "만덕동"
+    ]
+   }
+  ],
+  "apartments": [
+   "만덕3 주공",
+   "상록 한신휴플러스",
+   "벽산라인타운 2차",
+   "신만덕 쌍용예가"
+  ],
+  "transport": [
+   "부산 도시철도 3호선 : 남산정역, 만덕역"
+  ],
+  "facilities": [],
+  "schools": [
+   "덕양초등학교",
+   "만덕초등학교",
+   "백양초등학교",
+   "신덕초등학교",
+   "만덕중학교"
+  ],
+  "areaKm2": 4.76,
+  "source": {
+   "title": "만덕동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%A7%8C%EB%8D%95%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "북구|금곡동": {
+  "dong": "금곡동",
+  "gu": "북구",
+  "districtKey": "buk",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "금곡동",
+    "center": "북구 금곡대로 466",
+    "population": 37664,
+    "populationAsOf": "2022년 3월",
+    "area": 8.12,
+    "legalDongs": [
+     "금곡동"
+    ]
+   }
+  ],
+  "apartments": [
+   "율리마을 주공",
+   "화명 리버빌 2차",
+   "금곡 벽산한솔",
+   "율리 벽산블루밍 1단지",
+   "율리 벽산블루밍 2단지",
+   "신화명 리버뷰 자이"
+  ],
+  "transport": [
+   "부산 도시철도 2호선 금곡역",
+   "부산 도시철도 2호선 동원역",
+   "부산 도시철도 2호선 율리역"
+  ],
+  "facilities": [
+   "산업인력공단 출제발간센터",
+   "산업인력공단 부산지역본부",
+   "부산광역시 인재개발원",
+   "KT 금곡지점",
+   "금곡동우체국",
+   "금곡파출소"
+  ],
+  "schools": [
+   "금곡초등학교",
+   "금명초등학교",
+   "금창초등학교",
+   "신금초등학교",
+   "금곡중학교"
+  ],
+  "areaKm2": 8.12,
+  "source": {
+   "title": "금곡동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EA%B3%A1%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "북구|구포동": {
+  "dong": "구포동",
+  "gu": "북구",
+  "districtKey": "buk",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "구포1동",
+    "center": "북구 낙동대로1762번길 75",
+    "population": 16136,
+    "populationAsOf": "2022년 3월",
+    "area": 1.14,
+    "legalDongs": [
+     "구포동"
+    ]
+   },
+   {
+    "name": "구포2동",
+    "center": "북구 낙동북로663번길 23",
+    "population": 25098,
+    "populationAsOf": "2022년 3월",
+    "area": 2.91,
+    "legalDongs": [
+     "구포동"
+    ]
+   },
+   {
+    "name": "구포3동",
+    "center": "북구 시랑로 118번길 23",
+    "population": 19506,
+    "populationAsOf": "2022년 3월",
+    "area": 1.47,
+    "legalDongs": [
+     "구포동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [
+   "경부선 구포역 (KTX 정차)",
+   "부산 도시철도 2호선 구명역, 구남역",
+   "부산 도시철도 3호선 구포역"
+  ],
+  "facilities": [
+   "부산 구포동 당숲: 천연기념물 제309호"
+  ],
+  "schools": [
+   "부산과학기술대학교"
+  ],
+  "areaKm2": 1.14,
+  "source": {
+   "title": "구포동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%ED%8F%AC%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "남구|우암동": {
+  "dong": "우암동",
+  "gu": "남구",
+  "districtKey": "nam",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "우암동",
+    "center": "남구 우암로 190-15",
+    "population": 12728,
+    "populationAsOf": "2022년 3월",
+    "area": 1.44,
+    "legalDongs": [
+     "우암동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "부산 우암동 소막마을 주택 - 대한민국 등록문화재 제715호"
+  ],
+  "schools": [],
+  "areaKm2": 1.44,
+  "source": {
+   "title": "우암동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EC%95%94%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "남구|용당동": {
+  "dong": "용당동",
+  "gu": "남구",
+  "districtKey": "nam",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "용당동",
+    "center": "남구 신선로 396",
+    "population": 8183,
+    "populationAsOf": "2022년 3월",
+    "area": 3.63,
+    "legalDongs": [
+     "용당동"
+    ]
+   }
+  ],
+  "apartments": [
+   "용당 현대"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "동명대학교",
+   "부경대학교 용당캠퍼스"
+  ],
+  "areaKm2": 3.63,
+  "source": {
+   "title": "용당동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9A%A9%EB%8B%B9%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "남구|용호동": {
+  "dong": "용호동",
+  "gu": "남구",
+  "districtKey": "nam",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "용호1동",
+    "center": "남구 용호로42번길 140",
+    "population": 43999,
+    "populationAsOf": "2022년 3월",
+    "area": 1.6,
+    "legalDongs": [
+     "용호동"
+    ]
+   },
+   {
+    "name": "용호2동",
+    "center": "남구 용호로197번길 41",
+    "population": 16658,
+    "populationAsOf": "2022년 3월",
+    "area": 2.03,
+    "legalDongs": [
+     "용호동"
+    ]
+   },
+   {
+    "name": "용호3동",
+    "center": "남구 동명로145번길 33",
+    "population": 12151,
+    "populationAsOf": "2022년 3월",
+    "area": 1.96,
+    "legalDongs": [
+     "용호동"
+    ]
+   },
+   {
+    "name": "용호4동",
+    "center": "남구 용호로216번길 10",
+    "population": 8461,
+    "populationAsOf": "2022년 3월",
+    "area": 1.52,
+    "legalDongs": [
+     "용호동"
+    ]
+   }
+  ],
+  "apartments": [
+   "데시앙 해링턴 플레이스 파크시티",
+   "LG메트로시티",
+   "GS하이츠자이",
+   "오륙도 SK뷰",
+   "롯데캐슬 아인스"
+  ],
+  "transport": [],
+  "facilities": [
+   "도로교통공단 부산남부운전면허시험장"
+  ],
+  "schools": [
+   "분포초등학교",
+   "용문초등학교",
+   "용호초등학교",
+   "오륙도초등학교",
+   "운산초등학교"
+  ],
+  "areaKm2": 1.6,
+  "source": {
+   "title": "용호동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9A%A9%ED%98%B8%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|온천동": {
+  "dong": "온천동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "온천1동",
+    "center": "",
+    "population": 22010,
+    "populationAsOf": "2022년 3월",
+    "area": 2.12,
+    "legalDongs": [
+     "온천동"
+    ]
+   },
+   {
+    "name": "온천2동",
+    "center": "",
+    "population": 23537,
+    "populationAsOf": "2022년 3월",
+    "area": 2.33,
+    "legalDongs": [
+     "온천동"
+    ]
+   },
+   {
+    "name": "온천3동",
+    "center": "",
+    "population": 38317,
+    "populationAsOf": "2022년 3월",
+    "area": 1.77,
+    "legalDongs": [
+     "온천동"
+    ]
+   }
+  ],
+  "apartments": [
+   "온천 삼정그린코아",
+   "온천 삼정그린코아 더 베스트",
+   "동래 삼정그린코아 포레스트",
+   "e편한세상 동래아시아드",
+   "동래대우",
+   "반도보라 스카이뷰",
+   "벽산 아스타",
+   "동래 래미안 아이파크 1단지"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "온천초등학교",
+   "온샘초등학교",
+   "내산초등학교",
+   "미남초등학교",
+   "금강초등학교"
+  ],
+  "areaKm2": 2.12,
+  "source": {
+   "title": "온천동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%98%A8%EC%B2%9C%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|사직동": {
+  "dong": "사직동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "사직1동",
+    "center": "",
+    "population": 10519,
+    "populationAsOf": "2022년 3월",
+    "area": 0.32,
+    "legalDongs": [
+     "사직동"
+    ]
+   },
+   {
+    "name": "사직2동",
+    "center": "",
+    "population": 26641,
+    "populationAsOf": "2022년 3월",
+    "area": 1.86,
+    "legalDongs": [
+     "사직동"
+    ]
+   },
+   {
+    "name": "사직3동",
+    "center": "",
+    "population": 17264,
+    "populationAsOf": "2022년 3월",
+    "area": 0.8,
+    "legalDongs": [
+     "사직동"
+    ]
+   }
+  ],
+  "apartments": [
+   "사직1차 삼정그린코아",
+   "사직2차 삼정그린코아",
+   "사직역 1차 삼정그린코아 더베스트",
+   "사직역 2차 삼정그린코아 더베스트",
+   "사직1차 쌍용예가",
+   "사직2차 쌍용예가",
+   "쌍용 더플래티넘 사직아시아드",
+   "쌍용 더플래티넘 동래아시아드"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "사직초등학교",
+   "여명초등학교",
+   "예원초등학교",
+   "여명중학교",
+   "사직여자중학교"
+  ],
+  "areaKm2": 0.32,
+  "source": {
+   "title": "사직동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EC%A7%81%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|명륜동": {
+  "dong": "명륜동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "명륜동",
+    "center": "",
+    "population": 24451,
+    "populationAsOf": "2022년 3월",
+    "area": 1.35,
+    "legalDongs": [
+     "명륜동"
+    ]
+   }
+  ],
+  "apartments": [
+   "힐스테이트 명륜",
+   "힐스테이트 명륜트라디움",
+   "명륜자이",
+   "명륜 SK VIEW",
+   "명륜 쌍용예가",
+   "명륜 아이파크 1차 1단지",
+   "명륜 아이파크 2차 1단지",
+   "명륜 아이파크 2차 2단지"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 1.35,
+  "source": {
+   "title": "명륜동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%AA%85%EB%A5%9C%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|연지동": {
+  "dong": "연지동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "연지동",
+    "center": "",
+    "population": 20434,
+    "populationAsOf": "2022년 3월",
+    "area": 0.99,
+    "legalDongs": [
+     "연지동",
+     "초읍동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.99,
+  "source": {
+   "title": "연지동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%97%B0%EC%A7%80%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|양정동": {
+  "dong": "양정동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "양정1동",
+    "center": "",
+    "population": 19820,
+    "populationAsOf": "2022년 3월",
+    "area": 1.19,
+    "legalDongs": [
+     "양정동"
+    ]
+   },
+   {
+    "name": "양정2동",
+    "center": "",
+    "population": 11899,
+    "populationAsOf": "2022년 3월",
+    "area": 0.89,
+    "legalDongs": [
+     "양정동"
+    ]
+   }
+  ],
+  "apartments": [
+   "양정현대 1차",
+   "양정현대 2차",
+   "양정 롯데캐슬 프론티엘 1단지",
+   "양정 롯데캐슬 프론티엘 2단지",
+   "양정포레힐즈 스위첸",
+   "양정 자이·더샵·SK VIEW 1단지",
+   "양정 자이·더샵·SK VIEW 2단지",
+   "양정 자이·더샵·SK VIEW 3단지"
+  ],
+  "transport": [],
+  "facilities": [
+   "부산 양정동 배롱나무: 천연기념물 제168호"
+  ],
+  "schools": [
+   "양동초등학교",
+   "양성초등학교",
+   "양정초등학교",
+   "양동여자중학교",
+   "부산정보고등학교"
+  ],
+  "areaKm2": 1.19,
+  "source": {
+   "title": "양정동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%A0%95%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|부전동": {
+  "dong": "부전동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "부전1동",
+    "center": "",
+    "population": 15844,
+    "populationAsOf": "2022년 3월",
+    "area": 0.57,
+    "legalDongs": [
+     "부전동",
+     "범전동",
+     "연지동"
+    ]
+   },
+   {
+    "name": "부전2동",
+    "center": "",
+    "population": 9934,
+    "populationAsOf": "2022년 3월",
+    "area": 0.71,
+    "legalDongs": [
+     "부전동",
+     "범천동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "롯데백화점 부산본점 (구 부산상업고등학교 부지)"
+  ],
+  "schools": [
+   "부전초등학교",
+   "부산글로벌빌리지 (구 부산개성중학교 부지)"
+  ],
+  "areaKm2": 0.57,
+  "source": {
+   "title": "부전동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%A0%84%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|부암동": {
+  "dong": "부암동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "부암1동",
+    "center": "",
+    "population": 23126,
+    "populationAsOf": "2022년 3월",
+    "area": 0.8,
+    "legalDongs": [
+     "부암동"
+    ]
+   },
+   {
+    "name": "부암3동",
+    "center": "",
+    "population": 17319,
+    "populationAsOf": "2022년 3월",
+    "area": 1.83,
+    "legalDongs": [
+     "부암동"
+    ]
+   }
+  ],
+  "apartments": [
+   "백양산 쌍용스윗닷홈",
+   "롯데캐슬 라센트"
+  ],
+  "transport": [],
+  "facilities": [
+   "롯데마트 부산점",
+   "이마트 트레이더스 부산점"
+  ],
+  "schools": [
+   "부암초등학교",
+   "동양초등학교",
+   "동양중학교",
+   "동평여자중학교",
+   "동평중학교"
+  ],
+  "areaKm2": 0.8,
+  "source": {
+   "title": "부암동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%95%94%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|청학동": {
+  "dong": "청학동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "청학1동",
+    "center": "",
+    "population": 6026,
+    "populationAsOf": "2022년 3월",
+    "area": 0.9,
+    "legalDongs": [
+     "청학동"
+    ]
+   },
+   {
+    "name": "청학2동",
+    "center": "",
+    "population": 17410,
+    "populationAsOf": "2022년 3월",
+    "area": 1.67,
+    "legalDongs": [
+     "청학동"
+    ]
+   }
+  ],
+  "apartments": [
+   "아파트",
+   "우성종합건설 청학 우성스마트시티뷰 (청학동) : 2022년 5월 입주예정."
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.9,
+  "source": {
+   "title": "청학동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B2%AD%ED%95%99%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|봉래동": {
+  "dong": "봉래동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "봉래1동",
+    "center": "",
+    "population": 6709,
+    "populationAsOf": "2022년 3월",
+    "area": 0.29,
+    "legalDongs": [
+     "봉래동1가",
+     "봉래동2가",
+     "봉래동3가"
+    ]
+   },
+   {
+    "name": "봉래2동",
+    "center": "",
+    "population": 7880,
+    "populationAsOf": "2022년 3월",
+    "area": 0.64,
+    "legalDongs": [
+     "봉래동4가",
+     "봉래동5가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "봉래1동",
+   "라발스호텔 부산 (봉래동1가)"
+  ],
+  "schools": [
+   "대교초등학교",
+   "봉학초등학교"
+  ],
+  "areaKm2": 0.29,
+  "source": {
+   "title": "봉래동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B4%89%EB%9E%98%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|대평동": {
+  "dong": "대평동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "남항동",
+    "center": "",
+    "population": 10825,
+    "populationAsOf": "2022년 3월",
+    "area": 0.74,
+    "legalDongs": [
+     "대교동1가",
+     "대교동2가",
+     "대평동1가",
+     "대평동2가",
+     "남항동1가",
+     "남항동2가",
+     "남항동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.74,
+  "source": {
+   "title": "남항동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%ED%95%AD%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|대교동": {
+  "dong": "대교동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "남항동",
+    "center": "",
+    "population": 10825,
+    "populationAsOf": "2022년 3월",
+    "area": 0.74,
+    "legalDongs": [
+     "대교동1가",
+     "대교동2가",
+     "대평동1가",
+     "대평동2가",
+     "남항동1가",
+     "남항동2가",
+     "남항동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.74,
+  "source": {
+   "title": "남항동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%ED%95%AD%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동구|수정동": {
+  "dong": "수정동",
+  "gu": "동구",
+  "districtKey": "dong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "수정1동",
+    "center": "",
+    "population": 3878,
+    "populationAsOf": "2025년 7월",
+    "area": 0.23,
+    "legalDongs": [
+     "수정동"
+    ]
+   },
+   {
+    "name": "수정2동",
+    "center": "",
+    "population": 9778,
+    "populationAsOf": "2022년 3월",
+    "area": 1.12,
+    "legalDongs": [
+     "수정동"
+    ]
+   },
+   {
+    "name": "수정4동",
+    "center": "",
+    "population": 3829,
+    "populationAsOf": "2022년 3월",
+    "area": 0.92,
+    "legalDongs": [
+     "수정동"
+    ]
+   },
+   {
+    "name": "수정5동",
+    "center": "",
+    "population": 5278,
+    "populationAsOf": "2022년 3월",
+    "area": 0.34,
+    "legalDongs": [
+     "수정동"
+    ]
+   }
+  ],
+  "apartments": [
+   "협성건설 협성휴포레 부산진 : 2019년 7월 입주."
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.23,
+  "source": {
+   "title": "수정동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%A0%95%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|충무동": {
+  "dong": "충무동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "충무동",
+    "center": "",
+    "population": 9842,
+    "populationAsOf": "2022년 3월",
+    "area": 0.37,
+    "legalDongs": [
+     "토성동1가",
+     "토성동2가",
+     "토성동3가",
+     "토성동4가",
+     "토성동5가",
+     "충무동1가",
+     "충무동2가",
+     "충무동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.37,
+  "source": {
+   "title": "충무동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B6%A9%EB%AC%B4%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|초장동": {
+  "dong": "초장동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "초장동",
+    "center": "",
+    "population": 4214,
+    "populationAsOf": "2022년 3월",
+    "area": 0.44,
+    "legalDongs": [
+     "초장동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "초장동 주민센터",
+   "초장동 새마을금고",
+   "초장중학교",
+   "초향경로당",
+   "초장할머니경로당",
+   "초장어린이집"
+  ],
+  "schools": [],
+  "areaKm2": 0.44,
+  "source": {
+   "title": "초장동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B4%88%EC%9E%A5%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|중앙동": {
+  "dong": "중앙동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "중앙동",
+    "center": "",
+    "population": 3143,
+    "populationAsOf": "2022년 3월",
+    "area": 0.6,
+    "legalDongs": [
+     "대창동1가",
+     "중앙동1가",
+     "중앙동2가",
+     "중앙동3가",
+     "중앙동4가",
+     "중앙동5가",
+     "중앙동6가",
+     "중앙동7가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "중앙동4가",
+   "서린건설 서린엘마르 센트로뷰 : 2021년 5월 입주예정."
+  ],
+  "schools": [],
+  "areaKm2": 0.6,
+  "source": {
+   "title": "중앙동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A4%91%EC%95%99%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|부평동": {
+  "dong": "부평동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "부평동",
+    "center": "",
+    "population": 4515,
+    "populationAsOf": "2022년 3월",
+    "area": 0.21,
+    "legalDongs": [
+     "부평동1가",
+     "부평동2가",
+     "부평동3가",
+     "부평동4가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.21,
+  "source": {
+   "title": "부평동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%ED%8F%89%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|남포동": {
+  "dong": "남포동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "남포동",
+    "center": "",
+    "population": 899,
+    "populationAsOf": "2022년 3월",
+    "area": 0.23,
+    "legalDongs": [
+     "남포동1가",
+     "남포동2가",
+     "남포동3가",
+     "남포동4가",
+     "남포동5가",
+     "남포동6가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.23,
+  "source": {
+   "title": "남포동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%ED%8F%AC%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|대청동": {
+  "dong": "대청동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "대청동",
+    "center": "",
+    "population": 6216,
+    "populationAsOf": "2022년 3월",
+    "area": 0.35,
+    "legalDongs": [
+     "대청동1가",
+     "대청동2가",
+     "대청동3가",
+     "대청동4가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.35,
+  "source": {
+   "title": "대청동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%B2%AD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|영주동": {
+  "dong": "영주동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "영주1동",
+    "center": "",
+    "population": 4703,
+    "populationAsOf": "2022년 3월",
+    "area": 0.29,
+    "legalDongs": [
+     "영주동",
+     "대창동2가"
+    ]
+   },
+   {
+    "name": "영주2동",
+    "center": "",
+    "population": 7006,
+    "populationAsOf": "2022년 3월",
+    "area": 0.34,
+    "legalDongs": [
+     "영주동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.29,
+  "source": {
+   "title": "영주동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%98%81%EC%A3%BC%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|송정동": {
+  "dong": "송정동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "송정동",
+    "center": "해운대구 송정중앙로21번길 20",
+    "population": 9891,
+    "populationAsOf": "2022년 3월",
+    "area": 4.16,
+    "legalDongs": [
+     "송정동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 4.16,
+  "source": {
+   "title": "송정동 (해운대구)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%A0%95%EB%8F%99_(%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC)",
+   "checked": "2026-11-28"
+  }
+ },
+ "기장군|철마면": {
+  "dong": "철마면",
+  "gu": "기장군",
+  "districtKey": "gijang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [],
+  "transport": [
+   "부산 도시철도 4호선 : 안평역, 고촌역"
+  ],
+  "facilities": [],
+  "schools": [
+   "철마초등학교 (와여리)",
+   "신진초등학교 (고촌리)"
+  ],
+  "areaKm2": null,
+  "source": {
+   "title": "철마면",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B2%A0%EB%A7%88%EB%A9%B4",
+   "checked": "2026-11-28"
+  }
+ },
+ "기장군|일광읍": {
+  "dong": "일광읍",
+  "gu": "기장군",
+  "districtKey": "gijang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "일광읍",
+    "center": "기장군 일광읍 일광로 77-7",
+    "population": 28137,
+    "populationAsOf": "2022년 12월",
+    "area": 35.76,
+    "legalDongs": []
+   }
+  ],
+  "apartments": [
+   "일광 비스타동원 1차",
+   "일광 비스타동원 2차",
+   "일광 이지더원 오션포레",
+   "일광 이지더원 포레온",
+   "일광 이지더원 메르센포레",
+   "일광 한신더휴 센트럴포레 1단지",
+   "일광 한신더휴 센트럴포레 2단지",
+   "일광 자이푸르지오 1단지"
+  ],
+  "transport": [
+   "일반 철도 : 동해선",
+   "국도 : 국도 제14호선, 국도 제31호선"
+  ],
+  "facilities": [],
+  "schools": [
+   "일광초등학교 (화전리 → 삼성리)",
+   "해빛초등학교 (삼성리)",
+   "일광중학교 (삼성리)"
+  ],
+  "areaKm2": 35.76,
+  "source": {
+   "title": "일광읍",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EA%B4%91%EC%9D%8D",
+   "checked": "2026-11-28"
+  }
+ },
+ "기장군|장안읍": {
+  "dong": "장안읍",
+  "gu": "기장군",
+  "districtKey": "gijang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [
+   "부산 장안지구 디에트르"
+  ],
+  "transport": [],
+  "facilities": [
+   "썸네일|좌천역",
+   "장안읍사무소",
+   "장안보건지소",
+   "부산기장경찰서 장안치안센터",
+   "대변파출소",
+   "좌천우체국"
+  ],
+  "schools": [
+   "좌천초등학교",
+   "월내초등학교",
+   "장안초등학교",
+   "장안중학교",
+   "부산장안고등학교"
+  ],
+  "areaKm2": null,
+  "source": {
+   "title": "장안읍",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%95%88%EC%9D%8D",
+   "checked": "2026-11-28"
+  }
+ },
+ "기장군|정관읍": {
+  "dong": "정관읍",
+  "gu": "기장군",
+  "districtKey": "gijang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [
+   "정관 롯데캐슬 1차",
+   "정관 롯데캐슬 2차",
+   "정관 현진에버빌",
+   "정관 휴먼시아 1단지",
+   "정관 센트럴파크",
+   "정관 리슈빌",
+   "정관 협성르네상스"
+  ],
+  "transport": [],
+  "facilities": [
+   "새마을금고 정관지점(본점:기장군 시설 관리 공단 옆),정관지점(분점:계룡리슈빌), 임곡지점",
+   "정관우체국",
+   "신한은행 정관신도시 지점",
+   "부산은행 정관지점, 모전지점",
+   "경남은행 정관지점",
+   "하나은행 정관지점"
+  ],
+  "schools": [
+   "한국폴리텍7대학 동부산캠퍼스",
+   "부산신정고등학교",
+   "정관고등학교",
+   "신정중학교",
+   "중앙중학교"
+  ],
+  "areaKm2": null,
+  "source": {
+   "title": "정관읍",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EA%B4%80%EC%9D%8D",
+   "checked": "2026-11-28"
+  }
+ },
+ "기장군|기장읍": {
+  "dong": "기장읍",
+  "gu": "기장군",
+  "districtKey": "gijang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [
+   "기장 이진캐스빌 1단지",
+   "기장 이진캐스빌 골드 2단지",
+   "기장 우신네오빌",
+   "기장 서부주공",
+   "기장 교리주공",
+   "내리휴먼시아 1단지",
+   "동부산 동원로얄듀크"
+  ],
+  "transport": [
+   "오시리아역",
+   "기장역"
+  ],
+  "facilities": [
+   "기장우체국",
+   "KT 기장지점",
+   "기장군보건소",
+   "부산환경공단 기장사업소",
+   "기장군청",
+   "부산기장해양정수센터"
+  ],
+  "schools": [
+   "기장초등학교 병설유치원",
+   "교리초등학교",
+   "기장초등학교",
+   "대청초등학교",
+   "죽성초등학교"
+  ],
+  "areaKm2": null,
+  "source": {
+   "title": "기장읍",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%9E%A5%EC%9D%8D",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|학장동": {
+  "dong": "학장동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "학장동",
+    "center": "사상구 학감대로147번길 11",
+    "population": 28059,
+    "populationAsOf": "2022년 3월",
+    "area": 5.48,
+    "legalDongs": [
+     "학장동"
+    ]
+   }
+  ],
+  "apartments": [
+   "학장 벽산",
+   "신구덕 우성",
+   "학장 반도보라타운"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "구학초등학교",
+   "학장초등학교",
+   "학장중학교",
+   "구덕고등학교"
+  ],
+  "areaKm2": 5.48,
+  "source": {
+   "title": "학장동",
+   "url": "https://ko.wikipedia.org/wiki/%ED%95%99%EC%9E%A5%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|주례동": {
+  "dong": "주례동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "주례1동",
+    "center": "사상구 사상로 22",
+    "population": 15023,
+    "populationAsOf": "2022년 3월",
+    "area": 1.53,
+    "legalDongs": [
+     "주례동"
+    ]
+   },
+   {
+    "name": "주례2동",
+    "center": "사상구 주례로10번길 15",
+    "population": 22938,
+    "populationAsOf": "2022년 3월",
+    "area": 2.37,
+    "legalDongs": [
+     "주례동"
+    ]
+   },
+   {
+    "name": "주례3동",
+    "center": "사상구 냉정로 10",
+    "population": 13042,
+    "populationAsOf": "2022년 3월",
+    "area": 0.86,
+    "legalDongs": [
+     "주례동"
+    ]
+   }
+  ],
+  "apartments": [
+   "주례 롯데캐슬 골드스마트",
+   "신주례 LG 1단지",
+   "신주례 LG 2단지"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "동주초등학교",
+   "주감초등학교",
+   "주양초등학교",
+   "주학초등학교",
+   "동주중학교"
+  ],
+  "areaKm2": 1.53,
+  "source": {
+   "title": "주례동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EB%A1%80%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|엄궁동": {
+  "dong": "엄궁동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "엄궁동",
+    "center": "사상구 엄궁북로 15",
+    "population": 26679,
+    "populationAsOf": "2022년 3월",
+    "area": 5.04,
+    "legalDongs": [
+     "엄궁동"
+    ]
+   }
+  ],
+  "apartments": [
+   "엄궁한신 2차",
+   "엄궁 쌍용스윗닷홈",
+   "더샵 리오몬트"
+  ],
+  "transport": [],
+  "facilities": [
+   "롯데마트 사상점"
+  ],
+  "schools": [
+   "동궁초등학교",
+   "엄궁초등학교",
+   "학진초등학교",
+   "엄궁중학교"
+  ],
+  "areaKm2": 5.04,
+  "source": {
+   "title": "엄궁동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%97%84%EA%B6%81%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|모라동": {
+  "dong": "모라동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "모라1동",
+    "center": "사상구 백양대로 952",
+    "population": 27878,
+    "populationAsOf": "2022년 3월",
+    "area": 1.67,
+    "legalDongs": [
+     "모라동"
+    ]
+   },
+   {
+    "name": "모라3동",
+    "center": "사상구 모라로110번길 99",
+    "population": 10267,
+    "populationAsOf": "2022년 3월",
+    "area": 3.34,
+    "legalDongs": [
+     "모라동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "모덕초등학교",
+   "모산초등학교",
+   "모동초등학교",
+   "모라초등학교",
+   "모라중학교"
+  ],
+  "areaKm2": 1.67,
+  "source": {
+   "title": "모라동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EB%9D%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|괘법동": {
+  "dong": "괘법동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "괘법동",
+    "center": "사상구 광장로97번길 6",
+    "population": 22540,
+    "populationAsOf": "2022년 3월",
+    "area": 3.45,
+    "legalDongs": [
+     "괘법동"
+    ]
+   }
+  ],
+  "apartments": [
+   "괘법한신 2차"
+  ],
+  "transport": [],
+  "facilities": [
+   "르네시떼",
+   "애플아울렛",
+   "이마트 사상점",
+   "홈플러스 서부산점"
+  ],
+  "schools": [
+   "신라대학교",
+   "창진초등학교"
+  ],
+  "areaKm2": 3.45,
+  "source": {
+   "title": "괘법동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B4%98%EB%B2%95%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사상구|감전동": {
+  "dong": "감전동",
+  "gu": "사상구",
+  "districtKey": "sasang",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "감전동",
+    "center": "사상구 새벽시장로56번길 20",
+    "population": 13204,
+    "populationAsOf": "2022년 3월",
+    "area": 3.48,
+    "legalDongs": [
+     "감전동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 3.48,
+  "source": {
+   "title": "감전동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%90%EC%A0%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "수영구|수영동": {
+  "dong": "수영동",
+  "gu": "수영구",
+  "districtKey": "suyeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "수영동",
+    "center": "수영구 수영성로 36",
+    "population": 14544,
+    "populationAsOf": "2022년 3월",
+    "area": 0.72,
+    "legalDongs": [
+     "수영동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [
+   "부산 도시철도 2호선 / 3호선",
+   "수영역"
+  ],
+  "facilities": [
+   "유형문화재 : 경상좌수영성지, 경상좌수영성 남문, 25의용단",
+   "무형문화재 : 수영야류, 수영농청놀이",
+   "천연기념물 : 부산 좌수영성지 곰솔, 부산 좌수영성지 푸조나무",
+   "기타기념물 : 안용복 장군 사당"
+  ],
+  "schools": [],
+  "areaKm2": 0.72,
+  "source": {
+   "title": "수영동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%98%81%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "수영구|망미동": {
+  "dong": "망미동",
+  "gu": "수영구",
+  "districtKey": "suyeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "망미1동",
+    "center": "수영구 연수로315번길 23",
+    "population": 27331,
+    "populationAsOf": "2022년 3월",
+    "area": 1.82,
+    "legalDongs": [
+     "망미동"
+    ]
+   },
+   {
+    "name": "망미2동",
+    "center": "수영구 구 락로81번길 40",
+    "population": 10543,
+    "populationAsOf": "2022년 3월",
+    "area": 0.81,
+    "legalDongs": [
+     "망미동"
+    ]
+   }
+  ],
+  "apartments": [
+   "더샵 파크리치",
+   "수영 SK뷰",
+   "부산망미역 이진 캐스빌",
+   "망미 최신 아파트",
+   "삼성아파트",
+   "수영강변 e편한세상",
+   "현대한누리타운",
+   "망미한성기린아파트"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "망미초등학교",
+   "수미초등학교",
+   "배산초등학교",
+   "망미중학교",
+   "부산남일고등학교"
+  ],
+  "areaKm2": 1.82,
+  "source": {
+   "title": "망미동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%A7%9D%EB%AF%B8%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "수영구|광안동": {
+  "dong": "광안동",
+  "gu": "수영구",
+  "districtKey": "suyeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "광안1동",
+    "center": "수영구 광일로14번길 17",
+    "population": 25823,
+    "populationAsOf": "2022년 3월",
+    "area": 1.21,
+    "legalDongs": [
+     "광안동"
+    ]
+   },
+   {
+    "name": "광안2동",
+    "center": "수영구 수영로540번길 8",
+    "population": 18763,
+    "populationAsOf": "2022년 3월",
+    "area": 0.45,
+    "legalDongs": [
+     "광안동"
+    ]
+   },
+   {
+    "name": "광안3동",
+    "center": "수영구 망미번영로38번길 103",
+    "population": 9586,
+    "populationAsOf": "2022년 3월",
+    "area": 1.18,
+    "legalDongs": [
+     "광안동"
+    ]
+   },
+   {
+    "name": "광안4동",
+    "center": "수영구 호암로9번길 34",
+    "population": 13680,
+    "populationAsOf": "2022년 3월",
+    "area": 0.84,
+    "legalDongs": [
+     "광안동"
+    ]
+   }
+  ],
+  "apartments": [
+   "광안 쌍용예가 디오션 1단지(101동~106동)",
+   "광안 더샵",
+   "광안 자이",
+   "광안 SK뷰대 1단지(101동~105동)",
+   "광안 삼정그린코아",
+   "이린 타워 아파트",
+   "광안 지음 주상복합 아파트",
+   "광안 협성엠파이어"
+  ],
+  "transport": [
+   "부산 도시철도 2호선: 수영역, 광안역, 금련산역 일부",
+   "부산 도시철도 3호선: 수영역, 망미역"
+  ],
+  "facilities": [],
+  "schools": [
+   "광안초등학교",
+   "수영초등학교",
+   "호암초등학교",
+   "한바다중학교",
+   "부산수영중학교"
+  ],
+  "areaKm2": 1.21,
+  "source": {
+   "title": "광안동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B4%91%EC%95%88%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "연제구|거제동": {
+  "dong": "거제동",
+  "gu": "연제구",
+  "districtKey": "yeonje",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "거1동",
+    "center": "연제구 명륜로2번길 9",
+    "population": 28901,
+    "populationAsOf": "2022년 3월",
+    "area": 0.89,
+    "legalDongs": [
+     "거제동"
+    ]
+   },
+   {
+    "name": "거2동",
+    "center": "연제구 아시아드대로22번길 19",
+    "population": 12095,
+    "populationAsOf": "2022년 3월",
+    "area": 1.83,
+    "legalDongs": [
+     "거제동"
+    ]
+   },
+   {
+    "name": "거3동",
+    "center": "연제구 거제시장로22번길 70",
+    "population": 9899,
+    "populationAsOf": "2022년 3월",
+    "area": 0.62,
+    "legalDongs": [
+     "거제동"
+    ]
+   },
+   {
+    "name": "거4동",
+    "center": "연제구 [화지로52번길]] 33",
+    "population": 10307,
+    "populationAsOf": "2022년 3월",
+    "area": 0.86,
+    "legalDongs": [
+     "거제동"
+    ]
+   }
+  ],
+  "apartments": [
+   "거제 쌍용스윗닷홈",
+   "온천천 쌍용예가",
+   "거제아시아드 쌍용 더 플래티넘",
+   "거제아시아드 삼정그린코아",
+   "거제 현대홈타운 1단지",
+   "거제 현대홈타운 2단지",
+   "거제 센트럴자이"
+  ],
+  "transport": [],
+  "facilities": [
+   "부산아시아드주경기장(부산 아이파크 홈구장)",
+   "부산지방법원",
+   "부산지방검찰청",
+   "언론",
+   "국제신문",
+   "교육"
+  ],
+  "schools": [],
+  "areaKm2": 0.89,
+  "source": {
+   "title": "거제동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B1%B0%EC%A0%9C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|녹산동": {
+  "dong": "녹산동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "녹명초등학교",
+   "녹산중학교"
+  ],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|천성동": {
+  "dong": "천성동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가덕도동",
+    "center": "강서구 천가길338번길 1",
+    "population": 4008,
+    "populationAsOf": "2022년 3월",
+    "area": 24.5,
+    "legalDongs": [
+     "동선동",
+     "성북동",
+     "눌차동",
+     "천성동",
+     "대항동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 24.5,
+  "source": {
+   "title": "가덕도동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%8D%95%EB%8F%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|지사동": {
+  "dong": "지사동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [
+   "지사 금강펜테리움",
+   "지사 협성엘리시안"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "녹산초등학교",
+   "지사중학교"
+  ],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|죽동동": {
+  "dong": "죽동동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가락동",
+    "center": "강서구 가락대로 1476",
+    "population": 2323,
+    "populationAsOf": "2022년 3월",
+    "area": 19.22,
+    "legalDongs": [
+     "죽림동",
+     "식만동",
+     "죽동동",
+     "봉림동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 19.22,
+  "source": {
+   "title": "가락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|신호동": {
+  "dong": "신호동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "신호동",
+    "center": "강서구 신호산단4로 56 (신호동)",
+    "population": null,
+    "populationAsOf": null,
+    "area": 4.08,
+    "legalDongs": [
+     "신호동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "송정초등학교",
+   "신호초등학교",
+   "신호중학교"
+  ],
+  "areaKm2": 4.08,
+  "source": {
+   "title": "신호동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%ED%98%B8%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|식만동": {
+  "dong": "식만동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가락동",
+    "center": "강서구 가락대로 1476",
+    "population": 2323,
+    "populationAsOf": "2022년 3월",
+    "area": 19.22,
+    "legalDongs": [
+     "죽림동",
+     "식만동",
+     "죽동동",
+     "봉림동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 19.22,
+  "source": {
+   "title": "가락동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%9D%BD%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|생곡동": {
+  "dong": "생곡동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|범방동": {
+  "dong": "범방동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|미음동": {
+  "dong": "미음동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|대항동": {
+  "dong": "대항동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가덕도동",
+    "center": "강서구 천가길338번길 1",
+    "population": 4008,
+    "populationAsOf": "2022년 3월",
+    "area": 24.5,
+    "legalDongs": [
+     "동선동",
+     "성북동",
+     "눌차동",
+     "천성동",
+     "대항동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 24.5,
+  "source": {
+   "title": "가덕도동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%8D%95%EB%8F%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|대저동": {
+  "dong": "대저동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "대저1동",
+    "center": "강서구 대저로255번길 15",
+    "population": 6476,
+    "populationAsOf": "2022년 3월",
+    "area": 17.8,
+    "legalDongs": [
+     "대저1동"
+    ]
+   },
+   {
+    "name": "대저2동",
+    "center": "강서구 공항로811번가길 30-1",
+    "population": 7031,
+    "populationAsOf": "2022년 3월",
+    "area": 29.25,
+    "legalDongs": [
+     "대저2동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [
+   "부산 도시철도 3호선"
+  ],
+  "facilities": [
+   "맥도생태공원",
+   "강서체육공원",
+   "대저생태공원"
+  ],
+  "schools": [
+   "대상초등학교",
+   "대저초등학교",
+   "대저중앙초등학교",
+   "덕두초등학교",
+   "배영초등학교"
+  ],
+  "areaKm2": 17.8,
+  "source": {
+   "title": "대저동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%A0%80%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|눌차동": {
+  "dong": "눌차동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "가덕도동",
+    "center": "강서구 천가길338번길 1",
+    "population": 4008,
+    "populationAsOf": "2022년 3월",
+    "area": 24.5,
+    "legalDongs": [
+     "동선동",
+     "성북동",
+     "눌차동",
+     "천성동",
+     "대항동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 24.5,
+  "source": {
+   "title": "가덕도동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%8D%95%EB%8F%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "강서구|구랑동": {
+  "dong": "구랑동",
+  "gu": "강서구",
+  "districtKey": "gangseo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "녹산동",
+    "center": "강서구 가락대로900번가길 32 (범방동)",
+    "population": 35463,
+    "populationAsOf": "2022년 3월",
+    "area": 52.78,
+    "legalDongs": [
+     "송정동",
+     "화전동",
+     "녹산동",
+     "생곡동",
+     "구랑동",
+     "지사동",
+     "미음동",
+     "범방동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 52.78,
+  "source": {
+   "title": "녹산동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%85%B9%EC%82%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|회동동": {
+  "dong": "회동동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "금사회동동",
+    "center": "금정구 금사로85번길 12",
+    "population": 7776,
+    "populationAsOf": "2022년 3월",
+    "area": 5.52,
+    "legalDongs": [
+     "금사동·회동동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 5.52,
+  "source": {
+   "title": "금사회동동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%82%AC%ED%9A%8C%EB%8F%99%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|장전동": {
+  "dong": "장전동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "장전1동",
+    "center": "금정구 수림로76번길 36",
+    "population": 18047,
+    "populationAsOf": "2022년 3월",
+    "area": 3.27,
+    "legalDongs": [
+     "장전동"
+    ]
+   },
+   {
+    "name": "장전2동",
+    "center": "금정구 소정로 19",
+    "population": 26318,
+    "populationAsOf": "2022년 3월",
+    "area": 2.74,
+    "legalDongs": [
+     "장전동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "부산대학교 부산캠퍼스"
+  ],
+  "areaKm2": 3.27,
+  "source": {
+   "title": "장전동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%A0%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|두구동": {
+  "dong": "두구동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "선두구동",
+    "center": "금정구 두구 죽전1길 13",
+    "population": 2302,
+    "populationAsOf": "2022년 3월",
+    "area": 12.05,
+    "legalDongs": [
+     "두구동",
+     "선동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "공덕초등학교"
+  ],
+  "areaKm2": 12.05,
+  "source": {
+   "title": "선두구동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%84%A0%EB%91%90%EA%B5%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|노포동": {
+  "dong": "노포동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "청룡노포동",
+    "center": "금정구 청룡로 25",
+    "population": 9741,
+    "populationAsOf": "2022년 3월",
+    "area": 10.91,
+    "legalDongs": [
+     "노포동·청룡동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [
+   "노포역 (부산 도시철도 1호선)",
+   "노포 나들목"
+  ],
+  "facilities": [],
+  "schools": [
+   "삼육초등학교 (청룡동)",
+   "청룡초등학교 (청룡동)"
+  ],
+  "areaKm2": 10.91,
+  "source": {
+   "title": "청룡노포동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B2%AD%EB%A3%A1%EB%85%B8%ED%8F%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|구서동": {
+  "dong": "구서동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "구서1동",
+    "center": "금정구 수림로72번길 123",
+    "population": 19498,
+    "populationAsOf": "2022년 3월",
+    "area": 3.05,
+    "legalDongs": [
+     "구서동"
+    ]
+   },
+   {
+    "name": "구서2동",
+    "center": "금정구 두실로7번길 115",
+    "population": 32620,
+    "populationAsOf": "2022년 3월",
+    "area": 3.19,
+    "legalDongs": [
+     "구서동"
+    ]
+   }
+  ],
+  "apartments": [
+   "롯데캐슬 골드 1단지",
+   "롯데캐슬 골드 2단지"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "구서초등학교",
+   "두실초등학교",
+   "장서초등학교",
+   "구서여자중학교",
+   "동래여자중학교"
+  ],
+  "areaKm2": 3.05,
+  "source": {
+   "title": "구서동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EC%84%9C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "금정구|금사동": {
+  "dong": "금사동",
+  "gu": "금정구",
+  "districtKey": "geumjeong",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "금사회동동",
+    "center": "금정구 금사로85번길 12",
+    "population": 7776,
+    "populationAsOf": "2022년 3월",
+    "area": 5.52,
+    "legalDongs": [
+     "금사동·회동동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 5.52,
+  "source": {
+   "title": "금사회동동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%82%AC%ED%9A%8C%EB%8F%99%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|장림동": {
+  "dong": "장림동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "장림1동",
+    "center": "사하구 장림로161번길 2",
+    "population": 10605,
+    "populationAsOf": "2022년 3월",
+    "area": 2.53,
+    "legalDongs": [
+     "장림동"
+    ]
+   },
+   {
+    "name": "장림2동",
+    "center": "사하구 장평로 131",
+    "population": 27089,
+    "populationAsOf": "2022년 3월",
+    "area": 2.3,
+    "legalDongs": [
+     "장림동"
+    ]
+   }
+  ],
+  "apartments": [
+   "장림동 신세대지큐빌",
+   "장림 동원로얄듀크",
+   "두산위브 더 제니스 센트럴 사하",
+   "장림 협성르네상스타운"
+  ],
+  "transport": [
+   "장림역,신장림역"
+  ],
+  "facilities": [],
+  "schools": [
+   "장림초등학교",
+   "보림초등학교",
+   "효림초등학교",
+   "장림여자중학교",
+   "영남중학교"
+  ],
+  "areaKm2": 2.53,
+  "source": {
+   "title": "장림동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%A6%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|당리동": {
+  "dong": "당리동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "당리동",
+    "center": "사하구 낙동대로 380",
+    "population": 26151,
+    "populationAsOf": "2022년 3월",
+    "area": 3.87,
+    "legalDongs": [
+     "당리동"
+    ]
+   }
+  ],
+  "apartments": [
+   "당리 푸르지오",
+   "더샵 당리 센트리체",
+   "포레나 부산당리",
+   "당리 1차 동원베네스트",
+   "당리 2차 동원베네스트"
+  ],
+  "transport": [
+   "부산 도시철도 1호선 당리역, 사하역"
+  ],
+  "facilities": [],
+  "schools": [
+   "당리초등학교",
+   "사동초등학교",
+   "낙동초등학교",
+   "당리중학교",
+   "대광고등학교"
+  ],
+  "areaKm2": 3.87,
+  "source": {
+   "title": "당리동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8B%B9%EB%A6%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|하단동": {
+  "dong": "하단동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "하단1동",
+    "center": "사하구 하신중앙로 308",
+    "population": 21376,
+    "populationAsOf": "2022년 3월",
+    "area": 5.06,
+    "legalDongs": [
+     "하단동"
+    ]
+   },
+   {
+    "name": "하단2동",
+    "center": "사하구 하신번영로 377",
+    "population": 25284,
+    "populationAsOf": "2022년 3월",
+    "area": 3.08,
+    "legalDongs": [
+     "하단동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "부산사하경찰서 하단지구대 (하단1동)",
+   "사하등기소 (하단1동)",
+   "하단2파출소 (하단2동)",
+   "하단소방파출소 (하단2동)",
+   "하단우체국 (하단2동)",
+   "국민건강보험공단(부산사하지사, 하단2동)"
+  ],
+  "schools": [
+   "동아대학교 승학캠퍼스(하단2동)",
+   "건국중학교(하단2동)",
+   "하단중학교(하단2동)",
+   "건국고등학교(하단2동)",
+   "부산여자고등학교(하단2동)"
+  ],
+  "areaKm2": 5.06,
+  "source": {
+   "title": "하단동",
+   "url": "https://ko.wikipedia.org/wiki/%ED%95%98%EB%8B%A8%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "사하구|감천동": {
+  "dong": "감천동",
+  "gu": "사하구",
+  "districtKey": "saha",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "감천1동",
+    "center": "사하구 감천로117번길 2",
+    "population": 18278,
+    "populationAsOf": "2022년 3월",
+    "area": 2.38,
+    "legalDongs": [
+     "감천동"
+    ]
+   },
+   {
+    "name": "감천2동",
+    "center": "사하구 옥천로93번길 14",
+    "population": 5842,
+    "populationAsOf": "2022년 3월",
+    "area": 0.62,
+    "legalDongs": [
+     "감천동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "삼성중학교",
+   "감천중학교",
+   "장평중학교",
+   "감천초등학교",
+   "옥천초등학교"
+  ],
+  "areaKm2": 2.38,
+  "source": {
+   "title": "감천동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%90%EC%B2%9C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|석대동": {
+  "dong": "석대동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "반송1동",
+    "center": "해운대구 아랫반송로 16",
+    "population": 13650,
+    "populationAsOf": "2022년 3월",
+    "area": 6.76,
+    "legalDongs": [
+     "반송동",
+     "석대동"
+    ]
+   },
+   {
+    "name": "반송2동",
+    "center": "해운대구 신반송로 173",
+    "population": 23034,
+    "populationAsOf": "2022년 3월",
+    "area": 4.59,
+    "legalDongs": [
+     "반송동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 6.76,
+  "source": {
+   "title": "반송동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EC%86%A1%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|재송동": {
+  "dong": "재송동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "재송1동",
+    "center": "해운대구 재반로63번길 23",
+    "population": 37665,
+    "populationAsOf": "2022년 3월",
+    "area": 2.49,
+    "legalDongs": [
+     "재송동"
+    ]
+   },
+   {
+    "name": "재송2동",
+    "center": "해운대구 재반로125번길 26",
+    "population": 24517,
+    "populationAsOf": "2022년 3월",
+    "area": 1.79,
+    "legalDongs": [
+     "재송동"
+    ]
+   }
+  ],
+  "apartments": [
+   "해운대 센텀 e편한세상",
+   "해운대 더샵 센텀파크 1단지",
+   "해운대 더샵 센텀파크 2단지",
+   "해운대 더샵 센텀스타",
+   "해운대 더샵 센텀누리",
+   "센텀 동부센트레빌",
+   "재송 우신골든빌",
+   "e편한세상 센텀 하이베뉴"
+  ],
+  "transport": [
+   "동해선 광역전철 : 재송역, 센텀역"
+  ],
+  "facilities": [],
+  "schools": [
+   "재송초등학교",
+   "송수초등학교",
+   "신재초등학교",
+   "반산초등학교",
+   "센텀초등학교"
+  ],
+  "areaKm2": 2.49,
+  "source": {
+   "title": "재송동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%9E%AC%EC%86%A1%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|반여동": {
+  "dong": "반여동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "반여1동",
+    "center": "해운대구 선수촌로 85",
+    "population": 34138,
+    "populationAsOf": "2022년 3월",
+    "area": 5.18,
+    "legalDongs": [
+     "반여동"
+    ]
+   },
+   {
+    "name": "반여2동",
+    "center": "해운대구 재반로211번길 9",
+    "population": 12564,
+    "populationAsOf": "2022년 3월",
+    "area": 1.03,
+    "legalDongs": [
+     "반여동"
+    ]
+   },
+   {
+    "name": "반여3동",
+    "center": "해운대구 재반로256번길 29-70",
+    "population": 8454,
+    "populationAsOf": "2022년 3월",
+    "area": 1.01,
+    "legalDongs": [
+     "반여동"
+    ]
+   },
+   {
+    "name": "반여4동",
+    "center": "해운대구 삼어로133번길 50",
+    "population": 15955,
+    "populationAsOf": "2022년 3월",
+    "area": 1.24,
+    "legalDongs": [
+     "반여동"
+    ]
+   }
+  ],
+  "apartments": [
+   "대우 금사",
+   "센텀 대림",
+   "센텀 롯데캐슬 1차",
+   "센텀 롯데캐슬 2차",
+   "센텀 롯데캐슬 3차",
+   "해운대 더샵 센텀그린",
+   "센텀 SK VIEW",
+   "e편한세상 센텀 리버루체"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "반석초등학교",
+   "반안초등학교",
+   "반여초등학교",
+   "삼어초등학교",
+   "인지초등학교"
+  ],
+  "areaKm2": 5.18,
+  "source": {
+   "title": "반여동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EC%97%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "해운대구|좌동": {
+  "dong": "좌동",
+  "gu": "해운대구",
+  "districtKey": "haeundae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "좌1동",
+    "center": "해운대구 양운로 91",
+    "population": 17979,
+    "populationAsOf": "2022년 3월",
+    "area": 0.73,
+    "legalDongs": [
+     "좌동"
+    ]
+   },
+   {
+    "name": "좌2동",
+    "center": "해운대구 좌동순환로 302",
+    "population": 31825,
+    "populationAsOf": "2022년 3월",
+    "area": 1.44,
+    "legalDongs": [
+     "좌동"
+    ]
+   },
+   {
+    "name": "좌3동",
+    "center": "해운대구 좌동순환로 65",
+    "population": 16040,
+    "populationAsOf": "2022년 3월",
+    "area": 0.79,
+    "legalDongs": [
+     "좌동"
+    ]
+   },
+   {
+    "name": "좌4동",
+    "center": "해운대구 좌동순환로 183",
+    "population": 22996,
+    "populationAsOf": "2022년 3월",
+    "area": 6.35,
+    "legalDongs": [
+     "좌동"
+    ]
+   }
+  ],
+  "apartments": [
+   "해운대 화목타운"
+  ],
+  "transport": [
+   "장산역",
+   "신해운대역"
+  ],
+  "facilities": [
+   "부산환경공단 해운대사업단",
+   "해운대구보건소",
+   "해운대교육지원청",
+   "좌동재래시장",
+   "NC백화점 해운대점"
+  ],
+  "schools": [
+   "부흥초등학교",
+   "상당초등학교",
+   "신곡초등학교",
+   "신도초등학교",
+   "양운초등학교"
+  ],
+  "areaKm2": 0.73,
+  "source": {
+   "title": "좌동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A2%8C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "북구|화명동": {
+  "dong": "화명동",
+  "gu": "북구",
+  "districtKey": "buk",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "화명1동",
+    "center": "북구 금곡대로 274",
+    "population": 41139,
+    "populationAsOf": "2022년 3월",
+    "area": 4.73,
+    "legalDongs": [
+     "화명동"
+    ]
+   },
+   {
+    "name": "화명2동",
+    "center": "북구 양달로 58",
+    "population": 17046,
+    "populationAsOf": "2022년 3월",
+    "area": 5.03,
+    "legalDongs": [
+     "화명동"
+    ]
+   },
+   {
+    "name": "화명3동",
+    "center": "북구 화명신도시로 85",
+    "population": 29484,
+    "populationAsOf": "2022년 3월",
+    "area": 2.48,
+    "legalDongs": [
+     "화명동"
+    ]
+   }
+  ],
+  "apartments": [
+   "수정강변타운",
+   "대림·쌍용 강변타운",
+   "코오롱하늘채 1단지",
+   "코오롱하늘채 2단지"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "화명초등학교",
+   "화잠초등학교",
+   "부산대천리초등학교",
+   "명진초등학교",
+   "부산명덕초등학교"
+  ],
+  "areaKm2": 4.73,
+  "source": {
+   "title": "화명동",
+   "url": "https://ko.wikipedia.org/wiki/%ED%99%94%EB%AA%85%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "북구|덕천동": {
+  "dong": "덕천동",
+  "gu": "북구",
+  "districtKey": "buk",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "덕천1동",
+    "center": "북구 만덕대로102번가길 11",
+    "population": 11053,
+    "populationAsOf": "2022년 3월",
+    "area": 1.44,
+    "legalDongs": [
+     "덕천동"
+    ]
+   },
+   {
+    "name": "덕천2동",
+    "center": "북구 금곡대로20번길 60",
+    "population": 11887,
+    "populationAsOf": "2022년 3월",
+    "area": 2.32,
+    "legalDongs": [
+     "덕천동"
+    ]
+   },
+   {
+    "name": "덕천3동",
+    "center": "북구 덕천로 118",
+    "population": 10679,
+    "populationAsOf": "2022년 3월",
+    "area": 0.95,
+    "legalDongs": [
+     "덕천동"
+    ]
+   }
+  ],
+  "apartments": [
+   "덕천 부영벽산 파라빌",
+   "덕천 롯데",
+   "덕천 삼정그린코아",
+   "포레나 덕천",
+   "포레나 덕천 2차",
+   "포레나 덕천 3차"
+  ],
+  "transport": [
+   "부산 도시철도 2호선, 부산 도시철도 3호선 덕천역",
+   "부산 도시철도 3호선 숙등역"
+  ],
+  "facilities": [
+   "구포왜성: 기념물 제6호"
+  ],
+  "schools": [
+   "덕성초등학교",
+   "양덕초등학교",
+   "덕천중학교",
+   "낙동고등학교",
+   "한국폴리텍7대학 부산캠퍼스"
+  ],
+  "areaKm2": 1.44,
+  "source": {
+   "title": "덕천동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8D%95%EC%B2%9C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "남구|문현동": {
+  "dong": "문현동",
+  "gu": "남구",
+  "districtKey": "nam",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "문현1동",
+    "center": "남구 고동골로60번길1",
+    "population": 13406,
+    "populationAsOf": "2022년 3월",
+    "area": 0.83,
+    "legalDongs": [
+     "문현동"
+    ]
+   },
+   {
+    "name": "문현2동",
+    "center": "남구 전포대로92번길 31-7",
+    "population": 8458,
+    "populationAsOf": "2022년 3월",
+    "area": 0.62,
+    "legalDongs": [
+     "문현동"
+    ]
+   },
+   {
+    "name": "문현3동",
+    "center": "남구 고동골로4번길 7-18",
+    "population": 15954,
+    "populationAsOf": "2022년 3월",
+    "area": 0.83,
+    "legalDongs": [
+     "문현동"
+    ]
+   },
+   {
+    "name": "문현4동",
+    "center": "남구 수영로 12",
+    "population": 8121,
+    "populationAsOf": "2022년 3월",
+    "area": 0.69,
+    "legalDongs": [
+     "문현동"
+    ]
+   }
+  ],
+  "apartments": [
+   "비아이시티 - 783세대",
+   "문현 경동리인 - 600세대",
+   "문현삼성아파트 - 916세대",
+   "문현현대아파트 - 693세대",
+   "문현현대2차아파트 - 420세대",
+   "대림문현시티프라자 - 521세대",
+   "대도 라이프타운 - 293세대",
+   "한성벽산기린아파트 - 300세대"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "문현초등학교",
+   "성동초등학교",
+   "문현여자중학교",
+   "성동중학교",
+   "문현여자고등학교"
+  ],
+  "areaKm2": 0.83,
+  "source": {
+   "title": "문현동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%AC%B8%ED%98%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "남구|대연동": {
+  "dong": "대연동",
+  "gu": "남구",
+  "districtKey": "nam",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "대연1동",
+    "center": "남구 유엔평화로3번길",
+    "population": 15767,
+    "populationAsOf": "2022년 3월",
+    "area": 0.97,
+    "legalDongs": [
+     "대연동"
+    ]
+   },
+   {
+    "name": "대연3동",
+    "center": "남구 수영로 345",
+    "population": 32778,
+    "populationAsOf": "2022년 3월",
+    "area": 3.84,
+    "legalDongs": [
+     "대연동"
+    ]
+   },
+   {
+    "name": "대연4동",
+    "center": "남구 석포로91번길96",
+    "population": 12259,
+    "populationAsOf": "2022년 3월",
+    "area": 1,
+    "legalDongs": [
+     "대연동"
+    ]
+   },
+   {
+    "name": "대연5동",
+    "center": "남구 진남로46번길 7",
+    "population": 16947,
+    "populationAsOf": "2022년 3월",
+    "area": 1.11,
+    "legalDongs": [
+     "대연동"
+    ]
+   },
+   {
+    "name": "대연6동",
+    "center": "남구 수영로 155",
+    "population": 15236,
+    "populationAsOf": "2022년 3월",
+    "area": 1.19,
+    "legalDongs": [
+     "대연동"
+    ]
+   }
+  ],
+  "apartments": [
+   "대연 대우",
+   "대연 1차 대우그린",
+   "대연 푸르지오",
+   "대연 파크 푸르지오",
+   "대연 푸르지오 클라센트",
+   "더 비치 푸르지오 써밋",
+   "대연 롯데캐슬",
+   "대연 롯데캐슬 레전드"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "대남초등학교",
+   "대연초등학교",
+   "용문초등학교",
+   "대천초등학교",
+   "신연초등학교"
+  ],
+  "areaKm2": 0.97,
+  "source": {
+   "title": "대연동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%97%B0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "남구|감만동": {
+  "dong": "감만동",
+  "gu": "남구",
+  "districtKey": "nam",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "감만1동",
+    "center": "남구 우암로 71-7",
+    "population": 12766,
+    "populationAsOf": "2022년 3월",
+    "area": 2.66,
+    "legalDongs": [
+     "감만동"
+    ]
+   },
+   {
+    "name": "감만2동",
+    "center": "남구 석포로32-1",
+    "population": 6709,
+    "populationAsOf": "2022년 3월",
+    "area": 0.89,
+    "legalDongs": [
+     "감만동"
+    ]
+   }
+  ],
+  "apartments": [
+   "감만현대아파트",
+   "서희건설 남구 오션파크 서희스타힐스"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 2.66,
+  "source": {
+   "title": "감만동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%90%EB%A7%8C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|칠산동": {
+  "dong": "칠산동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "복산동",
+    "center": "",
+    "population": 9318,
+    "populationAsOf": "2022년 3월",
+    "area": 0.78,
+    "legalDongs": [
+     "칠산동",
+     "복천동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.78,
+  "source": {
+   "title": "복산동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B3%B5%EC%82%B0%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|안락동": {
+  "dong": "안락동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "안락1동",
+    "center": "대한민국 부산광역시 동래구 안연로110번길 9",
+    "population": 14339,
+    "populationAsOf": "2022년 3월",
+    "area": 0.97,
+    "legalDongs": [
+     "안락동"
+    ]
+   },
+   {
+    "name": "안락2동",
+    "center": "",
+    "population": 26949,
+    "populationAsOf": "2022년 3월",
+    "area": 1.34,
+    "legalDongs": [
+     "안락동"
+    ]
+   }
+  ],
+  "apartments": [
+   "동래 푸르지오 에듀포레",
+   "안락 SK 1차",
+   "안락 SK 2차 쁘띠메종",
+   "안락 현대",
+   "안락뜨란채 1단지",
+   "안락뜨란채 2단지"
+  ],
+  "transport": [],
+  "facilities": [
+   "충렬사"
+  ],
+  "schools": [
+   "안남초등학교",
+   "안진초등학교",
+   "안민초등학교",
+   "남일중학교",
+   "안락중학교"
+  ],
+  "areaKm2": 0.97,
+  "source": {
+   "title": "안락동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%9D%BD%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|수안동": {
+  "dong": "수안동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "수민동",
+    "center": "",
+    "population": 32168,
+    "populationAsOf": "2022년 3월",
+    "area": 1.21,
+    "legalDongs": [
+     "낙민동",
+     "수안동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 1.21,
+  "source": {
+   "title": "수민동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EB%AF%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|복천동": {
+  "dong": "복천동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "복산동",
+    "center": "",
+    "population": 9318,
+    "populationAsOf": "2022년 3월",
+    "area": 0.78,
+    "legalDongs": [
+     "칠산동",
+     "복천동"
+    ]
+   }
+  ],
+  "apartments": [
+   "명륜 아이파크 1차 2단지"
+  ],
+  "transport": [],
+  "facilities": [
+   "부산 복천동 고분군 (사적 제273호)"
+  ],
+  "schools": [],
+  "areaKm2": 0.78,
+  "source": {
+   "title": "복산동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B3%B5%EC%82%B0%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|명장동": {
+  "dong": "명장동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "명장1동",
+    "center": "",
+    "population": 13939,
+    "populationAsOf": "2022년 3월",
+    "area": 0.9,
+    "legalDongs": [
+     "명장동"
+    ]
+   },
+   {
+    "name": "명장2동",
+    "center": "",
+    "population": 14682,
+    "populationAsOf": "2022년 3월",
+    "area": 0.88,
+    "legalDongs": [
+     "명장동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.9,
+  "source": {
+   "title": "명장동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%AA%85%EC%9E%A5%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동래구|낙민동": {
+  "dong": "낙민동",
+  "gu": "동래구",
+  "districtKey": "dongnae",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "수민동",
+    "center": "",
+    "population": 32168,
+    "populationAsOf": "2022년 3월",
+    "area": 1.21,
+    "legalDongs": [
+     "낙민동",
+     "수안동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 1.21,
+  "source": {
+   "title": "수민동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EB%AF%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|초읍동": {
+  "dong": "초읍동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "초읍동",
+    "center": "",
+    "population": 21905,
+    "populationAsOf": "2022년 3월",
+    "area": 5.91,
+    "legalDongs": [
+     "초읍동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "부산 구 성지곡수원지",
+   "어린이대공원 (부산)",
+   "부산자유회관(구 반공전시관)",
+   "부산광역시학생교육문화회관",
+   "부산 항일 학생의거 기념탑"
+  ],
+  "schools": [
+   "초등학교 : 초읍초등학교, 부산연학초등학교 총2개소",
+   "중학교 : 초읍중학교, 초연중학교 총2개소",
+   "고등학교 : 부산진고등학교 총1개소"
+  ],
+  "areaKm2": 5.91,
+  "source": {
+   "title": "초읍동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B4%88%EC%9D%8D%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|전포동": {
+  "dong": "전포동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "전포1동",
+    "center": "",
+    "population": 21795,
+    "populationAsOf": "2022년 3월",
+    "area": 1.78,
+    "legalDongs": [
+     "전포동"
+    ]
+   },
+   {
+    "name": "전포2동",
+    "center": "",
+    "population": 20811,
+    "populationAsOf": "2022년 3월",
+    "area": 1.14,
+    "legalDongs": [
+     "전포동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "양정 메트로하이츠",
+   "롯데캐슬 스카이",
+   "e편한세상 시민공원 1단지",
+   "e편한세상 시민공원 2단지"
+  ],
+  "schools": [
+   "전포초등학교",
+   "성북초등학교",
+   "부산동성초등학교",
+   "부산진여자중학교",
+   "덕명여자중학교"
+  ],
+  "areaKm2": 1.78,
+  "source": {
+   "title": "전포동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A0%84%ED%8F%AC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|범천동": {
+  "dong": "범천동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "범천1동",
+    "center": "",
+    "population": 11914,
+    "populationAsOf": "2022년 3월",
+    "area": 0.55,
+    "legalDongs": [
+     "범천동"
+    ]
+   },
+   {
+    "name": "범천2동",
+    "center": "",
+    "population": 20161,
+    "populationAsOf": "2022년 3월",
+    "area": 1.77,
+    "legalDongs": [
+     "범천동"
+    ]
+   }
+  ],
+  "apartments": [
+   "서면 e편한세상",
+   "e편한세상 서면 더 센트럴"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "부산진초등학교",
+   "선암초등학교",
+   "성서초등학교"
+  ],
+  "areaKm2": 0.55,
+  "source": {
+   "title": "범천동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B2%94%EC%B2%9C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|범전동": {
+  "dong": "범전동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [
+   "삼한종합건설 삼한골든뷰 센트럴파크 : 2019년 5월 입주."
+  ],
+  "transport": [],
+  "facilities": [
+   "부산시민공원"
+  ],
+  "schools": [
+   "성지초등학교",
+   "부산진중학교"
+  ],
+  "areaKm2": null,
+  "source": {
+   "title": "범전동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B2%94%EC%A0%84%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|당감동": {
+  "dong": "당감동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "당감1동",
+    "center": "",
+    "population": 22837,
+    "populationAsOf": "2022년 3월",
+    "area": 2.44,
+    "legalDongs": [
+     "부암동",
+     "당감동"
+    ]
+   },
+   {
+    "name": "당감2동",
+    "center": "",
+    "population": 10214,
+    "populationAsOf": "2022년 3월",
+    "area": 0.86,
+    "legalDongs": [
+     "당감동",
+     "가야동"
+    ]
+   },
+   {
+    "name": "당감4동",
+    "center": "",
+    "population": 11224,
+    "populationAsOf": "2022년 3월",
+    "area": 0.87,
+    "legalDongs": [
+     "부암동",
+     "당감동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 2.44,
+  "source": {
+   "title": "당감동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8B%B9%EA%B0%90%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|개금동": {
+  "dong": "개금동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "개금1동",
+    "center": "",
+    "population": 16703,
+    "populationAsOf": "2022년 3월",
+    "area": 0.58,
+    "legalDongs": [
+     "개금동"
+    ]
+   },
+   {
+    "name": "개금2동",
+    "center": "",
+    "population": 10214,
+    "populationAsOf": "2022년 3월",
+    "area": 0.92,
+    "legalDongs": [
+     "개금동"
+    ]
+   },
+   {
+    "name": "개금3동",
+    "center": "",
+    "population": 28546,
+    "populationAsOf": "2022년 3월",
+    "area": 2.03,
+    "legalDongs": [
+     "개금동"
+    ]
+   }
+  ],
+  "apartments": [
+   "개금 아이파크",
+   "동원화인 패밀리타운"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "인제대학교 부산캠퍼스",
+   "광무여자중학교"
+  ],
+  "areaKm2": 0.58,
+  "source": {
+   "title": "개금동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%9C%EA%B8%88%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "부산진구|가야동": {
+  "dong": "가야동",
+  "gu": "부산진구",
+  "districtKey": "busanjin",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "가야1동",
+    "center": "",
+    "population": 19057,
+    "populationAsOf": "2022년 3월",
+    "area": 2.02,
+    "legalDongs": [
+     "가야동"
+    ]
+   },
+   {
+    "name": "가야2동",
+    "center": "",
+    "population": 16775,
+    "populationAsOf": "2022년 3월",
+    "area": 1.17,
+    "legalDongs": [
+     "가야동"
+    ]
+   }
+  ],
+  "apartments": [
+   "가야 롯데캐슬 골드아너",
+   "가야역 롯데캐슬 스카이엘",
+   "가야 KT e편한세상",
+   "가야 반도보라빌",
+   "가야 삼정그린코아",
+   "힐스테이트 가야"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 2.02,
+  "source": {
+   "title": "가야동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%95%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|영선동": {
+  "dong": "영선동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "영선1동",
+    "center": "",
+    "population": 3962,
+    "populationAsOf": "2022년 3월",
+    "area": 0.17,
+    "legalDongs": [
+     "영선동1가",
+     "영선동2가",
+     "신선동1가"
+    ]
+   },
+   {
+    "name": "영선2동",
+    "center": "",
+    "population": 8180,
+    "populationAsOf": "2022년 3월",
+    "area": 0.63,
+    "legalDongs": [
+     "영선동3가",
+     "영선동4가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "부산보건고등학교",
+   "부산영상예술고등학교",
+   "영도초등학교"
+  ],
+  "areaKm2": 0.17,
+  "source": {
+   "title": "영선동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%98%81%EC%84%A0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|신선동": {
+  "dong": "신선동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "신선동",
+    "center": "",
+    "population": 8185,
+    "populationAsOf": "2022년 3월",
+    "area": 1.11,
+    "legalDongs": [
+     "영선동2가",
+     "신선동1가",
+     "신선동2가",
+     "신선동3가",
+     "봉래동4가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 1.11,
+  "source": {
+   "title": "신선동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%84%A0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|동삼동": {
+  "dong": "동삼동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "동삼1동",
+    "center": "",
+    "population": 27341,
+    "populationAsOf": "2022년 3월",
+    "area": 3.86,
+    "legalDongs": [
+     "동삼동"
+    ]
+   },
+   {
+    "name": "동삼2동",
+    "center": "",
+    "population": 3363,
+    "populationAsOf": "2022년 3월",
+    "area": 3.31,
+    "legalDongs": [
+     "동삼동"
+    ]
+   },
+   {
+    "name": "동삼3동",
+    "center": "",
+    "population": 9779,
+    "populationAsOf": "2022년 3월",
+    "area": 0.81,
+    "legalDongs": [
+     "동삼동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "한국해양대학교",
+   "고신대학교",
+   "부산체육고등학교",
+   "부산남고등학교",
+   "광명고등학교"
+  ],
+  "areaKm2": 3.86,
+  "source": {
+   "title": "동삼동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%82%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "영도구|남항동": {
+  "dong": "남항동",
+  "gu": "영도구",
+  "districtKey": "yeongdo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "남항동",
+    "center": "",
+    "population": 10825,
+    "populationAsOf": "2022년 3월",
+    "area": 0.74,
+    "legalDongs": [
+     "대교동1가",
+     "대교동2가",
+     "대평동1가",
+     "대평동2가",
+     "남항동1가",
+     "남항동2가",
+     "남항동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.74,
+  "source": {
+   "title": "남항동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%ED%95%AD%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동구|범일동": {
+  "dong": "범일동",
+  "gu": "동구",
+  "districtKey": "dong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "범일1동",
+    "center": "",
+    "population": 11700,
+    "populationAsOf": "2022년 3월",
+    "area": 0.98,
+    "legalDongs": [
+     "범일동"
+    ]
+   },
+   {
+    "name": "범일2동",
+    "center": "",
+    "population": 7969,
+    "populationAsOf": "2022년 3월",
+    "area": 0.83,
+    "legalDongs": [
+     "범일동"
+    ]
+   },
+   {
+    "name": "범일5동",
+    "center": "",
+    "population": 4295,
+    "populationAsOf": "2022년 3월",
+    "area": 1.73,
+    "legalDongs": [
+     "좌천동",
+     "범일동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.98,
+  "source": {
+   "title": "범일동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B2%94%EC%9D%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동구|좌천동": {
+  "dong": "좌천동",
+  "gu": "동구",
+  "districtKey": "dong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "좌천동",
+    "center": "",
+    "population": 11625,
+    "populationAsOf": "2022년 3월",
+    "area": 0.46,
+    "legalDongs": [
+     "좌천동",
+     "범일동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.46,
+  "source": {
+   "title": "좌천동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%A2%8C%EC%B2%9C%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "동구|초량동": {
+  "dong": "초량동",
+  "gu": "동구",
+  "districtKey": "dong",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "초량1동",
+    "center": "",
+    "population": 5030,
+    "populationAsOf": "2022년 3월",
+    "area": 0.26,
+    "legalDongs": [
+     "초량동"
+    ]
+   },
+   {
+    "name": "초량2동",
+    "center": "",
+    "population": 5705,
+    "populationAsOf": "2022년 3월",
+    "area": 0.39,
+    "legalDongs": [
+     "초량동"
+    ]
+   },
+   {
+    "name": "초량3동",
+    "center": "",
+    "population": 13074,
+    "populationAsOf": "2022년 3월",
+    "area": 1.13,
+    "legalDongs": [
+     "초량동"
+    ]
+   },
+   {
+    "name": "초량6동",
+    "center": "",
+    "population": 5871,
+    "populationAsOf": "2022년 3월",
+    "area": 1.34,
+    "legalDongs": [
+     "초량동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "e편한세상 부산항"
+  ],
+  "schools": [],
+  "areaKm2": 0.26,
+  "source": {
+   "title": "초량동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B4%88%EB%9F%89%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|암남동": {
+  "dong": "암남동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "암남동",
+    "center": "",
+    "population": 12639,
+    "populationAsOf": "2022년 3월",
+    "area": 3.59,
+    "legalDongs": [
+     "암남동"
+    ]
+   }
+  ],
+  "apartments": [
+   "현대건설 / 이진종합건설 힐스테이트 이진베이시티 : 2022년 5월 입주예정."
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "고신대학교 송도캠퍼스",
+   "알로이시오초등학교",
+   "천마초등학교",
+   "송도초등학교"
+  ],
+  "areaKm2": 3.59,
+  "source": {
+   "title": "암남동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%95%94%EB%82%A8%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|동대신동": {
+  "dong": "동대신동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "동대신1동",
+    "center": "",
+    "population": 5614,
+    "populationAsOf": "2022년 3월",
+    "area": 0.23,
+    "legalDongs": [
+     "동대신동1가"
+    ]
+   },
+   {
+    "name": "동대신2동",
+    "center": "",
+    "population": 7232,
+    "populationAsOf": "2022년 3월",
+    "area": 0.44,
+    "legalDongs": [
+     "동대신동2가"
+    ]
+   },
+   {
+    "name": "동대신3동",
+    "center": "",
+    "population": 7714,
+    "populationAsOf": "2022년 3월",
+    "area": 1.46,
+    "legalDongs": [
+     "동대신동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [
+   "제일경로당",
+   "제일부녀경로당",
+   "장수경로당",
+   "동일경로당",
+   "서구종합사회복지관"
+  ],
+  "schools": [
+   "동아대학교(구덕캠퍼스)",
+   "경남고등학교",
+   "서여자고등학교",
+   "동신초등학교",
+   "화랑초등학교"
+  ],
+  "areaKm2": 0.23,
+  "source": {
+   "title": "동대신동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EB%8C%80%EC%8B%A0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|서대신동": {
+  "dong": "서대신동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "서대신1동",
+    "center": "",
+    "population": 13640,
+    "populationAsOf": "2022년 3월",
+    "area": 0.63,
+    "legalDongs": [
+     "서대신동1가",
+     "서대신동2가"
+    ]
+   },
+   {
+    "name": "서대신3동",
+    "center": "",
+    "population": 7975,
+    "populationAsOf": "2022년 3월",
+    "area": 1.4,
+    "legalDongs": [
+     "서대신동3가"
+    ]
+   },
+   {
+    "name": "서대신4동",
+    "center": "",
+    "population": 7680,
+    "populationAsOf": "2022년 3월",
+    "area": 3.12,
+    "legalDongs": [
+     "서대신동3가"
+    ]
+   }
+  ],
+  "apartments": [
+   "대신공원 한신휴플러스",
+   "서대신 협성르네상스타운",
+   "대신 롯데캐슬",
+   "대신 푸르지오",
+   "대신 2차 푸르지오",
+   "대신 해모로 센트럴",
+   "대신 더샵"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "경성전자고등학교",
+   "부경고등학교",
+   "부산대신중학교",
+   "부산여자중학교",
+   "중앙여자중학교"
+  ],
+  "areaKm2": 0.63,
+  "source": {
+   "title": "서대신동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EB%8C%80%EC%8B%A0%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|토성동": {
+  "dong": "토성동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "충무동",
+    "center": "",
+    "population": 9842,
+    "populationAsOf": "2022년 3월",
+    "area": 0.37,
+    "legalDongs": [
+     "토성동1가",
+     "토성동2가",
+     "토성동3가",
+     "토성동4가",
+     "토성동5가",
+     "충무동1가",
+     "충무동2가",
+     "충무동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.37,
+  "source": {
+   "title": "충무동 (부산)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B6%A9%EB%AC%B4%EB%8F%99_(%EB%B6%80%EC%82%B0)",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|아미동": {
+  "dong": "아미동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "아미동",
+    "center": "",
+    "population": 6493,
+    "populationAsOf": "2022년 3월",
+    "area": 0.71,
+    "legalDongs": [
+     "아미동1가",
+     "아미동2가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.71,
+  "source": {
+   "title": "아미동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%AF%B8%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|부용동": {
+  "dong": "부용동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "부민동",
+    "center": "",
+    "population": 7534,
+    "populationAsOf": "2022년 3월",
+    "area": 0.41,
+    "legalDongs": [
+     "부용동1가",
+     "부용동2가",
+     "부민동1가",
+     "부민동2가",
+     "부민동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.41,
+  "source": {
+   "title": "부민동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EB%AF%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|부민동": {
+  "dong": "부민동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "부민동",
+    "center": "",
+    "population": 7534,
+    "populationAsOf": "2022년 3월",
+    "area": 0.41,
+    "legalDongs": [
+     "부용동1가",
+     "부용동2가",
+     "부민동1가",
+     "부민동2가",
+     "부민동3가"
+    ]
+   }
+  ],
+  "apartments": [
+   "부민 e편한세상"
+  ],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "동아대학교 부민캠퍼스",
+   "부민초등학교"
+  ],
+  "areaKm2": 0.41,
+  "source": {
+   "title": "부민동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EB%AF%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "서구|남부민동": {
+  "dong": "남부민동",
+  "gu": "서구",
+  "districtKey": "seo",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "남부민1동",
+    "center": "",
+    "population": 4825,
+    "populationAsOf": "2022년 3월",
+    "area": 0.37,
+    "legalDongs": [
+     "남부민동"
+    ]
+   },
+   {
+    "name": "남부민2동",
+    "center": "",
+    "population": 8921,
+    "populationAsOf": "2022년 3월",
+    "area": 0.71,
+    "legalDongs": [
+     "남부민동"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "부산관광고등학교",
+   "송도중학교",
+   "남부민초등학교"
+  ],
+  "areaKm2": 0.37,
+  "source": {
+   "title": "남부민동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%82%A8%EB%B6%80%EB%AF%BC%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|광복동": {
+  "dong": "광복동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": null,
+  "source": {
+   "title": "광복동",
+   "url": "https://ko.wikipedia.org/wiki/%EA%B4%91%EB%B3%B5%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|대창동": {
+  "dong": "대창동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": null,
+  "source": {
+   "title": "대창동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%B0%BD%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|창선동": {
+  "dong": "창선동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": true,
+  "managingAdminDongs": [
+   {
+    "name": "충무동",
+    "center": "진해구 중원로74번길 6",
+    "population": 16792,
+    "populationAsOf": "2022년 3월",
+    "area": 35.28,
+    "legalDongs": [
+     "49"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [
+   "제황초등학교",
+   "진해남산초등학교",
+   "해군사관학교"
+  ],
+  "areaKm2": 35.28,
+  "source": {
+   "title": "충무동 (창원시)",
+   "url": "https://ko.wikipedia.org/wiki/%EC%B6%A9%EB%AC%B4%EB%8F%99_(%EC%B0%BD%EC%9B%90%EC%8B%9C)",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|신창동": {
+  "dong": "신창동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": null,
+  "source": {
+   "title": "신창동",
+   "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%B0%BD%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|보수동": {
+  "dong": "보수동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "보수동",
+    "center": "",
+    "population": 10530,
+    "populationAsOf": "2022년 3월",
+    "area": 0.42,
+    "legalDongs": [
+     "보수동1가",
+     "보수동2가",
+     "보수동3가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.42,
+  "source": {
+   "title": "보수동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%B3%B4%EC%88%98%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ },
+ "중구|동광동": {
+  "dong": "동광동",
+  "gu": "중구",
+  "districtKey": "jung",
+  "legalDongOnly": false,
+  "managingAdminDongs": [
+   {
+    "name": "동광동",
+    "center": "",
+    "population": 2621,
+    "populationAsOf": "2022년 3월",
+    "area": 0.17,
+    "legalDongs": [
+     "동광동1가",
+     "동광동2가",
+     "동광동3가",
+     "동광동4가",
+     "동광동5가"
+    ]
+   }
+  ],
+  "apartments": [],
+  "transport": [],
+  "facilities": [],
+  "schools": [],
+  "areaKm2": 0.17,
+  "source": {
+   "title": "동광동",
+   "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EA%B4%91%EB%8F%99",
+   "checked": "2026-11-28"
+  }
+ }
+}

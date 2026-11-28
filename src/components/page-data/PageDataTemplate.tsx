@@ -1,5 +1,7 @@
 import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
 import type { ReactNode } from "react";
+import Image from "next/image";
+import { encodePublicSrc } from "@/lib/encode-public-src";
 import { RelatedRecommendations } from "@/components/internal-links/RelatedRecommendations";
 import { ServiceConversionEnhancements } from "@/components/conversion";
 import {
@@ -121,6 +123,26 @@ function ExtraSections({ sections }: { sections: PageSection[] }) {
           {section.items && section.items.length > 0 ? (
             <div className="mt-4">
               <ChecklistBox items={section.items} />
+            </div>
+          ) : null}
+          {section.images && section.images.length > 0 ? (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {section.images.map((img) => (
+                <figure key={img.src} className="overflow-hidden rounded-xl border border-beige-dark bg-white">
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src={encodePublicSrc(img.src)}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 400px"
+                      className="object-cover"
+                      loading="lazy"
+                      quality={72}
+                    />
+                  </div>
+                  <figcaption className="px-3 py-2 text-sm leading-relaxed text-navy/75">{img.caption}</figcaption>
+                </figure>
+              ))}
             </div>
           ) : null}
           {section.links && section.links.length > 0 ? (

@@ -7,14 +7,12 @@ import Link from "next/link";
 import { DiagnosisFAQ } from "@/components/diagnosis/DiagnosisFAQ";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { RelatedRecommendationsDisplay } from "@/components/internal-links/RelatedRecommendationsDisplay";
-import {
-  ConsultationCTA,
-  ContentSection,
-  PageHero,
-  PageTableOfContents,
-  SummaryBox,
-  WarningBox,
-} from "@/components/readability";
+import { ReadabilityCTA as ConsultationCTA } from "@/components/readability/ReadabilityCTA";
+import { ContentSection } from "@/components/readability/ContentSection";
+import { PageHeroBase as PageHero } from "@/components/readability/PageHeroBase";
+import { PageTableOfContents } from "@/components/readability/PageTableOfContents";
+import { SummaryBox } from "@/components/readability/SummaryBox";
+import { WarningBox } from "@/components/readability/WarningBox";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import type { RecommendationGroups } from "@/lib/internal-links";
 import type { PageData } from "@/lib/pageData/types";

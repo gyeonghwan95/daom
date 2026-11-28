@@ -505,7 +505,7 @@ export const conversionTopics: Record<string, ConversionTopic> = {
       {
         question: "부산 법인설립 비용은 한 금액으로 비교하나요?",
         answer:
-          "등록면허세·등기신청수수료는 자본금·항목에 따라 정해지고, 보수는 별도입니다. 제일 싼 곳이라고 단정하지 않습니다.",
+          "등록면허세·등기신청수수료는 자본금·항목에 따라 정해지고, 보수는 별도입니다. 제일 싼 곳이라고 볼 수는 없습니다.",
       },
       {
         question: "1인 법인설립 비용은 빠지는 칸이 있나요?",
@@ -611,7 +611,7 @@ export const conversionTopics: Record<string, ConversionTopic> = {
       {
         question: "과태료 금액은 얼마인가요?",
         answer:
-          "상법이 정한 상한 안에서 법원이 지연 기간 등을 고려해 정합니다. 사건마다 달라 이 페이지에서 금액을 단정하지 않습니다.",
+          "상법이 정한 상한 안에서 법원이 지연 기간 등을 고려해 정합니다. 사건마다 달라 이 페이지에서 금액은 서류를 본 뒤 말씀드립니다.",
       },
     ],
     relatedServiceLinks: [

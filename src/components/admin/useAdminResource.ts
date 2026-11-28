@@ -6,15 +6,17 @@ import { adminFetchJson } from "@/lib/admin-ops/admin-fetch";
 export function useAdminResource<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [manualLoading, setLoading] = useState(false);
+  // 경로별로 응답을 받았는지로 첫 로딩을 판단한다(이펙트 안에서 setLoading(true)를 부르지 않기 위해)
+  const [loadedPath, setLoadedPath] = useState<string | null>(null);
+  const loading = manualLoading || loadedPath !== path;
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     void adminFetchJson<T>(path).then((result) => {
       if (cancelled) return;
-      setLoading(false);
+      setLoadedPath(path);
       if (!result.ok) {
         setError(result.message);
         return;
@@ -32,6 +34,7 @@ export function useAdminResource<T>(path: string) {
       if (mode === "refresh") setRefreshing(true);
       else setLoading(true);
       const result = await adminFetchJson<T>(path);
+      setLoadedPath(path);
       setLoading(false);
       setRefreshing(false);
       if (!result.ok) {

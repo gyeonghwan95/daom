@@ -51,7 +51,7 @@ export const correctionWorkPageContent: B2BPageContent = {
     {
       question: "기한이 임박하면 무조건 대응하나요?",
       answer:
-        "기한과 서류 준비 상태를 함께 봅니다. 임박 일정에서도 가능 여부를 단정하지 않고 확인 후 안내합니다.",
+        "기한과 서류 준비 상태를 함께 봅니다. 임박 일정에서도 가능 여부를 섣불리 판단하지 않고 확인 후 안내합니다.",
     },
     {
       question: "접수 협업과 보정 업무를 같이 맡길 수 있나요?",
@@ -109,7 +109,7 @@ export const correctionWorkPageContent: B2BPageContent = {
         "협의된 범위의 보완 제출·현지 연락",
         "추가 보정·완료 여부 공유",
       ],
-      note: "보정 사유를 없애 준다고 단정하지 않습니다.",
+      note: "보정 사유를 없애 준다고 볼 수는 없습니다.",
     },
     {
       id: "checklist",

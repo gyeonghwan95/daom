@@ -200,7 +200,7 @@ export function B2BPageView({ page }: B2BPageViewProps) {
           <section id="process">
             <h2 className="section-heading">일반적인 협업 흐름</h2>
             <p className="body-text mt-2 max-w-3xl text-navy/75">
-              실제 모든 사건이 같은 절차로 처리된다고 단정하지 않습니다. 관할·서류·일정에
+              실제 사건마다 절차가 조금씩 다를 수 있습니다. 관할·서류·일정에
               따라 조정됩니다.
             </p>
             <div className="mt-5">

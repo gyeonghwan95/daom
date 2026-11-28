@@ -102,7 +102,7 @@ const LIBRARY: InflowItem[] = [
     href: PERSONAL_BANKRUPTCY_CHAMPION,
     label: "개인파산·면책 구분 안내",
     searchPhrase: "부산 개인파산",
-    reason: "회생과 파산은 요건이 다릅니다. 단정하지 않고 상황을 봅니다.",
+    reason: "회생과 파산은 요건이 다릅니다. 섣불리 판단하지 않고 상황을 봅니다.",
   },
   {
     href: COST_CHAMPION,

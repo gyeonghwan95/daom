@@ -1130,7 +1130,7 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
       serviceName: "해외 거주 상속인",
       mainKeyword: "해외 거주 상속인 등기",
       conversionIntro:
-        "거주국과 사망일만 알려 주세요. 오늘 해외에 시킬 일(공증·아포스티유·번역)부터 회신합니다. 입국 여부는 단정하지 않습니다.",
+        "거주국과 사망일만 알려 주세요. 오늘 해외에 시킬 일(공증·아포스티유·번역)부터 회신합니다. 한국에 들어와야 하는지는 사건마다 달라 서류를 보고 안내합니다.",
       painPoints: [
         "한국에 입국하지 않고 진행할 수 있는지 모르는 경우",
         "공증·아포스티유·영사 확인을 구별하지 못하는 경우",

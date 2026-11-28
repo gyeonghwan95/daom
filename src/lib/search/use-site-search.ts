@@ -41,14 +41,8 @@ export function useSiteSearch({
   const requestKey = `${query}\0${filter}\0${limit ?? ""}`;
 
   useEffect(() => {
-    if (!enabled || !index) return;
-
-    if (!query) {
-      setResults([]);
-      setTotalCount(0);
-      setAppliedKey(requestKey);
-      return;
-    }
+    // 빈 검색어는 아래 반환값에서 바로 빈 결과로 계산한다(이펙트 안 동기 setState 제거)
+    if (!enabled || !index || !query) return;
 
     let cancelled = false;
     void scoreSearchOffMain(index, query, { limit, filter }).then((result) => {
@@ -66,5 +60,6 @@ export function useSiteSearch({
   const loading =
     enabled && (!index || (Boolean(query) && appliedKey !== requestKey));
 
+  if (!query) return { results: [], totalCount: 0, loading: enabled && !index };
   return { results, totalCount, loading };
 }

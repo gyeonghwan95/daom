@@ -230,6 +230,8 @@ export default function AdminAnalyticsPage() {
 
   useEffect(() => {
     const initial = readQuery();
+    // 주소창 쿼리는 브라우저에서만 읽을 수 있어 마운트 때 한 번 상태로 옮긴다
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setChannelFilter(initial.channel);
     setLandingQuery(initial.landing);
     void fetchReport(initial.days).then(({ res, current }) => {

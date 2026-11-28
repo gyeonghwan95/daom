@@ -419,7 +419,7 @@ function intentFocusBlock(spec: SeoLandingSpec): string | null {
     ],
     기간: [
       `${service} 소요 기간은 서류 수집·접수·보정·완료까지 구간별로 나눠 봅니다.`,
-      "사건마다 달라 단정 일정을 약속하지 않으며, 오래 걸리는 구간을 미리 알려 드립니다.",
+      "사건마다 달라 일정을 미리 약속하지는 않지만, 오래 걸리는 구간을 미리 알려 드립니다.",
       ...deadlineFacts(spec.serviceId).slice(0, 1),
     ],
     과태료: [

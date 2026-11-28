@@ -104,7 +104,7 @@ export const phase2KeywordTopics: Record<string, KeywordTopic> = {
       {
         question: "지급명령은 얼마나 걸리나요?",
         answer:
-          "서류·관할·이의 여부에 따라 달라집니다. 확정 기간을 단정하지 않고 절차 단계를 설명합니다.",
+          "서류·관할·이의 여부에 따라 달라집니다. 확정 기간을 섣불리 판단하지 않고 절차 단계를 설명합니다.",
       },
       {
         question: "스타트업 법무사 페이지와 겹치나요?",

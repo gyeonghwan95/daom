@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const WORK_TYPES = [
@@ -25,11 +26,12 @@ function toService(workType: string): string {
 export function CollabInquiryForm() {
   const [workType, setWorkType] = useState<string>(WORK_TYPES[0]);
   const [sent, setSent] = useState(false);
+  const router = useRouter();
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const url = `/협업문의?service=${encodeURIComponent(toService(workType))}&type=quote`;
-    window.location.href = url;
+    router.push(url);
     setSent(true);
   }
 

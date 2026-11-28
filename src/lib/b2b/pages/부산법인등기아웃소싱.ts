@@ -61,7 +61,7 @@ export const corporateOutsourcingPageContent: B2BPageContent = {
     {
       question: "비용은 건당인가요, 월정인가요?",
       answer:
-        "유형·건수·긴급도·자료 상태에 따라 달라집니다. 확인 전 요금제를 단정하지 않으며, 개요 확인 후 범위를 안내합니다.",
+        "유형·건수·긴급도·자료 상태에 따라 달라집니다. 확인 전 요금제를 섣불리 판단하지 않으며, 개요 확인 후 범위를 안내합니다.",
     },
     {
       question: "산업단지 입주 기업도 해당하나요?",
@@ -109,7 +109,7 @@ export const corporateOutsourcingPageContent: B2BPageContent = {
         "일정 리마인드·자료 형식 맞춤(협의)",
         "접수부터 완료까지 진행 상황 안내",
       ],
-      note: "모든 기업 법무 자문을 포함한다고 단정하지 않습니다.",
+      note: "모든 기업 법무 자문을 포함한다고 볼 수는 없습니다.",
     },
     {
       id: "checklist",

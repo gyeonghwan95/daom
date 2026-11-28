@@ -13,7 +13,11 @@ import { buildMetaDescription, buildMetaTitle } from "@/lib/pageData/seo";
 import { createPageData } from "@/lib/pageData/template-helpers";
 import type { PageData } from "@/lib/pageData/types";
 import { hubPathForRegionKey } from "@/lib/geo/busan-district-hubs";
-import { buildJurisdictionGuideForRegionKey } from "@/lib/geo/busan-registry";
+import { buildJurisdictionGuideForRegionKey, getRegistryOfficeForRegionKey } from "@/lib/geo/busan-registry";
+import { allBusanRailStations } from "@/data/geo/busan-rail-stations";
+import { josa } from "@/lib/korean/josa";
+import { getDongFacts } from "@/lib/geo/busan-dong-facts";
+import { getLandmarkFacts } from "@/lib/geo/busan-landmark-facts";
 
 const SERVICE_LINKS = [
   { href: "/부산상속등기", label: "부산 상속등기" },
@@ -188,7 +192,7 @@ function vignetteForTrait(
     },
     court: {
       title: `${place} 법원 일정과 맞춘 등기`,
-      body: `${place} 법원·회생 일정과 부동산등기가 겹치면 재산 목록과 접수 순서를 먼저 나눕니다. 인가·면책은 단정하지 않고 서류부터 확인합니다.`,
+      body: `${place} 법원·회생 일정과 부동산등기가 겹치면 재산 목록과 접수 순서를 먼저 나눕니다. 인가·면책은 섣불리 판단하지 않고 서류부터 확인합니다.`,
     },
     registry: {
       title: `${place} 등기소 접수·보정 흐름`,
@@ -295,6 +299,30 @@ function serviceLinksFor(traits: CaseRegionTrait[], seed: number) {
   return [0, 1, 2, 3, 4, 5].map((i) => pick(unique, seed, i));
 }
 
+/** 사무소가 직접 찍은 관할 등기소 사진(블로그 원본을 4:3로 재가공, 2026-11-28) */
+const REGISTRY_PHOTOS: Record<string, { src: string; label: string }> = {
+  deunggiguk: { src: "/image/관할-부산지방법원-등기국.jpg", label: "부산지방법원 등기국" },
+  dongbu: { src: "/image/관할-동부지원-등기과.jpg", label: "부산지방법원 동부지원 등기과" },
+  nambusan: { src: "/image/관할-남부산등기소.jpg", label: "남부산등기소" },
+  seobu: { src: "/image/관할-서부지원-등기과.jpg", label: "부산지방법원 서부지원 등기과" },
+  bukbusan: { src: "/image/관할-북부산등기소.jpg", label: "북부산등기소" },
+};
+/** 취득세를 신고하는 구청·군청 사진(사진이 없는 동구·서구·북구·사상구는 넣지 않는다) */
+const GU_OFFICE_PHOTOS: Record<string, { src: string; label: string }> = {
+  gangseo: { src: "/image/구청-강서구청.jpg", label: "강서구청" },
+  geumjeong: { src: "/image/구청-금정구청.jpg", label: "금정구청" },
+  gijang: { src: "/image/구청-기장군청.jpg", label: "기장군청" },
+  nam: { src: "/image/구청-남구청.jpg", label: "남구청" },
+  dongnae: { src: "/image/구청-동래구청.jpg", label: "동래구청" },
+  saha: { src: "/image/구청-사하구청.jpg", label: "사하구청" },
+  suyeong: { src: "/image/구청-수영구청.jpg", label: "수영구청" },
+  yeonje: { src: "/image/구청-연제구청.jpg", label: "연제구청" },
+  yeongdo: { src: "/image/구청-영도구청-세무과.jpg", label: "영도구청 세무과" },
+  jung: { src: "/image/구청-중구청.jpg", label: "중구청" },
+  busanjin: { src: "/image/구청-부산진구청.jpg", label: "부산진구청" },
+  haeundae: { src: "/image/구청-해운대구청.jpg", label: "해운대구청" },
+};
+
 export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
   const seed = hashSlug(entry.slug);
   const place = entry.displayName;
@@ -313,24 +341,88 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
     : null;
 
   const isBusanCityCase = entry.slug === "부산법무사";
+  const isSubArea = entry.kind === "dong" || entry.kind === "living";
   const intro = isBusanCityCase
     ? "이 페이지는 부산 전역을 한 생활권으로 묶은 참고 안내입니다. 특정 사건 기록이나 처리 건수가 아니며, 사무소 소개는 홈페이지, 업무 총람은 부산 법무사 업무 안내에서 확인하시면 됩니다."
-    : `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${entry.context}`;
+    : isSubArea && districtName
+      ? `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${josa(place, "은/는")} 부산 ${districtName}에 속하며, ${districtName} 전체에서 자주 맡기시는 업무는 ${districtName} 안내에 따로 정리했습니다.`
+      : `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${entry.context}`;
 
-  const p1 = `${place} 일대에서는 ${inquiries[0]} , ${inquiries[1]} 문의가 이어집니다. 다옴법무사사무소 안윤정 법무사는 부산 해운대·센텀에서 ${place} 의뢰인의 상속등기·부동산등기·법인등기·개인회생 상담을 진행합니다. 서류와 일정을 먼저 확인한 뒤, 가능한 범위와 진행 순서를 구체적으로 안내합니다.`;
+  const p1 = `${place} 일대에서는 ${inquiries[0]}, ${inquiries[1]} 문의가 이어집니다. 다옴법무사사무소 안윤정 법무사는 부산 해운대·센텀에서 ${place} 의뢰인의 상속등기·부동산등기·법인등기·개인회생 상담을 진행합니다. 서류와 일정을 먼저 확인한 뒤, 가능한 범위와 진행 순서를 구체적으로 안내합니다.`;
 
   const p2 = `${districtName ? `${districtName} 안에서 ` : ""}${place} 생활권은 주거·상권·업무 성격이 겹치는 경우가 많습니다. 같은 동이라도 물건 종류와 권리관계에 따라 관할·준비서류·접수 방식이 다르므로, 주소와 등기부 상태부터 확인합니다.`;
 
   const p3 = `방문이 어려우면 전화·카카오톡으로 개요를 보내 주셔도 됩니다. 초기 상담에는 주민등록번호·등기필정보·인감증명서 등 민감 원본을 보내지 마세요. 필요한 자료와 전달 방법은 별도로 안내합니다. 사무소 위치는 ${officeLocation.fullAddress}입니다.`;
 
-  const bodyChars = (intro + p1 + p2 + p3 + vignettes.map((v) => v.body).join(""))
-    .length;
+  // (2026-11-28) 1,500자를 맞추려 붙이던 채움 문단(p4)을 없앴다 — 내용 없는 반복 문장이 지역 페이지끼리 유사도를 키웠다.
 
-  // Ensure roughly 1500+ Korean chars by expanding if needed
-  const p4 =
-    bodyChars < 1400
-      ? `${place} 관련 상담에서는 상속·매매·법인·회생 중 어떤 업무인지, 희망 일정, 대략적인 소재지만 알려주셔도 다음 확인 항목을 정리할 수 있습니다. 유사 사례를 참고하시되, 본인 사건은 반드시 개별 상담으로 확인해 주세요.`
-      : `${place}에서도 비대면 상담과 방문 상담을 상황에 맞게 선택할 수 있습니다.`;
+  // 동·생활권 기본 정보 — 구별 관할 등기소, 부산 전역 공통 관할, 그 동에 있는 역(확인된 데이터만)
+  const registryOffice = getRegistryOfficeForRegionKey(entry.parentDistrictKey ?? "");
+  const stationsHere = isSubArea
+    ? allBusanRailStations.filter((st) => st.dong === entry.name).map((st) => `${st.name.replace(/역$/, "")}역(${st.lines.join("·")})`)
+    : [];
+  const basicInfo: string[] = isSubArea && districtName
+    ? [
+        `소속: 부산광역시 ${districtName}`,
+        ...(registryOffice
+          ? [`부동산등기(매매·증여·상속·근저당) 관할: ${registryOffice.name} — ${registryOffice.address}`]
+          : []),
+        "법인 설립·변경(상업등기): 부산지방법원 등기국 — 부산광역시 연제구 법원로 8 (부산 전역 공통)",
+        "개인회생·파산: 부산회생법원 (부산 전역 공통)",
+        "상속포기·한정승인: 돌아가신 분의 마지막 주소지를 관할하는 가정법원",
+        ...(stationsHere.length ? [`${place}에 있는 역: ${stationsHere.join(", ")}`] : []),
+      ]
+    : [];
+
+  // 동네 정보(위키백과 구조화 정보에서 주소·숫자·이름만 추린 사실 데이터, 2026-11-28 확인) — 없는 항목은 비워 둔다
+  const facts = isSubArea && districtName ? getDongFacts(districtName, entry.name) : null;
+  const factItems: string[] = [];
+  if (facts) {
+    const admins = facts.managingAdminDongs;
+    const adminNames = admins.map((a) => a.name);
+    if (facts.legalDongOnly && adminNames.length) {
+      factItems.push(`행정 구분: ${josa(entry.name, "은/는")} 법정동이며, 주민등록·증명서 업무는 ${adminNames.join("·")} 행정복지센터가 맡습니다. 등기부에는 법정동(${entry.name}) 지번으로 적힙니다.`);
+    } else if (admins.length > 1) {
+      factItems.push(`행정 구분: 법정동 ${josa(entry.name, "은/는")} 행정동 ${adminNames.join("·")}으로 나뉩니다. 등기부에는 법정동(${entry.name}) 지번으로 적힙니다.`);
+    } else if (admins[0]?.legalDongs.length > 1) {
+      const others = admins[0].legalDongs.filter((d) => d !== entry.name);
+      factItems.push(`행정 구분: 행정동 ${josa(entry.name, "이/가")} ${others.join("·")} 등 법정동을 함께 맡습니다. 등기부에는 각 법정동 지번으로 적힙니다.`);
+    }
+    for (const a of admins.filter((x) => x.center)) {
+      factItems.push(`${a.name} 행정복지센터: ${a.center}${a.population ? ` (인구 약 ${a.population.toLocaleString("ko-KR")}명${a.populationAsOf ? `, ${a.populationAsOf} 기준` : ""})` : ""}`);
+    }
+    if (facts.apartments.length) factItems.push(`주요 아파트 단지: ${facts.apartments.slice(0, 6).join(", ")}`);
+    if (facts.transport.length) factItems.push(`교통: ${facts.transport.slice(0, 3).join(" · ")}`);
+    if (facts.facilities.length) factItems.push(`주요 시설: ${facts.facilities.slice(0, 4).join(", ")}`);
+    if (facts.schools?.length) factItems.push(`학교: ${facts.schools.slice(0, 4).join(", ")}`);
+  }
+  const landmark = !facts ? getLandmarkFacts(entry.slug) : null;
+  const aptSentence =
+    facts && facts.apartments.length >= 2
+      ? ` ${facts.apartments[0].replace(/\s*\(.*\)$/, "")}·${facts.apartments[1].replace(/\s*\(.*\)$/, "")} 같은 ${place} 아파트의 상속·매매등기도 등기부와 계약서(또는 가족관계 서류)를 먼저 보고 순서를 잡습니다.`
+      : "";
+
+  const registryPhoto = registryOffice ? REGISTRY_PHOTOS[registryOffice.id] : undefined;
+  const guPhoto = GU_OFFICE_PHOTOS[entry.parentDistrictKey ?? ""];
+  const officePhotos =
+    isSubArea && districtName
+      ? [
+          ...(registryPhoto
+            ? [{
+                src: registryPhoto.src,
+                alt: `${place} 부동산등기를 접수하는 ${registryPhoto.label}`,
+                caption: `${place} 부동산등기를 접수하는 ${registryPhoto.label}. 다옴법무사사무소가 직접 다니며 접수하는 곳입니다.`,
+              }]
+            : []),
+          ...(guPhoto
+            ? [{
+                src: guPhoto.src,
+                alt: `${place} 부동산 취득세를 신고하는 ${guPhoto.label}`,
+                caption: `${place} 부동산 취득세는 ${guPhoto.label} 세무과에 신고합니다. 등기 신청 전에 신고·납부를 마칩니다.`,
+              }]
+            : []),
+        ]
+      : [];
 
   const childNote =
     entry.kind === "district" && entry.parentDistrictKey
@@ -347,7 +439,9 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
     title: `${place} 업무 사례`,
     metaTitle: buildMetaTitle(`${place} 업무 사례 | ${traitAngle}`),
     metaDescription: buildMetaDescription(
-      `${place} 업무 사례 안내. ${traitAngle}. 다옴법무사사무소 안윤정 법무사. ${entry.context.slice(0, 60)}`,
+      isSubArea && districtName
+        ? `${place} 업무 사례 안내. ${traitAngle}. ${place} 부동산등기 관할은 ${registryOffice?.name ?? "소재지 등기소"}이며, 다옴법무사사무소 안윤정 법무사가 해운대·센텀에서 상담합니다.`
+        : `${place} 업무 사례 안내. ${traitAngle}. 다옴법무사사무소 안윤정 법무사. ${entry.context.slice(0, 60)}`,
     ),
     h1: `${place} 업무 사례 | ${traitAngle}`,
     intro,
@@ -372,10 +466,8 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
           intro,
           "다옴법무사사무소 홈페이지는 부산 법무사 안윤정 법무사 소개와 상담 창구입니다. 의뢰인 보호를 위해 실제 수임 목록은 공개하지 않습니다.",
           p1,
-          p3,
-          p4,
         ]
-      : [intro, p1, p2, p3, p4],
+      : [intro, `${p1}${aptSentence}`, p2],
     procedures: [
       "업무 종류·소재지·일정 확인",
       "등기부·관할·서류 상태 확인",
@@ -414,16 +506,49 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
         body: `${place} 생활권 특성을 반영한 상담 유형입니다. 실제 가능 여부는 서류와 관할을 확인한 뒤 안내합니다.`,
         items: inquiries,
       },
-      {
-        title: "자주 받는 문의 유형",
-        body: "이 지역에서 자주 받는 문의와 먼저 확인하는 점을 정리했습니다. 내 경우의 진행 순서는 서류를 보고 상담에서 구체적으로 안내해 드립니다.",
-        items: vignettes.map((v) => `${v.title}: ${v.body}`),
-      },
-      {
-        title: "상담 전 확인할 내용",
-        body: "초기 상담을 빠르게 진행하려면 아래 항목을 준비해 주세요.",
-        items: checks,
-      },
+      // 대표 상황(vignettes[0])은 위 상담 예시에 이미 나온다 — 나머지만 보여 준다.
+      // 상담 전 확인 목록은 상단 물어보세요 상자(consultationPoints)와 같아 다시 쓰지 않는다(2026-11-28).
+      ...(vignettes.length > 1
+        ? [
+            {
+              title: "자주 받는 문의 유형",
+              body: "이 지역에서 자주 받는 문의와 먼저 확인하는 점입니다. 내 경우의 진행 순서는 서류를 보고 상담에서 안내해 드립니다.",
+              items: vignettes.slice(1).map((v) => `${v.title}: ${v.body}`),
+            },
+          ]
+        : []),
+      ...(factItems.length && facts
+        ? [
+            {
+              title: `${place} 동네 정보`,
+              body: "주민등록·인감 같은 서류를 떼는 곳과 생활권을 정리했습니다. 인구·주소는 바뀔 수 있으니 방문 전 행정복지센터에 확인하세요.",
+              items: factItems,
+              links: [{ href: facts.source.url, label: `자료: 위키백과 ‘${facts.source.title}’ (${facts.source.checked} 확인)` }],
+            },
+          ]
+        : []),
+      ...(landmark
+        ? [
+            {
+              title: `${place} 알아두기`,
+              body: /산업단지|산단|특구|사업지구|스마트밸리|물류도시|센텀2지구/.test(entry.name)
+                ? "산업단지 위치·규모와 입주 업종입니다. 공장·창고 등기와 법인 본점·지점 등기는 실제 지번과 본점 주소로 관할을 확인합니다."
+                : "위치와 운영 정보를 정리했습니다. 이 주변 부동산·법인 등기도 실제 주소(지번)를 기준으로 관할을 확인합니다.",
+              items: landmark.items,
+              links: [{ href: landmark.source.url, label: `자료: ${/wikipedia.org/.test(landmark.source.url) ? `위키백과 ‘${landmark.source.title}’` : landmark.source.title} (${landmark.source.checked} 확인)` }],
+            },
+          ]
+        : []),
+      ...(basicInfo.length
+        ? [
+            {
+              title: `${place} 기본 정보`,
+              ...(officePhotos.length ? { images: officePhotos } : {}),
+              body: "등기·신청을 어디에 하는지는 사건 종류와 부동산·법인 소재지로 정해집니다. 정확한 접수처는 등기부와 주소를 보고 다시 확인합니다.",
+              items: basicInfo,
+            },
+          ]
+        : []),
       {
         title: "방문·비대면 진행 안내",
         body: p3,

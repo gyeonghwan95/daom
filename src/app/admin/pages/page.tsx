@@ -54,7 +54,7 @@ export default function AdminPagesPage() {
   }>("/api/admin/pages?days=30");
   const [query, setQuery] = useState("");
   const [intent, setIntent] = useState<IntentFilter>("all");
-  const rows = data?.rows || [];
+  const rows = useMemo(() => data?.rows || [], [data]);
   const message = data?.message || null;
 
   const intentMix = useMemo(

@@ -4,16 +4,14 @@ import type { ReactNode } from "react";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
-import {
-  ChecklistBox,
-  ContentSection,
-  PageHero,
-  PageTableOfContents,
-  ProseParagraphs,
-  RelatedContentGrid,
-  SummaryBox,
-  WarningBox,
-} from "@/components/readability";
+import { ChecklistBox } from "@/components/readability/ChecklistBox";
+import { ContentSection } from "@/components/readability/ContentSection";
+import { PageHeroBase as PageHero } from "@/components/readability/PageHeroBase";
+import { PageTableOfContents } from "@/components/readability/PageTableOfContents";
+import { ProseParagraphs } from "@/components/readability/ProseParagraphs";
+import { RelatedContentGrid } from "@/components/readability/RelatedContentGrid";
+import { SummaryBox } from "@/components/readability/SummaryBox";
+import { WarningBox } from "@/components/readability/WarningBox";
 import { ConsultSituationPicker } from "@/components/consult-wizard/ConsultSituationPicker";
 import { ConsultStartButton } from "@/components/consult-wizard/ConsultStartButton";
 import { getConsultLanding } from "@/lib/consult-wizard/landings";

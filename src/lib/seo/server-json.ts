@@ -12,7 +12,6 @@ export function readGeneratedTable(file: string): Record<string, string> {
   if (hit) return hit;
   let table: Record<string, string> = {};
   try {
-    // eslint-disable-next-line no-eval
     const req = eval("require") as NodeRequire;
     const fs = req("fs") as typeof import("fs");
     const path = req("path") as typeof import("path");

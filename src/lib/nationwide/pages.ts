@@ -521,7 +521,7 @@ export function buildNationwideBequestPageData(): PageData {
       },
       {
         title: "유증등기 관할 특례",
-        body: "소재지와 다른 등기소 신청 가능 여부를 사건별로 검토합니다. 무조건 가능하다고 단정하지 않습니다.",
+        body: "소재지와 다른 등기소 신청 가능 여부를 사건별로 검토합니다. 무조건 가능하다고 볼 수는 없습니다.",
       },
       {
         title: "멀리 있어도 맡길 수 있는 이유",
@@ -595,7 +595,7 @@ export function buildMultiRegionInheritancePageData(): PageData {
       {
         question: "한 번에 모든 지역 등기를 신청할 수 있나요?",
         answer:
-          "관할 특례·신청 구조에 따라 달라집니다. 무조건 일괄 접수된다고 단정하지 않고 목록을 본 뒤 안내합니다.",
+          "관할 특례·신청 구조에 따라 달라집니다. 무조건 일괄 접수된다고 섣불리 판단하지 않고 목록을 본 뒤 안내합니다.",
       },
       {
         question: "일부만 먼저 등기할 수 있나요?",
@@ -777,7 +777,7 @@ export function buildNationwideHeadOfficeTransferPageData(): PageData {
       },
       {
         title: "등록면허세와 비용 구분",
-        body: "공과금과 법무사 보수를 구분해 안내하고, 서류 확인 전 확정액을 단정하지 않습니다.",
+        body: "공과금과 법무사 보수를 구분해 안내하고, 서류 확인 전 확정 금액은 서류를 본 뒤 말씀드립니다.",
       },
       {
         title: "멀리 있어도 맡길 수 있는 이유",
@@ -817,7 +817,7 @@ export function buildNationwideJointCollateralPageData(): PageData {
     ),
     h1: "서로 다른 지역의 부동산을 공동담보로 제공하는 경우",
     intro:
-      "공동근저당권 설정·변경·말소와 공동담보목록을 중심으로 안내합니다. 무조건 일괄 접수 가능하다고 단정하지 않습니다.",
+      "공동근저당권 설정·변경·말소와 공동담보목록을 중심으로 안내합니다. 무조건 일괄 접수 가능하다고 볼 수는 없습니다.",
     breadcrumbs: [
       { label: "홈", href: "/" },
       { label: "전국 업무", href: "/전국업무" },
@@ -884,7 +884,7 @@ export function buildNationwideJointCollateralPageData(): PageData {
     sections: [
       {
         title: "하나의 관할에서 신청할 수 있는지 보는 기준",
-        body: "당사자 동일성, 등기목적·등기원인, 신청 구조와 관련 규정을 기준으로 검토합니다. 가능하다고 단정하지 않습니다.",
+        body: "당사자 동일성, 등기목적·등기원인, 신청 구조와 관련 규정을 기준으로 검토합니다. 가능하다고 볼 수는 없습니다.",
       },
       {
         title: "설정·추가·해지·변경",

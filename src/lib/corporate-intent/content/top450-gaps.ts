@@ -95,7 +95,7 @@ export const top450CorporateGapPages: CorporatePageContent[] = [
       {
         question: "정관 인증은 항상 생략되나요?",
         answer:
-          "회사 형태와 발기인 수에 따라 범위가 달라집니다. 단정하지 않고 해당 사안의 인증 필요 여부만 확인합니다.",
+          "회사 형태와 발기인 수에 따라 범위가 달라집니다. 섣불리 판단하지 않고 해당 사안의 인증 필요 여부만 확인합니다.",
       },
     ],
     relatedLinks: [
@@ -445,7 +445,7 @@ export const top450CorporateGapPages: CorporatePageContent[] = [
     ],
     decisionBodies: [
       "현물출자 사항은 정관·결의에 목적물과 가액을 특정합니다.",
-      "검사·감정 필요 여부는 유형에 따라 달라 단정하지 않습니다.",
+      "검사·감정 필요 여부는 유형에 따라 달라집니다.",
     ],
     documents: [
       "정관·등기부·주주명부",

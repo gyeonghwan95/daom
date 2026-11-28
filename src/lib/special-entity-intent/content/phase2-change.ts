@@ -205,7 +205,7 @@ export const phase2ChangePages: SpecialEntityPageContent[] = [
     officeLine: SPECIAL_ENTITY_OFFICE_LINE,
     scopeNotice: SPECIAL_ENTITY_SCOPE_NOTICE,
     conclusion:
-      "비영리법인 해산·청산은 해산 결의·주무관청 절차 후 해산등기 → 청산인 등기·청산 → 청산종결등기 순으로 진행하는 경우가 많습니다. 법인 유형과 잔여재산·채무 상태에 따라 준비서류가 달라지므로, 단정하지 않고 현황부터 확인하는 것이 안전합니다.",
+      "비영리법인 해산·청산은 해산 결의·주무관청 절차 후 해산등기 → 청산인 등기·청산 → 청산종결등기 순으로 진행하는 경우가 많습니다. 법인 유형과 잔여재산·채무 상태에 따라 준비서류가 달라지므로, 섣불리 판단하지 않고 현황부터 확인하는 것이 안전합니다.",
     primaryKeyword: "비영리법인 해산 청산등기",
     secondaryKeywords: [
       "사단법인 해산",
@@ -484,7 +484,7 @@ export const phase2ChangePages: SpecialEntityPageContent[] = [
       {
         question: "출자금은 언제 돌려받나요?",
         answer:
-          "출자 환급 시점·방법은 정관·채무 정리 상황에 따라 달라질 수 있어 단정하지 않고 현황을 확인합니다.",
+          "출자 환급 시점·방법은 정관·채무 정리 상황에 따라 달라질 수 있어 섣불리 판단하지 않고 현황을 확인합니다.",
       },
     ],
     relatedLinks: [

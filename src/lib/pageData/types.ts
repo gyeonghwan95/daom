@@ -42,6 +42,8 @@ export type PageSection = {
   items?: string[];
   table?: ContentTable;
   links?: PageRelatedLink[];
+  /** 섹션 사진(사무소가 직접 찍은 관공서 사진 등) — public/ 경로, 4:3 */
+  images?: { src: string; alt: string; caption: string }[];
 };
 
 export type PageFaqItem = {
