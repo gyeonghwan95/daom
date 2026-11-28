@@ -385,6 +385,7 @@ export const institutionLecture: LecturePageContent = {
     },
   ],
   relatedLectureLinks: [
+    { href: "/울산김해양산거제특강강사", label: "울산·김해·양산·거제 출강" },
     { href: "/법률강의", label: "법률 강의 안내" },
     { href: "/부산도서관법률특강", label: "도서관 법률특강" },
     { href: "/부산법무사강의", label: "부산 법무사 강의" },

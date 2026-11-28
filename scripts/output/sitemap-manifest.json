@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-28T12:31:56.367Z",
+  "generatedAt": "2026-11-28T13:02:27.813Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
-  "totalUrls": 1625,
+  "totalUrls": 1627,
   "format": "urlset",
   "tierCounts": {
     "1": 49,
     "2": 25,
     "3": 180,
-    "4": 531,
+    "4": 532,
     "5": 200,
-    "6": 550,
+    "6": 551,
     "7": 53,
     "8": 37
   },
@@ -1240,7 +1240,7 @@
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-4-regions.xml",
       "lastmod": "2026-11-25",
       "filename": "tier-4-regions.xml",
-      "count": 531
+      "count": 532
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-5-local.xml",
@@ -1252,7 +1252,7 @@
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-6-keywords.xml",
       "lastmod": "2026-11-25",
       "filename": "tier-6-keywords.xml",
-      "count": 550
+      "count": 551
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-7-blog.xml",
@@ -3655,6 +3655,12 @@
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B6%80%EB%8F%99%EC%82%B0%EC%A0%84%EB%AC%B8%EB%B2%95%EB%AC%B4%EC%82%AC",
       "lastmod": "2026-11-25"
+    },
+    {
+      "path": "/부산부동산특강",
+      "tier": 4,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B6%80%EB%8F%99%EC%82%B0%ED%8A%B9%EA%B0%95",
+      "lastmod": null
     },
     {
       "path": "/부산부동산협력법무사",
@@ -9667,6 +9673,12 @@
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%9A%B0%EC%95%94%EB%8F%99%EB%B2%95%EB%AC%B4%EC%82%AC",
       "lastmod": "2026-10-11"
+    },
+    {
+      "path": "/울산김해양산거제특강강사",
+      "tier": 6,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%9A%B8%EC%82%B0%EA%B9%80%ED%95%B4%EC%96%91%EC%82%B0%EA%B1%B0%EC%A0%9C%ED%8A%B9%EA%B0%95%EA%B0%95%EC%82%AC",
+      "lastmod": null
     },
     {
       "path": "/울산선박등기",

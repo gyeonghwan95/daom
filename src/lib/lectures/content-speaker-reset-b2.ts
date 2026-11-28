@@ -367,6 +367,7 @@ export const highSchoolSpec: LectureTargetSpec = {
   ],
   photos: [targetPhotos.mistakeCrime],
   related: [
+    { href: "/울산김해양산거제특강강사", label: "양산 특강 강사", description: "양산·울산·김해·거제 출강" },
     { href: "/부산중학교특강", label: "부산 중학교 특강", description: "45분 수업 구성" },
     { href: "/부산청소년법률교육", label: "청소년 법률 교육", description: "미성년자 계약·중고거래" },
     { href: "/법무사진로특강", label: "부산 진로특강", description: "법 관련 직업인 특강" },

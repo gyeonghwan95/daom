@@ -351,7 +351,8 @@ const leaseLecture: LecturePageContent = {
   slug: "부산임대차교육",
   kind: "topic",
   title: "부산 임대차 교육",
-  metaTitle: "부산 임대차 교육·부동산 특강｜계약 체결부터 갱신·반환까지",
+  // 「부산 부동산 특강」은 거래 전체를 다루는 /부산부동산특강이 맡는다(2026-11-28) — 이 쪽은 계약 이후 임대차에 집중
+  metaTitle: "부산 임대차 교육｜계약 체결부터 갱신·보증금 반환까지 단계별 강의",
   metaDescription:
     "부산 임대차 교육과 부동산 특강 안내. 계약 체결, 전입신고·확정일자, 갱신, 보증금 반환과 임차권등기명령까지 단계별로 구성합니다. 전세사기 예방 특강과는 범위를 나눕니다.",
   h1: "부산 임대차 교육, 계약 체결부터 갱신·보증금 반환까지 단계별로",
@@ -472,6 +473,7 @@ const leaseLecture: LecturePageContent = {
     },
   ],
   relatedLectureLinks: [
+    { href: "/부산부동산특강", label: "부산 부동산 특강" },
     { href: "/전세사기예방교육", label: "전세사기 예방교육" },
     { href: "/청년생활법률특강", label: "청년 법률 특강" },
     { href: "/부산소상공인법률교육", label: "소상공인 법률 교육" },
@@ -498,7 +500,6 @@ const leaseLecture: LecturePageContent = {
   showInquiryForm: true,
   primaryKeywords: [
     "부산 임대차 교육",
-    "부산 부동산 특강",
     "부산 임대차 법률 특강",
   ],
   secondaryKeywords: ["임대차 계약 교육", "보증금 반환 교육", "부동산 등기 특강"],

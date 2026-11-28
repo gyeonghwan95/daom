@@ -388,6 +388,7 @@ export const enterpriseSpec: LectureTargetSpec = {
   ],
   photos: [targetPhotos.youthSpace],
   related: [
+    { href: "/울산김해양산거제특강강사", label: "울산·김해·양산·거제 특강 강사", description: "부산 밖 기업·기관 출강" },
     { href: "/부산소상공인법률교육", label: "소상공인 법률 교육", description: "사업주 대상 계약·상가·미수금" },
     { href: "/부산법률강사", label: "법률 강사 초빙 안내", description: "대상별 출강 범위 전체" },
     { href: "/창업법률교육", label: "창업 법률교육", description: "예비창업자·스타트업 대상" },

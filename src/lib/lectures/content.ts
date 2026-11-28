@@ -1,5 +1,6 @@
 import { lectureGapTopicPages } from "@/lib/lectures/content-gap-topics-2026-11-10";
 import { lectureSchoolTopicPages } from "@/lib/lectures/content-school-topics-2026-11-10";
+import { lectureRegionRealEstatePages } from "@/lib/lectures/content-region-realestate-2026-11-28";
 import { expertHubPage } from "@/lib/lectures/content-expert-hub";
 import type { LecturePageContent } from "@/lib/lectures/types";
 import { normalizeRouteSlug } from "@/lib/seo/slug";
@@ -169,7 +170,8 @@ const youth: LecturePageContent = {
     },
   ],
   relatedLectureLinks: [
-    { href: "/부산임대차교육", label: "임대차 교육·부동산 특강" },
+    { href: "/부산부동산특강", label: "부산 청년 부동산 특강" },
+    { href: "/부산임대차교육", label: "부산 임대차 교육" },
     { href: "/부산청소년법률교육", label: "청소년 법률 교육" },
     { href: "/전세사기예방교육", label: "전세사기 예방교육" },
     { href: "/디지털법률교육", label: "디지털 법률교육" },
@@ -708,6 +710,7 @@ export const lecturePages: LecturePageContent[] = [
   ...newLectureTargetContents,
   ...lectureGapTopicPages,
   ...lectureSchoolTopicPages,
+  ...lectureRegionRealEstatePages,
 ];
 
 
