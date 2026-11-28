@@ -105,7 +105,7 @@ export const libraryLecture: LecturePageContent = {
     },
     {
       question: "문의는 어디에 남기면 되나요?",
-      answer: "강의 문의 페이지에 기관명·대상·희망 일정만 남겨 주시면 됩니다.",
+      answer: "강의 문의 페이지에 연락처와 원하시는 내용만 적어도 됩니다. 기관명·대상·희망 일정이 정해져 있으면 함께 적어 주세요.",
     },
     {
       question: "상속 법률특강 듣고 바로 상속등기 신청하나요?",
@@ -120,6 +120,7 @@ export const libraryLecture: LecturePageContent = {
   ],
   relatedLectureLinks: [
     { href: "/부산노인법률교육", label: "노인 법률 교육" },
+    { href: "/상속특강", label: "상속 특강" },
     { href: "/법률강의", label: "법률 강의 안내" },
     { href: "/강의이력", label: "강의 이력" },
     { href: "/부산기관법률특강", label: "기관 법률특강" },
@@ -133,7 +134,7 @@ export const libraryLecture: LecturePageContent = {
   ],
   historyIds: ["citizen-library-life-law", "youth-law-essential-lecture"],
   ctaTitle: "도서관·평생학습 특강을 문의하세요",
-  ctaText: "기관명·예상 인원·희망 회차(1회/연속)만 남겨 주시면 가능 여부를 회신합니다.",
+  ctaText: "연락처와 원하시는 내용만 적어도 가능 여부를 회신합니다. 기관명·인원·희망 회차가 정해져 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   primaryKeywords: [
@@ -267,7 +268,7 @@ export const lawyerLecture: LecturePageContent = {
     "haeundae-youth-job-growth-cafe",
   ],
   ctaTitle: "부산 법무사 강의를 문의하세요",
-  ctaText: "기관 유형·교육 대상·희망 주제만 남겨 주시면 가능 여부와 구성을 안내합니다.",
+  ctaText: "연락처와 원하시는 내용만 적어도 가능 여부와 구성을 안내합니다.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   showPrintProfile: true,
@@ -403,7 +404,7 @@ export const institutionLecture: LecturePageContent = {
     "haeundae-youth-job-growth-cafe",
   ],
   ctaTitle: "기관·단체 맞춤 특강을 문의하세요",
-  ctaText: "기관 유형·교육 대상·목적만 남겨 주시면 맞는 주제 구성을 제안합니다.",
+  ctaText: "연락처와 원하시는 내용만 적어도 맞는 주제 구성을 제안합니다.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   showRecommendTool: true,

@@ -82,7 +82,7 @@ export const expertHubPage: LecturePageContent = {
     },
     {
       title: "강의·섭외 문의",
-      description: "주제·대상·일정만 남겨 주세요",
+      description: "연락처와 원하시는 내용만 적어도 됩니다",
       href: "/강의문의",
     },
     {
@@ -147,7 +147,7 @@ export const expertHubPage: LecturePageContent = {
     {
       question: "기업 특강을 요청하려면 무엇이 필요한가요?",
       answer:
-        "기업명, 교육 대상(직급·인원), 희망 주제, 희망 일정만 있으면 됩니다. 구성은 기업 법률교육 안내를 먼저 보신 뒤 강의 문의해 주세요.",
+        "연락처와 원하시는 내용만 적어도 됩니다. 기업명·대상·주제·일정이 정해져 있으면 함께 적어 주세요. 구성은 기업 법률교육 안내를 먼저 보신 뒤 강의 문의해 주세요.",
     },
     {
       question: "부산 외 지역도 가능한가요?",
@@ -191,7 +191,7 @@ export const expertHubPage: LecturePageContent = {
   ],
   ctaTitle: "강의·섭외 일정을 문의하세요",
   ctaText:
-    "기관·기업명, 요청 목적, 대상, 희망 주제와 일정만 남겨 주세요. 민감정보는 받지 않습니다.",
+    "연락처와 원하시는 내용만 적어도 됩니다. 기관·목적·대상·일정이 정해져 있으면 함께 적어 주세요. 민감정보는 받지 않습니다.",
   disclaimer: `${commonDisclaimer} 이 안내는 사건 수임을 대신하지 않으며, 교육·설명·취재 협의와 법무사 업무를 구분합니다.`,
   showInquiryForm: true,
   primaryKeywords: ["부산 법률 전문가", "부산 법률 전문가 섭외"],

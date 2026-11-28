@@ -191,7 +191,7 @@ function SpeakerLayout({
 
       <LectureInlineCta
         title="특강 구성을 문의하세요"
-        text="교육 대상과 희망 주제만 남겨 주시면 가능 여부와 구성안을 안내합니다."
+        text="연락처와 원하시는 내용만 적어도 가능 여부와 구성안을 안내합니다."
         primaryLabel="강의 가능 일정 문의"
         primaryHref="#inquiry"
         secondaryLabel="강의 안내"
@@ -322,7 +322,7 @@ function ExpertLayout({
 
       <LectureInlineCta
         title="프로필·이력을 보셨다면 일정을 남겨 주세요"
-        text="주제·대상·희망 일정만 있으면 가능 여부를 안내합니다."
+        text="연락처와 원하시는 내용만 적어도 가능 여부를 안내합니다."
         primaryLabel="강의문의 남기기"
         primaryHref="/강의문의"
       />
@@ -405,7 +405,7 @@ function HiringLayout({
 
       <LectureInlineCta
         title="특강 구성을 문의하세요"
-        text="교육 대상과 희망 주제만 남겨 주시면 가능 여부와 구성안을 안내합니다."
+        text="연락처와 원하시는 내용만 적어도 가능 여부와 구성안을 안내합니다."
         primaryLabel="특강 구성 문의"
         primaryHref="#inquiry"
         secondaryLabel="강의 이력 보기"
@@ -556,7 +556,7 @@ function HubLayout({
 
       <LectureInlineCta
         title="주제만 정하셨다면 일정을 남겨 주세요"
-        text="교육 대상과 희망 주제만 있어도 가능 여부와 구성안을 안내합니다."
+        text="연락처와 원하시는 내용만 적어도 가능 여부와 구성안을 안내합니다."
         primaryLabel="강의 가능 일정 문의"
         secondaryLabel="강의 이력 보기"
         secondaryHref="/강의이력"
@@ -784,7 +784,7 @@ function TopicLayout({
 
       <LectureInlineCta
         title="이 주제로 특강 구성을 문의하세요"
-        text="교육 대상과 희망 주제만 남겨 주시면 가능 여부와 구성안을 안내합니다."
+        text="연락처와 원하시는 내용만 적어도 가능 여부와 구성안을 안내합니다."
         primaryLabel="특강 구성 문의"
         secondaryLabel="강사 프로필 확인"
         secondaryHref="/강사소개"

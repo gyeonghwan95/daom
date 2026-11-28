@@ -101,8 +101,8 @@ type LectureInquiryFormProps = {
 };
 
 /**
- * 강의 문의 — Resend(quick-inquiry) 메일 접수.
- * 입력 항목을 최소화해 문의 문턱을 낮춥니다.
+ * 강의 문의 — 사무소 메일로 접수.
+ * 첫 화면은 연락처와 자유 입력만 두고, 기관·대상·일정은 접어 둔다.
  */
 export function LectureInquiryForm({
   variant = "default",
@@ -150,8 +150,9 @@ export function LectureInquiryForm({
     () =>
       [
         "[법률 강의 문의]",
-        institution.trim() ? `기관: ${institution.trim()}` : "기관: (미기재)",
         `연락처: ${contact.trim() || "-"}`,
+        memo.trim() ? `내용: ${memo.trim()}` : "내용: (미기재)",
+        institution.trim() ? `기관: ${institution.trim()}` : "기관: (미기재)",
         `희망 주제: ${topic}`,
         audience ? `교육 대상: ${audience}` : "교육 대상: (미선택)",
         format !== "미정" ? `행사 형태: ${format}` : "",
@@ -164,7 +165,6 @@ export function LectureInquiryForm({
         headcount.trim() ? `예상 인원: ${headcount.trim()}` : "",
         region.trim() ? `지역: ${region.trim()}` : "",
         needPlan ? "강의계획서: 필요" : "",
-        memo.trim() ? `요청: ${memo.trim()}` : "",
       ]
         .filter(Boolean)
         .join("\n"),
@@ -235,12 +235,6 @@ export function LectureInquiryForm({
     const next: FieldErrors = {};
     if (!clientParseContact(contact)) {
       next.contact = "회신 가능한 전화번호 또는 이메일을 입력해 주세요.";
-    }
-    if (!audience) {
-      next.audience = "교육 대상을 선택해 주세요.";
-    }
-    if (isTarget && !institution.trim()) {
-      next.institution = "기관명(학교·기업·기관)을 입력해 주세요.";
     }
     if (!agree) next.agreed = "개인정보 수집 동의에 체크해 주세요.";
     if (isTurnstileConfigured() && !token) {
@@ -321,6 +315,8 @@ export function LectureInquiryForm({
     setFeeBasis("모름");
     setSchedule("");
     setHeadcount("");
+    setGrade("");
+    setVenue("");
     setRegion("");
     setNeedPlan(false);
     setMemo("");
@@ -354,28 +350,19 @@ export function LectureInquiryForm({
       noValidate
       aria-busy={submitting}
     >
-      {isTarget ? (
-        <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
-            출강 문의서 · 이메일 접수
-          </p>
-          <p className="text-sm leading-relaxed text-navy/70">
-            기관명, 연락처, 교육 대상, 희망 주제만 필수입니다. 시간·방식·강사료
-            기준은 아는 만큼만 적어 주세요. 주민등록번호 등 민감정보는 적지 마세요.
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
-            이메일 문의 · Resend 접수
-          </p>
+      <div className="space-y-1.5">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
+          {isTarget ? "출강 문의" : "강의 문의"}
+        </p>
+        {isTarget ? null : (
           <h2 className="text-lg font-semibold text-navy">강의 문의</h2>
-          <p className="text-sm leading-relaxed text-navy/70">
-            연락처, 교육 대상, 희망 주제만 필수입니다. 제출하시면 사무소 메일로
-            전달됩니다. 주민등록번호·사건 상세 등 민감정보는 적지 마세요.
-          </p>
-        </div>
-      )}
+        )}
+        <p className="text-sm leading-relaxed text-navy/70">
+          연락처와 원하시는 내용만 적어도 사무소로 전달됩니다. 기관·대상·일정은
+          정해진 만큼만 적어 주세요. 비어 있으면 회신드릴 때 여쭙겠습니다.
+          주민등록번호 등 민감정보는 적지 마세요.
+        </p>
+      </div>
 
       {errors.form ? (
         <div
@@ -387,21 +374,6 @@ export function LectureInquiryForm({
       ) : null}
 
       <fieldset className="space-y-4" disabled={submitting}>
-        {isTarget ? (
-          <Field label="기관명" required error={errors.institution}>
-            <input
-              required
-              aria-required="true"
-              className={fieldControlClass(true)}
-              value={institution}
-              onChange={(e) => setInstitution(e.target.value)}
-              placeholder="예: ○○대학교 학생처, ○○고등학교, ○○(주) 인사팀"
-              aria-invalid={Boolean(errors.institution)}
-              autoComplete="organization"
-            />
-          </Field>
-        ) : null}
-
         <Field label="연락처" required error={errors.contact}>
           <input
             required
@@ -415,11 +387,37 @@ export function LectureInquiryForm({
           />
         </Field>
 
-        <Field label="희망 주제" required>
+        <Field label="어떤 강의가 필요하신가요">
+          <textarea
+            className={fieldControlClass(false)}
+            rows={3}
+            value={memo}
+            onChange={(e) => setMemo(e.target.value)}
+            placeholder="예: 11월 중 고2 대상 전세사기 예방 특강, 60분. 정해진 것이 적어도 됩니다."
+          />
+        </Field>
+
+        <details className="rounded-xl border border-navy/15 bg-white px-4 py-3">
+          <summary className="cursor-pointer text-sm font-semibold text-navy">
+            기관·대상·일정 더 적기
+            <span className="ml-2 text-xs font-medium text-navy/45">
+              선택 · 비워 두셔도 됩니다
+            </span>
+          </summary>
+          <div className="mt-4 space-y-4">
+        <Field label="기관명">
+          <input
+            className={fieldControlClass(false)}
+            value={institution}
+            onChange={(e) => setInstitution(e.target.value)}
+            placeholder="예: ○○도서관, ○○고등학교, ○○(주) 인사팀"
+            autoComplete="organization"
+          />
+        </Field>
+
+        <Field label="희망 주제">
           <select
-            required
-            aria-required="true"
-            className={fieldControlClass(true)}
+            className={fieldControlClass(false)}
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
           >
@@ -431,16 +429,13 @@ export function LectureInquiryForm({
           </select>
         </Field>
 
-        <Field label="교육 대상" required error={errors.audience}>
+        <Field label="교육 대상">
           <select
-            required
-            aria-required="true"
-            className={fieldControlClass(true)}
+            className={fieldControlClass(false)}
             value={audience}
             onChange={(e) => setAudience(e.target.value)}
-            aria-invalid={Boolean(errors.audience)}
           >
-            <option value="">선택해 주세요</option>
+            <option value="">정해지지 않음</option>
             {audienceOptions.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -503,15 +498,6 @@ export function LectureInquiryForm({
           </>
         ) : (
           <>
-            <Field label="기관명">
-              <input
-                className={fieldControlClass(false)}
-                value={institution}
-                onChange={(e) => setInstitution(e.target.value)}
-                placeholder="예: ○○도서관, ○○청년센터"
-              />
-            </Field>
-
             <Field label="행사 형태">
               <select
                 className={fieldControlClass(false)}
@@ -584,19 +570,10 @@ export function LectureInquiryForm({
           />
           <span className="leading-relaxed">
             강의계획서·강사 프로필이 필요합니다
-            <span className="ml-2 text-xs font-medium text-navy/40">선택</span>
           </span>
         </label>
-
-        <Field label="추가 요청">
-          <textarea
-            className={fieldControlClass(false)}
-            rows={2}
-            value={memo}
-            onChange={(e) => setMemo(e.target.value)}
-            placeholder="기관 양식, 예산 기준, 장비 환경 등 (선택). 민감정보는 적지 마세요."
-          />
-        </Field>
+          </div>
+        </details>
 
         <label className="flex items-start gap-3 rounded-xl border border-navy/25 bg-white px-4 py-3 text-sm text-navy shadow-[inset_3px_0_0_0_var(--navy)]">
           <input

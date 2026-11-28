@@ -1,7 +1,7 @@
 # 다옴법무사사무소 — 색인 우선순위 URL 전체 목록
-# 생성: 2026-11-28T13:02:28.253Z
+# 생성: 2026-11-28T13:25:11.312Z
 # 사이트: https://xn--2j1br1na42lvxja38mk8r.kr
-# 총 URL: 1627 (제외 300)
+# 총 URL: 1628 (제외 300)
 #
 # 형식: [Tier] URL\tpath
 # Tier 1 — 즉시 (핵심 전환·허브): 49개
@@ -9,7 +9,7 @@
 # Tier 3 — 2주차 (광역·비용·자가진단·도구): 180개
 # Tier 4 — 3~4주차 (구·군·시·부산 업무사례): 532개
 # Tier 5 — 2개월 (동·생활권·경남·크로스): 200개
-# Tier 6 — 순차 (기타 키워드 랜딩): 551개
+# Tier 6 — 순차 (기타 키워드 랜딩): 552개
 # Tier 7 — 후순위 (블로그): 53개
 # Tier 8 — 후순위 (언론·강의): 37개
 
@@ -1022,7 +1022,7 @@ Tier 5 — 2개월 (동·생활권·경남·크로스) (200개)
 [T5] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80/%ED%99%94%EC%84%B1%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0%EB%B2%95%EB%AC%B4%EC%82%AC	/업무사례/화성상속등기법무사
 
 ────────────────────────────────────────────────────────────────────────
-Tier 6 — 순차 (기타 키워드 랜딩) (551개)
+Tier 6 — 순차 (기타 키워드 랜딩) (552개)
 ────────────────────────────────────────────────────────────────────────
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/1%EB%B6%84%EA%B0%84%ED%8E%B8%EC%83%81%EB%8B%B4	/1분간편상담
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%80%EC%84%A4%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EB%93%B1%EA%B8%B0%EA%B0%80%EB%8A%A5%EC%97%AC%EB%B6%80	/가설컨테이너등기가능여부
@@ -1343,6 +1343,7 @@ Tier 6 — 순차 (기타 키워드 랜딩) (551개)
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%EC%9E%AC%EC%82%B0%EB%B6%84%ED%95%A0%ED%98%91%EC%9D%98%EC%84%9C%EC%A4%80%EB%B9%84	/상속재산분할협의서준비
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%EC%A6%9D%EC%97%AC%EB%93%B1%EA%B8%B0%EB%B9%84%EA%B5%90	/상속증여등기비교
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%EC%B7%A8%EB%93%9D%EC%84%B8%EC%99%80%EB%93%B1%EA%B8%B0%EC%88%9C%EC%84%9C	/상속취득세와등기순서
+[T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8A%B9%EA%B0%95	/상속특강
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0%EB%B9%84%EC%9A%A9	/상속포기비용
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0%EC%83%81%EB%8B%B4	/상속포기상담
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0%EC%B7%A8%EC%86%8C	/상속포기취소

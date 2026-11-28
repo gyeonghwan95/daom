@@ -218,8 +218,8 @@ export function LectureHistoryDetailView({
           비슷한 대상과 주제로 강의를 준비하고 계신가요?
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-white/85 md:text-base">
-          기관 유형, 교육 대상, 희망 주제와 시간을 알려주시면 실제 진행 이력을
-          바탕으로 강의 구성을 협의할 수 있습니다.
+          연락처와 원하시는 내용만 적어도 실제 진행 이력을 바탕으로 강의 구성을
+          협의할 수 있습니다.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Link

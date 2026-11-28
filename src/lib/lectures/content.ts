@@ -1,6 +1,7 @@
 import { lectureGapTopicPages } from "@/lib/lectures/content-gap-topics-2026-11-10";
 import { lectureSchoolTopicPages } from "@/lib/lectures/content-school-topics-2026-11-10";
 import { lectureRegionRealEstatePages } from "@/lib/lectures/content-region-realestate-2026-11-28";
+import { lectureInheritancePages } from "@/lib/lectures/content-inheritance-lecture-2026-11-28";
 import { expertHubPage } from "@/lib/lectures/content-expert-hub";
 import type { LecturePageContent } from "@/lib/lectures/types";
 import { normalizeRouteSlug } from "@/lib/seo/slug";
@@ -99,6 +100,22 @@ const youth: LecturePageContent = {
     { title: "대학·취업준비", description: "졸업 전 생활법률" },
     { title: "자립준비청년", description: "주거·계약 중심" },
   ],
+  bodySections: [
+    {
+      title: "사회초년생 법률교육: 첫 월급, 첫 집, 첫 계약에서 확인할 것",
+      paragraphs: [
+        "첫 직장에서는 근로계약서를 받는 것부터 확인합니다. 회사는 임금의 구성과 계산·지급 방법, 소정근로시간, 휴일, 연차 유급휴가가 적힌 서면을 근로자에게 내주어야 합니다(근로기준법 제17조). 계약서를 받지 못했다면 채용 공고, 메신저 안내, 급여명세서를 모아 두는 습관을 함께 설명합니다.",
+        "첫 집에서는 계약 전에 등기부등본으로 소유자와 근저당을 보고, 이사한 날 전입신고와 확정일자를 받는 순서를 실습합니다. 친구나 가족의 부탁으로 보증을 설 때는 보증인이 서명한 서면이 있어야 보증의 효력이 생긴다는 점(민법 제428조의2)과 그 서명이 갖는 무게를 사례로 설명합니다.",
+      ],
+    },
+    {
+      title: "자립준비청년 교육 강사: 자립지원전담기관에서 진행한 네 번의 강의",
+      paragraphs: [
+        "부산광역시 자립지원전담기관에서 2026년 5월 22일 전세사기 예방 특강, 7월 24일 일상분쟁 생존법 특강, 9월 16일 주거생활 법률 기초 교육, 9월 30일 주거 분쟁 생존법 교육을 진행했습니다. 회차마다 앞선 강의에서 나온 질문을 다음 강의의 사례로 이어 갔습니다.",
+        "자립준비청년은 보호자 없이 첫 계약서에 서명하는 경우가 많아, 계약 전 확인과 문제가 생겼을 때 기록을 남기는 순서를 중심으로 구성합니다. 가족에게서 받은 돈이 증여인지 대여인지 구분해 남기는 방법, 보증금을 돌려받지 못할 때 임차권등기명령을 신청하는 시점도 함께 다룹니다.",
+      ],
+    },
+  ],
   institutionCards: [
     {
       title: "청년·자립기관",
@@ -182,11 +199,15 @@ const youth: LecturePageContent = {
   relatedServiceLinks: [{ href: "/media#lectures", label: "강의 사진" }],
   historyIds: [
     "haeundae-youth-job-growth-cafe",
+    "self-support-housing-disputes-2026-09-30",
+    "self-support-housing-law-2026-09-16",
+    "self-support-daily-dispute-survival",
+    "self-support-jeonse-prevention",
     "youth-mistake-crime-lecture",
     "youth-jeonse-prevention-series",
   ],
   ctaTitle: "청년 생활법률 특강을 문의하세요",
-  ctaText: "프로그램 일정과 대상만 알려주시면 구성안을 안내합니다.",
+  ctaText: "연락처와 원하시는 내용만 적어도 구성안을 안내합니다. 프로그램 일정과 대상이 정해져 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   primaryKeywords: [
@@ -313,7 +334,7 @@ const startup: LecturePageContent = {
   ],
   historyIds: ["lh-busan-changjo-collab"],
   ctaTitle: "창업 법률특강을 문의하세요",
-  ctaText: "프로그램명·대상·시간만 남겨 주세요.",
+  ctaText: "연락처와 원하시는 내용만 적어도 됩니다. 프로그램명·대상·시간이 정해져 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   primaryKeywords: [
@@ -342,8 +363,8 @@ const inquiry: LecturePageContent = {
     "공공기관·기업·도서관·청년기관·학교에서 생활법률·전세사기·창업법률 특강이 필요할 때, 안윤정 법무사가 대상과 시간에 맞춰 구성합니다.",
   heroParagraphs: [],
   summaryItems: [
-    { label: "필수", value: "연락처 · 교육 대상 · 희망 주제" },
-    { label: "선택", value: "기관명 · 일정 · 인원 · 강의계획서 요청" },
+    { label: "필수", value: "연락처" },
+    { label: "선택", value: "원하시는 내용 · 기관명 · 대상 · 일정 · 인원" },
     { label: "다음 단계", value: "메일 확인 후 가능 여부 회신" },
   ],
   topicCards: baseTopicCards,
@@ -427,7 +448,7 @@ const inquiry: LecturePageContent = {
   historyIds: baseHistoryIds,
   ctaTitle: "강의 가능 일정을 남겨 주세요",
   ctaText:
-    "연락처·교육 대상·희망 주제만 필수입니다. 민감정보(주민등록번호·사건 상세)는 적지 마세요.",
+    "연락처와 원하시는 내용만 적어도 됩니다. 민감정보(주민등록번호·사건 상세)는 적지 마세요.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   showRecommendTool: false,
@@ -549,7 +570,7 @@ const digital: LecturePageContent = {
   relatedServiceLinks: [],
   historyIds: ["youth-digital-law-guide"],
   ctaTitle: "디지털 법률교육을 문의하세요",
-  ctaText: "대상 연령과 강조 주제만 알려주시면 됩니다.",
+  ctaText: "연락처와 원하시는 내용만 적어도 됩니다. 대상 연령과 강조하고 싶은 주제가 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   primaryKeywords: ["부산 디지털 법률교육", "개인정보보호 특강", "사이버 명예훼손 교육"],
@@ -676,7 +697,7 @@ const publicEdu: LecturePageContent = {
   ],
   historyIds: ["lh-busan-changjo-collab"],
   ctaTitle: "공공기관 교육 문의를 남겨 주세요",
-  ctaText: "기관명·대상·제외할 법정교육 여부만 명확히 적어 주세요.",
+  ctaText: "연락처와 원하시는 내용만 적어도 됩니다. 법정교육은 맡지 않으니, 빼고 싶은 주제가 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,
   showInquiryForm: true,
   primaryKeywords: [
@@ -711,6 +732,7 @@ export const lecturePages: LecturePageContent[] = [
   ...lectureGapTopicPages,
   ...lectureSchoolTopicPages,
   ...lectureRegionRealEstatePages,
+  ...lectureInheritancePages,
 ];
 
 

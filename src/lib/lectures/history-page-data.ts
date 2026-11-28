@@ -48,7 +48,7 @@ export function buildLectureHistoryHubPageData(): PageData {
     ],
     ctaTitle: "기관 맞춤 강의를 준비하고 계신가요?",
     ctaText:
-      "교육 대상과 희망 주제를 알려주시면, 그동안의 강의 경험을 바탕으로 구성을 함께 정할 수 있습니다.",
+      "연락처와 원하시는 내용만 적어도, 그동안의 강의 경험을 바탕으로 구성을 함께 정할 수 있습니다.",
   });
 }
 
@@ -100,7 +100,7 @@ export function buildLectureHistoryDetailPageData(
     ],
     ctaTitle: "비슷한 대상과 주제로 강의를 준비하고 계신가요?",
     ctaText:
-      "기관 유형, 교육 대상, 희망 주제와 시간을 알려주시면 실제 진행 이력을 바탕으로 강의 구성을 협의할 수 있습니다.",
+      "연락처와 원하시는 내용만 적어도 실제 진행 이력을 바탕으로 강의 구성을 협의할 수 있습니다.",
   });
 }
 

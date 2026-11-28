@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T13:02:27.813Z",
+  "generatedAt": "2026-11-28T13:25:10.920Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
-  "totalUrls": 1627,
+  "totalUrls": 1628,
   "format": "urlset",
   "tierCounts": {
     "1": 49,
@@ -9,7 +9,7 @@
     "3": 180,
     "4": 532,
     "5": 200,
-    "6": 551,
+    "6": 552,
     "7": 53,
     "8": 37
   },
@@ -1252,7 +1252,7 @@
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-6-keywords.xml",
       "lastmod": "2026-11-25",
       "filename": "tier-6-keywords.xml",
-      "count": 551
+      "count": 552
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-7-blog.xml",
@@ -9097,6 +9097,12 @@
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%EC%B7%A8%EB%93%9D%EC%84%B8%EC%99%80%EB%93%B1%EA%B8%B0%EC%88%9C%EC%84%9C",
       "lastmod": "2026-11-11"
+    },
+    {
+      "path": "/상속특강",
+      "tier": 6,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8A%B9%EA%B0%95",
+      "lastmod": null
     },
     {
       "path": "/상속포기비용",

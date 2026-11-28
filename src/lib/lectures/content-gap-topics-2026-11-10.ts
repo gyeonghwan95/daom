@@ -21,7 +21,7 @@ import {
  */
 
 const CTA_INQUIRY =
-  "기관 유형·대상·인원·희망 일정·주제만 남겨 주시면 가능 여부와 구성안을 안내드립니다.";
+  "연락처와 원하시는 내용만 적어도 가능 여부와 구성안을 안내드립니다. 기관·대상·인원·일정이 정해져 있으면 함께 적어 주세요.";
 
 const formats = lectureFormatsDefault.filter((f) =>
   ["특강", "사례 중심 워크숍", "소규모 상담형 교육", "정규·연속 과정"].includes(f.title),
@@ -154,6 +154,7 @@ const seniorLecture: LecturePageContent = {
     },
   ],
   relatedLectureLinks: [
+    { href: "/상속특강", label: "상속 특강" },
     { href: "/법률강의", label: "법률 강의 안내" },
     { href: "/부산법률강사", label: "부산 법률 강사 섭외" },
     { href: "/부산사회복지기관강사", label: "사회복지기관 강사" },
