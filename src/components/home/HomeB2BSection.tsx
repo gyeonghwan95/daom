@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { BusinessCredentialSlot } from "@/components/credentials/BusinessCredentialSlot";
+import { Container } from "@/components/layout/Container";
 
 export function HomeB2BSection() {
   return (
-    <section
-      className="home-b2b-section mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-12"
-      aria-labelledby="home-b2b-heading"
-    >
+    <section className="home-b2b-section w-full py-10 md:py-12" aria-labelledby="home-b2b-heading">
+      <Container>
       <BusinessCredentialSlot
         fixed="home"
         linkHref="/about"
@@ -22,7 +21,7 @@ export function HomeB2BSection() {
       >
         전문직·기업·기관 협업이 필요하신가요?
       </h2>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/75 md:text-base">
+      <p className="mt-3 text-sm leading-relaxed text-navy/75 md:text-base">
         부산 현지 등기, 법무사 복대리, 부동산·건축 협업, 신축건물 보존등기와
         여러 건의 프로젝트는 일반 상담과 구분해 업무 범위부터 확인합니다.
       </p>
@@ -57,6 +56,7 @@ export function HomeB2BSection() {
           협업 문의서 작성
         </Link>
       </div>
+      </Container>
     </section>
   );
 }

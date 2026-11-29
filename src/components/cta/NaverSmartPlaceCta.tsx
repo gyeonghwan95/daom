@@ -1,6 +1,6 @@
 "use client";
 
-import { NaverIcon } from "@/components/consultation/ConsultationIcons";
+import { CalendarIcon, NaverIcon } from "@/components/consultation/ConsultationIcons";
 import {
   getNaverSmartPlaceCopy,
   isNaverSmartPlaceConfigured,
@@ -98,7 +98,7 @@ function toneClass(tone: VisualTone, fullWidth: boolean, size: Size): string {
 
 /**
  * 네이버 스마트플레이스 CTA.
- * 「네이버 톡톡」과 동일 톤: 초록(#03C75A) + 흰 N 아이콘 + 흰 볼드 텍스트.
+ * 초록(#03C75A) 톤. 예약은 톡톡(N)과 헷갈리지 않게 달력 아이콘을 쓴다.
  */
 export function NaverSmartPlaceCta({
   variant,
@@ -143,7 +143,11 @@ export function NaverSmartPlaceCta({
         trackNaverPlaceClick({ variant, placement, href });
       }}
     >
-      <NaverIcon className={iconClass} />
+      {variant === "reservation" ? (
+        <CalendarIcon className={iconClass} />
+      ) : (
+        <NaverIcon className={iconClass} />
+      )}
       <span className="truncate leading-none">{visible}</span>
     </a>
   );

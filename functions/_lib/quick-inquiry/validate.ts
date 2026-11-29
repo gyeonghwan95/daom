@@ -73,6 +73,24 @@ export function validateInquiryBody(
     };
   }
 
+  const receiptRaw = sanitizeText(raw.receiptEmail ?? "", CONTACT_MAX);
+  let receiptEmail: string | undefined;
+  if (receiptRaw) {
+    const receipt = parseContact(receiptRaw);
+    if (!receipt || receipt.kind !== "email") {
+      return {
+        ok: false,
+        error: {
+          ok: false,
+          code: "validation",
+          field: "receiptEmail",
+          message: "접수 확인 메일 주소 형식을 확인해 주세요.",
+        },
+      };
+    }
+    receiptEmail = receipt.value;
+  }
+
   const pageTitle = sanitizeText(raw.pageTitle ?? "", 200) || "제목 없음";
   const pageUrl = sanitizeText(raw.pageUrl ?? raw.pagePath ?? "", 500) || "-";
 
@@ -84,6 +102,7 @@ export function validateInquiryBody(
       contactKind: parsed.kind,
       pageTitle,
       pageUrl,
+      ...(receiptEmail ? { receiptEmail } : {}),
     },
   };
 }

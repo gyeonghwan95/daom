@@ -46,7 +46,7 @@ export function SiteSearchDrawer({
   const [placeholder, setPlaceholder] = useState("업무·지역·강의 검색");
 
   const deferredQuery = useDeferredValue(normalizeQueryInput(query));
-  const { results, totalCount, loading } = useSiteSearch({
+  const { results, totalCount, loading, stale } = useSiteSearch({
     query: deferredQuery,
     limit: DRAWER_RESULT_LIMIT,
     enabled: open,
@@ -147,7 +147,7 @@ export function SiteSearchDrawer({
       return;
     }
     if (event.key === "Enter") {
-      if (results.length > 0) {
+      if (results.length > 0 && !stale) {
         event.preventDefault();
         selectActiveResult();
         return;

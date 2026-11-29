@@ -1,5 +1,7 @@
 import { mainNavigation } from "@/lib/navigation";
 import { getAllLectureSlugs } from "@/lib/lectures";
+import { getAllPrioritySeoPages } from "@/lib/priority-seo";
+import { isNoIndexPath } from "@/lib/seo/index-policy";
 import { getIndexablePageData } from "@/lib/pageData/sitemap";
 import type { PageData } from "@/lib/pageData/types";
 import { collectAliasesForPath } from "./aliases";
@@ -7,8 +9,12 @@ import {
   SEARCH_CATEGORY_LABELS,
   resolveSearchContentType,
 } from "./categories";
-import { FEATURED_PATHS } from "./popular-links";
+import { FEATURED_PATHS, SEARCH_CHAMPIONS } from "./popular-links";
 import type { SearchIndexItem } from "./types";
+
+const CHAMPION_TOPICS = new Map(
+  SEARCH_CHAMPIONS.map((champion) => [champion.href, [...champion.topics]]),
+);
 
 function extractRegions(page: PageData): string[] {
   const regions = new Set<string>();
@@ -160,6 +166,33 @@ function pageToSearchItem(
   };
 }
 
+/** 공탁 클러스터 등 PageData 밖의 우선 페이지. PageData에 같은 URL이 있으면 mergeByHref가 합친다. */
+function buildPriorityItems(): SearchIndexItem[] {
+  return getAllPrioritySeoPages()
+    .filter((spec) => !isNoIndexPath(spec.path))
+    .map((spec) => {
+      const contentType: SearchIndexItem["contentType"] = DOCUMENT_PATH.test(spec.path)
+        ? "document"
+        : "service";
+      return {
+        id: spec.path,
+        title: spec.h1,
+        description: truncateDescription(spec.description),
+        href: spec.path,
+        category: contentType,
+        categoryLabel: SEARCH_CATEGORY_LABELS[contentType],
+        keywords: [spec.shortName, spec.eyebrow, spec.slug].filter(Boolean),
+        aliases: collectAliasesForPath(spec.path, spec.slug),
+        region: spec.path.includes("부산") ? ["부산"] : undefined,
+        contentType,
+        priority: FEATURED_PATHS.has(spec.path) ? 90 : 70,
+        isFeatured: FEATURED_PATHS.has(spec.path),
+      };
+    });
+}
+
+const DOCUMENT_PATH = /서류|준비/;
+
 function buildMenuItems(): SearchIndexItem[] {
   return mainNavigation.map((item, index) => ({
     id: `menu:${item.href}`,
@@ -238,7 +271,10 @@ export function buildSearchIndex(): SearchIndexItem[] {
     .map((page) => pageToSearchItem(page, lectureSlugs))
     .filter((item): item is SearchIndexItem => item !== null);
 
-  return mergeByHref([...buildMenuItems(), ...pages]);
+  return mergeByHref([...buildMenuItems(), ...pages, ...buildPriorityItems()]).map((item) => {
+    const championTopics = CHAMPION_TOPICS.get(item.href);
+    return championTopics ? { ...item, championTopics } : item;
+  });
 }
 
 export function getSearchIndexStats(items: SearchIndexItem[]) {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Container } from "@/components/layout/Container";
 import { getNaverBlogUrl } from "@/lib/contact";
 import {
   getLawyerAppointments,
@@ -299,8 +300,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
       <meta itemProp="worksFor" content={lawyerProfileMeta.organization} />
       <link itemProp="url" href={lawyerProfileMeta.canonicalUrl} />
 
-      <div className={compact ? "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" : undefined}>
-        <div className={compact ? "flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" : undefined}>
+      <ProfileFrame compact={compact}>
+        <div className={compact ? "flex flex-col gap-4" : undefined}>
           <div>
             <p className={compact ? "home-section-label text-navy-light" : "about-kicker"}>
               {compact ? "Expert Profile" : "검증 기록"}
@@ -308,7 +309,7 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
             <h2 id="lawyer-eeat-heading" className={compact ? "mt-2 text-2xl font-bold text-navy md:text-3xl" : "section-heading"}>
               {compact ? `대표 ${lawyerProfileMeta.fullTitle}` : "출처가 확인된 이력"}
             </h2>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/75 md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-navy/75 md:text-base">
               {compact
                 ? `${lawyerProfileMeta.organization} 대표로 ${lawyerProfileMeta.officeArea}에서 법무사 업무를 수행합니다. 어떤 사람이 내 일을 맡는지 궁금하실 분들을 위해 자격·수상·위촉 이력을 아래에 모았습니다. 전체 이력은 프로필에서 이어집니다.`
                 : `${lawyerProfileMeta.organization} 대표로 ${lawyerProfileMeta.officeArea}에서 법무사 업무를 수행합니다. 실무경력, 자격, 수상, 위원 위촉, 강의, 언론을 출처가 확인된 기록만 모았습니다. 날짜별 위원회·강의 표는 바로 아래에서 이어집니다.`}
@@ -506,7 +507,18 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
             </>
           )}
         </div>
-      </div>
+      </ProfileFrame>
     </section>
   );
+}
+
+function ProfileFrame({
+  compact,
+  children,
+}: {
+  compact: boolean;
+  children: ReactNode;
+}) {
+  if (compact) return <Container>{children}</Container>;
+  return <div>{children}</div>;
 }

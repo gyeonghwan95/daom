@@ -189,7 +189,7 @@ export function YoutubeVideoSection({
 
       {others.length > 0 && (
         <div
-          className={`mx-auto grid max-w-5xl ${
+          className={`grid w-full ${
             isCompact ? "gap-3 sm:grid-cols-2" : "gap-6 sm:grid-cols-2"
           }`}
         >

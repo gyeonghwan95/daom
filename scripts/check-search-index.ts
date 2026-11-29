@@ -85,7 +85,8 @@ function main() {
     if (
       item.href.includes("blog/external") ||
       item.category === ("external" as string) ||
-      /네이버\s*블로그/.test(item.title)
+      // /blog 는 사이트 안의 블로그 안내 페이지(주 메뉴)라 제목에 "네이버 블로그"가 있어도 된다
+      (/네이버\s*블로그/.test(item.title) && item.href !== "/blog")
     ) {
       errors.push(`naver/external blog included: ${item.href}`);
     }

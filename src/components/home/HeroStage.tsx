@@ -10,7 +10,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { optimizedImageSrc, optimizedSrcSet } from "@/lib/image-variants";
+import { optimizedImageSrc } from "@/lib/image-variants";
 import {
   HOME_HERO_SLIDE_MS,
   HOME_HERO_VIDEO_MAX_MS,
@@ -222,49 +222,58 @@ function StageVisual({
     node.pause();
   }, [active, item, playing]);
 
-  const imageLayer = (layer: "fill" | "fit") => (
+  const imageLayer = () => (
     <Image
       src={item.src}
       alt=""
       fill
-      priority={priority && layer === "fit"}
-      quality={layer === "fill" ? 55 : 80}
+      priority={priority}
+      quality={80}
       sizes="100vw"
-      className={`home-hero-stage__media home-hero-stage__media--${layer}`}
+      className="home-hero-stage__media home-hero-stage__media--fit"
     />
   );
+
+  // 배경 레이어는 22~32px로 흐리게 깔리므로 큰 원본이 필요 없다
+  const fillLayer = loadMedia ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={optimizedImageSrc(itemPoster(item), 640)}
+      alt=""
+      loading={warmed ? undefined : "lazy"}
+      decoding="async"
+      className="home-hero-stage__media home-hero-stage__media--fill"
+    />
+  ) : null;
 
   if (item.kind === "image") {
     return (
       <>
         <div className="home-hero-stage__fill" aria-hidden>
-          {loadMedia ? imageLayer("fill") : null}
+          {fillLayer}
         </div>
-        <div className="home-hero-stage__fit">{loadMedia ? imageLayer("fit") : null}</div>
+        <div className="home-hero-stage__fit">{loadMedia ? imageLayer() : null}</div>
       </>
     );
   }
 
-  const showVideo = active || warmed;
-
   return (
     <>
       <div className="home-hero-stage__fill" aria-hidden>
-        {loadMedia ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={optimizedImageSrc(item.poster, 1280)}
-          srcSet={optimizedSrcSet(item.poster)}
-          sizes="100vw"
-          alt=""
-          loading={warmed ? undefined : "lazy"}
-          decoding="async"
-          className="home-hero-stage__media home-hero-stage__media--fill"
-        />
-        ) : null}
+        {fillLayer}
       </div>
       <div className="home-hero-stage__fit">
-        {showVideo ? (
+        {/* 영상 파일은 재생 차례가 된 슬라이드만 받는다. 다음 차례는 포스터만 미리 둔다 */}
+        {!active && warmed ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={optimizedImageSrc(item.poster, 1280)}
+            alt=""
+            decoding="async"
+            className="home-hero-stage__media home-hero-stage__media--fit"
+          />
+        ) : null}
+        {active ? (
           <video
             ref={fileRef}
             className="home-hero-stage__media home-hero-stage__media--fit home-hero-stage__file-video"
@@ -325,14 +334,28 @@ export function HeroStage() {
   const listRef = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState({ left: false, right: false });
 
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
   const current = PLAYLIST[index] ?? PLAYLIST[0];
-  const isPlaying = userPlaying && pageVisible && PLAYLIST.length > 1;
+  const isPlaying = userPlaying && pageVisible && inView && PLAYLIST.length > 1;
 
   useEffect(() => {
     const onVis = () => setPageVisible(document.visibilityState === "visible");
     onVis();
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  // 홈 다음 섹션으로 넘어가면 보이지 않는 영상을 계속 받지 않게 멈춘다
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -469,6 +492,7 @@ export function HeroStage() {
 
   return (
     <div
+      ref={stageRef}
       className={`home-hero__stage home-hero-stage${isPlaying ? "" : " is-paused"}`}
       role="region"
       aria-labelledby={labelId}

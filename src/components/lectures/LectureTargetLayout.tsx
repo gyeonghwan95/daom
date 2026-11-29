@@ -1,5 +1,6 @@
 import { LawyerProfileNav } from "@/components/profile/LawyerProfileNav";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
+import { ContentSideMedia } from "@/components/layout/ContentSideMedia";
 import Image from "next/image";
 import Link from "next/link";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
@@ -45,59 +46,61 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
   return (
     <>
       <header className="readability-hero">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:items-start lg:gap-7">
-          <div className="min-w-0">
-            <p className="readability-hero__eyebrow">{content.eyebrow}</p>
-            <h1 className="page-title">{content.h1}</h1>
-            <div className="mt-4 md:mt-5">
-              <ProseParagraphs paragraphs={[spec.lead]} />
-            </div>
-            <CostInquiryNote variant="intro" className="mt-5" />
-            <dl className="mt-4 grid gap-2 sm:grid-cols-3">
-              {spec.quickFacts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="rounded-xl border border-navy/10 bg-cream/50 px-3 py-2"
-                >
-                  <dt className="text-xs font-semibold text-navy/55">{fact.label}</dt>
-                  <dd className="mt-0.5 text-sm font-medium text-navy">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              <a
-                href={`#${INQUIRY_ANCHOR}`}
-                className="btn-primary inline-flex min-h-12 items-center justify-center px-6"
-              >
-                {spec.ctaLabel}
-              </a>
-              <a
-                href="#curricula"
-                className="btn-secondary inline-flex min-h-12 items-center justify-center px-6"
-              >
-                시간별 구성 예시 보기
-              </a>
-            </div>
-          </div>
-          {heroPhoto ? (
-            <figure className="mx-auto w-full max-w-sm lg:max-w-none">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40">
-                <Image
-                  src={encodePublicSrc(heroPhoto.src)}
-                  alt={heroPhoto.alt}
-                  fill
-                  priority
-                  quality={72}
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 24rem, 16rem"
-                />
-              </div>
-              <figcaption className="mt-2 text-xs leading-relaxed text-navy/60">
-                {heroPhoto.caption}
-              </figcaption>
-            </figure>
-          ) : null}
+        <p className="readability-hero__eyebrow">{content.eyebrow}</p>
+        <h1 className="page-title">{content.h1}</h1>
+        <div className="mt-4 md:mt-5">
+          <ProseParagraphs paragraphs={[spec.lead]} />
         </div>
+        <ContentSideMedia
+          className="mt-5"
+          media={
+            heroPhoto ? (
+              <figure className="w-full">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40">
+                  <Image
+                    src={encodePublicSrc(heroPhoto.src)}
+                    alt={heroPhoto.alt}
+                    fill
+                    priority
+                    quality={72}
+                    className="object-cover"
+                    sizes="(max-width: 64rem) 100vw, 14rem"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs leading-relaxed text-navy/60">
+                  {heroPhoto.caption}
+                </figcaption>
+              </figure>
+            ) : undefined
+          }
+        >
+          <CostInquiryNote variant="intro" />
+          <dl className="mt-4 grid gap-2 sm:grid-cols-3">
+            {spec.quickFacts.map((fact) => (
+              <div
+                key={fact.label}
+                className="rounded-xl border border-navy/10 bg-cream/50 px-3 py-2"
+              >
+                <dt className="text-xs font-semibold text-navy/55">{fact.label}</dt>
+                <dd className="mt-0.5 text-sm font-medium text-navy">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <a
+              href={`#${INQUIRY_ANCHOR}`}
+              className="btn-primary inline-flex min-h-12 items-center justify-center px-6"
+            >
+              {spec.ctaLabel}
+            </a>
+            <a
+              href="#curricula"
+              className="btn-secondary inline-flex min-h-12 items-center justify-center px-6"
+            >
+              시간별 구성 예시 보기
+            </a>
+          </div>
+        </ContentSideMedia>
       </header>
       <LawyerProfileNav className="mt-5" />
 

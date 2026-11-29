@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { InquiryStartButton } from "@/components/consultation/InquiryStartButton";
 import {
   FormIcon,
@@ -66,6 +66,9 @@ export function HomeHeroChannels() {
   const { status, launch } = useConsultChatLaunch();
   const example = consultPasteText(getConsultEmpathy("/"));
   const track = (kind: string, href?: string) => trackCTA(`home-hero-${kind}`, "/", href);
+  // 첫 화면에 보이자마자 소개 페이지 데이터를 받지 않고, 손가락·포인터가 닿을 때 받는다
+  const [aboutPrefetch, setAboutPrefetch] = useState(false);
+  const warmAbout = () => setAboutPrefetch(true);
   const openChat = (kind: string, href: string) => {
     track(kind, href);
     launch(example);
@@ -171,7 +174,15 @@ export function HomeHeroChannels() {
 
       <ul className="home-hero__guide-list" aria-label="사무소·법무사 안내">
         <li>
-          <Link href="/about" className="home-hero__guide" onClick={() => track("about", "/about")}>
+          <Link
+            href="/about"
+            prefetch={aboutPrefetch ? null : false}
+            onPointerEnter={warmAbout}
+            onTouchStart={warmAbout}
+            onFocus={warmAbout}
+            className="home-hero__guide"
+            onClick={() => track("about", "/about")}
+          >
             <span className="home-hero__guide-icon home-hero__guide-icon--about" aria-hidden>
               <PersonIcon className="h-4 w-4" />
             </span>

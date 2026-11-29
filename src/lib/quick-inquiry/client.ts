@@ -12,6 +12,7 @@ export type SubmitQuickInquiryInput = {
   website?: string;
   pageTitle?: string;
   pageUrl?: string;
+  receiptEmail?: string;
   /** 문의 유형 등 비식별 메타. 이름·전화·본문 금지. */
   analyticsMeta?: Record<string, string>;
   /**
@@ -64,6 +65,7 @@ export async function submitQuickInquiry(
       website: input.website ?? "",
       pageTitle: input.pageTitle,
       pageUrl: input.pageUrl,
+      ...(input.receiptEmail ? { receiptEmail: input.receiptEmail } : {}),
     }),
   });
 

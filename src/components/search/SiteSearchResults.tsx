@@ -4,6 +4,7 @@ import Link from "next/link";
 import { trackSearchUsed } from "@/lib/admin-ops/track-client";
 import type { SearchResult } from "@/lib/search/types";
 import { SearchEmptyState } from "./SearchEmptyState";
+import { SearchLoadingShortcut } from "./SearchLoadingShortcut";
 import { SearchPopularLinks } from "./SearchPopularLinks";
 import { SearchResultItem } from "./SearchResultItem";
 
@@ -37,11 +38,7 @@ export function SiteSearchResults({
   }
 
   if (loading) {
-    return (
-      <p className="py-4 text-sm text-navy/60" aria-live="polite">
-        검색 준비 중…
-      </p>
-    );
+    return <SearchLoadingShortcut query={trimmed} onNavigate={onSelect} />;
   }
 
   if (results.length === 0) {

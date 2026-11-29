@@ -57,6 +57,8 @@ type FormState = {
   situation: string;
   hasDocuments: boolean;
   agreed: boolean;
+  wantsReceipt: boolean;
+  receiptEmail: string;
   clientRegion: string;
   propertyRegion: string;
   propertyCount: string;
@@ -71,12 +73,20 @@ type FormState = {
 type FieldErrors = {
   name?: string;
   phone?: string;
+  receiptEmail?: string;
   field?: string;
   situation?: string;
   agreed?: string;
   turnstile?: string;
   form?: string;
 };
+
+const INQUIRY_CONTACT_TIME_OPTIONS = [
+  "평일 오전 (09–12시)",
+  "평일 오후 (13–18시)",
+  "점심시간 (12–13시)",
+  "전화보다 문자 먼저",
+] as const;
 
 const initialState: FormState = {
   name: "",
@@ -85,6 +95,8 @@ const initialState: FormState = {
   situation: "",
   hasDocuments: false,
   agreed: false,
+  wantsReceipt: false,
+  receiptEmail: "",
   clientRegion: "",
   propertyRegion: "",
   propertyCount: "",
@@ -148,6 +160,7 @@ function buildInquiryBody(
     `기업 업무 선택: ${
       form.corporateTask ? getCorporateLegalTaskLabel(form.corporateTask) : "-"
     }`,
+    `연락 가능 시간: ${form.contactTime.trim() || "미기재"}`,
   ];
 
   if (nationwideMode) {
@@ -157,7 +170,6 @@ function buildInquiryBody(
       `부동산·법인 수: ${form.propertyCount.trim() || "미기재"}`,
       `상속인 수: ${form.heirCount.trim() || "미기재"}`,
       `방문 가능 여부: ${form.visitPossible.trim() || "미기재"}`,
-      `연락 가능 시간: ${form.contactTime.trim() || "미기재"}`,
     );
   }
 
@@ -199,6 +211,13 @@ export function ConsultationInquiryForm({
   const [resetSignal, setResetSignal] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [receiptOutcome, setReceiptOutcome] = useState<{ to: string; sent: boolean } | null>(null);
+  const contactIsEmail = clientParseContact(form.phone)?.kind === "email";
+  const receiptTarget = !form.wantsReceipt
+    ? ""
+    : contactIsEmail
+      ? form.phone.trim()
+      : form.receiptEmail.trim();
 
   const pageMeta = useMemo(() => {
     if (typeof window === "undefined") {
@@ -235,6 +254,9 @@ export function ConsultationInquiryForm({
     const next: FieldErrors = {};
     if (!clientParseContact(form.phone)) {
       next.phone = "전화번호 또는 이메일 형식을 확인해 주세요.";
+    }
+    if (form.wantsReceipt && clientParseContact(receiptTarget)?.kind !== "email") {
+      next.receiptEmail = "접수 확인 메일 주소 형식을 확인해 주세요.";
     }
     if (!form.agreed) {
       next.agreed = "개인정보 수집·이용에 동의해 주세요.";
@@ -283,6 +305,7 @@ export function ConsultationInquiryForm({
         website: honeypot,
         pageTitle: pageMeta.pageTitle,
         pageUrl: pageMeta.pageUrl,
+        receiptEmail: receiptTarget || undefined,
         analyticsMeta: {
           kind: inquiryCluster === "corporate-legal" ? "corporate-legal" : "inquiry",
           field: String(form.field || inquiryCluster || "").slice(0, 40),
@@ -303,6 +326,9 @@ export function ConsultationInquiryForm({
       });
 
       if (result.ok) {
+        setReceiptOutcome(
+          receiptTarget ? { to: receiptTarget, sent: Boolean(result.receiptSent) } : null,
+        );
         setSubmitted(true);
         setToken("");
         setResetSignal((n) => n + 1);
@@ -311,6 +337,7 @@ export function ConsultationInquiryForm({
 
       const fieldErrors: FieldErrors = {};
       if (result.field === "contact") fieldErrors.phone = result.message;
+      else if (result.field === "receiptEmail") fieldErrors.receiptEmail = result.message;
       else if (result.field === "consent") fieldErrors.agreed = result.message;
       else if (result.field === "turnstile") fieldErrors.turnstile = result.message;
       else if (result.field === "message") fieldErrors.situation = result.message;
@@ -355,6 +382,13 @@ export function ConsultationInquiryForm({
         {fieldLabel ? (
           <p className="inquiry-form__success-text">상담 분야: {fieldLabel}</p>
         ) : null}
+        {receiptOutcome ? (
+          <p className="inquiry-form__success-text">
+            {receiptOutcome.sent
+              ? `접수 확인 메일을 ${receiptOutcome.to} 로 보냈습니다. 받은편지함에 없으면 스팸함을 확인해 주세요.`
+              : "확인 메일은 보내지 못했지만, 상담 신청은 정상적으로 접수되었습니다."}
+          </p>
+        ) : null}
         <PostInquiryNextSteps field={form.field || undefined} />
 
         <PostInquiryPhoneCta
@@ -370,6 +404,7 @@ export function ConsultationInquiryForm({
             className="font-medium text-navy underline decoration-navy/25 underline-offset-4"
             onClick={() => {
               setSubmitted(false);
+              setReceiptOutcome(null);
               setForm({
                 ...initialState,
                 field: (defaultField as InquiryFieldValue) || "",
@@ -558,6 +593,27 @@ export function ConsultationInquiryForm({
         </label>
       </div>
 
+      {nationwideMode ? null : (
+        <label className="inquiry-form__field" htmlFor={`${formId}-contact-time`}>
+          <span className="inquiry-form__label">연락받기 편한 때 (선택)</span>
+          <select
+            id={`${formId}-contact-time`}
+            name="contactTime"
+            disabled={submitting}
+            value={form.contactTime}
+            onChange={(e) => setForm((prev) => ({ ...prev, contactTime: e.target.value }))}
+            className="inquiry-form__input"
+          >
+            <option value="">언제든 괜찮습니다</option>
+            {INQUIRY_CONTACT_TIME_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
       <label className="inquiry-form__field" htmlFor={`${formId}-field`}>
         <span className="inquiry-form__label">상담 분야 (선택)</span>
         <select
@@ -679,6 +735,52 @@ export function ConsultationInquiryForm({
           등기부등본·계약서 등 기본 서류를 일부 보유하고 있습니다.
         </span>
       </label>
+
+      <label className="inquiry-form__check inquiry-form__check--soft">
+        <input
+          type="checkbox"
+          name="wantsReceipt"
+          disabled={submitting}
+          checked={form.wantsReceipt}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, wantsReceipt: e.target.checked }))
+          }
+          className="inquiry-form__checkbox"
+        />
+        <span>
+          접수 확인 메일 받기 (선택)
+          {form.wantsReceipt && contactIsEmail ? (
+            <span className="block text-xs text-navy/60">위 연락처 메일로 보내 드립니다.</span>
+          ) : null}
+        </span>
+      </label>
+      {form.wantsReceipt && !contactIsEmail ? (
+        <label className="inquiry-form__field" htmlFor={`${formId}-receipt-email`}>
+          <span className="inquiry-form__label">확인 메일 받을 주소</span>
+          <input
+            id={`${formId}-receipt-email`}
+            type="email"
+            name="receiptEmail"
+            autoComplete="email"
+            inputMode="email"
+            disabled={submitting}
+            value={form.receiptEmail}
+            onChange={(e) => setForm((prev) => ({ ...prev, receiptEmail: e.target.value }))}
+            className="inquiry-form__input"
+            placeholder="name@example.com"
+            aria-invalid={Boolean(errors.receiptEmail)}
+          />
+          {errors.receiptEmail ? (
+            <span className="inquiry-form__error" role="alert">
+              {errors.receiptEmail}
+            </span>
+          ) : null}
+        </label>
+      ) : errors.receiptEmail ? (
+        <p className="inquiry-form__error" role="alert">
+          {errors.receiptEmail}
+        </p>
+      ) : null}
 
       <label className="inquiry-form__check" htmlFor={`${formId}-agreed`}>
         <input

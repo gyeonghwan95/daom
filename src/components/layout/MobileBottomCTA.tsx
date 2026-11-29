@@ -8,6 +8,7 @@ import {
 } from "@/lib/contact";
 import { isB2BPath } from "@/lib/b2b/options";
 import {
+  CalendarIcon,
   KakaoIcon,
   NaverIcon,
   PhoneIcon,
@@ -132,7 +133,7 @@ function MobileChannelButton({
           }
           {...linkProps}
         >
-          <NaverIcon className="mobile-bottom-cta__icon" />
+          <CalendarIcon className="mobile-bottom-cta__icon" />
           <span className="mobile-bottom-cta__label">{channel.shortLabel}</span>
           <span className="sr-only"> (새 창)</span>
         </a>

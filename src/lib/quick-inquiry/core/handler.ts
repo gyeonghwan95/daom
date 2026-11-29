@@ -1,5 +1,6 @@
 import { checkDuplicate, checkRateLimit, hashDuplicateKey } from "./rate-limit";
 import { deliverInquiry, type NotifyEnv } from "./notify";
+import { canSendReceipt, sendReceiptEmail } from "./receipt";
 import { validateInquiryBody } from "./validate";
 import type { InquiryResult } from "./types";
 
@@ -269,5 +270,12 @@ export async function handleQuickInquiry(
     );
   }
 
-  return json({ ok: true, channels: delivered.channels }, 200);
+  const receiptTo = validated.data.receiptEmail;
+  if (!receiptTo || !canSendReceipt(env)) {
+    return json({ ok: true, channels: delivered.channels, ...(receiptTo ? { receiptSent: false } : {}) }, 200);
+  }
+  // 문의는 이미 사무소에 전달됐다. 확인 메일 실패가 접수 실패로 보이면 안 된다.
+  const receipt = await sendReceiptEmail(env, receiptTo);
+  if (!receipt.ok && receipt.hint) console.error("[quick-inquiry] receipt_failed", receipt.hint);
+  return json({ ok: true, channels: delivered.channels, receiptSent: receipt.ok }, 200);
 }

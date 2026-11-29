@@ -8,6 +8,7 @@ import { useSiteSearch } from "@/lib/search/use-site-search";
 import type { SearchCategoryFilter } from "@/lib/search/types";
 import { SearchEmptyState } from "@/components/search/SearchEmptyState";
 import { SearchHighlight } from "@/components/search/SearchHighlight";
+import { SearchLoadingShortcut } from "@/components/search/SearchLoadingShortcut";
 import { SiteSearchInput } from "@/components/search/SiteSearchInput";
 
 const FILTERS: SearchCategoryFilter[] = [
@@ -117,9 +118,7 @@ export function SearchPageClient() {
           업무명, 지역명, 강의 주제 등으로 검색해 보세요.
         </p>
       ) : loading ? (
-        <p className="text-sm text-navy/65" aria-live="polite">
-          검색 준비 중…
-        </p>
+        <SearchLoadingShortcut query={deferredQuery} />
       ) : results.length === 0 ? (
         <SearchEmptyState query={deferredQuery} />
       ) : (

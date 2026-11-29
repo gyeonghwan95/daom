@@ -5,6 +5,7 @@ import {
 } from "./normalize";
 import type { SearchCategoryFilter, SearchIndexItem, SearchResult } from "./types";
 import { matchesSearchFilter } from "./categories";
+import { SEARCH_CHAMPIONS } from "./popular-links";
 
 function fieldBlob(item: SearchIndexItem): {
   title: string;
@@ -149,7 +150,34 @@ export function scoreSearchItem(
   score += (item.priority ?? 0) * 0.35;
   if (item.isFeatured) score += 12;
 
+  const topics = item.championTopics;
+  if (topics && championQueryKeys(compactQuery).some((key) => topics.includes(key))) {
+    score += 200;
+  }
+
   return score;
+}
+
+/**
+ * "부산 상속포기 법무사" → ["상속포기"]. 대표 페이지는 업무명만 남는 검색에서만 올린다.
+ * "부산진구"처럼 "부산"으로 시작하는 지명은 떼기 전 값도 함께 본다.
+ */
+function championQueryKeys(compactQuery: string): string[] {
+  const trimTail = (value: string) =>
+    value.replace(/(법무사사무소|법무사|사무소)$/, "").replace(/(절차|안내)$/, "");
+  const keys = new Set([trimTail(compactQuery), trimTail(compactQuery.replace(/^부산/, ""))]);
+  keys.delete("");
+  // "법무사"만 친 사람은 사무소 첫 화면을 찾는다
+  if (/^(법무사사무소|법무사|사무소)$/.test(compactQuery)) keys.add("부산");
+  return [...keys];
+}
+
+/** 색인을 받기 전에도 바로 보여 줄 수 있는 대표 페이지 한 곳 */
+export function findSearchChampion(query: string): { href: string; label: string } | null {
+  const keys = championQueryKeys(compactSearchText(query));
+  if (keys.length === 0) return null;
+  const hit = SEARCH_CHAMPIONS.find((champion) => keys.some((key) => champion.topics.includes(key)));
+  return hit ? { href: hit.href, label: hit.label } : null;
 }
 
 export type SearchSiteOptions = {

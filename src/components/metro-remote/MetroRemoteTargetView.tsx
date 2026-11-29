@@ -1,6 +1,6 @@
 import { getEffectiveModified } from "@/lib/seo/lastmod-lookup";
 import { AvailabilityPhoneLink } from "@/components/consultation/AvailabilityPhoneLink";
-import Image from "next/image";
+import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -115,26 +115,13 @@ export function MetroRemoteTargetView({ spec, breadcrumbs }: MetroRemoteTargetVi
             </ContentSection>
             <WorkRecordSlot path={spec.path} index={sectionIndex} total={all.length} start={1} />
             {sectionIndex === 0 ? (
-              <figure className="mx-auto w-full max-w-md">
-                <div
-                  className="relative w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40"
-                  style={{ aspectRatio: `${spec.image.width} / ${spec.image.height}` }}
-                >
-                  <Image
-                    src={encodePublicSrc(spec.image.src)}
-                    alt={spec.image.alt}
-                    fill
-                    quality={72}
-                    className="object-cover"
-                    sizes="(max-width: 768px) 92vw, 28rem"
-                  />
-                </div>
-                {spec.image.caption ? (
-                  <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/60">
-                    {spec.image.caption}
-                  </figcaption>
-                ) : null}
-              </figure>
+              <ContentWidthFigure
+                src={spec.image.src}
+                alt={spec.image.alt}
+                width={spec.image.width}
+                height={spec.image.height}
+                caption={spec.image.caption}
+              />
             ) : null}
           </Fragment>
         ))}

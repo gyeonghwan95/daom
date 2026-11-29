@@ -106,6 +106,25 @@ console.log("quick-inquiry validation");
   ok("from address punycode normalize");
 }
 
+{
+  const base = {
+    message: "정상적인 길이의 문의 내용입니다",
+    contact: "01012345678",
+    consent: true,
+    turnstileToken: "x",
+  };
+  const good = validateInquiryBody({ ...base, receiptEmail: "Me@Example.com" });
+  assert.equal(good.ok, true);
+  assert.equal(good.data.receiptEmail, "me@example.com");
+  const none = validateInquiryBody(base);
+  assert.equal(none.ok, true);
+  assert.equal(none.data.receiptEmail, undefined);
+  const bad = validateInquiryBody({ ...base, receiptEmail: "010-1234-5678" });
+  assert.equal(bad.ok, false);
+  assert.equal(bad.error.field, "receiptEmail");
+  ok("receipt email optional, email-only");
+}
+
 console.log("quick-inquiry handler");
 
 {

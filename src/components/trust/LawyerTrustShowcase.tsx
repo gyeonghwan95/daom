@@ -149,7 +149,7 @@ export function LawyerTrustShowcase() {
               <span className="block">읽고도 막막하다면,</span>
               <span className="block">안윤정 법무사가 직접 답해 드립니다</span>
             </h2>
-            <p className="mt-3 max-w-3xl text-[0.98rem] leading-relaxed text-navy/75 @md:text-base">
+            <p className="mt-3 text-[0.98rem] leading-relaxed text-navy/75 @md:text-base">
               상속·부동산·법인등기, 법원 제출 서류, 개인회생·파산 신청까지 처음 상담한 법무사가
               서류 접수와 마무리까지 직접 맡습니다. 묻고 싶은 것이 한 가지뿐이어도 편하게 연락 주세요.
             </p>

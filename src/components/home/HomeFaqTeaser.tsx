@@ -11,7 +11,7 @@ export function HomeFaqTeaser() {
 
   return (
     <section className="home-trust w-full py-14 md:py-28">
-      <Container className="max-w-3xl">
+      <Container>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-2xl font-bold tracking-tight text-navy md:text-3xl">
             {homeFaqIntro.title}

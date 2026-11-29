@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { getEffectiveModified } from "@/lib/seo/lastmod-lookup";
 import { AvailabilityPhoneLink } from "@/components/consultation/AvailabilityPhoneLink";
-import Image from "next/image";
+import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -16,7 +16,6 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
-import { encodePublicSrc } from "@/lib/encode-public-src";
 import type { RegionalInheritanceTarget } from "@/lib/regional-inheritance/types";
 import { buildWebPageSchema } from "@/lib/seo/json-ld";
 import type { BreadcrumbItem } from "@/types/breadcrumb";
@@ -83,26 +82,14 @@ export function RegionalInheritanceTargetView({
               </div>
             ))}
           </dl>
-          <figure className="mx-auto mt-6 w-full max-w-md">
-            <div
-              className="relative w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40"
-              style={{ aspectRatio: `${target.image.width} / ${target.image.height}` }}
-            >
-              <Image
-                src={encodePublicSrc(target.image.src)}
-                alt={target.image.alt}
-                fill
-                quality={72}
-                className="object-cover"
-                sizes="(max-width: 768px) 92vw, 28rem"
-              />
-            </div>
-            {target.image.caption ? (
-              <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/60">
-                {target.image.caption}
-              </figcaption>
-            ) : null}
-          </figure>
+          <ContentWidthFigure
+            className="mt-6"
+            src={target.image.src}
+            alt={target.image.alt}
+            width={target.image.width}
+            height={target.image.height}
+            caption={target.image.caption}
+          />
         </header>
 
         {target.sections.map((section, sectionIndex, all) => (

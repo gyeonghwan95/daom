@@ -157,7 +157,7 @@ export function AltChannelButton({
           <NaverSmartPlaceCta
             variant={id}
             placement={placement}
-            tone={id === "reservation" ? "brand" : "soft"}
+            tone="soft"
             size="md"
             fullWidth
             label={label ?? (id === "reservation" ? "네이버예약" : id === "review" ? "네이버 후기·사진" : "네이버지도")}

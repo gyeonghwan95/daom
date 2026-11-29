@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { getEffectiveModified } from "@/lib/seo/lastmod-lookup";
 import { AvailabilityPhoneLink } from "@/components/consultation/AvailabilityPhoneLink";
 import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
-import Image from "next/image";
+import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
 import { EarlyConsultCta } from "@/components/consultation/EarlyConsultCta";
@@ -17,7 +17,6 @@ import { PageTextCardFigure } from "@/components/media/PageTextCard";
 import { PageGallery } from "@/components/media/PageGallery";
 import { ContentSection } from "@/components/readability";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
-import { encodePublicSrc } from "@/lib/encode-public-src";
 import { buildWebPageSchema } from "@/lib/seo/json-ld";
 import type { NaverRecoveryTarget } from "@/lib/local-landing/naver-recovery-targets";
 import type { PageData } from "@/lib/pageData/types";
@@ -126,26 +125,14 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
               ))}
             </dl>
           ) : null}
-          <figure className="mx-auto mt-6 w-full max-w-md">
-            <div
-              className="relative w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40"
-              style={{ aspectRatio: `${spec.image.width} / ${spec.image.height}` }}
-            >
-              <Image
-                src={encodePublicSrc(spec.image.src)}
-                alt={spec.image.alt}
-                fill
-                quality={72}
-                className="object-cover"
-                sizes="(max-width: 768px) 92vw, 28rem"
-              />
-            </div>
-            {spec.image.caption ? (
-              <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/60">
-                {spec.image.caption}
-              </figcaption>
-            ) : null}
-          </figure>
+          <ContentWidthFigure
+            className="mt-6"
+            src={spec.image.src}
+            alt={spec.image.alt}
+            width={spec.image.width}
+            height={spec.image.height}
+            caption={spec.image.caption}
+          />
         </header>
 
         <EarlyConsultCta slug={page.slug} message={spec.earlyCta?.message} field={spec.earlyCta?.field} />

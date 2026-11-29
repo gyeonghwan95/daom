@@ -45,6 +45,8 @@ export type SearchIndexItem = {
   contentType: SearchContentType;
   priority?: number;
   isFeatured?: boolean;
+  /** 이 업무명만 검색하면 맨 위에 둘 대표 페이지일 때의 업무명(공백 제거) */
+  championTopics?: string[];
 };
 
 export type SearchResult = SearchIndexItem & {

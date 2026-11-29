@@ -102,17 +102,17 @@ const FIRST_CHECK = [
 export function HomeBusanGuide() {
   return (
     <section id="busan-guide" className="w-full bg-white py-14 md:py-24">
-      <Container className="max-w-5xl">
+      <Container>
         <p className="home-section-label text-navy-light">Busan guide</p>
         <h2 className="section-heading mt-2">부산 법무사, 공공 상담과 사무소 의뢰는 다릅니다</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/75 md:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-navy/75 md:text-base">
           네이버에서 부산 법무사를 검색하면 법원·시청 무료 법률상담이 먼저 보입니다. 짧은 질문은 그 창구로도 충분하고, 서류 작성과
           등기소·법원 접수까지 맡길 때는 법무사 사무소가 필요합니다. 사무소는 부산 해운대구 센텀에 있습니다. 관할 등기소와 비용 항목은 아래 표에서 확인하세요.
         </p>
 
         <div className="mt-8">
           <h3 className="text-lg font-bold text-navy">부산에서 법무사 상담을 받을 수 있는 곳</h3>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-navy/75">
+          <p className="mt-2 text-sm leading-relaxed text-navy/75">
             짧은 질문은 공공 상담 창구로도 충분합니다. 서류 작성과 등기소·법원 접수, 보정 대응까지 맡기려면 사건을 처음부터 끝까지 진행할
             법무사 사무소가 필요합니다.
           </p>
@@ -166,7 +166,7 @@ export function HomeBusanGuide() {
 
         <div className="mt-10">
           <h3 className="text-lg font-bold text-navy">맡길 때 먼저 알려 주시면 되는 것</h3>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-navy/75">
+          <p className="mt-2 text-sm leading-relaxed text-navy/75">
             공공 상담은 짧은 확인에 맞춰져 있습니다. 서류를 작성하고 접수·보정까지 맡기려면 아래만 있어도 먼저 안내해 드릴 수 있습니다.
             업무명을 몰라도 됩니다.
           </p>
@@ -189,7 +189,7 @@ export function HomeBusanGuide() {
           </p>
         </div>
 
-        <p className="mt-12 max-w-3xl text-sm leading-relaxed text-navy/75 md:text-base">
+        <p className="mt-12 text-sm leading-relaxed text-navy/75 md:text-base">
           법무사가 대신 접수하는 기관은 업무 종류와 부동산·주소 소재지로 정해집니다. 아래는 부산 기준이며, 정확한 접수처는 등기부와
           주소를 보고 상담 때 다시 확인합니다.
         </p>

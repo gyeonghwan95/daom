@@ -6,6 +6,7 @@ import { InquiryStartButton } from "@/components/consultation/InquiryStartButton
 import { ConsultationPanel } from "@/components/consultation/ConsultationPanel";
 import { useOrderedConsultationChannels } from "@/hooks/useOrderedConsultationChannels";
 import {
+  CalendarIcon,
   FormIcon,
   KakaoIcon,
   LocationIcon,
@@ -54,7 +55,7 @@ function getButtonClass(
       case "naver":
         return `${base} bg-[var(--naver-green-strong)] text-white hover:opacity-90`;
       case "reservation":
-        return `${base} bg-[var(--naver-green-strong)] text-white hover:opacity-90`;
+        return `${base} border-2 border-[var(--naver-green-strong)] bg-white text-[var(--naver-green-strong)] hover:bg-[#f2faf5]`;
       case "location":
         return `${base} border-2 border-white/40 text-white hover:bg-white/10`;
       case "inquiry":
@@ -72,7 +73,7 @@ function getButtonClass(
     case "naver":
       return `${base} bg-[var(--naver-green-strong)] text-white hover:opacity-90`;
     case "reservation":
-      return `${base} bg-[var(--naver-green-strong)] text-white hover:opacity-90`;
+      return `${base} border-2 border-[var(--naver-green-strong)] bg-white text-[var(--naver-green-strong)] hover:bg-[#f2faf5]`;
     case "location":
       return `${base} border-2 border-beige-muted bg-white text-navy hover:border-navy-light hover:bg-beige`;
     case "inquiry":
@@ -93,7 +94,7 @@ function ChannelIcon({ id }: { id: ConsultationChannelId }) {
     case "naver":
       return <NaverIcon className={className} />;
     case "reservation":
-      return <NaverIcon className={className} />;
+      return <CalendarIcon className={className} />;
     case "location":
       return <LocationIcon className={className} />;
     case "inquiry":
@@ -123,9 +124,11 @@ function ChannelLink({
       ? theme === "dark"
         ? "bg-navy text-white"
         : "bg-white/15 text-white"
-      : channel.id === "naver" || channel.id === "reservation"
+      : channel.id === "naver"
         ? "bg-white/20 text-white"
-        : channel.id === "kakao"
+        : channel.id === "reservation"
+          ? "bg-[#f2faf5] text-[var(--naver-green-strong)]"
+          : channel.id === "kakao"
           ? "bg-black/5 text-[#191919]"
           : "bg-black/5";
 

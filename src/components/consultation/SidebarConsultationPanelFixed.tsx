@@ -27,11 +27,26 @@ export function SidebarConsultationPanelFixed({
       setLayout(next);
       // 왼쪽 페이지 목차는 이 값만큼 아래를 비워 둔다. 고정값(21.5rem)이 실제 패널(약 600px)보다 작아
       // 1440×900 화면에서 상담 패널이 목차 아래쪽 항목을 덮었다(2026-11-15 화면 점검).
-      if (panelHeight > 0) {
+      if (panelHeight > 0 && next.visible) {
+        const headerRaw = parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--header-height"),
+        );
+        const header = Number.isFinite(headerRaw) ? headerRaw : 80;
+        // 목차 top은 헤더 + 1.25rem. 예약 높이는 그 바닥이 패널 위에 머물도록 맞춘다.
+        const tocTop = header + 20;
+        const panelTop = window.innerHeight - next.bottom - panelHeight;
+        const gap = 16;
+        const tocHeight = Math.max(0, panelTop - tocTop - gap);
+        const reserve = Math.max(
+          24,
+          Math.ceil(window.innerHeight - header - tocHeight),
+        );
         document.documentElement.style.setProperty(
           "--sidebar-consult-panel-reserve",
-          `${Math.ceil(panelHeight + next.bottom + 20)}px`,
+          `${reserve}px`,
         );
+      } else {
+        document.documentElement.style.setProperty("--sidebar-consult-panel-reserve", "1.5rem");
       }
     };
 
@@ -78,8 +93,8 @@ export function SidebarConsultationPanelFixed({
         bottom: layout.bottom,
         left,
         width,
-        // 짧은 창·확대 화면에서도 헤더 아래로 모든 버튼에 닿을 수 있게 패널 안에서 스크롤
-        maxHeight: `calc(100vh - ${layout.bottom}px - var(--header-height, 80px) - 12px)`,
+        // 짧은 창에서도 헤더 아래 목차(약 13rem)를 남기고, 패널 안에서는 스크롤한다.
+        maxHeight: `min(calc(100dvh - ${layout.bottom}px - var(--header-height, 80px) - 12px), calc(100dvh - var(--header-height, 80px) - 13rem))`,
         overflowY: "auto",
         overscrollBehavior: "contain",
       }}

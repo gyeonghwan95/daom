@@ -9,6 +9,7 @@ import {
 } from "@/lib/contact";
 import { ConsultationChatTile } from "@/components/consultation/ConsultationChatTile";
 import {
+  CalendarIcon,
   FormIcon,
   KakaoIcon,
   LocationIcon,
@@ -68,7 +69,7 @@ function ChannelIcon({ id }: { id: ConsultationChannelId }) {
     case "naver":
       return <NaverIcon className={className} />;
     case "reservation":
-      return <NaverIcon className={className} />;
+      return <CalendarIcon className={className} />;
     case "location":
       return <LocationIcon className={className} />;
     case "inquiry":

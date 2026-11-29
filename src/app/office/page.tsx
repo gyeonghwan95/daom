@@ -397,11 +397,11 @@ export default function OfficePage() {
             <p className="mt-2 text-sm text-navy/65">
               약도 이미지입니다. 상세 지도·주차·동선은 오시는 길에서 이어서 확인하세요.
             </p>
-            <div className="mt-4 flex flex-col items-center">
-              <div className="relative aspect-[4/3] w-full max-w-md overflow-hidden rounded-xl border border-beige-dark sm:max-w-lg">
-                <SiteImage {...map} fill className="object-contain bg-white" sizes="512px" />
+            <div className="mt-4">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-beige-dark">
+                <SiteImage {...map} fill className="object-contain bg-white" sizes="(max-width: 64rem) 100vw, 56rem" />
               </div>
-              <div className="mt-3 w-full max-w-md sm:max-w-lg">
+              <div className="mt-3 w-full">
                 <NaverSmartPlaceCta
                   variant="map"
                   placement="office_page"

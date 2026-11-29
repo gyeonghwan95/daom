@@ -1,7 +1,7 @@
 import { getNapInfo } from "@/lib/business-info";
 import { LEGAL_PATHS, type LegalDocument } from "@/lib/legal/types";
 
-const EFFECTIVE = "2026-08-02";
+const EFFECTIVE = "2026-11-29";
 
 /** 개인정보처리방침 — 실제 문의 수집·전달 방식(메일·텔레그램·Turnstile) 반영 */
 export function getPrivacyPolicyDocument(): LegalDocument {
@@ -62,6 +62,7 @@ export function getPrivacyPolicyDocument(): LegalDocument {
         bullets: [
           "필수: 연락처(휴대전화 또는 이메일), 문의 내용",
           "선택: 성명·호칭, 희망 연락 시간, 업무 분야, 서류 보유 여부, 회사·기관명, 직책 등 문의자가 추가로 기재한 정보",
+          "선택: 접수 확인 메일 주소(문의자가 확인 메일을 요청한 경우에만, 접수 확인 메일 발송에만 사용)",
           "자동 수집: 문의가 접수된 페이지 경로·제목, 접수 시각, 봇 차단(Turnstile) 검증에 필요한 기술 정보(IP 등 — Cloudflare 처리)",
         ],
       },
@@ -103,7 +104,7 @@ export function getPrivacyPolicyDocument(): LegalDocument {
           "문의 접수·회신을 위해 아래 서비스를 이용할 수 있습니다. 각 서비스는 해당 사업자의 개인정보 처리방침이 적용됩니다.",
         ],
         bullets: [
-          "이메일 발송: Resend 등 이메일 발송 서비스(문의 내용을 사무소 수신 메일로 전달)",
+          "이메일 발송: Resend 등 이메일 발송 서비스(문의 내용을 사무소 수신 메일로 전달, 문의자가 요청한 경우 접수 확인 메일 발송)",
           "메신저 알림: Telegram Bot API(설정된 경우, 문의 알림을 사무소 담당자에게 전달)",
           "봇·스팸 방지: Cloudflare Turnstile(자동화 제출 차단을 위한 검증)",
           "호스팅·CDN: Cloudflare(웹사이트 전송·보안)",

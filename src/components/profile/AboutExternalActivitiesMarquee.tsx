@@ -15,7 +15,7 @@ export function AboutExternalActivitiesMarquee() {
       className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] card-surface overflow-hidden p-5 md:p-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0 max-w-2xl">
+        <div className="min-w-0 flex-1">
           <h2 className="section-heading">{lawyerExternalActivitiesIntro.title}</h2>
           <p className="mt-3 text-base leading-relaxed text-navy/75">
             {lawyerExternalActivitiesIntro.subtitle}

@@ -1272,6 +1272,26 @@ body.mobile-menu-open .mobile-bottom-cta {
     line-height: 1.2;
   }
 
+  .header-consult-status__hint--mobile {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 0.0625rem;
+    font-size: 0.6875rem;
+    line-height: 1.15;
+    color: rgb(21 42 69 / 0.72);
+  }
+
+  /* 전화가 되는 시간에만 점이 맥박친다. 영업 외에는 톡만 받는다는 뜻으로 멈춘 점 */
+  .header-consult-status__dot-wrap--away .header-consult-status__dot-ring {
+    animation: none;
+    opacity: 0;
+  }
+
+  .header-consult-status__dot-wrap--away .header-consult-status__dot {
+    background: #4fb57c;
+  }
+
   .header-consult-status {
     @apply relative flex min-w-0 flex-1 items-center gap-2 overflow-hidden rounded-xl border px-2.5 py-2 transition-[transform,box-shadow,border-color,background] duration-200 active:scale-[0.98];
     background: linear-gradient(135deg, #f9fdfb 0%, #eef8f1 100%);
@@ -1716,7 +1736,6 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   .about-hero__intro {
     margin: 0.85rem 0 0;
-    max-width: 38rem;
     color: var(--text-body);
     font-size: 0.98rem;
     line-height: 1.7;
@@ -1896,7 +1915,6 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   .about-voices__lead {
     margin: 0.7rem 0 0;
-    max-width: 40rem;
     font-size: 0.95rem;
     line-height: 1.7;
     color: rgb(255 255 255 / 0.78);
@@ -2382,7 +2400,7 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   body.has-mobile-cta .home-fullpage-swiper {
     height: calc(
-      100svh - var(--header-height) - var(--mobile-cta-height) -
+      100svh - var(--header-height) - var(--mobile-cta-reserve) -
         env(safe-area-inset-bottom, 0px)
     );
   }
@@ -2410,7 +2428,7 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   body:has(.home-fullpage-swiper) .home-slide-nav {
     bottom: calc(
-      var(--mobile-cta-height) + env(safe-area-inset-bottom, 0px) + 0.75rem
+      var(--mobile-cta-reserve) + env(safe-area-inset-bottom, 0px) + 0.75rem
     );
   }
 
@@ -2542,6 +2560,31 @@ body.mobile-menu-open .mobile-bottom-cta {
     box-shadow:
       0 18px 36px rgba(8, 16, 28, 0.16),
       0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  }
+
+  /* 가로로 짧은 화면 — 영상이 슬라이드를 다 쓰면 제목이 하단 막대 아래로 밀린다 */
+  @media (max-width: 63.999rem) and (max-height: 34rem) {
+    .home-hero__photo {
+      aspect-ratio: 16 / 5;
+      min-height: 0;
+      max-height: 6.25rem;
+    }
+
+    .home-hero__eyebrow {
+      margin-bottom: 0.2rem;
+    }
+
+    .home-hero-stage__scroller {
+      display: none;
+    }
+
+    .home-hero__copy {
+      padding: 0.75rem 1rem 0.85rem;
+    }
+
+    .home-hero__sub {
+      -webkit-line-clamp: 2;
+    }
   }
 
   .home-hero__stage-media {
@@ -2922,8 +2965,8 @@ body.mobile-menu-open .mobile-bottom-cta {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 2.35rem;
-    height: 2.35rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 1px solid rgba(240, 235, 227, 0.28);
     border-radius: 999px;
     background: rgba(247, 244, 239, 0.14);
@@ -3189,7 +3232,7 @@ body.mobile-menu-open .mobile-bottom-cta {
     gap: 0.5rem;
     width: auto;
     max-width: 11.5rem;
-    min-height: 2.7rem;
+    min-height: 2.75rem;
     padding: 0.22rem 0.55rem 0.22rem 0.22rem;
     border: 1px solid rgba(240, 235, 227, 0.16);
     border-radius: 0.7rem;
@@ -3469,7 +3512,7 @@ body.mobile-menu-open .mobile-bottom-cta {
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     font-weight: 400;
     line-height: 1.5;
     color: #5f5850;
@@ -3768,6 +3811,9 @@ body.mobile-menu-open .mobile-bottom-cta {
       height: 100%;
       width: min(40rem, 38vw);
       justify-content: space-between;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 3.1rem 3.1rem 3rem;
       color: #f7f4ef;
       background:
@@ -3919,8 +3965,8 @@ body.mobile-menu-open .mobile-bottom-cta {
     }
 
     .home-hero-stage__play {
-      width: 2.6rem;
-      height: 2.6rem;
+      width: 2.75rem;
+      height: 2.75rem;
     }
 
     .home-hero-stage__now-title {
@@ -4074,11 +4120,11 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   body.has-mobile-cta .home-static-section:first-child .home-hero {
     height: calc(
-      100svh - var(--header-height) - var(--mobile-cta-height) -
+      100svh - var(--header-height) - var(--mobile-cta-reserve) -
         env(safe-area-inset-bottom, 0px)
     );
     min-height: calc(
-      100svh - var(--header-height) - var(--mobile-cta-height) -
+      100svh - var(--header-height) - var(--mobile-cta-reserve) -
         env(safe-area-inset-bottom, 0px)
     );
   }
@@ -4241,7 +4287,7 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   body.has-mobile-cta .home-hero__scroll-bottom {
     bottom: calc(
-      var(--mobile-cta-height) + env(safe-area-inset-bottom, 0px) + 0.65rem
+      var(--mobile-cta-reserve) + env(safe-area-inset-bottom, 0px) + 0.65rem
     );
   }
 
@@ -4711,7 +4757,6 @@ body.mobile-menu-open .mobile-bottom-cta {
   }
 
   .home-closing__lede {
-    max-width: 36rem;
     margin-top: 1rem;
     font-size: 0.98rem;
     line-height: 1.7;
@@ -8429,7 +8474,7 @@ body.quick-inquiry-open {
   .floating-notice--br {
     left: 0.75rem;
     right: 0.75rem;
-    bottom: calc(var(--mobile-cta-height, 4.25rem) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--mobile-cta-reserve, 6.2rem) + 0.75rem + env(safe-area-inset-bottom, 0px));
     max-width: none;
   }
 }
@@ -8732,7 +8777,7 @@ body.quick-inquiry-open {
   .notice-modal__panel {
     width: 100%;
     max-height: min(82dvh, 38rem);
-    margin-bottom: calc(var(--mobile-cta-height, 4.25rem) + 0.2rem);
+    margin-bottom: calc(var(--mobile-cta-reserve, 6.2rem) + 0.2rem);
     border-radius: 1.05rem 1.05rem 0.7rem 0.7rem;
     padding-top: 0.7rem;
   }
@@ -8842,7 +8887,7 @@ body.quick-inquiry-open {
 }
 .home-hero__cta-note {
   margin: 0.45rem 0 0;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   line-height: 1.45;
   color: #6a6258;
   word-break: keep-all;
@@ -9565,15 +9610,33 @@ ol.grid > li:only-child {
   color: var(--naver-green-strong, #03c75a);
 }
 
-/* 모바일 헤더 — 상호가 "다옴법무사…"로 잘리지 않게 브랜드 폭 제한을 풀고, 남는 폭은 상담 상태 칩이 줄어들며 맞춘다. */
+/* 모바일 헤더 — 상호는 자리가 있을 때 전부 보이고, 좁으면 말줄임한다.
+   상담 상태("톡 상담")는 최소 폭을 지켜 글자가 점으로 찌그러지지 않게 한다. */
 @media (max-width: 63.999rem) {
   .header-bar__brand {
     max-width: none;
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    min-width: 0;
   }
-  .site-header__brand-name {
-    overflow: visible;
-    text-overflow: clip;
+  .site-header__brand-text {
+    min-width: 0;
+  }
+  .site-header__brand-name,
+  .site-header__brand-rep {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-bar__status {
+    flex: 1 1 auto;
+    min-width: 5.75rem;
+    max-width: 16rem;
+    container-type: inline-size;
+  }
+}
+/* 상태 칸이 좁으면 회신 시각은 말줄임 대신 숨긴다. 버튼 이름("톡 상담")과 aria-label은 유지된다. */
+@container (max-width: 9rem) {
+  .header-consult-status__hint--mobile {
+    display: none;
   }
 }
 /* 360px 안팎의 좁은 화면 — 글자와 간격을 한 단계 줄여 상태 칩 자리를 남긴다 */

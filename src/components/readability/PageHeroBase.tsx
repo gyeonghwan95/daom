@@ -11,6 +11,7 @@ import { NaverBlogMorePostsButton } from "@/components/cta/NaverBlogMorePostsBut
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { NationwideRegionChip } from "@/components/nationwide/NationwideRegionChip";
 import { ProseParagraphs } from "./ProseParagraphs";
+import { ContentSideMedia } from "@/components/layout/ContentSideMedia";
 import { encodePublicSrc } from "@/lib/encode-public-src";
 import type { SiteImageAsset } from "@/lib/site-images";
 
@@ -76,7 +77,7 @@ export function PageHeroBase({
   const descriptions =
     introParagraphs.length > 0 ? introParagraphs : intro ? [intro] : [];
 
-  const textBlock = (
+  const titleBlock = (
     <>
       {showNationwideChip ? (
         <div className="readability-hero__chip-row">
@@ -87,6 +88,11 @@ export function PageHeroBase({
       <h1 className="page-title">{h1}</h1>
       {/* 검색 AI가 H1 다음 문장을 답으로 읽으므로 결론·한눈 표를 신뢰 배지보다 먼저 둔다(2026-11-19) */}
       {answerSlot}
+    </>
+  );
+
+  const copyBlock = (
+    <>
       <HeroTrustLine />
       <ConsultEmpathyLead />
       {descriptions.length > 0 ? (
@@ -181,39 +187,28 @@ export function PageHeroBase({
     </div>
   ) : null);
 
-  if (!sideImage) {
-    return (
-      <header className="readability-hero">
-        {textBlock}
-        {costIntro}
-        {ctaBlock}
-      </header>
-    );
-  }
+  const sideMedia = sideImage ? (
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40 shadow-sm lg:aspect-[4/5]">
+      <Image
+        src={encodePublicSrc(sideImage.src)}
+        alt={sideImage.alt}
+        fill
+        priority
+        quality={72}
+        className="object-cover object-[center_18%]"
+        sizes="(max-width: 64rem) 100vw, 14rem"
+      />
+    </div>
+  ) : undefined;
 
   return (
     <header className="readability-hero">
-      <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,12.5rem)] lg:items-start lg:gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]">
-        <div className="min-w-0">
-          {textBlock}
-          {costIntro}
-          {ctaBlock}
-        </div>
-        {/* 본문 높이에 맞춰 늘이면 세로로 길쭉하게 잘리므로 비율을 고정한다 */}
-        <div className="mx-auto w-full max-w-[15rem] lg:mx-0 lg:max-w-none lg:justify-self-end">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40 shadow-sm lg:aspect-[4/5]">
-            <Image
-              src={encodePublicSrc(sideImage.src)}
-              alt={sideImage.alt}
-              fill
-              priority
-              quality={72}
-              className="object-cover object-[center_18%]"
-              sizes="(max-width: 1024px) 15rem, 14rem"
-            />
-          </div>
-        </div>
-      </div>
+      {titleBlock}
+      <ContentSideMedia media={sideMedia} size="compact" className={sideMedia ? "mt-4 md:mt-5" : ""}>
+        {copyBlock}
+        {costIntro}
+        {ctaBlock}
+      </ContentSideMedia>
     </header>
   );
 }

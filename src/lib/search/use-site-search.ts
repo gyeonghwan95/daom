@@ -21,6 +21,8 @@ export function useSiteSearch({
   results: SearchResult[];
   totalCount: number;
   loading: boolean;
+  /** 보이는 결과가 직전 검색어 것일 때 */
+  stale: boolean;
 } {
   const [index, setIndex] = useState<SearchIndexItem[] | null>(null);
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -57,9 +59,10 @@ export function useSiteSearch({
     };
   }, [enabled, index, query, filter, limit, requestKey]);
 
-  const loading =
-    enabled && (!index || (Boolean(query) && appliedKey !== requestKey));
-
-  if (!query) return { results: [], totalCount: 0, loading: enabled && !index };
-  return { results, totalCount, loading };
+  if (!query) return { results: [], totalCount: 0, loading: enabled && !index, stale: false };
+  // 글자를 칠 때마다 목록이 "준비 중"으로 깜박이지 않게, 새 점수가 올 때까지 직전 결과를 둔다.
+  // 직전 결과가 없을 때만(첫 검색·직전 0건) 준비 중으로 본다. 0건 화면이 잠깐 비치는 것도 막는다.
+  const stale = appliedKey !== requestKey;
+  const loading = enabled && (!index || (stale && results.length === 0));
+  return { results, totalCount, loading, stale };
 }

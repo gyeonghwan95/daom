@@ -1,7 +1,7 @@
 import { getEffectiveModified } from "@/lib/seo/lastmod-lookup";
 import { AvailabilityPhoneLink } from "@/components/consultation/AvailabilityPhoneLink";
 import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
-import Image from "next/image";
+import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -16,7 +16,6 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
-import { encodePublicSrc } from "@/lib/encode-public-src";
 import { getPriorityBreadcrumbs } from "@/lib/priority-seo";
 import type { PrioritySeoSpec } from "@/lib/priority-seo/types";
 import { buildWebPageSchema } from "@/lib/seo/json-ld";
@@ -49,26 +48,13 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
   });
 
   const figure = (
-    <figure className="mx-auto w-full max-w-md">
-      <div
-        className="relative w-full overflow-hidden rounded-2xl border border-beige-dark bg-beige/40"
-        style={{ aspectRatio: `${spec.image.width} / ${spec.image.height}` }}
-      >
-        <Image
-          src={encodePublicSrc(spec.image.src)}
-          alt={spec.image.alt}
-          fill
-          quality={72}
-          className="object-cover"
-          sizes="(max-width: 768px) 92vw, 28rem"
-        />
-      </div>
-      {spec.image.caption ? (
-        <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/60">
-          {spec.image.caption}
-        </figcaption>
-      ) : null}
-    </figure>
+    <ContentWidthFigure
+      src={spec.image.src}
+      alt={spec.image.alt}
+      width={spec.image.width}
+      height={spec.image.height}
+      caption={spec.image.caption}
+    />
   );
 
   return (

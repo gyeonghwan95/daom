@@ -57,7 +57,7 @@ export function FloatingCTA() {
       <div className="relative">
         {open ? (
           <div
-            className="floating-cta__panel absolute bottom-full right-0 mb-3.5 w-[20.5rem] overflow-hidden rounded-2xl border border-beige-dark bg-white shadow-xl"
+            className="floating-cta__panel absolute bottom-full right-0 mb-3.5 max-h-[min(32rem,calc(100dvh-var(--header-height,80px)-7rem))] w-[20.5rem] overflow-x-hidden overflow-y-auto rounded-2xl border border-beige-dark bg-white shadow-xl"
             role="dialog"
             aria-label="상담 방법"
           >

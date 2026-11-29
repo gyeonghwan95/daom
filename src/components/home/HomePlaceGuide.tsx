@@ -17,7 +17,7 @@ export function HomePlaceGuide() {
 
   return (
     <section className="home-place-guide w-full py-8 md:py-10 lg:py-12">
-      <Container className="home-place__shell max-w-5xl">
+      <Container className="home-place__shell">
         <Reveal className="home-place__head">
           <p className="home-section-label text-navy-light">Visit</p>
           <h2 className="home-place__title">오시는 길</h2>

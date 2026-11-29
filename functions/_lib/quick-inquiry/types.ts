@@ -10,6 +10,8 @@ export type QuickInquiryPayload = {
   pageTitle?: string;
   pageUrl?: string;
   pagePath?: string;
+  /** 신청자가 접수 확인 메일을 원할 때만 */
+  receiptEmail?: string;
 };
 
 export type ValidatedInquiry = {
@@ -18,10 +20,11 @@ export type ValidatedInquiry = {
   contactKind: ContactKind;
   pageTitle: string;
   pageUrl: string;
+  receiptEmail?: string;
 };
 
 export type InquiryResult =
-  | { ok: true; channels: ("telegram" | "email")[] }
+  | { ok: true; channels: ("telegram" | "email")[]; receiptSent?: boolean }
   | {
       ok: false;
       code:
@@ -36,7 +39,7 @@ export type InquiryResult =
         | "no_channel"
         | "delivery_failed";
       message: string;
-      field?: "message" | "contact" | "consent" | "turnstile";
+      field?: "message" | "contact" | "consent" | "turnstile" | "receiptEmail";
       /** 운영 진단용 짧은 힌트 (비밀·개인정보 없음) */
       hint?: string;
     };

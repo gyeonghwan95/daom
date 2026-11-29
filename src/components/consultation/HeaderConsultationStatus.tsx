@@ -35,6 +35,11 @@ export function HeaderConsultationStatus({
   const hint = action.visualOpen ? "지금 바로 연결" : statusHint;
   const marqueeText = `${statusLabel} · ${hint}`;
   const mobileLabel = action.label;
+  const mobileHint = action.visualOpen
+    ? "지금 바로 연결"
+    : availability.nextReplyAt
+      ? `${availability.nextReplyAt} 회신`
+      : null;
   const isCompact = variant === "compact";
 
   const viewportRef = useRef<HTMLSpanElement>(null);
@@ -113,6 +118,10 @@ export function HeaderConsultationStatus({
             </span>
             {isCompact ? (
               <span className="header-consult-status__hint">{hint}</span>
+            ) : mobileHint ? (
+              <span className="header-consult-status__hint header-consult-status__hint--mobile">
+                {mobileHint}
+              </span>
             ) : null}
           </span>
         )}

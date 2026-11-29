@@ -34,6 +34,59 @@ export const SEARCH_POPULAR_LINKS: SearchPopularLink[] = [
   { href: "/services", label: "전체 업무", group: "menu" },
 ];
 
+/**
+ * 업무명만 검색했을 때 맨 위에 둘 대표 페이지(주 메뉴 업무안내와 같은 URL).
+ * topics는 공백을 뺀 업무명이다. "부산"·"법무사"를 뗀 검색어가 topic과 같을 때만 가산한다.
+ */
+export const SEARCH_CHAMPIONS: ReadonlyArray<{
+  href: string;
+  label: string;
+  topics: readonly string[];
+}> = [
+  { href: "/", label: "부산 법무사 안윤정 · 다옴법무사사무소", topics: ["부산", "다옴", "안윤정"] },
+  { href: "/부산상속등기", label: "부산 상속등기", topics: ["상속등기", "상속부동산등기", "상속명의이전"] },
+  { href: "/부산상속포기", label: "부산 상속포기", topics: ["상속포기"] },
+  { href: "/부산한정승인", label: "부산 한정승인", topics: ["한정승인"] },
+  { href: "/가족후견", label: "가족후견·성년후견", topics: ["성년후견", "가족후견", "후견"] },
+  { href: "/부산상속법무사", label: "부산 상속 법무사", topics: ["상속"] },
+  { href: "/부산등기법무사", label: "부산 등기 법무사", topics: ["등기"] },
+  { href: "/부산부동산등기", label: "부산 부동산등기", topics: ["부동산등기"] },
+  { href: "/부산소유권이전등기", label: "부산 소유권이전등기", topics: ["소유권이전", "소유권이전등기"] },
+  { href: "/부산증여등기", label: "부산 증여등기", topics: ["증여등기", "증여"] },
+  { href: "/부산경매낙찰등기", label: "부산 경매 낙찰등기", topics: ["경매낙찰등기", "낙찰등기", "경매등기"] },
+  { href: "/부산말소등기", label: "부산 말소등기", topics: ["말소등기", "말소"] },
+  { href: "/부산공탁", label: "부산 공탁", topics: ["공탁"] },
+  { href: "/부산법인등기", label: "부산 법인등기", topics: ["법인등기", "법인", "상업등기"] },
+  { href: "/부산법인설립등기", label: "부산 법인설립등기", topics: ["법인설립", "법인설립등기", "회사설립"] },
+  { href: "/법인변경등기", label: "법인 변경등기", topics: ["법인변경등기", "법인변경"] },
+  { href: "/부산개인회생", label: "부산 개인회생", topics: ["개인회생", "회생"] },
+  { href: "/부산개인파산", label: "부산 개인파산", topics: ["개인파산", "파산"] },
+  { href: "/contact", label: "상담 문의", topics: ["상담", "상담문의", "문의", "연락처", "전화"] },
+  { href: "/location", label: "오시는 길", topics: ["오시는길", "위치", "주소", "주차"] },
+  ...(
+    [
+      ["해운대", "해운대구"],
+      ["센텀"],
+      ["서면"],
+      ["연제구", "연제"],
+      ["부산진구", "부산진"],
+      ["동래구", "동래"],
+      ["수영구", "수영"],
+      ["남구"],
+      ["북구"],
+      ["사상구", "사상"],
+      ["사하구", "사하"],
+      ["금정구", "금정"],
+      ["강서구", "강서"],
+      ["기장군", "기장"],
+      ["중구"],
+      ["동구"],
+      ["서구"],
+      ["영도구", "영도"],
+    ] as const
+  ).map((topics) => ({ href: `/${topics[0]}법무사`, label: `${topics[0]} 법무사`, topics })),
+];
+
 export const FEATURED_PATHS = new Set([
   "/",
   "/services",

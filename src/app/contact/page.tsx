@@ -8,6 +8,8 @@ import { ArticleVisualSlot } from "@/components/media/ArticleVisual";
 import { PageContentSection } from "@/components/page/PageContentSection";
 import { BusinessCredentialSlot } from "@/components/credentials/BusinessCredentialSlot";
 import { InquiryNaverCtaPair } from "@/components/cta/InquiryNaverCtaPair";
+import { ConsultationButtons } from "@/components/consultation/ConsultationButtons";
+import { getDirectConsultationChannels } from "@/lib/contact";
 import { createPageMetadata } from "@/lib/metadata";
 import { siteImages } from "@/lib/site-images";
 import { staticPageSeo } from "@/lib/seo/page-seo";
@@ -31,6 +33,22 @@ export default function ContactPage() {
         currentPath="/contact"
         intro={`상속·등기·회생 등 법률 문제로 고민이 있으시면 다옴법무사사무소 안윤정 법무사에게 연락해 주세요. 전화, 카카오톡, 네이버 톡톡 중 편한 방법으로 상담하실 수 있으며, ${consultationInquiryCopy.oneMinuteShort} 사무소 방문은 예약 후 이용해 주세요.`}
         introSideImage={siteImages.contact.top}
+        introActions={
+          <div className="rounded-xl border border-beige-dark bg-white p-3 sm:p-4">
+            <ConsultationButtons
+              channels={getDirectConsultationChannels()}
+              theme="light"
+              layout="equal"
+              showQrCodes={false}
+            />
+            <Link
+              href={CONTACT_INQUIRY_PATH}
+              className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-navy/15 bg-beige/40 px-4 text-sm font-semibold text-navy hover:bg-beige sm:mt-3"
+            >
+              {consultationInquiryCopy.ctaPrimary}
+            </Link>
+          </div>
+        }
         relatedLinks={[
           { href: CONTACT_INQUIRY_PATH, label: consultationInquiryCopy.ctaShort },
           { href: "/location", label: "오시는 길" },
