@@ -313,6 +313,16 @@ function calcInheritanceRegistrationCost(input: ToolCalculatorInput): ToolCalcul
   const pct = (rate: number) => `${(rate / 1_000).toFixed(2).replace(/\.?0+$/, "")}%`;
 
   return {
+    breakdown: {
+      total,
+      rate: pct(acquisitionRate),
+      items: [
+        { label: "취득세", amount: acquisitionTax },
+        { label: "지방교육세", amount: educationTax },
+        { label: "농어촌특별세", amount: ruralTax },
+        { label: "등기신청수수료", amount: registrationFee },
+      ],
+    },
     summary: `시가표준액 ${won(value)} 기준으로 상속등기 때 내는 세금·수수료는 약 ${won(total)}입니다(취득세 등 ${won(taxTotal)} + 등기신청수수료 ${won(registrationFee)}). 법무사 보수와 국민주택채권 할인 비용은 포함하지 않았습니다.`,
     details: [
       `적용 기준: ${rateNote}`,
@@ -566,6 +576,216 @@ function calcRehabIncomeDebt(input: ToolCalculatorInput): ToolCalculatorResult {
   };
 }
 
+/** 등기신청수수료(등기사항증명서 등 수수료규칙, 2025년 8월 1일 시행) — 매매 등 소유권이전 */
+const SALE_TRANSFER_FEE = { paper: 18_000, eform: 15_000, electronic: 10_000 } as const;
+/** 회사 설립등기 신청수수료(같은 규칙 제5조의3 제1항) */
+const COMPANY_ESTABLISHMENT_FEE = { paper: 35_000, eform: 28_000, electronic: 20_000 } as const;
+
+function parseAmount(raw: unknown): number {
+  return Number(String(raw ?? "").replace(/[,\s원]/g, ""));
+}
+
+function parseCount(raw: unknown, fallback = 1): number {
+  const n = Number(String(raw ?? "").replace(/[,\s]/g, ""));
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : fallback;
+}
+
+function filingMethodOf(raw: unknown): "paper" | "eform" | "electronic" {
+  const v = String(raw ?? "paper");
+  return v === "eform" || v === "electronic" ? v : "paper";
+}
+
+/** 백분율 표기(소수점 넷째 자리까지, 끝의 0 제거) */
+function pctLabel(percent: number): string {
+  return `${percent.toFixed(4).replace(/\.?0+$/, "")}%`;
+}
+
+/**
+ * 매매(유상취득) 소유권이전 때 내는 취득세·지방교육세·농어촌특별세·등기신청수수료.
+ * 주택: 지방세법 제11조 제1항 제8호(6억 이하 1%, 6억~9억 구간식, 9억 초과 3%),
+ * 다주택 중과: 같은 법 제13조의2(조정대상지역 2주택 8%·3주택 이상 12%, 그 밖의 지역 3주택 8%·4주택 이상 12%).
+ */
+function calcRealEstateSaleCost(input: ToolCalculatorInput): ToolCalculatorResult {
+  const price = parseAmount(input.salePrice);
+  if (!Number.isFinite(price) || price <= 0) {
+    return invalidResult("매매가격(실거래가)을 입력해 주세요.");
+  }
+  const type = String(input.propertyType ?? "house");
+  const isHouse = type === "house";
+  const isFarmland = type === "farmland";
+  const smallHouse = isHouse && String(input.smallHouse ?? "no") === "yes";
+  const adjusted = isHouse && String(input.adjustedArea ?? "no") === "yes";
+  const houseCount = isHouse ? parseCount(input.houseCount, 1) : 0;
+  const count = parseCount(input.propertyCount, 1);
+  const method = filingMethodOf(input.filingMethod);
+
+  // 세율은 % 단위
+  let acquisition: number;
+  let education: number;
+  let rural: number;
+  let basis: string;
+  const heavyAt = adjusted ? 2 : 3;
+  if (isHouse && houseCount >= heavyAt) {
+    acquisition = houseCount >= heavyAt + 1 ? 12 : 8;
+    education = 0.4;
+    rural = smallHouse ? 0 : acquisition === 12 ? 1 : 0.6;
+    basis = `${adjusted ? "조정대상지역" : "조정대상지역 밖"} 주택, 취득 후 ${houseCount >= 4 ? "4" : houseCount}주택${houseCount >= 4 ? " 이상" : ""} 중과세율`;
+  } else if (isHouse) {
+    if (price <= 600_000_000) acquisition = 1;
+    else if (price > 900_000_000) acquisition = 3;
+    else acquisition = Math.round(((price * 2) / 300_000_000 - 3) * 10_000) / 10_000;
+    education = Math.round(acquisition * 1_000) / 10_000; // 취득세율의 10%
+    rural = smallHouse ? 0 : 0.2;
+    basis = houseCount >= 2 ? `주택 ${houseCount}주택 일반세율(조정대상지역 밖)` : "주택 1주택 일반세율";
+  } else if (isFarmland) {
+    acquisition = 3;
+    education = 0.2;
+    rural = 0.2;
+    basis = "농지 매매 세율";
+  } else {
+    acquisition = 4;
+    education = 0.4;
+    rural = 0.2;
+    basis = "토지·상가·오피스텔 등 주택 외 매매 세율";
+  }
+
+  // 소수 세율(1.6667% 등)의 부동소수점 오차로 10원 단위가 틀어지지 않게 정수로 바꿔 계산한다
+  const taxAt = (percent: number) => floorTo10(Math.floor(Math.round(price * percent * 10_000) / 1_000_000));
+  const acquisitionTax = taxAt(acquisition);
+  const educationTax = taxAt(education);
+  const ruralTax = taxAt(rural);
+  const registrationFee = SALE_TRANSFER_FEE[method] * count;
+  const taxTotal = acquisitionTax + educationTax + ruralTax;
+  const total = taxTotal + registrationFee;
+
+  return {
+    breakdown: {
+      total,
+      rate: pctLabel(acquisition),
+      items: [
+        { label: "취득세", amount: acquisitionTax },
+        { label: "지방교육세", amount: educationTax },
+        { label: "농어촌특별세", amount: ruralTax },
+        { label: "등기신청수수료", amount: registrationFee },
+      ],
+    },
+    summary: `매매가 ${won(price)} 기준으로 소유권이전 때 내는 세금·수수료는 약 ${won(total)}입니다(취득세 등 ${won(taxTotal)} + 등기신청수수료 ${won(registrationFee)}). 국민주택채권 할인 비용과 법무사 보수는 따로입니다.`,
+    details: [
+      `적용 기준: ${basis}`,
+      `취득세: ${won(acquisitionTax)} (${pctLabel(acquisition)})`,
+      `지방교육세: ${won(educationTax)} (${pctLabel(education)})`,
+      `농어촌특별세: ${won(ruralTax)} (${rural === 0 ? "전용 85㎡ 이하 비과세" : pctLabel(rural)})`,
+      `등기신청수수료: ${won(registrationFee)} (부동산 ${count}개 × ${won(SALE_TRANSFER_FEE[method])}, ${FILING_METHOD_LABEL[method]})`,
+      ...(isHouse && houseCount === 2 && !adjusted
+        ? ["조정대상지역 밖에서는 2주택이 되어도 일반세율입니다. 부산은 2022년 11월 조정대상지역에서 모두 해제됐고, 지정 여부는 계약 시점에 한 번 더 확인합니다."]
+        : []),
+      ...(isHouse && houseCount >= 2
+        ? ["이사 등으로 기존 주택을 기한 안에 처분하는 일시적 2주택이면 1주택 세율로 신고할 수 있습니다.", ...(acquisition >= 8 ? ["시가표준액 1억원 이하 주택 등 중과에서 빠지는 경우가 있어, 실제 신고 세율은 주택별로 확인합니다."] : [])]
+        : []),
+      "생애최초 주택 구입·소형주택 감면 등 감면 요건에 해당하면 취득세가 줄어듭니다. 요건은 신고 전에 확인해 드립니다.",
+      "국민주택채권은 시가표준액과 지역으로 매입액이 정해지고, 바로 팔면 그날 할인율만큼만 부담합니다.",
+    ],
+    urgency: "low",
+    actions: [
+      "취득세는 잔금일(또는 등기일 중 빠른 날)부터 60일 안에 신고·납부해야 가산세가 붙지 않습니다.",
+      "대출을 받는다면 근저당권 설정 비용은 은행 지정 법무사 견적에 따로 들어갑니다.",
+      "매도인 쪽 서류(인감증명서·등기필증)와 잔금 일정을 먼저 맞춰 두면 당일 접수가 수월합니다.",
+    ],
+  };
+}
+
+/**
+ * 주식회사·유한회사 설립등기 등록면허세(지방세법 제28조 제1항 제6호 가목: 자본금의 0.4%, 최저 112,500원),
+ * 지방교육세(등록면허세의 20%), 과밀억제권역 중과(같은 조 제2항, 3배).
+ */
+function calcCompanyEstablishmentCost(input: ToolCalculatorInput): ToolCalculatorResult {
+  const capital = parseAmount(input.capital);
+  if (!Number.isFinite(capital) || capital <= 0) {
+    return invalidResult("설립할 회사의 자본금을 입력해 주세요.");
+  }
+  const heavy = String(input.overcrowded ?? "no") === "yes";
+  const method = filingMethodOf(input.filingMethod);
+  const multiplier = heavy ? 3 : 1;
+  const minimum = 112_500 * multiplier;
+  const raw = floorTo10(Math.floor((capital * 4 * multiplier) / 1_000));
+  const licenseTax = Math.max(raw, minimum);
+  const educationTax = floorTo10(Math.floor(licenseTax / 5));
+  const registrationFee = COMPANY_ESTABLISHMENT_FEE[method];
+  const total = licenseTax + educationTax + registrationFee;
+  const needsNotary = capital >= 1_000_000_000;
+
+  return {
+    breakdown: {
+      total,
+      items: [
+        { label: "등록면허세", amount: licenseTax },
+        { label: "지방교육세", amount: educationTax },
+        { label: "등기신청수수료", amount: registrationFee },
+      ],
+    },
+    summary: `자본금 ${won(capital)}으로 설립할 때 내는 세금·수수료는 약 ${won(total)}입니다(등록면허세 ${won(licenseTax)} + 지방교육세 ${won(educationTax)} + 등기신청수수료 ${won(registrationFee)}). 법무사 보수와 도장·증명서 실비는 따로입니다.`,
+    details: [
+      `등록면허세: ${won(licenseTax)} (자본금의 ${heavy ? "1.2%, 과밀억제권역 중과" : "0.4%"}${raw < minimum ? `, 최저세액 ${won(minimum)} 적용` : ""})`,
+      `지방교육세: ${won(educationTax)} (등록면허세의 20%)`,
+      `등기신청수수료: ${won(registrationFee)} (${FILING_METHOD_LABEL[method]})`,
+      heavy
+        ? "서울 등 수도권 과밀억제권역에 본점을 두면 3배 중과됩니다. 산업단지와 중과 제외 업종은 예외가 있습니다."
+        : "부산은 과밀억제권역이 아니어서 중과 없이 일반세율이 적용됩니다.",
+      needsNotary
+        ? "자본금 10억원 이상이면 정관과 창립총회 의사록을 공증받아야 해서 공증 수수료가 더 듭니다."
+        : "자본금 10억원 미만 발기설립은 정관 공증이 필요 없습니다.",
+      "법인인감 도장 제작, 잔고증명서, 발기인 인감증명서 발급비는 실비로 듭니다.",
+    ],
+    urgency: "low",
+    actions: [
+      "상호는 같은 관할 안에 같은 이름이 있는지 먼저 확인해야 합니다.",
+      "사업 목적은 업종 인허가와 대출·입찰 조건에 맞춰 적어야 나중에 변경등기를 줄일 수 있습니다.",
+      "자본금 납입 후 잔고증명서를 받고, 서류가 갖춰지면 접수부터 완료까지 보통 며칠이면 됩니다.",
+    ],
+  };
+}
+
+/** 상속포기·한정승인 신고의 가정법원 실비: 인지대(1인 5,000원, 전자소송 4,500원), 송달료(1인 6회분) */
+function calcInheritanceCourtCost(input: ToolCalculatorInput): ToolCalculatorResult {
+  const people = Number(String(input.applicants ?? "").replace(/[,\s명]/g, ""));
+  if (!Number.isFinite(people) || people < 1) {
+    return invalidResult("신고하실 분이 몇 명인지 입력해 주세요.");
+  }
+  const count = Math.floor(people);
+  const electronic = String(input.courtFiling ?? "paper") === "electronic";
+  const stampPer = electronic ? 4_500 : 5_000;
+  const servicePer = SERVICE_FEE_PER_ROUND * 6;
+  const stamp = stampPer * count;
+  const service = servicePer * count;
+  const qualified = String(input.procedure ?? "renunciation") === "qualified";
+  const label = qualified ? "한정승인" : "상속포기";
+
+  return {
+    breakdown: {
+      total: stamp + service,
+      items: [
+        { label: "인지대", amount: stamp },
+        { label: "송달료", amount: service },
+      ],
+    },
+    summary: `${label} 신고인 ${count}명이 가정법원에 내는 실비는 약 ${won(stamp + service)}입니다(인지대 ${won(stamp)} + 송달료 ${won(service)}). 증명서 발급비와 법무사 보수는 따로입니다.`,
+    details: [
+      `인지대: ${won(stamp)} (1인 ${won(stampPer)}, ${electronic ? "전자소송" : "법원 방문·우편 접수"})`,
+      `송달료: ${won(service)} (1인 6회분 × ${won(SERVICE_FEE_PER_ROUND)}, 쓰고 남으면 돌려받음)`,
+      "미성년 자녀는 법정대리인이 대신 신고합니다. 부모는 포기하지 않고 자녀만 포기하는 것처럼 이해가 엇갈리면 특별대리인이 필요할 수 있습니다.",
+      ...(qualified
+        ? ["한정승인은 수리 후 5일 안에 채권자에게 신고하라는 신문 공고를 해야 하고, 공고비는 신문사 실비입니다."]
+        : ["상속포기는 취득세·등기신청수수료가 들지 않습니다."]),
+    ],
+    urgency: "caution",
+    actions: [
+      "신고 기한은 상속이 시작된 것을 안 날부터 3개월입니다. 날짜부터 확인해 주세요.",
+      "재산을 처분하거나 예금을 인출하면 포기·한정승인이 막힐 수 있으니 신고 전에는 손대지 않는 것이 안전합니다.",
+      "앞 순위가 포기하면 다음 순위 가족에게 상속이 넘어가니, 함께 신고할 사람을 정해 두는 것이 좋습니다.",
+    ],
+  };
+}
+
 const CALCULATORS: Record<
   ToolCalculatorType,
   (input: ToolCalculatorInput) => ToolCalculatorResult
@@ -573,6 +793,9 @@ const CALCULATORS: Record<
   "inheritance-registration-deadline": calcInheritanceRegistrationDeadline,
   "inheritance-renunciation-deadline": calcRenunciationDeadline,
   "inheritance-registration-cost": calcInheritanceRegistrationCost,
+  "real-estate-sale-cost": calcRealEstateSaleCost,
+  "company-establishment-cost": calcCompanyEstablishmentCost,
+  "inheritance-court-cost": calcInheritanceCourtCost,
   "director-change-penalty": calcDirectorChangePenalty,
   "head-office-move-deadline": calcHeadOfficeMove,
   "jeonse-deposit-timeline": calcJeonseTimeline,

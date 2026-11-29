@@ -60,3 +60,46 @@ test("추가 사실이 필요한 상황은 날짜를 계산하지 않는다", ()
     assert.equal(r.timeline, undefined, situation);
   }
 });
+
+// ── 비용 계산기: 법정 세율·수수료(2025년 8월 1일 시행 등기신청수수료) ──
+const totalOf = (r) => Number(/약 ([\d,]+)원/.exec(r.summary)[1].replace(/,/g, ""));
+
+test("매매 1주택 6억 이하: 취득세 1% + 지방교육세 0.1%, 85㎡ 이하 농특세 비과세", () => {
+  const r = runToolCalculator("real-estate-sale-cost", { salePrice: "500,000,000", smallHouse: "yes" });
+  assert.equal(totalOf(r), 5_000_000 + 500_000 + 18_000);
+});
+
+test("매매 1주택 7.5억: 구간 세율 2%, 지방교육세 0.2%, 농특세 0.2%", () => {
+  const r = runToolCalculator("real-estate-sale-cost", { salePrice: "750000000" });
+  assert.equal(totalOf(r), 15_000_000 + 1_500_000 + 1_500_000 + 18_000);
+});
+
+test("조정대상지역 밖 3주택은 8% 중과, 조정대상지역 2주택도 8%", () => {
+  const a = runToolCalculator("real-estate-sale-cost", { salePrice: "300000000", houseCount: "3" });
+  const b = runToolCalculator("real-estate-sale-cost", { salePrice: "300000000", houseCount: "2", adjustedArea: "yes" });
+  assert.equal(totalOf(a), 24_000_000 + 1_200_000 + 1_800_000 + 18_000);
+  assert.equal(totalOf(a), totalOf(b));
+});
+
+test("상가·토지 4.6%, 전자신청 수수료는 부동산마다 10,000원", () => {
+  const r = runToolCalculator("real-estate-sale-cost", { salePrice: "300000000", propertyType: "other", propertyCount: "2", filingMethod: "electronic" });
+  assert.equal(totalOf(r), 13_800_000 + 20_000);
+});
+
+test("법인설립: 최저 등록면허세 112,500원 + 교육세 22,500원 + 서면 35,000원", () => {
+  const r = runToolCalculator("company-establishment-cost", { capital: "10000000" });
+  assert.equal(totalOf(r), 170_000);
+  const big = runToolCalculator("company-establishment-cost", { capital: "100000000", overcrowded: "yes", filingMethod: "electronic" });
+  assert.equal(totalOf(big), 1_200_000 + 240_000 + 20_000);
+});
+
+test("상속포기·한정승인 법원 실비: 1인 인지대 5,000원 + 송달료 6회분", () => {
+  const r = runToolCalculator("inheritance-court-cost", { applicants: "3" });
+  assert.equal(totalOf(r), 3 * (5_000 + 6 * 5_640));
+  assert.equal(runToolCalculator("inheritance-court-cost", { applicants: "0" }).invalid, true);
+});
+
+test("구간 세율(7억, 1.6667%)도 10원 단위가 정확하다", () => {
+  const r = runToolCalculator("real-estate-sale-cost", { salePrice: "700000000", smallHouse: "yes" });
+  assert.equal(totalOf(r), 11_666_900 + 1_166_900 + 18_000);
+});

@@ -8,6 +8,7 @@ import { SERVICE_ANSWERS } from "@/data/seo/service-answers";
 import { SERVICE_QA } from "@/data/seo/service-answers/qa";
 import { officeHours, officeLocation } from "@/lib/office-location";
 import { getBusinessProfileEntries } from "@/lib/seo/business-profiles";
+import { costTableToMarkdown, getAllCostExampleBlocks } from "@/lib/tools/cost-examples";
 
 /** 업무별 핵심 답변 첫 문장 — AI가 업무 이름·요지·URL을 한 번에 읽도록 */
 function serviceAnswerLines(): string[] {
@@ -68,6 +69,10 @@ export function buildLlmsTxt(): string {
     "",
     ...serviceAnswerLines(),
     "",
+    "## 비용 예시와 계산 (세금·법원 실비만, 법무사 보수 제외. 각 페이지에서 직접 계산할 수 있습니다)",
+    "",
+    ...getAllCostExampleBlocks().map(({ path, block }) => `- [${block.title}](${getCanonicalUrl(path)}): ${block.lead}`),
+    "",
     "## 범위",
     "",
     "- 다룸: 등기, 비송 서류, 개인회생·파산 신청 서류, 지급명령 신청 서류",
@@ -98,6 +103,10 @@ export function buildLlmsFullTxt(): string {
     out.push("", `다옴법무사사무소(안윤정 법무사)에서 하는 일: ${a.scope}`, "");
     const qa = SERVICE_QA[path] ?? [];
     for (const item of qa) out.push(`Q. ${item.q}`, `A. ${item.a}`, "");
+  }
+  for (const { path, block } of getAllCostExampleBlocks()) {
+    out.push(`## ${block.title}`, "", `- 페이지: ${getCanonicalUrl(path)}`, "", block.lead, "");
+    for (const table of block.tables) out.push(...costTableToMarkdown(table), "");
   }
   out.push("## 범위", "", "- 다룸: 등기, 비송 서류, 개인회생·파산 신청 서류, 지급명령 등 법원 제출 서류 작성", "- 다루지 않음: 소송 대리, 형사 변론, 세무·노무 대리", "");
   return out.join("\n");

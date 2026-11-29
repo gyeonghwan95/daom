@@ -1,4 +1,5 @@
 import { getServiceConversionConfig } from "@/lib/service-conversion";
+import { getCostEstimatorHref } from "@/lib/tools/cost-estimators";
 import { CaseExampleCards } from "./CaseExampleCards";
 import { ConsultationSituationBox } from "./ConsultationSituationBox";
 import { CostGuideBox } from "./CostGuideBox";
@@ -23,6 +24,7 @@ type ServiceConversionEnhancementsProps = {
 
 export function ServiceConversionEnhancements({
   conversionKey,
+  pageSlug,
   placement,
 }: ServiceConversionEnhancementsProps) {
   const config = getServiceConversionConfig(conversionKey);
@@ -44,6 +46,7 @@ export function ServiceConversionEnhancements({
           <CostGuideBox
             guideText={config.costGuideText}
             factors={config.costFactors}
+            estimatorHref={getCostEstimatorHref(config.serviceName, pageSlug)}
           />
           <CaseExampleCards examples={config.caseExamples} />
           <TrustMessageBox message={config.trustMessage} />

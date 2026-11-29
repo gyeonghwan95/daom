@@ -4,7 +4,7 @@ export const 부산임차권등기명령Override: SearchIntentContent = {
   slug: "부산임차권등기명령",
   category: "concern",
   title: "부산 임차권등기명령",
-  metaTitle: "부산 임차권등기명령｜신청 요건·서류·이사 전후 안내",
+  metaTitle: "부산 임차권등기명령 신청방법｜요건·서류·이사 전후 안내",
   metaDescription:
     "부산 임차권등기명령의 요건, 필요서류, 신청 기간, 이사(전출) 전후 유의점을 정리했습니다. 비용과 서류 준비는 따로 자세히 안내합니다.",
   h1: "부산 임차권등기명령, 요건·서류·이사 시점 정리",

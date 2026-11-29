@@ -322,7 +322,7 @@ export function buildLocalLandingPage(
       metaTitle: isBankruptcyOverview
         ? "부산 파산 절차 개요｜개인파산·면책과 구분"
         : isCityBankruptcyOwner
-          ? "부산 개인파산｜신청 자격·서류·부산회생법원 면책 절차"
+          ? "부산 개인파산 신청방법｜자격·서류·부산회생법원 면책 절차"
           : undefined,
       h1: isBankruptcyOverview
         ? "부산 파산 절차, 개인파산·면책과 구분해서 보기"

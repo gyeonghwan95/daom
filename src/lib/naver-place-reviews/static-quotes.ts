@@ -52,3 +52,14 @@ export function pickShortReviewQuote(pathname: string): ReviewQuote | null {
   if (relief.length === 0) return null;
   return pickReviewQuote(relief, pathname);
 }
+
+/**
+ * 비용 계산 결과 옆에 두는 후기 한 줄 — 비용을 어떻게 설명받았는지 말한 후기만 쓴다.
+ * 계산 결과가 나온 뒤 화면에만 그려져 페이지 본문(HTML)에 같은 문장이 반복되지 않는다.
+ */
+export function pickCostReviewQuote(): string | null {
+  const hit = (feed.items ?? []).find((r) => /비용[^.!?]{0,40}설명|설명[^.!?]{0,20}비용/.test(r.body ?? ""));
+  if (!hit) return null;
+  const excerpt = excerptReview(hit.body, 130);
+  return excerpt.endsWith("…") ? null : excerpt;
+}

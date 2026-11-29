@@ -101,7 +101,7 @@ export const phase4CityRegionDefs: RegionLandingDef[] = [
     regionType: "생활권",
     primaryKeyword: "광교 상속등기 법무사",
     secondaryKeywords: ["광교 신도시 상속등기", "광교호수공원 아파트 상속", "수원 용인 광교 상속등기"],
-    seoTitle: "광교 상속등기｜수원과 용인에 걸친 생활권부터 확인하기",
+    seoTitle: "광교 상속등기 법무사｜수원과 용인에 걸친 생활권부터 확인하기",
     metaDescription:
       "광교 상속등기 법무사. 광교 신도시는 행정구역상 수원 영통구와 용인 수지구에 걸쳐 있어 등기소 관할을 먼저 확인해야 합니다. 광교 지점 없이 부산 해운대 사무소에서 관할 특례·비대면 상담부터 신청까지 진행합니다.",
     h1: "광교 신도시가 수원·용인에 걸쳐 있어도 진행 절차는 같을까",
@@ -193,7 +193,7 @@ export const phase4CityRegionDefs: RegionLandingDef[] = [
     regionType: "구",
     primaryKeyword: "강동구 상속등기 법무사",
     secondaryKeywords: ["강동구 고덕 상속등기", "강일동 상속등기", "강동구 대단지 상속등기"],
-    seoTitle: "강동구 상속등기｜고덕·강일 대단지 입주 시기별 확인사항",
+    seoTitle: "강동구 상속등기 법무사｜고덕·강일 대단지 입주 시기별 확인사항",
     metaDescription:
       "강동구 상속등기 법무사. 고덕·강일 신축 대단지는 입주 시기에 따라 근저당·중도금대출 정리 여부가 다를 수 있습니다. 강동구 지점 없이 부산 해운대 사무소에서 관할 특례·비대면 상담부터 신청까지 진행합니다.",
     h1: "강동구 고덕·강일 신축 대단지, 입주 시기별로 다른 확인사항",
@@ -216,7 +216,7 @@ export const phase4CityRegionDefs: RegionLandingDef[] = [
     regionType: "구",
     primaryKeyword: "관악구 빌라 상속등기",
     secondaryKeywords: ["관악구 다세대 상속등기", "관악구 상속등기 법무사", "신림동 빌라 상속"],
-    seoTitle: "관악구 빌라 상속등기｜다세대 공동상속인 협의 정리법",
+    seoTitle: "관악구 빌라 상속등기 법무사｜다세대 공동상속인 협의 정리법",
     metaDescription:
       "관악구 빌라 상속등기 법무사. 신림·봉천 일대 다세대·빌라는 공동상속인이 많고 지분이 잘게 나뉜 경우가 흔합니다. 관악구 지점 없이 부산 해운대 사무소에서 관할 특례·비대면 상담부터 신청까지 진행합니다.",
     h1: "관악구 다세대·빌라, 공동상속인이 많을 때 협의 순서",
@@ -354,7 +354,7 @@ export const phase4CityRegionDefs: RegionLandingDef[] = [
     regionType: "시",
     primaryKeyword: "광양 상속등기 법무사",
     secondaryKeywords: ["광양제철 상속등기", "광양 공단 상속등기", "여수 순천 광양 상속등기"],
-    seoTitle: "광양 상속등기｜제철·공단 부동산과 여수·순천의 차이",
+    seoTitle: "광양 상속등기 법무사｜제철·공단 부동산과 여수·순천의 차이",
     metaDescription:
       "광양 상속등기 법무사. 광양제철소 인근 공단 부지·상가 상속에서 여수·순천과 생활권이 겹쳐 지역을 혼동하는 경우가 있습니다. 광양 지점 없이 부산 해운대 사무소에서 관할 특례·비대면 상담부터 신청까지 진행합니다.",
     h1: "광양 제철·공단 부지 상속, 여수·순천과 무엇이 다른가요",

@@ -21,7 +21,6 @@ const REGISTRY_TABLE_PATHS = new Set([
  */
 export function ServiceAnswerCard({ path }: { path?: string }) {
   const a = path ? getServiceAnswer(path) : undefined;
-  if (!a) return null;
   let key = path ?? "";
   try {
     key = decodeURIComponent(key);
@@ -29,6 +28,23 @@ export function ServiceAnswerCard({ path }: { path?: string }) {
     /* 그대로 */
   }
   const related = SERVICE_RELATED[key.replace(/\/$/, "")] ?? [];
+  if (!a) {
+    // 핵심 답변이 없는 업무 페이지도 '함께 보는 업무'만은 같은 자리에 둔다(검색어 그대로의 앵커)
+    if (related.length === 0) return null;
+    return (
+      <p data-related-tasks className="mt-4 text-sm leading-relaxed text-navy/75 md:mt-5">
+        <span className="font-medium text-navy">함께 보는 업무 </span>
+        {related.map(([href, label], i) => (
+          <span key={href}>
+            {i > 0 ? " · " : null}
+            <Link href={href} className="underline decoration-navy/30 underline-offset-2 hover:text-navy">
+              {label}
+            </Link>
+          </span>
+        ))}
+      </p>
+    );
+  }
   return (
     <section
       aria-label={`${a.name} 핵심 답변`}

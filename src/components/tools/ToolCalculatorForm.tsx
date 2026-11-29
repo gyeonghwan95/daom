@@ -14,6 +14,127 @@ const inputClass =
 
 const labelClass = "mb-1.5 block text-sm font-semibold text-navy";
 
+type FieldProps = {
+  input: ToolCalculatorInput;
+  setField: (key: string, value: string) => void;
+};
+
+function AmountField({
+  id,
+  label,
+  placeholder,
+  input,
+  setField,
+}: FieldProps & { id: string; label: string; placeholder: string }) {
+  const raw = String(input[id] ?? "");
+  const digits = raw.replace(/[^\d]/g, "");
+  const n = Number(digits);
+  // 큰 금액은 숫자만 보면 자릿수를 틀리기 쉬워 '3억 5,000만원'처럼 함께 보여 준다
+  const eok = Math.floor(n / 100_000_000);
+  const man = Math.floor((n % 100_000_000) / 10_000);
+  const readable =
+    n >= 10_000
+      ? [eok ? `${eok.toLocaleString("ko-KR")}억` : "", man ? `${man.toLocaleString("ko-KR")}만` : ""]
+          .filter(Boolean)
+          .join(" ") + "원"
+      : "";
+  return (
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <input
+        id={id}
+        type="text"
+        inputMode="numeric"
+        placeholder={placeholder}
+        className={inputClass}
+        value={digits ? n.toLocaleString("ko-KR") : raw}
+        onChange={(e) => setField(id, e.target.value.replace(/[^\d]/g, ""))}
+        aria-describedby={readable ? `${id}-readable` : undefined}
+        required
+      />
+      {readable ? (
+        <p id={`${id}-readable`} className="mt-1 text-xs text-navy/60">
+          {readable}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function CountField({
+  id,
+  label,
+  placeholder,
+  input,
+  setField,
+  required = false,
+}: FieldProps & { id: string; label: string; placeholder: string; required?: boolean }) {
+  return (
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <input
+        id={id}
+        type="text"
+        inputMode="numeric"
+        placeholder={placeholder}
+        className={inputClass}
+        value={String(input[id] ?? "")}
+        onChange={(e) => setField(id, e.target.value.replace(/[^\d]/g, ""))}
+        required={required}
+      />
+    </div>
+  );
+}
+
+function SelectField({
+  id,
+  label,
+  options,
+  fallback,
+  input,
+  setField,
+}: FieldProps & { id: string; label: string; options: [string, string][]; fallback: string }) {
+  return (
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <select
+        id={id}
+        className={inputClass}
+        value={String(input[id] ?? fallback)}
+        onChange={(e) => setField(id, e.target.value)}
+      >
+        {options.map(([value, text]) => (
+          <option key={value} value={value}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function FilingMethodField(props: FieldProps) {
+  return (
+    <SelectField
+      {...props}
+      id="filingMethod"
+      label="신청 방식"
+      fallback="paper"
+      options={[
+        ["paper", "등기소 방문(서면)"],
+        ["eform", "전자표준양식(e-form)"],
+        ["electronic", "전자신청(인터넷등기소)"],
+      ]}
+    />
+  );
+}
+
 export function ToolCalculatorForm({
   calculatorType,
   input,
@@ -184,6 +305,113 @@ export function ToolCalculatorForm({
               <option value="electronic">전자신청(인터넷등기소)</option>
             </select>
           </div>
+        </>
+      ) : null}
+
+      {calculatorType === "real-estate-sale-cost" ? (
+        <>
+          <AmountField id="salePrice" label="매매가격(계약서 실거래가, 원)" placeholder="예: 350000000" input={input} setField={setField} />
+          <SelectField
+            id="propertyType"
+            label="부동산 종류"
+            input={input}
+            setField={setField}
+            fallback="house"
+            options={[
+              ["house", "주택(아파트·빌라·단독주택)"],
+              ["other", "토지·상가·오피스텔 등"],
+              ["farmland", "농지(논·밭·과수원)"],
+            ]}
+          />
+          {String(input.propertyType ?? "house") === "house" ? (
+            <>
+              <SelectField
+                id="houseCount"
+                label="이번에 사면 세대 전체 주택이 몇 채가 되나요?"
+                input={input}
+                setField={setField}
+                fallback="1"
+                options={[
+                  ["1", "1채"],
+                  ["2", "2채"],
+                  ["3", "3채"],
+                  ["4", "4채 이상"],
+                ]}
+              />
+              {String(input.houseCount ?? "1") !== "1" ? (
+                <SelectField
+                  id="adjustedArea"
+                  label="사는 주택이 조정대상지역에 있나요?"
+                  input={input}
+                  setField={setField}
+                  fallback="no"
+                  options={[
+                    ["no", "아니오(부산 등)"],
+                    ["yes", "예(서울 등 지정 지역)"],
+                  ]}
+                />
+              ) : null}
+              <SelectField
+                id="smallHouse"
+                label="전용면적 85㎡ 이하인가요?"
+                input={input}
+                setField={setField}
+                fallback="no"
+                options={[
+                  ["no", "아니오 또는 모름"],
+                  ["yes", "예(85㎡ 이하)"],
+                ]}
+              />
+            </>
+          ) : null}
+          <CountField id="propertyCount" label="등기할 부동산 개수(아파트는 보통 1개, 단독주택은 토지·건물 2개)" placeholder="예: 1" input={input} setField={setField} />
+          <FilingMethodField input={input} setField={setField} />
+        </>
+      ) : null}
+
+      {calculatorType === "company-establishment-cost" ? (
+        <>
+          <AmountField id="capital" label="자본금(원)" placeholder="예: 10000000" input={input} setField={setField} />
+          <SelectField
+            id="overcrowded"
+            label="본점을 어디에 두나요?"
+            input={input}
+            setField={setField}
+            fallback="no"
+            options={[
+              ["no", "부산 등 과밀억제권역 밖"],
+              ["yes", "서울 등 수도권 과밀억제권역"],
+            ]}
+          />
+          <FilingMethodField input={input} setField={setField} />
+        </>
+      ) : null}
+
+      {calculatorType === "inheritance-court-cost" ? (
+        <>
+          <SelectField
+            id="procedure"
+            label="어떤 신고인가요?"
+            input={input}
+            setField={setField}
+            fallback="renunciation"
+            options={[
+              ["renunciation", "상속포기"],
+              ["qualified", "한정승인"],
+            ]}
+          />
+          <CountField id="applicants" label="함께 신고하는 사람 수(미성년 자녀 포함)" placeholder="예: 3" input={input} setField={setField} required />
+          <SelectField
+            id="courtFiling"
+            label="접수 방법"
+            input={input}
+            setField={setField}
+            fallback="paper"
+            options={[
+              ["paper", "가정법원 방문·우편"],
+              ["electronic", "전자소송"],
+            ]}
+          />
         </>
       ) : null}
 

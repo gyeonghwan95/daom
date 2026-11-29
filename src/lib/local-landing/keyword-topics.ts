@@ -706,7 +706,7 @@ export const keywordTopics: Record<string, KeywordTopic> = {
   부산근저당말소등기: {
     slug: "부산근저당말소등기",
     title: "부산 근저당말소등기",
-    metaTitle: "부산 근저당말소｜대출상환·매매 전 말소",
+    metaTitle: "부산 근저당말소｜은행 근저당 말소 방법과 셀프 말소 전 확인",
     metaDescription:
       "부산 근저당말소등기. 은행말소·개인간 근저당 말소·매매 전 말소 절차·서류. 대출 상환 후 등기 — 다옴법무사.",
     h1: "부산 근저당말소등기 — 대출상환·매매 전 말소 안내",

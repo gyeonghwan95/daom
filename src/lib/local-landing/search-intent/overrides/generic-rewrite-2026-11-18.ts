@@ -766,7 +766,7 @@ export const 신축보존등기Override: SearchIntentContent = {
   ...preservationBase,
   slug: "신축보존등기",
   title: "신축 보존등기",
-  metaTitle: "신축 보존등기｜사용승인 후 건축물대장·취득세·등기 순서",
+  metaTitle: "신축 보존등기｜신축아파트·건물 사용승인 후 취득세·등기 순서",
   metaDescription:
     "신축 건물 보존등기 안내. 사용승인 → 건축물대장 생성 → 취득세 신고 → 소유권보존등기 순서와 건축주가 준비할 서류, 분양 건물이면 이어지는 수분양자 이전등기까지 정리했습니다.",
   h1: "신축 보존등기 — 사용승인이 나오면 이 순서로 진행합니다",

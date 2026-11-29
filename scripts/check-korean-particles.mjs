@@ -47,7 +47,7 @@ function findErrors(text) {
     if (/(정가|평가|부가|추가|단가|원가|시가|대가|주가|고가|저가|공시가|증가|참가|휴가|가능)$/.test(word)) continue;
     if (/(경우|이유|비용|이용|주이|위이)$/.test(word)) continue;
     // '과'로 끝나는 명사(기관 부서·일반 명사)와 '을'로 끝나는 동사 활용형
-    if (/(등기과|수사과|민원과|세무과|지적과|건축과|효과|결과|사과|학과|통과|경과|초과|성과|부과|교과|외과|내과)$/.test(word)) continue;
+    if (/(등기과|입지과|수사과|민원과|세무과|지적과|건축과|효과|결과|사과|학과|통과|경과|초과|성과|부과|교과|외과|내과)$/.test(word)) continue;
     if (/(모을|띠을|마을|나을|가을|고을|지을|치과|도과)$/.test(word)) continue;
     errors.push(text.slice(Math.max(0, m.index - 12), m.index + whole.length + 6).replace(/\s+/g, " "));
   }

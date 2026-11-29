@@ -8,6 +8,9 @@ export type ToolCalculatorType =
   | "inheritance-registration-deadline"
   | "inheritance-renunciation-deadline"
   | "inheritance-registration-cost"
+  | "real-estate-sale-cost"
+  | "company-establishment-cost"
+  | "inheritance-court-cost"
   | "director-change-penalty"
   | "head-office-move-deadline"
   | "jeonse-deposit-timeline"
@@ -27,6 +30,8 @@ export type ToolCalculatorResult = {
   invalid?: boolean;
   actions: string[];
   timeline?: { label: string; date?: string; note?: string }[];
+  /** 비용 계산의 숫자(금액별 예시 표를 같은 계산으로 만들기 위해 둔다) */
+  breakdown?: { total: number; rate?: string; items: { label: string; amount: number }[] };
 };
 
 export type ToolDefinition = ContentRelations & {

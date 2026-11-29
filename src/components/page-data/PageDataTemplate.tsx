@@ -82,6 +82,10 @@ import { shouldShowNaverBlogMoreCta } from "@/lib/naver-blog/more-posts-cta";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { CostEstimator } from "@/components/tools/CostEstimator";
+import { CostEstimatorTeaser } from "@/components/tools/CostEstimatorTeaser";
+import { CostExampleSection } from "@/components/tools/CostExampleSection";
+import { getCostEstimatorKinds } from "@/lib/tools/cost-estimators";
 
 /** thin/long-tail SEO 랜딩 — 키워드 chip 도배 억제 (meta keywords는 유지) */
 const KEYWORD_CHIP_SUPPRESS_CATEGORIES = new Set<PageData["category"]>([
@@ -231,6 +235,7 @@ export function PageDataTemplate({
     page.slug !== "부산상속법무사" &&
     page.slug !== "부산상속포기" &&
     articleBodyParagraphs.length > 0;
+  const costEstimatorKinds = getCostEstimatorKinds(page.path);
   const tocItems = buildPageTocItems(page, {
     hasDetailContent: Boolean(children),
     hasArticleBody: showArticleBody,
@@ -358,6 +363,15 @@ export function PageDataTemplate({
       {isCorporateLegalOps ? <CorporateLegalOperationsModules /> : null}
 
       <BusinessCredentialSlot path={page.path} slug={page.slug} />
+
+      {costEstimatorKinds.length > 0 ? (
+        <>
+          <CostEstimator kinds={costEstimatorKinds} pageSlug={page.slug} />
+          <CostExampleSection path={page.path} />
+        </>
+      ) : (
+        <CostEstimatorTeaser path={page.path} serviceSlug={page.serviceSlug} />
+      )}
 
       {inheritanceOwnerIntroRemainder.length > 0 ? (
         <ContentSection
