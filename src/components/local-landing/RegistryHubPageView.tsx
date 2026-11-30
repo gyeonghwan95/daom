@@ -115,6 +115,7 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 
@@ -177,13 +178,6 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
         </div>
       </ContentSection>
 
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug}
-      />
-
       <PageTextCardFigure path={page.path} />
       <PageGallery path={page.path} />
 
@@ -202,6 +196,15 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
           ))}
         </div>
       </ContentSection>
+
+      {/* 두 번째 사진은 다른 사진(첫 사진·업무 기록·텍스트 카드)과 붙지 않는 자리에 둔다 */}
+      <ArticleVisualSlot
+        path={page.path}
+        slot="before-procedures"
+        category={page.category}
+        title={page.h1}
+        serviceSlug={page.serviceSlug}
+      />
 
       <ContentSection id="intake" title="등기 상담 전 이것만 알려주시면 됩니다">
         <p className="body-text mb-5">
@@ -348,7 +351,6 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
       </ContentSection>
 
       <QueryAnswerSection path={page.path} />
-
 
       <ContentSection id="faq" title="자주 묻는 질문">
         <FAQAccordion items={registryHubFaqs} />

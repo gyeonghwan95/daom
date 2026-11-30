@@ -207,6 +207,7 @@ export function TopicHubContent({ page }: TopicHubContentProps) {
           path={page.path}
           slot="after-intro"
           serviceSlug={page.primaryServiceSlug}
+          title={page.h1}
         />
       ) : null}
 

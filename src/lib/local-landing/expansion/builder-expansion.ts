@@ -440,7 +440,10 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
 
   if (topic.kind === "guide") return buildConversionGuidePage(config, topic);
 
-  const serviceLabel = serviceLabels[topic.serviceSlug] ?? topic.title;
+  const serviceLabel =
+    topic.key === "lawyer-fee-busan" || topic.key === "lawyer-fee-table"
+      ? "등기·상속·법인"
+      : (serviceLabels[topic.serviceSlug] ?? topic.title);
   const neighborhoodArea = formatPlaceList("부산", config.neighborhoods);
 
   const problemStatement = topic.uniqueProblemStatement
@@ -571,13 +574,16 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
     procedures: topic.procedures?.length
       ? topic.procedures
       : [
-          "상담(전화·카카오톡·방문)으로 업무·기한·보유 서류 확인",
-          "등기부·관련 서류 확인",
-          "보수·세금·공과금을 구분해 항목별 안내",
-          "진행 여부 결정 후 서류 준비",
-          "접수·완료",
+          "상담(전화·카카오톡·방문)으로 업무·기한·보유 자료를 확인합니다",
+          "등기부 등 관련 자료를 확인합니다",
+          "보수·세금·공과금을 구분해 항목별로 안내합니다",
+          "포함 범위와 별도 항목을 확인한 뒤 진행 여부를 정합니다",
         ],
+    proceduresTitle:
+      topic.proceduresTitle ??
+      (topic.procedures?.length ? "핵심 절차" : "견적을 나누는 순서"),
     documents: topic.documentList,
+    documentsTitle: topic.documentsTitle ?? "견적 전에 알려주실 내용",
     costGuide: factorsAreSentences
       ? `비용은 법무사 보수와 세금·공과금을 나눠서 봅니다. ${topic.timelineNotes.join(" ")}`
       : `${topic.title}${topicParticle(topic.title)} ${topic.costFactors.join(", ")}에 따라 달라집니다. ${topic.timelineNotes.join(" ")}`,

@@ -808,11 +808,10 @@ function consultationChecklist(serviceId?: string): string[] {
   };
   return (
     map[serviceId ?? ""] ?? [
-      "부동산·본점 주소",
+      "관련 부동산·법인 주소",
       "당사자 관계",
-      "날짜가 있는 일정(잔금일·결의일·사망일)",
-      "근저당·가압류 등 권리관계",
-      "준비된 서류",
+      "기한이 있는 일정과 그 날짜",
+      "가지고 계신 서류",
     ]
   );
 }
@@ -956,10 +955,11 @@ export function buildSeoLandingContent(spec: SeoLandingSpec) {
         "보정·열람처럼 방문이 필요한 단계가 있는지 구분",
         "필요한 등기 종류는 업무 안내 페이지에서 이어서 확인",
       ],
+      documentsTitle: "상담 전에 알려주시면 좋은 내용",
       documents: [
         "부동산 주소 또는 법인 본점 주소",
         "등기부등본(있으면)",
-        "방문이 필요한 보정·열람 여부",
+        "보정·열람처럼 방문이 필요한 일이 있는지",
       ],
       consultationPoints: [
         "찾고 있는 것이 등기소 위치인지, 등기업무 자체인지",
@@ -1106,18 +1106,9 @@ export function buildSeoLandingContent(spec: SeoLandingSpec) {
         title: `${withRegionLabel(spec.regionLabel ?? "부산", spec.title)} 상담 예시`,
         body: `${spec.regionLabel ?? "부산"} 생활권에서 등기·상속·법인 문의가 있었습니다. 소재지와 등기 원인을 먼저 확인한 뒤, 관할·서류·기한을 항목별로 안내했습니다. 잔금·대출이 겹치면 연동 순서도 함께 정리했습니다.`,
       },
-      procedures: [
-        "관할 등기소·법원 확인",
-        "등기 원인·당사자·권리관계 정리",
-        "필요 서류·기한 안내",
-        "접수·보정·완료까지 단계별 진행",
-      ],
-      documents: [
-        "등기부등본(최신)",
-        "신분증·인감증명서",
-        "매매·임대차·증여 계약서(해당 시)",
-        "가족관계·상속 관련 서류(해당 시)",
-      ],
+      // 동네 단위 허브는 업무가 정해지지 않아 '상담 전에 알려주시면 좋은 내용'(topic-checklists)으로 채운다
+      procedures: [],
+      documents: [],
       consultationPoints: [
         "부동산·본점 주소",
         "잔금일·상속 개시일·법인 변경일",
@@ -1161,30 +1152,10 @@ export function buildSeoLandingContent(spec: SeoLandingSpec) {
         21,
       ),
     },
-    procedures: [
-      `${spec.regionLabel ?? "부산"} 사건의 관할(법원·등기소)과 기한을 확인합니다.`,
-      pick(
-        [
-          "필요 서류·협의 사항을 정리하고 신청서·위임장을 검토합니다.",
-          "당사자·권리관계·근저당 유무를 확인한 뒤 접수 체크리스트를 만듭니다.",
-          "전자신청으로 할지 등기소에 직접 접수할지 먼저 정합니다.",
-        ],
-        spec.seed,
-        22,
-      ),
-      "접수 후 보정 요청이나 진행 상황을 그때그때 알려 드리고, 완료 뒤 할 일까지 안내합니다.",
-    ],
-    documents: isCorporateService(spec.serviceId)
-      ? [
-          "법인 등기사항증명서와 정관",
-          "주주총회·이사회 의사록, 취임승낙서 등 결의 서류",
-          "법인인감과 대표자·임원의 인감증명서·주민등록초본",
-        ]
-      : [
-          "신분증·인감증명서(사건에 따라 주민등록등본 등)",
-          "등기부등본·계약서·협의서 등 사건 관련 핵심 서류",
-          "가족관계증명서·재산 목록(상속·가사 해당 시)",
-        ],
+    // 절차·서류는 비워 두면 createPageData가 페이지 주제에 맞는 목록을 넣는다(src/lib/pageData/topic-checklists.ts).
+    // 예전에는 모든 업무에 같은 3단계와 '가족관계증명서·재산 목록(상속·가사 해당 시)'을 넣어 선박·법인 페이지와 어긋났다.
+    procedures: [],
+    documents: [],
     consultationPoints: consultationChecklist(spec.serviceId),
     minContentLength: spec.isHub ? 2500 : 1500,
   };

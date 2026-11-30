@@ -105,7 +105,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
     ...(content.featuredChecklist?.length
       ? [{ id: "first-checks-list", label: `먼저 확인할 ${content.featuredChecklist.length}가지` }]
       : []),
-    { id: "article-body", label: "본문 안내" },
+    { id: "article-body", label: "자세히 알아보기" },
     ...(content.proseSections?.map((s) => ({ id: s.id, label: s.title })) ??
       []),
     ...costSections.map((s) => ({
@@ -115,8 +115,8 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
     ...(content.officialSources?.length
       ? [{ id: "official-sources", label: "공식 법령·공공 안내" }]
       : []),
-    { id: "documents", label: "준비서류" },
-    { id: "procedures", label: "절차" },
+    { id: "documents", label: content.documentsTitle ?? "준비서류" },
+    { id: "procedures", label: content.proceduresTitle ?? "절차" },
     ...(content.showRemoteInheritance
       ? [{ id: "remote-inheritance", label: "비대면 진행" }]
       : []),
@@ -134,7 +134,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
       : []),
     { id: "mistakes", label: "자주 하는 실수" },
     { id: "faq", label: "자주 묻는 질문" },
-    ...(content.relatedCaseLinks.length > 0 || !isJeonseVictimHub
+    ...(content.relatedCaseLinks.length > 0
       ? [{ id: "related-cases", label: "관련 사례" }]
       : []),
     { id: "related-services", label: "관련 서비스" },
@@ -164,6 +164,13 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
     ...content.documents.slice(0, 3),
     ...content.whenNeeded.slice(0, 3),
   ]);
+  const visibleToc = tocItems.filter((item) => {
+    if (item.id === "article-body") return bodyParagraphs.length > 0;
+    if (item.id === "documents") return content.documents.length > 0;
+    if (item.id === "procedures") return content.procedures.length > 0;
+    if (item.id === "mistakes") return content.commonMistakes.length > 0;
+    return true;
+  });
 
   return (
     <article className="content-stack">
@@ -177,7 +184,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
       />
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />
       {kw && content.procedures.length >= 3 ? (
-        <JsonLd data={buildHowToJsonLd(heading("절차"), getCanonicalUrl(page.path), content.procedures)} />
+        <JsonLd data={buildHowToJsonLd(content.proceduresTitle ?? heading("절차"), getCanonicalUrl(page.path), content.procedures)} />
       ) : null}
 
       {hasPageLeadThumbnail(page.path) ? null : <PageCoverBanner image={cover} />}
@@ -324,6 +331,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 
@@ -335,14 +343,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         />
       ) : null}
 
-      <PageTableOfContents items={tocItems} />
-
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug}
-      />
+      <PageTableOfContents items={visibleToc} />
 
       {page.slug === "부산등기복대리" ? (
         <ContentSection id="jurisdictions" title="관할별 안내(사전 확인)">
@@ -373,17 +374,36 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={0} />
-      <ContentSection id="documents" title={heading("준비서류")}>
-        <ChecklistBox
-          items={content.documents}
-          note={content.documentsNote}
-        />
-      </ContentSection>
+      {content.documents.length > 0 ? (
+        <ContentSection id="documents" title={content.documentsTitle ?? heading("준비서류")}>
+          <ChecklistBox
+            items={content.documents}
+            note={content.documentsNote}
+          />
+        </ContentSection>
+      ) : null}
 
-      <ContentSection id="procedures" title={heading("절차")}>
-        <StepTimeline steps={content.procedures} />
-      </ContentSection>
+      {/* 두 번째 사진은 서류와 절차 사이에 둔다 — 서류가 없으면 첫 사진과 붙으므로 쓰지 않는다 */}
+      {content.documents.length > 0 ? (
+        <ArticleVisualSlot
+          path={page.path}
+          slot="before-procedures"
+          category={page.category}
+          title={page.h1}
+          serviceSlug={page.serviceSlug}
+        />
+      ) : null}
+
+      {content.procedures.length > 0 ? (
+        <ContentSection id="procedures" title={content.proceduresTitle ?? heading("절차")}>
+          <StepTimeline steps={content.procedures} />
+        </ContentSection>
+      ) : null}
+
+      {/* 업무 기록 사진은 다른 사진과 붙지 않게 절차 뒤·실수 모음 뒤에 둔다 */}
+      {content.documents.length > 0 || content.procedures.length > 0 ? (
+        <WorkRecordInline path={page.path} slot={0} />
+      ) : null}
 
       {content.showRemoteInheritance ? (
         <RemoteInheritanceProcess fromPage={page.slug} />
@@ -412,16 +432,19 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         />
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={1} />
-      <ContentSection id="mistakes" title={kw ? `${kw} 자주 하는 실수` : "자주 하는 실수"}>
-        <WarningBox title="상담 전에 자주 놓치는 부분">
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-navy/85 md:text-base">
-            {content.commonMistakes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </WarningBox>
-      </ContentSection>
+      {content.commonMistakes.length > 0 ? (
+        <ContentSection id="mistakes" title={kw ? `${kw} 자주 하는 실수` : "자주 하는 실수"}>
+          <WarningBox title="상담 전에 자주 놓치는 부분">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-navy/85 md:text-base">
+              {content.commonMistakes.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </WarningBox>
+        </ContentSection>
+      ) : null}
+
+      {content.commonMistakes.length > 0 ? <WorkRecordInline path={page.path} slot={1} /> : null}
 
       <PageTextCardFigure path={page.path} />
       <PageGallery path={page.path} />
@@ -436,17 +459,12 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
 
       {page.slug === "부산집단등기" ? <MassRegistryB2BAddon /> : null}
 
+      {/* 연결할 사례가 없으면 '관련 사례' 제목 아래 목록 링크 하나만 남아 빈 섹션처럼 보여 숨긴다 */}
       {content.relatedCaseLinks.length > 0 ? (
         <ContentSection id="related-cases" title="관련 사례">
           <RelatedContentGrid links={content.relatedCaseLinks} />
         </ContentSection>
-      ) : isJeonseVictimHub ? null : (
-        <ContentSection id="related-cases" title="관련 사례">
-          <RelatedContentGrid
-            links={[{ href: "/업무사례", label: "업무 사례 전체 보기" }]}
-          />
-        </ContentSection>
-      )}
+      ) : null}
 
       <PageSerpCarousel path={page.path} />
 

@@ -90,7 +90,9 @@ export type LocalLandingPage = {
   legalIssues: string[];
   precautions: string[];
   procedures: string[];
+  proceduresTitle?: string;
   documents: string[];
+  documentsTitle?: string;
   costGuide: string;
   faqs: ServiceFaq[];
   lawyerOpinion: string;

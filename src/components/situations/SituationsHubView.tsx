@@ -88,6 +88,7 @@ export function SituationsHubView({ page }: SituationsHubViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
       />
 
       <section aria-label="분류별 안내">

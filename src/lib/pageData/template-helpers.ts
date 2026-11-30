@@ -6,6 +6,8 @@ import { STANDARD_CTA_TEXT, STANDARD_CTA_TITLE } from "./constants";
 import { capHubLinks, getHubNavigationLinks, isCoreHubSlug } from "@/lib/hub";
 import { BUSAN_INHERITANCE_LOCAL_OWNER_SLUGS } from "@/lib/inheritance/journey";
 import { getThematicInternalLinks } from "./internal-links";
+import { getTopicChecklist } from "./topic-checklists";
+import { classifyArticleTopic } from "@/lib/article-visuals/topics";
 import type {
   PageCategory,
   PageConsultationExample,
@@ -14,20 +16,6 @@ import type {
   PageRelatedLink,
   PageSection,
 } from "./types";
-
-const DEFAULT_PROCEDURES = [
-  "현재 상황과 목표를 전화·메시지·방문(예약)으로 확인합니다.",
-  "관할 법원·등기소와 필요 서류를 사건별로 정리해 안내합니다.",
-  "서류 작성·보정이 필요하면 단계별로 검토합니다.",
-  "접수 후 진행 상황을 그때그때 알려 드리고, 완료 뒤 할 일까지 확인합니다.",
-];
-
-const DEFAULT_DOCUMENTS = [
-  "신분증·인감증명서(사건에 따라 주민등록등본 등)",
-  "등기부등본·계약서·협의서 등 사건 관련 핵심 서류",
-  "가족관계증명서·재산 목록(상속·가사 해당 시)",
-  "그 밖에 상담하면서 필요하다고 말씀드리는 서류",
-];
 
 export function normalizeParagraphText(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -185,7 +173,7 @@ export function defaultFaqs(title: string, region = "부산"): PageFaqItem[] {
     {
       question: "비용은 어떻게 안내되나요?",
       answer:
-        "사건 복잡도·부동산 가액·상속인 수·채무 규모 등에 따라 달라집니다. 서류를 확인한 뒤 법무사 수임료와 등기·법원 비용을 구분해 설명드립니다.",
+        "업무 종류와 사건 복잡도, 부동산 가액이나 당사자 수 등에 따라 달라집니다. 서류를 확인한 뒤 법무사 수임료와 등기·법원 비용을 구분해 설명드립니다.",
     },
     {
       question: "방문 없이도 진행할 수 있나요?",
@@ -195,10 +183,23 @@ export function defaultFaqs(title: string, region = "부산"): PageFaqItem[] {
   ];
 }
 
-export function defaultConsultationExample(title: string): PageConsultationExample {
+/** 업무마다 상담에서 먼저 확인하는 것 — 예전에는 모든 업무에 '가족관계·재산·채무'를 써서 법인·선박 페이지와 어긋났다 */
+const FIRST_CHECKS: [RegExp, string][] = [
+  [/^(inheritance|inheritance-registration|inheritance-renunciation|qualified-acceptance|renounce-or-qualified|will|special-agent)$/, "가족관계·재산·채무와 기한"],
+  [/^(corporate|corp-establishment|officer-change|head-office|nonprofit|nonprofit-change)$/, "법인 등기부·정관과 결의 날짜"],
+  [/^(rehabilitation|bankruptcy)$/, "소득·채무·재산 현황"],
+  [/^(lease-order|jeonse|jeonse-right)$/, "임대차계약서와 전입·확정일자, 등기부"],
+  [/^(payment-order|provisional|execution|auction|deposit|litigation)$/, "증빙 자료와 상대방 정보, 관할 법원"],
+  [/^(rename|guardianship|family-court)$/, "가족관계 서류와 신청 사유"],
+  [/^(sale|gift|mortgage-release|mortgage-setting|preservation|demolition|building|ship|real-estate|registry|tax)$/, "등기부와 등기 원인 서류, 일정"],
+];
+
+export function defaultConsultationExample(title: string, path?: string): PageConsultationExample {
+  const key = path ? classifyArticleTopic({ path, title }).topic.key : "general";
+  const checks = FIRST_CHECKS.find(([re]) => re.test(key))?.[1] ?? "지금 상황과 기한";
   return {
     title: `${title} — 상담이 필요한 대표 상황`,
-    body: `${title} 관련 문의에서는 가족관계·재산·채무·기한부터 확인합니다. 급한 기한이 있으면 우선순위를 정리하고, 준비 서류와 비용 구성을 항목별로 안내합니다. 아래는 일반적인 진행 흐름이며 특정 의뢰 기록이 아닙니다.`,
+    body: `${title} 관련 문의에서는 ${checks}부터 확인합니다. 급한 기한이 있으면 우선순위를 정리하고, 준비 서류와 비용 구성을 항목별로 안내합니다. 일반적인 진행 흐름을 단순화한 예시이며 특정 의뢰 기록이 아닙니다.`,
   };
 }
 
@@ -249,6 +250,7 @@ export type CreatePageDataInput = {
   breadcrumbs: BreadcrumbItem[];
   introParagraphs?: string[];
   procedures?: string[];
+  proceduresTitle?: string;
   documents?: string[];
   documentsTitle?: string;
   consultationPoints?: string[];
@@ -320,6 +322,17 @@ export function createPageData(input: CreatePageDataInput): PageData {
     (input.slug === "부산상속법무사" || input.slug === "부산상속포기") &&
     (input.introParagraphs?.length ?? 0) >= 2;
 
+  const hasProcedures = Boolean(input.procedures && input.procedures.length > 0);
+  const hasDocuments = Boolean(input.documents && input.documents.length > 0);
+  const fallback =
+    isGlossary || (hasProcedures && hasDocuments)
+      ? undefined
+      : getTopicChecklist({ path: input.path, title: input.h1, serviceSlug: input.serviceSlug });
+  const proceduresTitle =
+    input.proceduresTitle ?? (hasProcedures ? undefined : fallback?.proceduresTitle);
+  const documentsTitle =
+    input.documentsTitle ?? (hasDocuments ? undefined : fallback?.documentsTitle);
+
   const page: PageData = {
     slug: input.slug,
     path: input.path,
@@ -338,23 +351,16 @@ export function createPageData(input: CreatePageDataInput): PageData {
             input.introParagraphs ?? [],
           ),
     ),
-    procedures:
-      input.procedures && input.procedures.length > 0
-        ? input.procedures
-        : isGlossary
-          ? []
-          : DEFAULT_PROCEDURES,
-    documents:
-      input.documents && input.documents.length > 0
-        ? input.documents
-        : isGlossary
-          ? []
-          : DEFAULT_DOCUMENTS,
-    ...(input.documentsTitle ? { documentsTitle: input.documentsTitle } : {}),
+    // 목록이 없으면 페이지 주제에 맞는 목록을 쓰고, 맞는 목록이 없으면 비워 둔다(화면에서 섹션을 숨긴다).
+    // 예전의 공통 기본 목록은 선박·파산 페이지에도 '가족관계증명서(상속·가사 해당 시)'를 보여 줘서 없앴다.
+    procedures: hasProcedures ? input.procedures! : (fallback?.procedures ?? []),
+    documents: hasDocuments ? input.documents! : (fallback?.documents ?? []),
+    ...(proceduresTitle ? { proceduresTitle } : {}),
+    ...(documentsTitle ? { documentsTitle } : {}),
     consultationPoints: input.consultationPoints ?? [],
     faqs,
     consultationExample:
-      input.consultationExample ?? defaultConsultationExample(input.title),
+      input.consultationExample ?? defaultConsultationExample(input.title, input.path),
     consultationExamples: input.consultationExamples,
     sections: input.sections ?? [],
     primaryKeywords: input.primaryKeywords,

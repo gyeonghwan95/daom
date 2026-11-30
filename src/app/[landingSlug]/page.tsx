@@ -331,6 +331,7 @@ export default async function LocalLandingPage({ params }: PageProps) {
               path={page.path}
               slot="after-intro"
               category={page.category}
+              title={page.h1}
               serviceSlug={page.serviceSlug}
             />
           }
@@ -339,6 +340,7 @@ export default async function LocalLandingPage({ params }: PageProps) {
               path={page.path}
               slot="before-procedures"
               category={page.category}
+              title={page.h1}
               serviceSlug={page.serviceSlug}
             />
           }

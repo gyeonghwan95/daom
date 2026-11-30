@@ -140,13 +140,13 @@ export function SpecialEntityIntentPageView({
     ...(isComparison && content.comparisonPoints
       ? [{ id: "compare", label: "비교 요약" }]
       : []),
-    ...(isHub ? [{ id: "clusters", label: "업무별 안내" }] : []),
-    { id: "documents", label: "준비서류" },
-    { id: "process", label: "진행 절차" },
-    { id: "cost", label: "비용 요인" },
+    ...(isHub && content.topicClusters ? [{ id: "clusters", label: "업무별 안내" }] : []),
+    ...(content.documents.length > 0 ? [{ id: "documents", label: "준비서류" }] : []),
+    ...(content.procedures.length > 0 ? [{ id: "process", label: "진행 절차" }] : []),
+    ...(content.costFactors.length > 0 ? [{ id: "cost", label: "비용 요인" }] : []),
     ...(content.anonymousCase ? [{ id: "case", label: "상담 사례" }] : []),
     { id: "related", label: "관련 페이지" },
-    { id: "faq", label: "FAQ" },
+    ...(content.faqs.length > 0 ? [{ id: "faq", label: "FAQ" }] : []),
   ];
 
   const faqSchemaPage: PageData = {
@@ -209,6 +209,7 @@ export function SpecialEntityIntentPageView({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug ?? "corporate-registration"}
       />
 
@@ -346,25 +347,38 @@ export function SpecialEntityIntentPageView({
       ) : null}
 
       <WorkRecordInline path={page.path} slot={0} />
-      <ContentSection id="documents" title="준비서류">
-        <ChecklistBox items={content.documents} />
-      </ContentSection>
+      {content.documents.length > 0 ? (
+        <ContentSection id="documents" title="준비서류">
+          <ChecklistBox items={content.documents} />
+        </ContentSection>
+      ) : null}
 
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug ?? "corporate-registration"}
-      />
+      {/* 서류 섹션이 없으면 업무 기록 사진과 바로 붙으므로 그때는 두 번째 사진을 쓰지 않는다 */}
+      {content.documents.length > 0 ? (
+        <ArticleVisualSlot
+          path={page.path}
+          slot="before-procedures"
+          category={page.category}
+          title={page.h1}
+          serviceSlug={page.serviceSlug ?? "corporate-registration"}
+        />
+      ) : null}
 
-      <ContentSection id="process" title="진행 절차">
-        <StepTimeline steps={content.procedures} />
-      </ContentSection>
+      {content.procedures.length > 0 ? (
+        <ContentSection id="process" title="진행 절차">
+          <StepTimeline steps={content.procedures} />
+        </ContentSection>
+      ) : null}
 
-      <WorkRecordInline path={page.path} slot={1} />
-      <ContentSection id="cost" title="기간·비용에 영향을 주는 요소">
-        <ChecklistBox items={content.costFactors} />
-      </ContentSection>
+      {/* 서류·절차 섹션이 모두 없으면 앞의 업무 기록 카드와 붙으므로 생략한다 */}
+      {content.documents.length > 0 || content.procedures.length > 0 ? (
+        <WorkRecordInline path={page.path} slot={1} />
+      ) : null}
+      {content.costFactors.length > 0 ? (
+        <ContentSection id="cost" title="기간·비용에 영향을 주는 요소">
+          <ChecklistBox items={content.costFactors} />
+        </ContentSection>
+      ) : null}
 
       {content.anonymousCase ? (
         <ContentSection id="case" title="익명 상담 사례(요약)">
@@ -383,9 +397,11 @@ export function SpecialEntityIntentPageView({
       <QueryAnswerSection path={page.path} />
 
 
-      <ContentSection id="faq" title="자주 묻는 질문">
-        <FAQAccordion items={content.faqs} />
-      </ContentSection>
+      {content.faqs.length > 0 ? (
+        <ContentSection id="faq" title="자주 묻는 질문">
+          <FAQAccordion items={content.faqs} />
+        </ContentSection>
+      ) : null}
 
       <CTASection
         title="현재 상황에 필요한 절차부터 확인해보세요"

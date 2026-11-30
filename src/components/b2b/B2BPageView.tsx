@@ -136,6 +136,7 @@ export function B2BPageView({ page }: B2BPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 

@@ -15,5 +15,5 @@ export { PageTableOfContents } from "./PageTableOfContents";
 export type { TocItem } from "./PageTableOfContents";
 export { ProseParagraphs } from "./ProseParagraphs";
 export { InfoCard } from "./InfoCard";
-export { buildPageSummaryBullets, buildPageTocItems } from "./page-summary";
+export { buildPageSummaryBullets, buildPageTocItems, sectionHasVisibleContent } from "./page-summary";
 export { FAQAccordion } from "@/components/sections/FAQAccordion";

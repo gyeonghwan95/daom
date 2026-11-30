@@ -1,3 +1,4 @@
+import { isInheritanceTopicPage, partyInfoLine } from "@/lib/pageData/topic-checklists";
 import { createPageData } from "@/lib/pageData/template-helpers";
 import { buildMetaDescription, buildMetaTitle } from "@/lib/pageData/seo";
 import type { PageData, PageSection } from "@/lib/pageData/types";
@@ -251,6 +252,7 @@ export function buildNationwideCasePageData(
   const regionLinks = resolveRelatedLinks(def.relatedRegionSlugs, catalog);
   const serviceLinks = resolveRelatedLinks(def.relatedServiceSlugs, catalog);
   const path = caseNationwidePath(def.slug);
+  const inheritancePage = isInheritanceTopicPage({ path, title: def.h1 });
   const inquiry = inquiryHref(def);
 
   const sections: PageSection[] = [
@@ -351,24 +353,33 @@ export function buildNationwideCasePageData(
       ? [def.localIntro, def.disclosure, def.localPoints.items[0]!, DISCLAIMER]
       : [def.localIntro, def.disclosure, DISCLAIMER],
     procedures: [
-      `${def.regionName} 부동산 소재지와 상속인 거주 지역 확인`,
-      "관할 특례·비대면 가능 범위 검토",
+      inheritancePage
+        ? `${def.regionName} 부동산 소재지와 상속인 거주 지역 확인`
+        : `${def.regionName} 소재지와 맡기실 업무 확인`,
+      inheritancePage ? "관할 특례·비대면 가능 범위 검토" : "관할·비대면 가능 범위 검토",
       "필요서류·공과금·보수 구분 안내",
       "원본 서류를 받아 접수하고 완료까지 진행 상황 안내",
     ],
     documentsTitle: "첫 상담에 알려주실 정보",
     documents: [
-      "부동산 소재 지역·종류",
-      "의뢰인·상속인 거주 지역",
-      "상속인 수·협의 여부",
+      inheritancePage ? "부동산 소재 지역·종류" : "부동산·법인 소재 지역",
+      inheritancePage ? "의뢰인·상속인 거주 지역" : "의뢰인 거주 지역",
+      partyInfoLine({ path, title: def.h1 }),
       "현재 준비된 서류(사진 가능)",
     ],
-    consultationPoints: [
-      `${def.regionName} 부동산 주소(지번)와 종류`,
-      "상속인 수와 각자 사는 지역",
-      "협의가 끝났는지, 먼저 팔아야 할 부동산이 있는지",
-      "방문이 꼭 필요한 단계가 있는지 (있으면 맡기시기 전에 알려 드립니다)",
-    ],
+    consultationPoints: inheritancePage
+      ? [
+          `${def.regionName} 부동산 주소(지번)와 종류`,
+          "상속인 수와 각자 사는 지역",
+          "협의가 끝났는지, 먼저 팔아야 할 부동산이 있는지",
+          "방문이 꼭 필요한 단계가 있는지 (있으면 맡기시기 전에 알려 드립니다)",
+        ]
+      : [
+          `${def.regionName} 부동산 주소 또는 법인 본점`,
+          "맡기실 업무와 기한(대출 실행일·결의일 등)",
+          "당사자들이 각자 사는 지역",
+          "방문이 꼭 필요한 단계가 있는지 (있으면 맡기시기 전에 알려 드립니다)",
+        ],
     faqs: [
       ...(def.localFaqs ?? []),
       ...faqs.map((f) => ({ question: f.title, answer: f.body })),

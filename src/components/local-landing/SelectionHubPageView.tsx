@@ -204,17 +204,11 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 
       <PageTableOfContents items={tocItems} />
-
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug}
-      />
 
       {isConsultPrep ? (
         <ContentSection
@@ -301,6 +295,7 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
       ))}
 
       <WorkRecordInline path={page.path} slot={1} />
+
       <ContentSection id="preparation" title="상담 전 준비서류">
         <ChecklistBox
           items={content.preparationDocs}
@@ -310,12 +305,20 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
 
       <PageSerpCarousel path={`/${page.slug}`} />
 
+      {/* 두 번째 사진은 다른 사진(첫 사진·업무 기록·텍스트 카드)과 붙지 않는 자리에 둔다 */}
+      <ArticleVisualSlot
+        path={page.path}
+        slot="before-procedures"
+        category={page.category}
+        title={page.h1}
+        serviceSlug={page.serviceSlug}
+      />
+
       <ContentSection id="related" title="관련 페이지">
         <RelatedContentGrid links={content.relatedLinks} />
       </ContentSection>
 
       <QueryAnswerSection path={page.path} />
-
 
       <ContentSection id="faq" title="자주 묻는 질문">
         <FAQAccordion items={content.faqs} />

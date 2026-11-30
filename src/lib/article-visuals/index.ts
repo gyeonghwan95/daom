@@ -9,7 +9,5 @@ export {
   priorityArticleVisualPlacements,
   type ArticleVisualResolveContext,
 } from "./page-placements";
-export {
-  inferArticleVisualField,
-  autoVisualCount,
-} from "./resolve";
+export { autoVisualCount } from "./resolve";
+export { classifyArticleTopic, articleOverlayTexts } from "./topics";

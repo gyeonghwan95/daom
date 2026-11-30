@@ -205,6 +205,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={situation.serviceSlug}
       />
 
@@ -239,6 +240,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
         path={page.path}
         slot="before-procedures"
         category={page.category}
+        title={page.h1}
         serviceSlug={situation.serviceSlug}
       />
 

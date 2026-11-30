@@ -36,9 +36,25 @@ export function buildPageSummaryBullets(page: PageData): string[] {
   return bullets.slice(0, 5);
 }
 
+export function sectionHasVisibleContent(section: {
+  body?: string;
+  items?: readonly string[];
+  table?: unknown;
+  links?: readonly unknown[];
+  images?: readonly unknown[];
+}): boolean {
+  return Boolean(
+    section.body?.trim() ||
+      section.items?.length ||
+      section.table ||
+      section.links?.length ||
+      section.images?.length,
+  );
+}
+
 export function buildPageTocItems(
   page: PageData,
-  options?: { hasDetailContent?: boolean; hasArticleBody?: boolean },
+  options?: { hasDetailContent?: boolean; hasArticleBody?: boolean; hideConsultationPoints?: boolean },
 ): { id: string; label: string }[] {
   const items: { id: string; label: string }[] = [];
 
@@ -48,18 +64,19 @@ export function buildPageTocItems(
     items.push({ id: "article-body", label: "자세히 알아보기" });
   }
   if (page.procedures.length > 0) {
-    items.push({ id: "procedures", label: "핵심 절차" });
+    items.push({ id: "procedures", label: page.proceduresTitle ?? "핵심 절차" });
   }
   if (page.documents.length > 0) {
     items.push({ id: "documents", label: page.documentsTitle ?? "필요 서류" });
   }
-  if (distinctConsultationPoints(page).length > 0) {
+  if (!options?.hideConsultationPoints && distinctConsultationPoints(page).length > 0) {
     items.push({ id: "consultation-points", label: "상담 포인트" });
   }
   items.push({ id: "consultation-example", label: "상담 상황 예시" });
 
   for (const [index, section] of page.sections.entries()) {
-    items.push({ id: `section-${index}`, label: section.title });
+    if (!sectionHasVisibleContent(section)) continue;
+    items.push({ id: section.id ?? `section-${index}`, label: section.title });
   }
 
   if (options?.hasDetailContent) {

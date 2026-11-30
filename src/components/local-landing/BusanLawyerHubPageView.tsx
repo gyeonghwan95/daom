@@ -116,6 +116,7 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 
@@ -187,13 +188,6 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
         />
       </ContentSection>
 
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug}
-      />
-
       <WorkRecordInline path={page.path} slot={0} />
       <ContentSection id="process" title="어떻게 진행하나요">
         <div className="grid items-stretch gap-4 md:grid-cols-2">
@@ -209,6 +203,15 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
           ))}
         </div>
       </ContentSection>
+
+      {/* 두 번째 사진은 다른 사진(첫 사진·업무 기록·텍스트 카드)과 붙지 않는 자리에 둔다 */}
+      <ArticleVisualSlot
+        path={page.path}
+        slot="before-procedures"
+        category={page.category}
+        title={page.h1}
+        serviceSlug={page.serviceSlug}
+      />
 
       <ContentSection id="intake" title="상담 전 이것만 알려주시면 됩니다">
         <p className="body-text mb-5">

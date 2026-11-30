@@ -1,3 +1,6 @@
+import { classifyArticleTopic } from "@/lib/article-visuals/topics";
+import { getTopicChecklist, serviceSlugForTopic } from "./topic-checklists";
+import { getServiceBySlug } from "@/lib/services-data";
 import type { LocalLandingPageType } from "@/types/local-landing";
 import type { LocalLandingPage } from "@/types/local-landing";
 import type { ServiceDetail } from "@/types/service";
@@ -212,11 +215,15 @@ function sectionsFromLocalLanding(page: LocalLandingPage): PageSection[] {
           ? [{ href: "/상속포기비용", label: "상속포기 법무사 비용 구성 확인" }]
           : undefined,
     },
-    {
-      title: "관할·접근 안내",
-      body: page.jurisdictionGuide.jurisdictionNote,
-      items: page.jurisdictionGuide.practicalNotes,
-    },
+    ...(page.slug === "부산법무사보수표" || page.slug === "부산법무사비용"
+      ? []
+      : [
+          {
+            title: "관할·접근 안내",
+            body: page.jurisdictionGuide.jurisdictionNote,
+            items: page.jurisdictionGuide.practicalNotes,
+          },
+        ]),
     {
       title: "법무사 의견",
       body: page.lawyerOpinion,
@@ -230,6 +237,24 @@ function sectionsFromLocalLanding(page: LocalLandingPage): PageSection[] {
     })),
   ];
   return baseSections;
+}
+
+/**
+ * 지역·기관 허브(금정구법무사, 동부지원등기과 등)는 대표 업무 하나(상속등기·법인등기 등)의 절차·서류가 그대로 붙어
+ * '핵심 절차'가 글과 어긋났다. 서비스 목록을 그대로 가져온 페이지 중 주제가 그 서비스와 다르면 주제에 맞는 목록으로
+ * 바꾼다(여러 업무를 다루는 허브는 상담 전에 알려 줄 내용과 상담 진행 순서). 직접 쓴 목록은 그대로 둔다(2026-12-01).
+ */
+function genericHubChecklist(page: LocalLandingPage) {
+  const service = getServiceBySlug(page.serviceSlug);
+  if (!service) return undefined;
+  const stripped = page.procedures.map((step) => step.replace(/^\[[^\]]+\]\s*/, ""));
+  const fromService =
+    stripped.length === service.procedures.length &&
+    stripped.every((step, i) => step === service.procedures[i]);
+  if (!fromService) return undefined;
+  const { topic } = classifyArticleTopic({ path: page.path, title: page.h1 });
+  if (serviceSlugForTopic(topic.key) === page.serviceSlug) return undefined;
+  return getTopicChecklist({ path: page.path, title: page.h1 });
 }
 
 export function buildPageDataFromLocalLanding(
@@ -256,6 +281,8 @@ export function buildPageDataFromLocalLanding(
             page.description,
             `${formatPlaceList(page.regionLabel, page.neighborhoods.slice(0, 3)).replace(/, /g, "·")} 일대에서 해당 업무의 서류·기한·관할을 상담합니다.`,
           ];
+
+  const hubChecklist = genericHubChecklist(page);
 
   const consultationPoints =
     page.pageType === "keyword-hub" ||
@@ -675,8 +702,19 @@ export function buildPageDataFromLocalLanding(
                     ]
             : [{ label: "홈", href: "/" }, { label: page.title }],
     introParagraphs,
-    procedures: page.procedures,
-    documents: page.documents,
+    ...(hubChecklist
+      ? {
+          procedures: hubChecklist.procedures,
+          documents: hubChecklist.documents,
+          ...(hubChecklist.documentsTitle ? { documentsTitle: hubChecklist.documentsTitle } : {}),
+          ...(hubChecklist.proceduresTitle ? { proceduresTitle: hubChecklist.proceduresTitle } : {}),
+        }
+      : {
+          procedures: page.procedures,
+          ...(page.proceduresTitle ? { proceduresTitle: page.proceduresTitle } : {}),
+          documents: page.documents,
+          ...(page.documentsTitle ? { documentsTitle: page.documentsTitle } : {}),
+        }),
     consultationPoints,
     faqs: specialLandingFaqs,
     includeFaqSchema:

@@ -71,6 +71,7 @@ export function NationwideCasePageView({
       }
     >
       {/* 상세 블록 사이에 일정한 간격을 준다 — 간격 없이 붙는 문제 방지 */}
+      {(showRemote && def.primaryKeyword.includes("상속")) || def.kind === "region-hub" || def.kind === "hub" ? (
       <div className="space-y-8">
         {showRemote && def.primaryKeyword.includes("상속") ? (
           <div className="space-y-6">
@@ -113,6 +114,7 @@ export function NationwideCasePageView({
           </section>
         ) : null}
       </div>
+      ) : null}
     </PageDataTemplate>
   );
 }

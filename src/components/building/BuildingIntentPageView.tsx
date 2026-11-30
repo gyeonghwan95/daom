@@ -121,7 +121,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
 
   const tocItems = [
     { id: "article-body", label: "본문 안내" },
-    ...(isHub ? [{ id: "clusters", label: "업무별 안내" }] : []),
+    ...(isHub && content.topicClusters ? [{ id: "clusters", label: "업무별 안내" }] : []),
     { id: "deadline", label: "시점·순서" },
     { id: "decision", label: "확인 사항" },
     { id: "documents", label: "준비서류" },
@@ -194,6 +194,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 
@@ -243,6 +244,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
         path={page.path}
         slot="before-procedures"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 

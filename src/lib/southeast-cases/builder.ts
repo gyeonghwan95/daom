@@ -1,3 +1,4 @@
+import { partyInfoLine } from "@/lib/pageData/topic-checklists";
 import { createPageData } from "@/lib/pageData/template-helpers";
 import { buildMetaDescription, buildMetaTitle } from "@/lib/pageData/seo";
 import type { PageData, PageSection } from "@/lib/pageData/types";
@@ -164,7 +165,7 @@ export function buildSoutheastPageData(
     documents: [
       "부동산·법인 소재 지역",
       "의뢰인 거주 지역",
-      "상속인·임원 등 관련 인원",
+      partyInfoLine({ path: southeastPath(def.slug), title: def.h1 }),
       "준비된 서류(사진 가능)",
     ],
     consultationPoints: [

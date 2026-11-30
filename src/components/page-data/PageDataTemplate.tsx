@@ -38,6 +38,7 @@ import {
 } from "@/lib/local-landing/champion-article-summaries";
 import {
   buildPageTocItems,
+  sectionHasVisibleContent,
   ArticleSummary,
   ChecklistBox,
   ContentSection,
@@ -116,13 +117,13 @@ function ExtraSections({ sections }: { sections: PageSection[] }) {
 
   return (
     <>
-      {sections.map((section, index) => (
+      {sections.map((section, index) => !sectionHasVisibleContent(section) ? null : (
         <ContentSection
           key={`${section.title}-${index}`}
           id={section.id ?? `section-${index}`}
           title={section.title}
         >
-          <ProseParagraphs paragraphs={[section.body]} />
+          {section.body?.trim() ? <ProseParagraphs paragraphs={[section.body]} /> : null}
           {section.table ? <SectionTable table={section.table} /> : null}
           {section.items && section.items.length > 0 ? (
             <div className="mt-4">
@@ -224,6 +225,14 @@ export function PageDataTemplate({
       !/(시작해 보세요|문의하세요|남겨 주세요|연락 주세요)\.?$/.test(point.trim()),
   );
   const summaryConsultTriggers = triggerCandidates.length >= 2 ? triggerCandidates.slice(0, 3) : [];
+  // 핵심 요약 상자에 이미 보인 항목은 '상담 포인트'에서 다시 쓰지 않는다(같은 문장이 두 번 보였다)
+  const shownSummaryTriggers = new Set(championSummary?.consultTriggers ?? summaryConsultTriggers);
+  const remainingConsultationPoints = distinctConsultationPoints(page).filter(
+    (point) => !shownSummaryTriggers.has(point),
+  );
+  // 한 줄만 남으면 섹션이 비어 보여 숨긴다
+  const consultationPointItems =
+    remainingConsultationPoints.length >= 2 ? remainingConsultationPoints : [];
   // 핵심 요약에 이미 나온 문장이 대부분인 문단은 '자세히 알아보기'에서 되풀이하지 않는다
   const articleBodyParagraphs = dropParagraphsCoveredBy(introSlots.bodyParagraphs, [
     introSlots.summaryConclusion,
@@ -239,6 +248,8 @@ export function PageDataTemplate({
   const tocItems = buildPageTocItems(page, {
     hasDetailContent: Boolean(children),
     hasArticleBody: showArticleBody,
+    // 상속 대표 안내 3곳은 상담 포인트 섹션을 그리지 않는다 — 목차에도 넣지 않는다
+    hideConsultationPoints: isInheritanceSurgeryTarget || consultationPointItems.length === 0,
   });
   const isCorporateLegalOps = page.slug === CORPORATE_LEGAL_OPERATIONS_SLUG;
   const conversionFaqs = conversionKey
@@ -249,6 +260,17 @@ export function PageDataTemplate({
     page.slug === "부산상속법무사" || page.slug === "부산상속포기"
       ? uniqueParagraphs(page.introParagraphs).slice(2)
       : [];
+
+  const secondVisual = (
+    <ArticleVisualSlot
+      path={page.path}
+      slot="before-procedures"
+      category={page.category}
+      title={page.h1}
+      serviceSlug={page.serviceSlug}
+      avoidSrc={coverShown ? [cover.src] : undefined}
+    />
+  );
 
   const conversionBlock = (placement: Parameters<typeof ServiceConversionEnhancements>[0]["placement"]) =>
     conversionKey ? (
@@ -396,36 +418,41 @@ export function PageDataTemplate({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
         avoidSrc={coverShown ? [cover.src] : undefined}
       />
 
       <PageTableOfContents items={tocItems} />
 
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug}
-        avoidSrc={coverShown ? [cover.src] : undefined}
-      />
+      {page.procedures.length > 0 ? (
+        <ContentSection id="procedures" title={page.proceduresTitle ?? "핵심 절차"}>
+          <StepTimeline steps={page.procedures} />
+          <WarningBox title="절차 안내">
+            <p>
+              {(page.proceduresTitle ?? "").includes("견적")
+                ? "위 순서는 견적을 나누는 일반적인 흐름입니다. 함께 진행할 업무가 늘면 나눠 적는 항목도 늘어납니다."
+                : "위 순서는 일반적인 흐름입니다. 내 사건의 단계와 예상 기간은 서류를 보고 상담에서 구체적으로 알려 드립니다."}
+            </p>
+          </WarningBox>
+        </ContentSection>
+      ) : null}
 
-      <ContentSection id="procedures" title="핵심 절차">
-        <StepTimeline steps={page.procedures} />
-        <WarningBox title="절차 안내">
-          <p>
-            위 순서는 일반적인 흐름입니다. 내 사건의 단계와 예상 기간은 서류를 보고
-            상담에서 구체적으로 알려 드립니다.
-          </p>
-        </WarningBox>
-      </ContentSection>
+      {/* 두 번째 사진은 절차와 서류 사이에 둔다 — 절차 앞이면 PC에서 첫 사진과, 서류가 없으면 업무 기록 사진과 붙는다 */}
+      {page.procedures.length > 0 && page.documents.length > 0 ? secondVisual : null}
 
-      <ContentSection id="documents" title={page.documentsTitle ?? "필요 서류"}>
-        <ChecklistBox
-          items={page.documents}
-          note="사건마다 추가 서류가 필요할 수 있습니다. 상담 전에 체크리스트를 확인해 두시면 준비가 수월합니다."
-        />
-      </ContentSection>
+      {page.documents.length > 0 ? (
+        <ContentSection id="documents" title={page.documentsTitle ?? "필요 서류"}>
+          <ChecklistBox
+            items={page.documents}
+            note={
+              (page.documentsTitle ?? "").includes("알려주")
+                ? "서류가 아직 없어도 됩니다. 알고 계신 내용만 알려 주셔도 어떤 항목을 나눌지 먼저 안내합니다."
+                : "사건마다 추가 서류가 필요할 수 있습니다. 상담 전에 체크리스트를 확인해 두시면 준비가 수월합니다."
+            }
+          />
+        </ContentSection>
+      ) : null}
 
       {showInheritanceExtras && !isInheritanceSurgeryTarget ? (
         <>
@@ -437,9 +464,9 @@ export function PageDataTemplate({
       {/* 실제 업무 기록 ① — 절차·서류를 읽은 직후 */}
       <WorkRecordInline path={page.path} slot={0} />
 
-      {!isInheritanceSurgeryTarget && distinctConsultationPoints(page).length > 0 ? (
+      {!isInheritanceSurgeryTarget && consultationPointItems.length > 0 ? (
         <ContentSection id="consultation-points" title="상담 포인트">
-          <ChecklistBox items={distinctConsultationPoints(page)} />
+          <ChecklistBox items={consultationPointItems} />
         </ContentSection>
       ) : null}
 
@@ -447,6 +474,7 @@ export function PageDataTemplate({
         path={page.path}
         slot="before-example"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
         avoidSrc={coverShown ? [cover.src] : undefined}
       />
@@ -502,9 +530,11 @@ export function PageDataTemplate({
 
       <QueryAnswerSection path={page.path} />
 
-      <ContentSection id="faq" title="자주 묻는 질문">
-        <FAQAccordion items={displayFaqs} />
-      </ContentSection>
+      {displayFaqs.length > 0 ? (
+        <ContentSection id="faq" title="자주 묻는 질문">
+          <FAQAccordion items={displayFaqs} />
+        </ContentSection>
+      ) : null}
 
       {conversionBlock("post-faq")}
 

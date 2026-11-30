@@ -162,6 +162,7 @@ function SpeakerLayout({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug="lecture"
       />
 
@@ -380,6 +381,7 @@ function HiringLayout({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug="lecture"
       />
 
@@ -541,6 +543,7 @@ function HubLayout({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug="lecture"
       />
 
@@ -681,6 +684,7 @@ function InquiryLayout({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug="lecture"
       />
 
@@ -765,6 +769,7 @@ function TopicLayout({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug="lecture"
       />
 

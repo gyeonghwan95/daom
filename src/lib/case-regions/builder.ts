@@ -468,6 +468,8 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
           p1,
         ]
       : [intro, `${p1}${aptSentence}`, p2],
+    proceduresTitle: "상담 진행 순서",
+    documentsTitle: "첫 상담에 알려주실 정보",
     procedures: [
       "업무 종류·소재지·일정 확인",
       "등기부·관할·서류 상태 확인",

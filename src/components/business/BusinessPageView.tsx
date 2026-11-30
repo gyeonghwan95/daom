@@ -112,6 +112,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug ?? "corporate-registration"}
       />
 
@@ -124,13 +125,6 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       {tocItems.length >= 3 ? (
         <PageTableOfContents items={tocItems} />
       ) : null}
-
-      <ArticleVisualSlot
-        path={page.path}
-        slot="before-procedures"
-        category={page.category}
-        serviceSlug={page.serviceSlug ?? "corporate-registration"}
-      />
 
       <ContentSection id="summary" title="기업 담당자를 위한 핵심 요약">
         <dl className="grid gap-3 sm:grid-cols-2">
@@ -191,9 +185,19 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       ) : null}
 
       <WorkRecordInline path={page.path} slot={0} />
+
       <ContentSection id="support" title="법무사가 지원할 수 있는 기업 업무">
         <SummaryBox items={content.supportItems} />
       </ContentSection>
+
+      {/* 두 번째 사진은 다른 사진(첫 사진·업무 기록·텍스트 카드)과 붙지 않는 자리에 둔다 */}
+      <ArticleVisualSlot
+        path={page.path}
+        slot="before-procedures"
+        category={page.category}
+        title={page.h1}
+        serviceSlug={page.serviceSlug ?? "corporate-registration"}
+      />
 
       <ContentSection id="scope" title="업무범위 구분 안내">
         <div className="overflow-x-auto">
@@ -297,7 +301,6 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
 
       <WorkRecordInline path={page.path} slot={1} />
       <QueryAnswerSection path={page.path} />
-
 
       <ContentSection id="faq" title="자주 묻는 질문">
         <FAQAccordion items={content.faqs} />

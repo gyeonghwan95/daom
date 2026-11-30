@@ -93,14 +93,22 @@ export function ArticleVisualFigure({ placement, asset, className = "" }: Articl
     );
   }
 
+  // 문구가 놓이는 쪽만 짙게 — 모바일은 아래에서 위로, PC는 문구 쪽 옆에서 가운데로 사라진다(인물·서류가 덮이지 않게)
+  const sideGradient =
+    overlayPos === "right"
+      ? "md:bg-gradient-to-l"
+      : overlayPos === "center"
+        ? "md:bg-gradient-to-t"
+        : "md:bg-gradient-to-r";
   const gradient =
     tone === "dark"
-      ? "bg-gradient-to-t from-navy/80 via-navy/40 to-transparent"
+      ? `bg-gradient-to-t from-[#0a1320]/90 via-[#0a1320]/45 to-transparent ${sideGradient} md:from-[#0a1320]/88 md:via-[#0a1320]/35`
       : "bg-gradient-to-t from-white/70 via-white/20 to-transparent";
   const textClass =
     tone === "dark"
-      ? "text-white [text-shadow:0_2px_14px_rgba(10,19,32,0.65)]"
+      ? "text-white [text-shadow:0_2px_12px_rgba(10,19,32,0.55)]"
       : "text-navy";
+  const alignRight = overlayPos === "right";
 
   return (
     <figure
@@ -122,15 +130,27 @@ export function ArticleVisualFigure({ placement, asset, className = "" }: Articl
         />
         {placement.overlayText ? (
           <div
-            className={`pointer-events-none absolute inset-0 flex px-4 pb-3.5 pt-12 sm:px-6 sm:pb-5 md:px-8 md:pb-6 ${gradient} ${OVERLAY_POS[overlayPos]}`}
+            className={`pointer-events-none absolute inset-0 flex px-4 pb-4 pt-12 sm:px-6 sm:pb-5 md:px-9 md:pb-8 ${gradient} ${OVERLAY_POS[overlayPos]}`}
           >
-            <p
-              className={`max-w-[22rem] text-[1.2rem] font-bold leading-snug tracking-[-0.01em] sm:max-w-[30rem] sm:text-[1.5rem] md:max-w-[38rem] md:text-[1.75rem] ${textClass}`}
-            >
-              {placement.overlayText}
-            </p>
+            <div className="max-w-[88%] sm:max-w-[72%] md:max-w-[56%]">
+              <span
+                aria-hidden="true"
+                className={`mb-2.5 block h-[2px] w-9 bg-[#d6b77a] md:mb-3 md:w-11 ${alignRight ? "ml-auto" : overlayPos === "center" ? "mx-auto" : ""}`}
+              />
+              {placement.eyebrow ? (
+                <p className="mb-1.5 text-[0.7rem] font-medium tracking-[0.08em] text-[#ecd9ad] [text-shadow:0_1px_8px_rgba(10,19,32,0.6)] md:mb-2 md:text-[0.78rem]">
+                  {placement.eyebrow}
+                </p>
+              ) : null}
+              <p
+                className={`text-[1.08rem] font-bold leading-[1.38] tracking-[-0.015em] [word-break:keep-all] sm:text-[1.35rem] md:text-[1.6rem] ${textClass}`}
+              >
+                {placement.overlayText}
+              </p>
+            </div>
           </div>
         ) : null}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10" />
       </div>
       {placement.caption ? (
         <figcaption className="border-t border-beige-dark bg-cream/80 px-4 py-2.5 text-sm leading-relaxed text-navy/70">

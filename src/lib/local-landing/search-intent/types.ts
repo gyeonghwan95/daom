@@ -38,6 +38,10 @@ export type SearchIntentContent = {
   whenNeeded: string[];
   documents: string[];
   documentsNote: string;
+  /** '준비서류' 대신 쓸 제목(견적 전에 알려주실 내용 등) */
+  documentsTitle?: string;
+  /** '절차' 대신 쓸 제목 */
+  proceduresTitle?: string;
   procedures: string[];
   commonMistakes: string[];
   faqs: ServiceFaq[];

@@ -435,7 +435,7 @@ export const phase2KeywordTopics: Record<string, KeywordTopic> = {
       "등록면허세·수수료 개요 설명",
       "법무사 보수 범위(포함·제외) 안내",
       "서류 준비 후 확정 견적",
-      "접수·완료",
+      "포함 범위를 확인한 뒤 진행 여부를 정합니다",
     ],
     documents: [
       "등기사항전부증명서",

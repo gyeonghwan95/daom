@@ -140,6 +140,7 @@ export function PublicAgencyRegistrationPageView({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 
@@ -305,6 +306,7 @@ export function PublicAgencyRegistrationPageView({
         path={page.path}
         slot="before-procedures"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 

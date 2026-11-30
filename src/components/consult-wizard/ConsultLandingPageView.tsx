@@ -78,8 +78,6 @@ export function ConsultLandingPageView({
 
       <PageTableOfContents items={tocItems} />
 
-      {visualBeforeProcedures}
-
       <ContentSection id="how" title="상담은 이렇게 진행됩니다">
         <ProseParagraphs
           paragraphs={[
@@ -88,6 +86,9 @@ export function ConsultLandingPageView({
           ]}
         />
       </ContentSection>
+
+      {/* 두 번째 사진은 첫 사진과 붙지 않게 진행 안내 뒤에 둔다 */}
+      {visualBeforeProcedures}
 
       <ContentSection id="preparation" title="상담 전에 있으면 좋은 것">
         <ChecklistBox items={content.prepItems} />

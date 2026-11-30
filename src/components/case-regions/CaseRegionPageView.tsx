@@ -67,6 +67,7 @@ export function CaseRegionPageView({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
 

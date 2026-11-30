@@ -82,6 +82,7 @@ export function SoutheastCasePageView({
       }
     >
       {/* 상세 블록 사이에 일정한 간격을 준다 — 간격 없이 붙는 문제 방지 */}
+      {showRemote || def.pageType === "region-hub" ? (
       <div className="space-y-8">
         {showRemote ? (
           <div className="space-y-6">
@@ -104,6 +105,7 @@ export function SoutheastCasePageView({
             />
         ) : null}
       </div>
+      ) : null}
     </PageDataTemplate>
   );
 }

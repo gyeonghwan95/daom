@@ -1,6 +1,7 @@
 import type { ServiceFaq } from "@/types/service";
 import type { SearchIntentContent, SearchIntentSeed } from "./types";
 import { serviceLinkPath } from "@/lib/seo/service-path";
+import { getTopicChecklist } from "@/lib/pageData/topic-checklists";
 
 const OFFICE =
   "다옴법무사사무소(해운대·센텀)는 부산 전역 의뢰인의 등기·상속·법인·개인회생 상담을 진행합니다.";
@@ -131,7 +132,7 @@ function defaultWhenNeeded(seed: SearchIntentSeed): string[] {
     "필요서류·예상 비용·처리 기간을 미리 확인해야 할 때",
     inheritanceTopic(seed)
       ? "가족관계 서류와 재산·채무 자료를 어디서부터 모을지 모를 때"
-      : "등기부·계약서·가족관계 등 자료를 어디서부터 모을지 모를 때",
+      : "필요한 자료를 어디서부터 모을지 모를 때",
     "보정·반려·기한 도과 위험이 걱정될 때",
     "관할·접수 방법(창구·전자신청)을 확인해야 할 때",
   ];
@@ -147,6 +148,9 @@ function defaultDocuments(seed: SearchIntentSeed): string[] {
       "채무·금융자료(포기·한정승인 검토 시)",
     ];
   }
+  // 상속 전용이 아닌 페이지는 주소·제목으로 고른 주제 목록을 쓴다(보수표 페이지에 상속 서류가 나오지 않게)
+  const topical = topicChecklistFor(seed);
+  if (topical) return topical.documents;
   switch (seed.serviceSlug) {
     case "inheritance-registration":
     case "inheritance-renunciation":
@@ -210,6 +214,8 @@ function defaultProcedures(seed: SearchIntentSeed): string[] {
       "보정 요청이 있으면 기한 안에 보완하고, 등기 완료 후 등기필정보를 확인합니다.",
     ];
   }
+  const topical = topicChecklistFor(seed);
+  if (topical) return topical.procedures;
   // 회생·파산은 등기가 아니라 법원 결정으로 끝난다
   const courtCase = seed.serviceSlug === "personal-rehabilitation" || seed.serviceSlug === "bankruptcy";
   return [
@@ -234,14 +240,40 @@ function defaultMistakes(seed: SearchIntentSeed): string[] {
       `${seed.focus} 관련 서류를 일부만 준비해 재접수하는 경우`,
     ];
   }
+  const topic = topicChecklistFor(seed)?.topic;
+  if (topic === "rehabilitation" || topic === "bankruptcy") {
+    return [
+      "수임료와 인지대·송달료 같은 법원 비용을 구별하지 않고 총액만 비교하는 경우",
+      "소득·재산 자료를 일부만 내서 보정이 반복되는 경우",
+      "신청 직전에 재산을 처분하거나 일부 채권자에게만 갚는 경우",
+      topic === "rehabilitation"
+        ? "인가 뒤 변제금 납입을 미루는 경우"
+        : "면책을 받아도 면책되지 않는 채권이 있다는 점을 놓치는 경우",
+      "보정 명령 기한을 넘기거나 연락이 끊기는 경우",
+    ];
+  }
+  if (topic === "fee") {
+    return [
+      "협회 보수 기준표의 숫자를 확정 견적으로 이해하는 경우",
+      "법무사 보수와 세금·공과금을 구별하지 않고 총액만 비교하는 경우",
+      "말소·보정처럼 함께 드는 업무가 견적에 들어갔는지 확인하지 않는 경우",
+      "서류를 보기 전 금액을 확정 금액으로 받아들이는 경우",
+    ];
+  }
+  const registry = topic !== undefined && !["payment-order", "provisional", "execution", "auction", "deposit", "litigation", "rename", "guardianship", "special-agent", "lease-order"].includes(topic);
   return [
     "수임료와 공과금을 구별하지 않고 총액만 비교하는 경우",
-    "관할 등기소·법원을 확인하지 않고 접수하는 경우",
-    "기한(상속 3개월, 임원변경 등)을 놓치는 경우",
-    "등기부·공부상 표시와 계약 내용이 다른데도 그대로 진행하는 경우",
+    registry ? "관할 등기소를 확인하지 않고 접수하는 경우" : "관할 법원을 확인하지 않고 신청하는 경우",
+    "법에서 정한 기한을 확인하지 않고 미루는 경우",
+    ...(registry ? ["등기부·대장의 표시와 계약 내용이 다른데도 그대로 진행하는 경우"] : []),
     "보정 통지 후 기한을 넘기거나 연락이 끊기는 경우",
-    `${seed.focus} 관련 서류를 일부만 준비해 재접수하는 경우`,
+    `${seed.focus} 관련 서류를 일부만 준비해 다시 접수하는 경우`,
   ];
+}
+
+function topicChecklistFor(seed: SearchIntentSeed) {
+  if (inheritanceTopic(seed)) return undefined;
+  return getTopicChecklist({ path: `/${seed.slug}`, title: seed.label, serviceSlug: seed.serviceSlug });
 }
 
 function relatedFor(seed: SearchIntentSeed): Pick<
@@ -336,8 +368,11 @@ export function buildSearchIntentContent(
     searchIntents: defaultSearchIntents(seed),
     whenNeeded: defaultWhenNeeded(seed),
     documents: defaultDocuments(seed),
-    documentsNote:
-      "서류는 사건마다 달라질 수 있습니다. 목록은 상담 전 체크용이며, 확정 안내는 자료를 확인한 뒤 드립니다.",
+    documentsNote: topicChecklistFor(seed)?.documentsTitle
+      ? "서류가 아직 없어도 됩니다. 알고 계신 내용만 알려 주셔도 어떤 항목이 필요한지 먼저 안내합니다."
+      : "서류는 사건마다 달라질 수 있습니다. 목록은 상담 전 체크용이며, 확정 안내는 자료를 확인한 뒤 드립니다.",
+    ...(topicChecklistFor(seed)?.documentsTitle ? { documentsTitle: topicChecklistFor(seed)!.documentsTitle } : {}),
+    ...(topicChecklistFor(seed)?.proceduresTitle ? { proceduresTitle: topicChecklistFor(seed)!.proceduresTitle } : {}),
     procedures: defaultProcedures(seed),
     commonMistakes: defaultMistakes(seed),
     faqs: baseFaqs(seed),

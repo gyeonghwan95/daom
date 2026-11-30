@@ -39,6 +39,8 @@ type ArticleVisualSlotProps = {
   className?: string;
   category?: string;
   serviceSlug?: string;
+  /** 페이지 제목 — 영문 주소 페이지의 주제를 가리는 데 쓴다 */
+  title?: string;
   /** 페이지 위쪽에 이미 보인 사진 원본 경로 — 같은 사진을 다시 고르지 않는다 */
   avoidSrc?: readonly string[];
 };
@@ -49,9 +51,10 @@ export function ArticleVisualSlot({
   className,
   category,
   serviceSlug,
+  title,
   avoidSrc,
 }: ArticleVisualSlotProps) {
-  const items = getArticleVisualsForPath(path, slot, { category, serviceSlug, avoidSrc });
+  const items = getArticleVisualsForPath(path, slot, { category, serviceSlug, title, avoidSrc });
   if (items.length === 0) return null;
   return (
     <>

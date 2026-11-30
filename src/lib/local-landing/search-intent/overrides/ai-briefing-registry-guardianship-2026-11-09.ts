@@ -276,12 +276,8 @@ export const 성년후견신청Override: SearchIntentContent = {
         "법원의 심리, 정신상태 감정 여부, 후견인 후보 의견 조율에 따라 달라서 몇 개월이 걸리기도 합니다. 일정이 급한 계약이 있다면 특정후견이나 사전처분 같은 방법이 가능한지 먼저 검토합니다.",
     },
   ],
-  relatedCaseLinks: [
-    {
-      href: "/services/cases/haeundae-inheritance-registration-case",
-      label: "해운대 상속등기 사례",
-    },
-  ],
+  // 후견 사례가 아직 없어 상속등기 사례를 걸어 두었던 것을 뺀다(주제가 달라 '관련 사례'가 어색했다)
+  relatedCaseLinks: [],
   relatedServiceLinks: [
     { href: "/부산가정법원성년후견", label: "부산가정법원 성년후견 — 접수 창구" },
     { href: "/부산한정후견", label: "부산 한정후견 — 동의 범위·대리권" },

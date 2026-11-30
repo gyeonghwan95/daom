@@ -58,6 +58,10 @@ export type ArticleImageAsset = {
   /** 본문 사용 상한(페이지 수) */
   maxBodyUses: number;
   notes?: string;
+  /** 사진 속 장소·서류 이름 — 사진 위 작은 머리글로 보인다 */
+  place?: string;
+  /** 자동 배치 때 쓰는 대체 텍스트 */
+  defaultAlt?: string;
 };
 
 export type ArticleVisualPlacement = {
@@ -66,6 +70,8 @@ export type ArticleVisualPlacement = {
   assetId: string;
   alt: string;
   overlayText?: string;
+  /** 문구 위 작은 머리글(사진 속 장소·서류) */
+  eyebrow?: string;
   caption?: string;
   aspectRatio?: ArticleVisualAspect;
   overlayPosition?: ArticleVisualOverlayPosition;

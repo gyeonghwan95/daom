@@ -55,10 +55,9 @@ export function PracticeHubPageView({
         path={page.path}
         slot="after-intro"
         category={page.category}
+        title={page.h1}
         serviceSlug={page.serviceSlug}
       />
-
-      <WorkRecordInline path={page.path} slot={0} />
 
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => (
@@ -76,7 +75,8 @@ export function PracticeHubPageView({
         ))}
       </ul>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      {/* 업무 기록 사진은 첫 사진과 붙지 않게 목록 뒤에 한 장만 둔다 */}
+      <WorkRecordInline path={page.path} slot={0} />
       <CTASection
         pageType="faq"
         title="상담·협업 문의"

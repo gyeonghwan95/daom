@@ -226,6 +226,9 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
     introParagraphs: factSheet ? [factSheet.lead, ...content.introParagraphs] : content.introParagraphs,
     procedures: factSheet?.procedures ?? content.procedures,
     documents: factSheet?.documents ?? content.documents,
+    ...(!factSheet?.documents && "documentsTitle" in content && content.documentsTitle
+      ? { documentsTitle: content.documentsTitle }
+      : {}),
     consultationPoints: content.consultationPoints,
     faqs: factSheet?.faqs
       ? [...factSheet.faqs, ...content.faqs.filter((faq) => !factSheet.faqs?.some((f) => f.question === faq.question))]
