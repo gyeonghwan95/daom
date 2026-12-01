@@ -250,8 +250,8 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
 
       <ContentSection id="selector" title="업무 선택기">
         <p className="mb-3 text-sm text-navy/70">
-          넓은 검색어로 들어왔다면, 가까운 문제를 선택해 관련 안내 페이지로
-          이동하세요.
+          어떤 절차가 필요한지 아직 모르시겠다면, 가장 가까운 상황을 골라
+          관련 안내를 확인해 보세요.
         </p>
         <IntentSelector variant="counsel" />
       </ContentSection>

@@ -177,8 +177,8 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       {content.kind === "hub" ? (
         <ContentSection id="selector" title="업무 선택기">
           <p className="mb-3 text-sm text-navy/70">
-            기업 법률자문이라는 넓은 검색어로 들어왔다면, 가까운 업무를 선택해
-            관련 안내로 이동하세요.
+            어떤 업무부터 맡겨야 할지 정하지 못하셨다면, 가장 가까운 상황을
+            골라 관련 안내를 확인해 보세요.
           </p>
           <IntentSelector variant="business" />
         </ContentSection>

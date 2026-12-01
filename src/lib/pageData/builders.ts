@@ -533,7 +533,7 @@ export function buildPageDataFromLocalLanding(
   if (page.slug === "공공기관등기업무") {
     extraSections.unshift({
       title: "공공기관·촉탁등기 세부 키워드",
-      body: "공공기관 법인등기·부동산등기·촉탁등기·지방공기업 등기 등 세부 검색어 안내를 추가했습니다. 종합 안내는 이 페이지를 기준으로 보시면 됩니다.",
+      body: "공공기관 법인등기·부동산등기·촉탁등기·지방공기업 등기는 업무별 안내에서 더 자세히 보실 수 있습니다.",
       links: [
         { href: "/search-guides#guide-public", label: "공공기관 검색의도" },
         { href: "/촉탁등기", label: "촉탁등기" },

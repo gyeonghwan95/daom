@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageShareButton } from "@/components/share/PageShareButton";
-import type { BreadcrumbItem } from "@/types/breadcrumb";
+import { breadcrumbLabel, type BreadcrumbItem } from "@/types/breadcrumb";
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
@@ -26,14 +26,14 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                   prefetch={false}
                   className="inline-flex min-h-10 min-w-9 items-center justify-center transition-colors duration-200 hover:text-navy"
                 >
-                  {item.label}
+                  {breadcrumbLabel(item)}
                 </Link>
               ) : (
                 <span
                   className="inline-flex min-h-10 items-center font-medium text-navy"
                   aria-current={isLast ? "page" : undefined}
                 >
-                  {item.label}
+                  {breadcrumbLabel(item)}
                 </span>
               )}
             </li>

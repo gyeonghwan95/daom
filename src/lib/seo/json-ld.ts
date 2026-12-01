@@ -37,7 +37,7 @@ import { siteSitelinkItems } from "@/lib/navigation";
 function getResolvedCanonicalUrl(path: string): string {
   return getCanonicalUrl(resolveCanonicalPath(path));
 }
-import type { BreadcrumbItem } from "@/types/breadcrumb";
+import { breadcrumbLabel, type BreadcrumbItem } from "@/types/breadcrumb";
 import type { FaqItem } from "@/lib/faq-data";
 import type { ServiceFaq } from "@/types/service";
 import type { ContentMeta } from "@/types/content-mdx";
@@ -414,7 +414,7 @@ export function buildBreadcrumbSchema(
       return compact({
         "@type": "ListItem",
         position: index + 1,
-        name: item.label,
+        name: breadcrumbLabel(item),
         ...(itemUrl ? { item: itemUrl } : {}),
       });
     }),

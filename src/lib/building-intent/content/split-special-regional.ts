@@ -581,7 +581,7 @@ export const buildingSplitSpecialRegionalPages: BuildingPageContent[] = [
     metaTitle:
       "강서구 공장 멸실등기｜산업단지·공장 철거 후 등기·부산",
     metaDescription:
-      "부산 강서구 공장 멸실등기. 산업·물류 지역 공장 철거 후 등기부 말소·토지 정리 — 다옴법무사. 미확인 통계 없이 실무 각도만.",
+      "부산 강서구 공장 멸실등기. 산업·물류 지역에서 공장·창고를 철거한 뒤 등기부 정리와 토지 처분 순서를 안내합니다.",
     h1: "강서구 공장 멸실등기 — 산업지역 공장 철거 후 등기를 정리합니다",
     eyebrow: "지역 · 강서 공장 멸실",
     heroIntro:
