@@ -1146,7 +1146,7 @@ export function buildSeoLandingContent(spec: SeoLandingSpec) {
         [
           `${spec.title.startsWith(spec.regionLabel ?? "부산") ? spec.title : `${spec.regionLabel ?? "부산"}에서 ${spec.title}`} 문의라면 먼저 당사자·재산·관할을 확인하고, 급한 기한이 있으면 우선순위를 정합니다. 준비 서류 목록과 예상 일정·비용 항목을 단계별로 안내한 뒤 서류가 모이면 접수로 이어집니다.`,
           `${spec.regionLabel ?? "부산"}에 사시는 분이 ${josa(spec.title, "을/를")} 문의하시면, 주소와 당사자만 들어도 관할을 먼저 알려 드리고 필요한 서류와 일정상 주의할 점을 차례로 안내합니다.`,
-          `${spec.title} 문의에서 잔금·상속 개시·법인 변경일이 겹친다면, 날짜가 있는 절차부터 정리하고 나머지 서류를 함께 준비하도록 안내합니다.`,
+          `${spec.title} 문의에서 기한이 있는 일정이 함께 걸려 있다면, 날짜가 있는 절차부터 정리하고 나머지 서류를 함께 준비하도록 안내합니다.`,
         ],
         spec.seed,
         21,

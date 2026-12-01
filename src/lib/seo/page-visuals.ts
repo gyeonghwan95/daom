@@ -123,13 +123,14 @@ const NEIGHBOR_CATEGORY: Record<string, string[]> = {
 
 /** 한글 경로의 업무명 → 없으면 영문 slug의 업무 단어로 추정한다 */
 const CATEGORY_BY_PATH: readonly [RegExp, string][] = [
+  [/가압류|가처분|지급명령|공탁|내용증명|소송|소장|강제집행|압류|추심|재산명시|경매/, "civil"],
   [/상속|한정승인|유증|유언/, "inheritance"],
   [/회생|파산/, "rehabilitation"],
   [/전세|임차권|보증금/, "lease"],
   [/법인|임원|본점|정관변경|사업목적|사단|재단|협동조합|회사/, "corporate"],
   [/등기|소유권|증여|근저당|매매|부동산/, "realestate"],
 ];
-function categoryFromPath(url: string): string | undefined {
+export function categoryFromPath(url: string): string | undefined {
   let path = url;
   try {
     path = decodeURIComponent(url);

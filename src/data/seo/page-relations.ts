@@ -588,7 +588,7 @@ export function getChampionForTargetQuery(query: string): {
       intent: "qualified-docs",
     },
     "상속등기 안하면": {
-      champion: "‘상황별 안내’/상속등기-지연-과태료",
+      champion: "/situations/상속등기-지연-과태료",
       intent: "registration-delay",
     },
     "부모님 사망 후": {

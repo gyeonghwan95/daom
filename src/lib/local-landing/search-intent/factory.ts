@@ -58,6 +58,51 @@ const INHERITANCE_JURISDICTION_FAQ: ServiceFaq = {
     "상속포기·한정승인은 고인의 마지막 주소지(상속개시지) 관할 가정법원에 신고합니다. 고인이 부산에 살았다면 부산가정법원입니다(가사소송법 제44조 제1항 제6호). 상속등기는 부동산 소재지 관할 등기소가 원칙이고, 상속·유증 등기는 관할이 아닌 등기소에서도 처리할 수 있습니다(부동산등기법 제7조의3).",
 };
 
+/** 법원·가정법원 업무의 '어디서 하나요' 답변 — 등기 업무는 기본 답변(등기소 목록)을 쓴다 */
+const COURT_WHERE: ServiceFaq = {
+  question: "부산에서는 어느 법원에 신청하나요?",
+  answer:
+    "지급명령·소송은 상대방 주소지 등 법이 정한 관할 법원, 가압류·강제집행은 대상 재산이나 채무자 주소지 관할 법원에 신청합니다. 부산은 부산지방법원 본원과 동부·서부지원으로 나뉘어 주소를 보고 확인합니다.",
+};
+const WHERE_BY_TOPIC: Partial<Record<string, ServiceFaq>> = {
+  rehabilitation: {
+    question: "개인회생은 어느 법원에 신청하나요?",
+    answer: "주소지(또는 근무지 등) 관할 회생법원에 신청합니다. 부산·울산·경남 일부 지역은 부산회생법원 관할인 경우가 많아 주소를 보고 확인합니다.",
+  },
+  bankruptcy: {
+    question: "개인파산은 어느 법원에 신청하나요?",
+    answer: "주소지 관할 회생법원에 신청합니다. 부산에 사시면 부산회생법원이 관할인 경우가 많아 주소를 보고 확인합니다.",
+  },
+  "payment-order": COURT_WHERE,
+  provisional: COURT_WHERE,
+  execution: COURT_WHERE,
+  litigation: COURT_WHERE,
+  auction: {
+    question: "경매 사건은 어디서 확인하나요?",
+    answer: "부동산 소재지를 관할하는 법원(부산은 본원·동부지원·서부지원)에서 진행합니다. 사건번호로 매각물건명세서와 배당요구 종기를 확인합니다.",
+  },
+  deposit: {
+    question: "공탁은 어디에 하나요?",
+    answer: "공탁 원인에 따라 법이 정한 곳(채무 이행지 등)의 공탁소에 합니다. 부산은 지방법원 본원과 지원에 공탁 창구가 있어 사건 내용을 보고 확인합니다.",
+  },
+  "lease-order": {
+    question: "임차권등기명령은 어느 법원에 신청하나요?",
+    answer: "임차주택 소재지를 관할하는 지방법원·지원·시군법원에 신청합니다(주택임대차보호법 제3조의3).",
+  },
+  rename: {
+    question: "개명은 어느 법원에 신청하나요?",
+    answer: "개명할 사람의 주소지를 관할하는 가정법원에 신청합니다. 부산에 사시면 부산가정법원입니다.",
+  },
+  guardianship: {
+    question: "성년후견은 어느 법원에 청구하나요?",
+    answer: "후견을 받을 사람의 주소지를 관할하는 가정법원에 청구합니다. 부산에 사시면 부산가정법원입니다.",
+  },
+  "family-court": {
+    question: "어느 법원에 청구하나요?",
+    answer: "사건 종류에 따라 정해진 가정법원에 청구합니다. 부산 주소라면 부산가정법원인 경우가 많아 사건 내용을 보고 확인합니다.",
+  },
+};
+
 function baseFaqs(seed: SearchIntentSeed): ServiceFaq[] {
   const k = seed.label;
   const faqs: ServiceFaq[] = [
@@ -100,6 +145,17 @@ function baseFaqs(seed: SearchIntentSeed): ServiceFaq[] {
         "가능합니다. 방문은 예약 후 이용해 주시고, 급한 서류·기한 확인은 전화·카카오톡·네이버 톡톡으로 먼저 문의해 주세요.",
     },
   ];
+
+  // 상속 외 업무는 준비 서류·접수처 답변을 그 업무에 맞춘다(개인회생 페이지에 '법인 결의서류'·'등기소 목록'이 나오지 않게)
+  const topical = topicChecklistFor(seed);
+  if (topical && topical.documents.length >= 3) {
+    faqs[2] = {
+      question: "상담 전에 어떤 서류를 준비하면 좋나요?",
+      answer: `${topical.documents.slice(0, 3).join(", ")} 정도만 있어도 상담이 구체적입니다. 자료가 없어도 상황만 먼저 문의하실 수 있습니다.`,
+    };
+  }
+  const where = topical ? WHERE_BY_TOPIC[topical.topic] : undefined;
+  if (where) faqs[3] = { question: where.question, answer: where.answer };
 
   if (inheritanceTopic(seed)) {
     // 법인 결의서류·법인 본점·회생법원 등 다른 업무 안내가 섞이지 않게 상속 전용으로 교체
@@ -361,7 +417,7 @@ export function buildSearchIntentContent(
       `${eunNeun(seed.label)} ${eulReul(seed.focus)} 중심으로 서류·절차·비용을 함께 봅니다.`,
       "수임료와 공과금·실비를 구분해 비교하세요.",
       "관할·기한·보정 대응을 놓치면 기간과 비용이 늘어날 수 있습니다.",
-      "아래 준비서류·절차·실수 모음을 체크한 뒤 상담하시면 빠릅니다.",
+      "아래 목록을 미리 확인해 두시면 상담이 빨라집니다.",
       "자가진단·FAQ·사례 페이지와 함께 보시면 비교가 쉽습니다.",
     ],
     primaryKeywords: seed.keywords,

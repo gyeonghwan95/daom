@@ -28,7 +28,7 @@ export function PageGallery({ path, className = "" }: { path: string; className?
                   ) : null}
                   <img
                     src={src}
-                    alt={`${item.title} - ${gallery.topic}: ${item.sub}`}
+                    alt={`${item.title.replace(/\n/g, " ")} - ${gallery.topic}: ${item.sub}`}
                     width={1200}
                     height={1200}
                     loading="lazy"
@@ -37,7 +37,7 @@ export function PageGallery({ path, className = "" }: { path: string; className?
                   />
                 </picture>
                 <figcaption className="border-t border-beige-dark bg-cream/80 px-3 py-2 text-xs leading-snug text-navy/80 md:text-sm">
-                  <strong className="block font-semibold text-navy">{item.title}</strong>
+                  <strong className="block whitespace-pre-line font-semibold text-navy">{item.title}</strong>
                   {item.sub}
                 </figcaption>
               </figure>

@@ -210,15 +210,11 @@ export function PageDataTemplate({
     dedicatedConclusion: championSummary?.conclusion,
     h1: page.h1,
   });
-  // 핵심 요약 기본값: '진행:/서류:' 단편 조합 대신 절차 문장을 쓰고, 권유 문구·중복 문장은 '상담이 필요한 상황'에서 뺀다.
-  const summaryCheckItems =
-    page.procedures.length >= 3
-      ? page.procedures.slice(0, 3)
-      : [
-          page.procedures[0] ? `진행: ${page.procedures[0]}` : "",
-          page.documents[0] ? `서류: ${page.documents[0]}` : "",
-          page.consultationPoints[0] || "",
-        ].filter(Boolean);
+  // '가장 먼저 확인할 사항'에는 확인 항목 성격인 상담 포인트를 쓴다. 예전에는 절차 1~3단계를 그대로 써서
+  // 바로 아래 '핵심 절차'와 같은 문장이 두 번 보였다(2026-12-01). 상담 포인트가 모자라면 이 목록은 비운다.
+  // 권유 문구·중복 문장은 '상담이 필요한 상황'에서 뺀다.
+  const summaryFromPoints = !championSummary && page.consultationPoints.length >= 4;
+  const summaryCheckItems = summaryFromPoints ? page.consultationPoints.slice(0, 3) : [];
   const triggerCandidates = page.consultationPoints.filter(
     (point) =>
       !summaryCheckItems.includes(point) &&
@@ -226,7 +222,10 @@ export function PageDataTemplate({
   );
   const summaryConsultTriggers = triggerCandidates.length >= 2 ? triggerCandidates.slice(0, 3) : [];
   // 핵심 요약 상자에 이미 보인 항목은 '상담 포인트'에서 다시 쓰지 않는다(같은 문장이 두 번 보였다)
-  const shownSummaryTriggers = new Set(championSummary?.consultTriggers ?? summaryConsultTriggers);
+  const shownSummaryTriggers = new Set([
+    ...(championSummary?.consultTriggers ?? summaryConsultTriggers),
+    ...(summaryFromPoints ? summaryCheckItems : []),
+  ]);
   const remainingConsultationPoints = distinctConsultationPoints(page).filter(
     (point) => !shownSummaryTriggers.has(point),
   );

@@ -222,6 +222,8 @@ function textLength(page: PageData): number {
 
 export function ensureMinContent(page: PageData, min = 2000): PageData {
   if (textLength(page) >= min) return page;
+  // 두 번 불려도 같은 보강 섹션을 또 붙이지 않는다(createPageData와 각 빌더가 모두 부른다)
+  if (page.sections.some((section) => section.title === "상담 시 확인하는 내용")) return page;
 
   const supplement = {
     title: "상담 시 확인하는 내용",

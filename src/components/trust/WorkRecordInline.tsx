@@ -1,4 +1,4 @@
-import { getWorkRecords, WORK_RECORD_NOTE, workRecordSrc } from "@/data/seo/work-records";
+import { getWorkRecords, WORK_RECORD_NOTE, WORK_RECORD_NOTE_SECOND, workRecordSrc } from "@/data/seo/work-records";
 import { encodePublicSrc } from "@/lib/encode-public-src";
 
 /**
@@ -12,7 +12,8 @@ export function WorkRecordInline({ path, slot }: { path: string; slot: 0 | 1 }) 
   const record = getWorkRecords(path)[slot];
   if (!record) return null;
   const label = record.title.replace(/\n/g, " ");
-  const note = WORK_RECORD_NOTE[record.kind ?? "document"];
+  // 두 번째 카드는 설명을 달리해 같은 문장이 한 페이지에 두 번 보이지 않게 한다
+  const note = (slot === 1 ? WORK_RECORD_NOTE_SECOND : WORK_RECORD_NOTE)[record.kind ?? "document"];
 
   return (
     <figure

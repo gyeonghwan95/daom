@@ -23,7 +23,11 @@ import { getLocalLandingConfig } from "@/lib/local-landing/config";
 import { getLectureTargetOgImage } from "@/lib/lectures/target-specs";
 import { encodePublicSrc } from "@/lib/encode-public-src";
 import { isNoIndexPath } from "@/lib/seo/index-policy";
+import pageOg from "../../../scripts/premium-thumbnails/page-og.json";
+import adminTitles from "@/generated/admin-page-titles.json";
+import { classifyArticleTopic } from "@/lib/article-visuals/topics";
 import {
+  categoryFromPath,
   getRelatedContentCarousel,
   resolveSerpImage,
   toRelatedCardItem,
@@ -69,7 +73,29 @@ function cardTitle(url: string): string {
   if (district) return district.label;
   const fixed = STATIC_CARD_TITLES[url];
   if (fixed) return fixed;
+  // 주소 문자열('부산가압류신청')이 그대로 카드 제목이 되지 않게 대표 썸네일 제목·페이지 제목을 쓴다
+  const og = PAGE_OG_TITLES.get(url);
+  if (og) return og;
+  const pageTitle = (adminTitles as { titles: Record<string, string> }).titles[url];
+  if (pageTitle) return pageTitle.split(/\s[—|]\s/)[0]!.trim();
   return url.replace(/^\//, "").replace(/법무사$/, " 법무사");
+}
+
+/** 대표 썸네일(1:1) 속 제목 — 두 줄 제목을 한 줄로 */
+const PAGE_OG_TITLES = new Map(
+  (pageOg as { url: string; title: string }[]).map((row) => [
+    row.url,
+    row.title.replace(/\n+/g, " ").replace(/,\s*$/, "").replace(/\s+/g, " ").trim(),
+  ]),
+);
+
+/** 카드 위 분류 라벨 — 업무를 알 수 있으면 업무로, 동네·구 안내면 '지역', 모르면 표시하지 않는다 */
+function cardCategory(url: string, isLecture: boolean): RelatedCardItem["category"] {
+  if (isLecture) return "lecture";
+  const byPath = categoryFromPath(url);
+  if (byPath) return byPath as RelatedCardItem["category"];
+  if (/법무사$|동$|역$/.test(decodeURIComponent(url))) return "local";
+  return undefined;
 }
 
 /**
@@ -105,7 +131,7 @@ function toCard(url: string): RelatedCardItem | null {
     href: url,
     image: encodePublicSrc(src),
     imageAlt: hook?.alt ?? owned?.alt ?? lecture?.alt ?? serp?.alt ?? cardTitle(url),
-    category: lecture ? "lecture" : "local",
+    category: cardCategory(url, Boolean(lecture)),
     headline: owned?.headline ?? cardTitle(url),
     textPosition: "center-low",
     representativeImage: encodePublicSrc(src),
@@ -243,8 +269,13 @@ function candidateUrls(current: string): { heading: string; description?: string
     const urls: string[] = [];
     if (relation?.parentHub) pushUrl(urls, relation.parentHub, current);
     for (const href of relation?.relatedPages ?? []) pushUrl(urls, href, current);
-    for (const href of INHERITANCE_SERP_CAROUSEL_URLS) pushUrl(urls, href, current);
-    return { heading: "상속등기와 이어지는 안내", urls };
+    // 상속 사례가 아니면(법인·회생·근저당 등) '상속등기와 이어지는 안내'를 붙이지 않는다
+    const key = classifyArticleTopic({ path: current }).topic.key;
+    const inheritance = /inheritance|qualified|renounce|will/.test(key);
+    for (const href of inheritance ? INHERITANCE_SERP_CAROUSEL_URLS : HOME_SERP_CAROUSEL_URLS) {
+      pushUrl(urls, href, current);
+    }
+    return { heading: inheritance ? "상속등기와 이어지는 안내" : "함께 확인할 안내", urls };
   }
 
   if (isLectureLandingPath(current)) {

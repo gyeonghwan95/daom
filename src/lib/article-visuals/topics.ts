@@ -825,7 +825,7 @@ const TOPIC_RULES: [RegExp, ArticleTopicKey][] = [
   [/사단법인|재단법인|비영리|협동조합|조합설립|공익법인|학교법인|의료법인|사회복지법인|단체법인|협회|주무관청|nonprofit/i, "nonprofit"],
   [/법인설립|설립등기|회사설립|company-establishment/i, "corp-establishment"],
   [/비법인사단/, "real-estate"],
-  [/법인|회사|정관(?!읍|신도시|산업|농공)|유상증자|증자|감자|목적변경|상호변경|해산|청산|의사록|주주|지점|출자전환|가수금|corporate/i, "corporate"],
+  [/법인|회사|정관(?!읍|신도시|산업|농공|법무사)|유상증자|증자|감자|목적변경|상호변경|해산|청산|의사록|주주|지점|출자전환|가수금|corporate/i, "corporate"],
   [/개인파산|파산신청|면책신청/, "bankruptcy"],
   [/개인회생|회생|rehabilitation/i, "rehabilitation"],
   [/파산|면책|bankruptcy/i, "bankruptcy"],
@@ -948,7 +948,7 @@ export function articleOverlayTexts(match: ArticleTopicMatch, seed: number): {
 
   if (intent === "cost" && topic.key !== "fee") {
     first = `${topic.noun} 비용, ${COST_SPLIT[topic.cost]}`;
-    second = "확정 금액은 서류를 본 뒤 항목별로 안내합니다";
+    // 두 번째는 그 업무의 사실 문장 — '확정 금액은 서류를 본 뒤' 류는 본문 비용 상자와 뜻이 겹쳤다
   } else if (intent === "deadline") {
     first = topic.deadlineFact ?? (generic ? "기한이 있는 일정부터 확인합니다" : `${topic.noun}, 기한이 있는 일정부터 확인합니다`);
   } else if (intent === "penalty") {

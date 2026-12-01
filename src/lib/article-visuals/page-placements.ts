@@ -20,56 +20,46 @@ export const priorityArticleVisualPlacements: ArticleVisualPlacement[] = [
   {
     path: "/법인정관업무",
     slot: "after-intro",
-    assetId: "officeDocs",
-    alt: "법인 정관·등기 관련 서류를 정리한 다옴법무사사무소 업무 공간",
+    assetId: "corp-change",
+    alt: "정관 변경과 함께 준비한 주식회사 변경등기 신청서(개인정보 가림)",
     overlayText: "법인 정관 — 작성·변경 전 확인사항",
     caption: "절대·상대·임의 기재사항과 등기 연결을 먼저 가릅니다.",
-    aspectRatio: "16:9",
-    overlayPosition: "left",
     tone: "dark",
   },
   {
     path: "/법인정관변경",
     slot: "after-intro",
-    assetId: "docReviewDesk",
+    assetId: "office-review-autumn",
     alt: "정관 변경 필요 여부를 검토하는 안윤정 법무사",
     overlayText: "무엇이 바뀌면 정관을 고칠까?",
     caption: "상호·목적·본점·공고방법을 표로 구분합니다.",
-    aspectRatio: "3:2",
-    overlayPosition: "left",
     tone: "dark",
   },
   {
     path: "/법인공증준비",
     slot: "after-intro",
-    assetId: "contractOfficerReview",
-    alt: "정관·의사록 공증 준비 서류를 확인하는 모습",
+    assetId: "office-desk-autumn",
+    alt: "사무실에서 정관·의사록 공증 준비 자료를 확인하는 안윤정 법무사",
     overlayText: "법인 공증 준비 — 정관·의사록 먼저",
     caption: "공증은 공증인, 등기 절차는 법무사 영역으로 구분합니다.",
-    aspectRatio: "4:3",
-    overlayPosition: "center",
     tone: "dark",
   },
   {
     path: "/법인정관인증확인",
     slot: "after-intro",
-    assetId: "officeDocs",
-    alt: "설립 전 정관 인증 필요 여부를 점검하는 서류",
+    assetId: "corp-establishment",
+    alt: "정관 인증 뒤 준비한 주식회사 설립등기 신청서(개인정보 가림)",
     overlayText: "정관 인증이 필요한 경우부터",
     caption: "자본금·발기설립 기준을 설립등기 전에 확인합니다.",
-    aspectRatio: "16:9",
-    overlayPosition: "left",
     tone: "dark",
   },
   {
     path: "/법인의사록공증준비",
     slot: "after-intro",
-    assetId: "deskComputer",
-    alt: "주주총회·이사회 의사록과 등기 일정을 확인하는 모습",
+    assetId: "office-nameplate-winter",
+    alt: "다옴법무사사무소에서 의사록과 등기 서류를 작성하는 안윤정 법무사",
     overlayText: "의사록 공증 — 주총·이사회 체크",
     caption: "등기용 의사록과 인증 필요 여부를 구분합니다.",
-    aspectRatio: "16:9",
-    overlayPosition: "center",
     tone: "dark",
   },
 
@@ -78,12 +68,10 @@ export const priorityArticleVisualPlacements: ArticleVisualPlacement[] = [
     path: "/contact",
     slot: "before-cta",
     // 페이지 위쪽 상담 카드가 이미 상담-메인 사진을 써서 다른 상담 사진을 둔다
-    assetId: "consultTalk",
+    assetId: "office-logo-summer",
     alt: "상담 문의에 응하는 안윤정 법무사 — 다옴법무사사무소",
     overlayText: "현재 상황부터 남겨주세요",
     caption: "전화·카카오톡·네이버 예약으로 상담을 시작할 수 있습니다.",
-    aspectRatio: "3:2",
-    overlayPosition: "left",
     tone: "dark",
   },
 ];
@@ -98,7 +86,16 @@ export function getArticleVisualsForPath(
     (p) => p.path === normalized,
   );
   const overrides = pathOverrides.filter((p) => (slot ? p.slot === slot : true));
-  if (overrides.length > 0) return overrides;
+  if (overrides.length > 0) {
+    return overrides.map((p) => {
+      const asset = articleImageCatalog[p.assetId];
+      return {
+        ...p,
+        eyebrow: p.eyebrow ?? asset?.place,
+        overlayPosition: p.overlayPosition ?? asset?.overlaySafe[0],
+      };
+    });
+  }
   // 다른 슬롯에 고정한 사진은 자동 배치에서 다시 고르지 않는다
   const usedAssets = [
     ...pathOverrides.map((p) => p.assetId),

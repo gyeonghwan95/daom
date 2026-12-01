@@ -12,22 +12,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법무사-안윤정법무사",
-        title: "안윤정 법무사",
+        title: "안윤정\n법무사",
         sub: "해운대 센텀 다옴법무사사무소",
       },
       {
         file: "부산법무사-절차와서류",
-        title: "상속·등기 법인 상담",
+        title: "상속·등기\n법인 상담",
         sub: "필요한 절차와 서류부터 안내합니다",
       },
       {
         file: "부산법무사-센텀사무소",
-        title: "센텀 사무소 예약 방문",
+        title: "센텀 사무소\n예약 방문",
         sub: "평일 09:00–18:00 · 센텀동로 200",
       },
       {
         file: "부산법무사-직접진행",
-        title: "담당 법무사가 직접 진행",
+        title: "담당 법무사가\n직접 진행",
         sub: "상담부터 접수·보정까지",
       },
     ],
@@ -37,22 +37,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법무사추천-선택기준",
-        title: "법무사 선택 7가지 기준",
+        title: "법무사 선택\n7가지 기준",
         sub: "담당자·비용·업무 범위를 비교하세요",
       },
       {
         file: "부산법무사추천-수임료공과금",
-        title: "수임료와 공과금 구분",
+        title: "수임료와\n공과금 구분",
         sub: "견적은 두 항목을 나눠 보세요",
       },
       {
         file: "부산법무사추천-담당자확인",
-        title: "누가 직접 맡는지 확인",
+        title: "누가 직접\n맡는지 확인",
         sub: "상담한 법무사가 끝까지 진행하는지",
       },
       {
         file: "부산법무사추천-업무범위",
-        title: "맡는 업무 범위 확인",
+        title: "맡는 업무\n범위 확인",
         sub: "등기·상속·법인·회생 서류",
       },
     ],
@@ -62,22 +62,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법무사상담-준비자료",
-        title: "상담 전 준비할 자료",
+        title: "상담 전\n준비할 자료",
         sub: "상황 메모와 가진 서류면 충분합니다",
       },
       {
         file: "부산법무사상담-전화카톡",
-        title: "전화·카톡으로 먼저 상담",
+        title: "전화·카톡으로\n먼저 상담",
         sub: "업무명을 몰라도 괜찮습니다",
       },
       {
         file: "부산법무사상담-서류사진",
-        title: "서류 사진 먼저 보내기",
+        title: "서류 사진\n먼저 보내기",
         sub: "등기부·계약서·통지서 사진",
       },
       {
         file: "부산법무사상담-방문예약",
-        title: "방문 상담은 예약 후",
+        title: "방문 상담은\n예약 후",
         sub: "평일 09:00–18:00 · 해운대 센텀",
       },
     ],
@@ -87,22 +87,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법무사업무안내-업무안내",
-        title: "부산 법무사 업무 안내",
+        title: "부산 법무사\n업무 안내",
         sub: "상속·부동산·법인등기·공탁",
       },
       {
         file: "부산법무사업무안내-상속",
-        title: "상속등기 상속포기",
+        title: "상속등기\n상속포기",
         sub: "한정승인까지 상속 절차 안내",
       },
       {
         file: "부산법무사업무안내-등기",
-        title: "부동산등기 법인등기",
+        title: "부동산등기\n법인등기",
         sub: "매매·증여·설립·변경 등기",
       },
       {
         file: "부산법무사업무안내-법원서류",
-        title: "공탁·회생 법원 서류",
+        title: "공탁·회생\n법원 서류",
         sub: "법원 제출 서류 작성과 신청",
       },
     ],
@@ -112,7 +112,7 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산상속법무사-절차구분",
-        title: "상속, 어떤 절차부터?",
+        title: "상속, 어떤\n절차부터?",
         sub: "등기·포기·한정승인을 먼저 구분",
       },
       {
@@ -122,12 +122,12 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
       },
       {
         file: "부산상속법무사-준비서류",
-        title: "상속등기 준비서류",
+        title: "상속등기\n준비서류",
         sub: "가족관계 서류·분할협의서",
       },
       {
         file: "부산상속법무사-직접상담",
-        title: "안윤정 법무사 직접 상담",
+        title: "안윤정 법무사\n직접 상담",
         sub: "상속 서류 검토부터 등기까지",
       },
     ],
@@ -137,22 +137,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산상속등기-진행순서",
-        title: "상속등기 진행 순서",
+        title: "상속등기\n진행 순서",
         sub: "서류 → 협의서 → 등기소 신청",
       },
       {
         file: "부산상속등기-관할등기소",
-        title: "관할 등기소 확인",
+        title: "관할 등기소\n확인",
         sub: "부동산 소재지 등기소에 신청",
       },
       {
         file: "부산상속등기-분할협의서",
-        title: "상속재산 분할협의서",
+        title: "상속재산\n분할협의서",
         sub: "상속인 전원 합의로 작성",
       },
       {
         file: "부산상속등기-명의정리",
-        title: "매매·대출 전 명의 정리",
+        title: "매매·대출 전\n명의 정리",
         sub: "상속인 명의로 바꾸는 등기",
       },
     ],
@@ -162,22 +162,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산상속포기-3개월기한",
-        title: "3개월 안에 법원에 신고",
+        title: "3개월 안에\n법원에 신고",
         sub: "상속개시를 안 날부터 · 민법 제1019조",
       },
       {
         file: "부산상속포기-가정법원",
-        title: "관할은 가정법원",
+        title: "관할은\n가정법원",
         sub: "고인 마지막 주소지 관할 · 부산가정법원",
       },
       {
         file: "부산상속포기-한정승인비교",
-        title: "상속포기 한정승인",
+        title: "상속포기\n한정승인",
         sub: "어느 쪽이 맞는지 먼저 확인합니다",
       },
       {
         file: "부산상속포기-처분주의",
-        title: "재산 처분 전 먼저 상담",
+        title: "재산 처분 전\n먼저 상담",
         sub: "처분하면 단순승인으로 볼 수 있습니다",
       },
     ],
@@ -187,7 +187,7 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산한정승인-재산채무목록",
-        title: "재산과 채무 목록부터",
+        title: "재산과 채무\n목록부터",
         sub: "상속재산 한도에서 빚을 갚는 절차",
       },
       {
@@ -197,12 +197,12 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
       },
       {
         file: "부산한정승인-청산절차",
-        title: "신고 뒤 청산 절차",
+        title: "신고 뒤\n청산 절차",
         sub: "채권자 공고 등 이후 절차까지",
       },
       {
         file: "부산한정승인-채무모를때",
-        title: "빚 규모를 모를 때",
+        title: "빚 규모를\n모를 때",
         sub: "한정승인을 검토하는 경우",
       },
     ],
@@ -212,22 +212,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산등기법무사-등기전확인",
-        title: "등기 전에 확인할 것",
+        title: "등기 전에\n확인할 것",
         sub: "등기부·원인 서류·관할 등기소",
       },
       {
         file: "부산등기법무사-부동산상속",
-        title: "부동산등기 상속등기",
+        title: "부동산등기\n상속등기",
         sub: "매매·증여·근저당·상속",
       },
       {
         file: "부산등기법무사-법인등기",
-        title: "법인등기 변경등기",
+        title: "법인등기\n변경등기",
         sub: "설립·임원·본점·목적 변경",
       },
       {
         file: "부산등기법무사-관할5곳",
-        title: "관할 등기소 다섯 곳",
+        title: "관할 등기소\n다섯 곳",
         sub: "부산 구·군별 관할을 확인합니다",
       },
     ],
@@ -237,22 +237,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산부동산등기-60일기한",
-        title: "잔금 후 60일 안에",
+        title: "잔금 후\n60일 안에",
         sub: "매매 소유권이전등기 신청 기한",
       },
       {
         file: "부산부동산등기-잔금일순서",
-        title: "잔금일 등기 순서",
+        title: "잔금일\n등기 순서",
         sub: "근저당 말소와 소유권이전",
       },
       {
         file: "부산부동산등기-매매증여",
-        title: "매매·증여 준비서류",
+        title: "매매·증여\n준비서류",
         sub: "계약서·인감증명·등기필정보",
       },
       {
         file: "부산부동산등기-등기부확인",
-        title: "등기부 먼저 확인",
+        title: "등기부 먼저\n확인",
         sub: "근저당·가압류가 남았는지",
       },
     ],
@@ -262,22 +262,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법인등기-2주기한",
-        title: "변경 후 2주 안에",
+        title: "변경 후\n2주 안에",
         sub: "본점 소재지 등기 · 상법 제317조·제183조",
       },
       {
         file: "부산법인등기-임원임기",
-        title: "임원 변경 임기 확인",
+        title: "임원 변경\n임기 확인",
         sub: "대표이사·이사·감사 등기",
       },
       {
         file: "부산법인등기-본점목적",
-        title: "본점이전 목적변경",
+        title: "본점이전\n목적변경",
         sub: "변경 사항부터 정리합니다",
       },
       {
         file: "부산법인등기-결의서류",
-        title: "의사록과 결의 서류",
+        title: "의사록과\n결의 서류",
         sub: "변경 내용에 맞는 결의부터",
       },
     ],
@@ -287,22 +287,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법인법무사-설립부터해산",
-        title: "설립부터 해산까지",
+        title: "설립부터\n해산까지",
         sub: "법인 등기 전 과정을 안내합니다",
       },
       {
         file: "부산법인법무사-임원2주",
-        title: "임원 변경 2주 안에 등기",
+        title: "임원 변경\n2주 안에 등기",
         sub: "상법 제317조 제4항·제183조",
       },
       {
         file: "부산법인법무사-증자본점",
-        title: "증자·본점 목적 변경",
+        title: "증자·본점\n목적 변경",
         sub: "등기사항이 바뀔 때마다",
       },
       {
         file: "부산법인법무사-회사서류",
-        title: "회사 서류 한 곳에서",
+        title: "회사 서류\n한 곳에서",
         sub: "법인등기·채권 서류·회사 부동산",
       },
     ],
@@ -312,22 +312,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법인설립-준비자료",
-        title: "법인설립 준비자료",
+        title: "법인설립\n준비자료",
         sub: "상호·본점·목적·자본금·임원",
       },
       {
         file: "부산법인설립-정관부터",
-        title: "정관부터 등기까지",
+        title: "정관부터\n등기까지",
         sub: "정관 → 자본금 납입 → 설립등기",
       },
       {
         file: "부산법인설립-본점주소",
-        title: "본점 주소 먼저 확인",
+        title: "본점 주소\n먼저 확인",
         sub: "본점 소재지 관할 등기소에 신청",
       },
       {
         file: "부산법인설립-사업자등록",
-        title: "설립 후 사업자등록",
+        title: "설립 후\n사업자등록",
         sub: "설립등기 뒤 이어지는 일정",
       },
     ],
@@ -337,22 +337,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산기업법무사-회사법무",
-        title: "회사 법무 한 곳에서",
+        title: "회사 법무\n한 곳에서",
         sub: "법인등기·채권 서류·회사 부동산",
       },
       {
         file: "부산기업법무사-임원임기",
-        title: "임원 임기 놓치지 않게",
+        title: "임원 임기\n놓치지 않게",
         sub: "만료 전 변경등기 점검",
       },
       {
         file: "부산기업법무사-지급명령",
-        title: "미수금 지급명령",
+        title: "미수금\n지급명령",
         sub: "내용증명부터 법원 신청까지",
       },
       {
         file: "부산기업법무사-회사부동산",
-        title: "회사 명의 부동산등기",
+        title: "회사 명의\n부동산등기",
         sub: "매입·담보·말소 등기",
       },
     ],
@@ -362,22 +362,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산법인해산청산-폐업과말소",
-        title: "폐업만으로 끝나지 않아요",
+        title: "폐업만으로\n끝나지 않아요",
         sub: "해산·청산종결 등기로 법인격 말소",
       },
       {
         file: "부산법인해산청산-해산결의",
-        title: "해산 결의 청산인 등기",
+        title: "해산 결의\n청산인 등기",
         sub: "해산·청산 절차의 첫 단계",
       },
       {
         file: "부산법인해산청산-채권자공고",
-        title: "채권자 공고 재산 정리",
+        title: "채권자 공고\n재산 정리",
         sub: "청산 절차의 중심",
       },
       {
         file: "부산법인해산청산-청산종결",
-        title: "청산종결 등기",
+        title: "청산종결\n등기",
         sub: "법인 등기부를 정리하는 마지막 단계",
       },
     ],
@@ -387,22 +387,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산개인회생-가능성점검",
-        title: "소득·채무 재산 확인",
+        title: "소득·채무\n재산 확인",
         sub: "신청 가능성부터 점검합니다",
       },
       {
         file: "부산개인회생-부산회생법원",
-        title: "관할은 부산회생법원",
+        title: "관할은\n부산회생법원",
         sub: "부산 거주자 관할인 경우가 많습니다",
       },
       {
         file: "부산개인회생-신청서류",
-        title: "신청 서류 준비 순서",
+        title: "신청 서류\n준비 순서",
         sub: "소득·재산·채무 자료",
       },
       {
         file: "부산개인회생-직접작성",
-        title: "담당 법무사 직접 작성",
+        title: "담당 법무사\n직접 작성",
         sub: "신청서와 보정 대응까지",
       },
     ],
@@ -412,22 +412,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산개인파산-파산면책",
-        title: "파산과 면책 절차 이해",
+        title: "파산과 면책\n절차 이해",
         sub: "부산회생법원 신청 절차",
       },
       {
         file: "부산개인파산-신청자격",
-        title: "신청 자격 먼저 확인",
+        title: "신청 자격\n먼저 확인",
         sub: "소득·재산·채무 상황",
       },
       {
         file: "부산개인파산-준비서류",
-        title: "준비서류 한눈에",
+        title: "준비서류\n한눈에",
         sub: "재산·채무·소득 자료",
       },
       {
         file: "부산개인파산-회생과차이",
-        title: "개인회생과 다른 점",
+        title: "개인회생과\n다른 점",
         sub: "상황에 맞는 절차를 고릅니다",
       },
     ],
@@ -437,22 +437,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산공탁-공탁종류",
-        title: "내 상황에 맞는 공탁",
+        title: "내 상황에\n맞는 공탁",
         sub: "변제·집행·담보·형사공탁",
       },
       {
         file: "부산공탁-변제공탁",
-        title: "변제공탁 준비서류",
+        title: "변제공탁\n준비서류",
         sub: "채권자가 받지 않거나 알 수 없을 때",
       },
       {
         file: "부산공탁-사건확인",
-        title: "공탁 전 사건부터 확인",
+        title: "공탁 전\n사건부터 확인",
         sub: "법원과 사건번호를 먼저 정리",
       },
       {
         file: "부산공탁-회수출급",
-        title: "공탁금 출급·회수",
+        title: "공탁금\n출급·회수",
         sub: "공탁 뒤 절차까지 안내",
       },
     ],
@@ -462,22 +462,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "부산전세보증금-못받았다면",
-        title: "보증금을 못 받았다면",
+        title: "보증금을\n못 받았다면",
         sub: "임차권등기명령·지급명령 점검",
       },
       {
         file: "부산전세보증금-임차권등기",
-        title: "이사 전 임차권등기",
+        title: "이사 전\n임차권등기",
         sub: "대항력 유지부터 확인합니다",
       },
       {
         file: "부산전세보증금-지급명령",
-        title: "내용증명 지급명령",
+        title: "내용증명\n지급명령",
         sub: "반환 청구 서류 준비",
       },
       {
         file: "부산전세보증금-등기부확인",
-        title: "등기부로 위험 확인",
+        title: "등기부로\n위험 확인",
         sub: "근저당·가압류 먼저 보기",
       },
     ],
@@ -487,12 +487,12 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "상속-세가지절차",
-        title: "상속등기 포기·한정승인",
+        title: "상속등기\n포기·한정승인",
         sub: "내 상황에 맞는 절차부터",
       },
       {
         file: "상속-3개월기한",
-        title: "포기·한정승인 3개월 안에",
+        title: "포기·한정승인\n3개월 안에",
         sub: "상속개시를 안 날부터 · 민법 제1019조",
       },
       {
@@ -502,7 +502,7 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
       },
       {
         file: "상속-비대면",
-        title: "멀리 있어도 상담 가능",
+        title: "멀리 있어도\n상담 가능",
         sub: "전화·카카오톡으로 먼저 상황 확인",
       },
     ],
@@ -512,22 +512,22 @@ export const PAGE_GALLERIES: Record<string, PageGallery> = {
     items: [
       {
         file: "법인등기-설립변경",
-        title: "설립·임원 본점이전",
+        title: "설립·임원\n본점이전",
         sub: "법인등기 업무를 한곳에서 안내",
       },
       {
         file: "법인등기-2주기한",
-        title: "변경 후 2주 안에",
+        title: "변경 후\n2주 안에",
         sub: "상법 제317조 제4항·제183조",
       },
       {
         file: "법인등기-준비서류",
-        title: "의사록과 인감 서류",
+        title: "의사록과\n인감 서류",
         sub: "변경 내용에 맞춰 준비합니다",
       },
       {
         file: "법인등기-담당법무사",
-        title: "담당 법무사가 직접 처리",
+        title: "담당 법무사가\n직접 처리",
         sub: "결의 서류 검토부터 등기까지",
       },
     ],

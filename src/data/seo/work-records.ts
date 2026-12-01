@@ -32,6 +32,13 @@ export const WORK_RECORD_NOTE: Record<NonNullable<WorkRecord["kind"]>, string> =
   office: "담당 법무사가 사무실에서 서류를 직접 검토하는 모습입니다.",
 };
 
+/** 같은 페이지 두 번째 카드용 — 첫 카드와 같은 문장이 반복되지 않게 */
+export const WORK_RECORD_NOTE_SECOND: Record<NonNullable<WorkRecord["kind"]>, string> = {
+  document: "이 사무소에서 실제로 처리한 서류입니다. 이름·주소 같은 개인정보는 가리고 찍었습니다.",
+  field: "법원·등기소·관공서에 직접 다니며 접수와 보정을 챙깁니다.",
+  office: "접수 전 서류를 담당 법무사가 한 장씩 다시 확인합니다.",
+};
+
 export const WORK_RECORDS: Record<string, WorkRecord> = {
   inheritanceDone: {
     file: "상속등기-등기완료통지서",
@@ -231,7 +238,9 @@ export type WorkRecordKey = keyof typeof WORK_RECORDS;
 const RULES: [RegExp, WorkRecordKey[]][] = [
   // ── 가정법원
   [/특별대리인/, ["specialAgent", "familyCert"]],
-  [/상속포기|한정승인|단순승인|숙려기간|inheritance-renunciation|qualified-acceptance/, ["renunciation", "inheritanceDone"]],
+  [/상속포기|한정승인|단순승인|숙려기간|부모빚|inheritance-renunciation|qualified-acceptance/, ["renunciation", "inheritanceDone"]],
+  // 법인 대표자가 사망한 경우는 상속 서류보다 임원 변경 서류가 맞다
+  [/대표자.?사망|대표자사망/, ["corpOfficer", "officeReview"]],
   [/개명/, ["nameChange", "familyCert"]],
   [/후견|실종|가족관계|검인|유언|유증|부재자|가정법원/, ["familyCert", "specialAgent"]],
   // ── 채무·회생(회생법원 사진이 없어 파산·면책 제출 서류와 사무실 서류 검토 사진)
@@ -254,7 +263,7 @@ const RULES: [RegExp, WorkRecordKey[]][] = [
   // 소송·소액: 법무사는 법원 제출 서류 작성까지만 한다 — 소송대리로 읽힐 사진(소송대리허가신청서·변론기일통지서)은 쓰지 않는다
   [/소액|소송|답변서|민사/, ["factInquiry", "courtCivil"]],
   // ── 임대차
-  [/임차권|전세보증금|보증금반환|보증금|전세사기|확정일자|집주인|임대인|전입|임대차|jeonse/, ["leaseOrder", "jeonse"]],
+  [/임차권|전세보증금|보증금반환|보증금|전세사기|확정일자|집주인|임대인|전입|임대차|전세(?!권)|jeonse/, ["leaseOrder", "jeonse"]],
   [/전세권/, ["jeonse", "registryCounter"]],
   // ── 담보
   [/근저당.*말소|말소.*근저당|근저당말소|mortgage-cancellation/, ["mortgageCancel", "mortgageSet"]],
@@ -267,7 +276,7 @@ const RULES: [RegExp, WorkRecordKey[]][] = [
   [/목적변경|상호변경/, ["corpPurpose", "corpOfficer"]],
   [/본점이전|본점-이전|head-office/, ["corpRelocation", "corpOfficer"]],
   [/임원|대표이사|이사변경|공동대표|중임|director-change|corporate-officer/, ["corpOfficer", "corpRelocation"]],
-  [/법인|회사설립|company-establishment|corporate|협동조합|조합|재단|사단|스타트업|창업|해산|청산|지점|기업|건설사|시행사/, ["corpEstablish", "corpOfficer"]],
+  [/법인|정관(?!읍|신도시|산업|농공|법무사)|회사설립|company-establishment|corporate|협동조합|조합|재단|사단|스타트업|창업|해산|청산|지점|기업|건설사|시행사/, ["corpEstablish", "corpOfficer"]],
   // ── 건물·토지
   [/멸실|철거|소실/, ["demolition", "registryCounter"]],
   [/분필|건물분할|토지분할|합병등기/, ["landSplit", "registryCounter"]],

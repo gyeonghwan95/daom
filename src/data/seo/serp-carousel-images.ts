@@ -277,7 +277,7 @@ export const SERP_OWNED_IMAGES: Record<string, SerpOwnedImage> = {
   ),
   "/부산법률상담": photo(
     "/image/상담-대면.png",
-    "부산법률상담",
+    "부산 법률상담",
     "공공상담과\n사무소 안내",
     "대면 상담 중인 안윤정 법무사",
     "법원·지자체 무료상담과 사무소 의뢰를 구분해 안내합니다.",

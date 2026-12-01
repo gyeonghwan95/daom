@@ -8,7 +8,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const q = (s) => JSON.stringify(s);
 const body = GALLERY.map((g) => {
   const items = g.cards
-    .map((c) => `    { file: ${q(c.file)}, title: ${q(c.title.join(" "))}, sub: ${q(c.sub)} },`)
+    // 사진 속 두 줄 제목을 그대로 두고 화면 설명줄도 두 줄로 보여 준다(한 줄로 이으면 '상속등기 상속포기'처럼 어색했다)
+    .map((c) => `    { file: ${q(c.file)}, title: ${q(c.title.join("\n"))}, sub: ${q(c.sub)} },`)
     .join("\n");
   return `  ${q(g.path)}: {\n  topic: ${q(g.cards[0].kicker)},\n  items: [\n${items}\n  ]},`;
 }).join("\n");

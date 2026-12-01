@@ -540,7 +540,7 @@ export function buildLocalLandingPage(
     legalIssues,
     precautions: [
       "부동산·법인 주소와 등기부 표시가 다르면 접수가 지연될 수 있습니다.",
-      "상속·임원변경 등은 법정 기한이 있으니 서류 준비를 서두르는 것이 좋습니다.",
+      deadlinePrecaution(config.serviceSlug),
       "인터넷 정보만으로 서류를 준비하면 보정명령이 발생할 수 있습니다.",
     ],
     procedures: service.procedures.map(
@@ -728,4 +728,18 @@ export function getAllLocalLandingPages(): LocalLandingPage[] {
   return localLandingConfigs
     .map((c) => resolveLocalLandingPage(c))
     .filter((p): p is LocalLandingPage => p !== null);
+}
+
+/** 업무별 기한 안내 — 상속 페이지에 '임원변경' 기한이 섞이지 않게(2026-12-01) */
+function deadlinePrecaution(serviceSlug: string): string {
+  if (/inheritance|qualified/.test(serviceSlug)) {
+    return "상속포기·한정승인은 3개월, 상속 취득세는 원칙적으로 6개월 기한이 있으니 서류 준비를 서두르는 것이 좋습니다.";
+  }
+  if (/corporate|company|director/.test(serviceSlug)) {
+    return "법인 변경등기는 변경일부터 2주 안에 해야 하니 서류 준비를 서두르는 것이 좋습니다.";
+  }
+  if (/ownership|real-estate/.test(serviceSlug)) {
+    return "매매 등 계약을 원인으로 한 등기는 잔금일부터 60일 안에 신청해야 하니 일정을 미리 맞추는 것이 좋습니다.";
+  }
+  return "법정 기한이 있는 절차는 서류 준비를 서두르는 것이 좋습니다.";
 }

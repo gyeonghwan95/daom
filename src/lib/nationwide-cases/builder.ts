@@ -1,4 +1,5 @@
 import { isInheritanceTopicPage, partyInfoLine } from "@/lib/pageData/topic-checklists";
+import { classifyArticleTopic } from "@/lib/article-visuals/topics";
 import { createPageData } from "@/lib/pageData/template-helpers";
 import { buildMetaDescription, buildMetaTitle } from "@/lib/pageData/seo";
 import type { PageData, PageSection } from "@/lib/pageData/types";
@@ -119,6 +120,16 @@ function sectionTitleVariants(def: RegionLandingDef, seed: number): string[] {
   ];
   return pools[seed % pools.length]!;
 }
+
+/** 상속이 아닌 사례 페이지 소제목 — 아래 sections 순서(도입·상황·거리·자료·비용·진행)와 같다 */
+const GENERAL_SECTION_TITLES = [
+  "부산 사무소에 맡기기 전 확인할 것",
+  "자주 문의되는 상황",
+  "당사자와 부동산·법인이 다른 지역에 있을 때",
+  "준비할 자료",
+  "비용 안내 방식",
+  "진행 순서와 관련 안내",
+];
 
 function buildRemoteTableSection(): PageSection {
   return {
@@ -248,12 +259,21 @@ export function buildNationwideCasePageData(
   const scenarios = pickByIds(SCENARIOS, def.scenarioIds);
   const faqs = pickByIds(FAQS, def.uniqueFaqIds);
   const properties = pickByIds(PROPERTY_TYPES, def.propertyTypeIds);
-  const titles = sectionTitleVariants(def, seed);
-  const regionLinks = resolveRelatedLinks(def.relatedRegionSlugs, catalog);
-  const serviceLinks = resolveRelatedLinks(def.relatedServiceSlugs, catalog);
   const path = caseNationwidePath(def.slug);
   const inheritancePage = isInheritanceTopicPage({ path, title: def.h1 });
+  // 상속이 아닌 사례(법인 본점이전·공동근저당·비대면 안내)는 '상속등기 시작 전' 같은 상속 전용 소제목을 쓰지 않는다
+  const titles = inheritancePage ? sectionTitleVariants(def, seed) : GENERAL_SECTION_TITLES;
+  const topicKey = classifyArticleTopic({ path, title: def.h1 }).topic.key;
+  const remoteGuide = topicKey === "remote";
+  const regionLinks = resolveRelatedLinks(def.relatedRegionSlugs, catalog);
+  const serviceLinks = resolveRelatedLinks(def.relatedServiceSlugs, catalog);
   const inquiry = inquiryHref(def);
+  // 도입문 끝에 이미 '○○에 지점이 없다'는 문장이 있으면 안내 문단에서 같은 문장을 다시 쓰지 않는다
+  const disclosureFirst = def.disclosure.split(/(?<=다\.)\s+/)[0] ?? "";
+  const disclosure =
+    disclosureFirst && def.localIntro.includes(disclosureFirst)
+      ? def.disclosure.slice(disclosureFirst.length).trim()
+      : def.disclosure;
 
   const sections: PageSection[] = [
     {
@@ -267,28 +287,45 @@ export function buildNationwideCasePageData(
       : []),
     {
       title: titles[1]!,
-      body: `${def.regionName} 소재 부동산이어도 부산 해운대 사무소에서 관할 특례·비대면 서류 전달을 검토할 수 있습니다.`,
-      items: scenarios.map((s) => `${s.title}: ${s.body}`),
+      body: inheritancePage
+        ? `${def.regionName} 소재 부동산이어도 부산 해운대 사무소에서 관할 특례·비대면 서류 전달을 검토할 수 있습니다.`
+        : `${def.regionName} 소재 부동산·법인 업무도 관할을 확인한 뒤 비대면 서류 전달로 진행할 수 있는지 검토합니다.`,
+      // 상속 사례 시나리오는 상속 페이지와, 비대면 진행 일반 안내(상속인이 흩어진 경우가 대표 예)에만 붙인다
+      // 앞 두 시나리오는 '일반적인 상담 유형' 카드에 이미 나오므로 목록에서는 뺀다
+      items: inheritancePage || remoteGuide ? scenarios.slice(2).map((s) => `${s.title}: ${s.body}`) : [],
     },
     {
       title: titles[2]!,
-      body: "상속인 거주지와 부동산 소재지가 다르면 위임·인감·협의 일정 조율이 핵심입니다.",
-      items: properties.map((p) => `${p.title} — ${p.body}`),
+      body: inheritancePage
+        ? "상속인 거주지와 부동산 소재지가 다르면 위임·인감·협의 일정 조율이 핵심입니다."
+        : "당사자가 사는 곳과 부동산·본점 소재지가 다르면 위임·인감·일정 조율이 핵심입니다.",
+      items: topicKey === "head-office" ? [] : properties.map((p) => `${p.title} — ${p.body}`),
     },
     // 고유 실무 포인트가 있는 시·도 허브는 모든 지역 페이지에 반복되던 협의·비용 일반 설명을 생략한다(비용 안내 블록·지역 포인트가 대신 다룸).
     ...(def.localPoints
       ? []
       : ([
-        {
-          title: titles[3]!,
-          body: "협의분할 내용과 등기 신청 순서가 모순되지 않게 맞춥니다. 서류가 모두 없어도 개요만으로 먼저 상담할 수 있습니다.",
-          items: [
-            "가족관계·상속인 목록",
-            "부동산 목록(주소·지번)",
-            "등기부·권리제한 개요",
-            "협의 여부·매도 일정",
-          ],
-        },
+        inheritancePage
+          ? {
+              title: titles[3]!,
+              body: "협의분할 내용과 등기 신청 순서가 모순되지 않게 맞춥니다. 서류가 모두 없어도 개요만으로 먼저 상담할 수 있습니다.",
+              items: [
+                "가족관계·상속인 목록",
+                "부동산 목록(주소·지번)",
+                "등기부·권리제한 개요",
+                "협의 여부·매도 일정",
+              ],
+            }
+          : {
+              title: titles[3]!,
+              body: "원인 서류와 등기 신청 순서가 서로 맞는지 먼저 확인합니다. 서류가 모두 없어도 개요만으로 먼저 상담할 수 있습니다.",
+              items: [
+                "부동산·법인 소재지(주소·지번)",
+                "등기부·권리제한 개요",
+                "당사자(소유자·채무자·임원) 구성",
+                "희망 일정(대출 실행일·결의일 등)",
+              ],
+            },
         {
           title: titles[4]!,
           body: "법무사 보수와 취득세·국민주택채권·등기신청수수료 등 공과금을 나눠서 알기 쉽게 설명해 드립니다. 정확한 금액은 서류를 확인한 뒤 말씀드립니다.",
@@ -296,7 +333,9 @@ export function buildNationwideCasePageData(
         ] as PageSection[])),
     {
       title: titles[5]!,
-      body: "① 지역·상속인 수 확인 ② 관할·서류 안내 ③ 보수·공과금 나눠 견적 ④ 원본 서류 전달 ⑤ 접수부터 완료까지 진행 상황 안내",
+      body: inheritancePage
+        ? "① 지역·상속인 수 확인 ② 관할·서류 안내 ③ 보수·공과금 나눠 견적 ④ 원본 서류 전달 ⑤ 접수부터 완료까지 진행 상황 안내"
+        : "① 지역·당사자 확인 ② 관할·서류 안내 ③ 보수·공과금 나눠 견적 ④ 원본 서류 전달 ⑤ 접수부터 완료까지 진행 상황 안내",
       links: [...serviceLinks, ...regionLinks].slice(0, 8),
     },
     ...buildHubExtraSections(def),
@@ -350,8 +389,8 @@ export function buildNationwideCasePageData(
     ],
     // 시·도 허브는 핵심 요약 결론에 일반 면책 문구 대신 지역 포인트 첫 항목을 쓴다(섹션에서는 그 항목을 뺀다).
     introParagraphs: def.localPoints
-      ? [def.localIntro, def.disclosure, def.localPoints.items[0]!, DISCLAIMER]
-      : [def.localIntro, def.disclosure, DISCLAIMER],
+      ? [def.localIntro, disclosure, def.localPoints.items[0]!, DISCLAIMER].filter(Boolean)
+      : [def.localIntro, disclosure, DISCLAIMER].filter(Boolean),
     procedures: [
       inheritancePage
         ? `${def.regionName} 부동산 소재지와 상속인 거주 지역 확인`

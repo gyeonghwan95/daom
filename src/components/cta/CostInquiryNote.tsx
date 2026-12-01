@@ -420,7 +420,7 @@ export function CostInquiryNote({
     >
       <p className="text-[0.95rem] leading-relaxed text-navy/85 md:text-base">
         <strong className="font-semibold text-navy">제가 내용을 확인하고, 필요한 것만 안내합니다.</strong>{" "}
-        맡기기 전에 물어보셔도 됩니다.{" "}
+        궁금한 점 하나만 먼저 여쭤보셔도 괜찮습니다.{" "}
         {phoneVisible ? (
           <>
             <InlineChannel href={phoneHref} external={false} kind="phone" placement={placement}>

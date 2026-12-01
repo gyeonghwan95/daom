@@ -120,7 +120,7 @@ export function buildSoutheastPageData(
       body: "서류가 모두 없어도 부동산 소재지와 가족관계·법인 개요만으로 먼저 확인할 자료를 안내합니다.",
       items: [
         "부동산·법인 소재 지역",
-        "상속인·임원 수",
+        partyInfoLine({ path: southeastPath(def.slug), title: def.h1 }),
         "협의·매도·이전 일정",
         ...def.propertyTypes.map((p) => `재산·업무 유형: ${p}`),
       ],
