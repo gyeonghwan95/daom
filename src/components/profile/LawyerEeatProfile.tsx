@@ -71,7 +71,7 @@ function EeatFactCard({
     ? "text-base font-semibold leading-snug text-navy group-hover:text-navy-light md:text-lg"
     : "text-base font-semibold leading-snug text-navy md:text-lg";
 
-  const cta = clickable ? (
+  const cta = clickable && item.ctaLabel !== "" ? (
     <span className="mt-3 inline-flex min-h-10 items-center text-sm font-medium text-navy-light group-hover:text-navy">
       {item.ctaLabel ?? "자세히 보기 →"}
     </span>
@@ -489,7 +489,7 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
                 href:
                   getBestLectureHistoryHrefForInstitution(item.venue) ??
                   "/강의이력",
-                ctaLabel: "이력 자세히 보기 →",
+                ctaLabel: "",
                 image: eeatLectureThumbs[item.venue],
               }))}
             />

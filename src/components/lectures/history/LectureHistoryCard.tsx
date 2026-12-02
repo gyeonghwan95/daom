@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getPageHeroThumbnail } from "@/data/seo/page-og-thumbnails";
 import type { LectureHistoryEntry } from "@/lib/lectures/types";
 import {
   getLectureHistoryAudienceLabel,
@@ -18,7 +19,10 @@ export function LectureHistoryCard({
   entry,
   compact = false,
 }: LectureHistoryCardProps) {
-  const image = getLectureHistoryPrimaryImage(entry);
+  const photo = getLectureHistoryPrimaryImage(entry);
+  // 상세 페이지 시작과 같은 4:3 프리미엄 썸네일이 있으면 목록 카드에도 그대로 쓴다
+  const hero = getPageHeroThumbnail(`/강의이력/${entry.slug}`);
+  const image = hero ? { src: hero.src, alt: hero.alt } : photo;
   const typeLabel =
     LECTURE_INSTITUTION_TYPE_LABELS[
       normalizeInstitutionType(entry.institutionType)
@@ -26,7 +30,7 @@ export function LectureHistoryCard({
   const tags = entry.lectureCategory.slice(0, 3);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige-dark bg-white">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-beige-dark bg-white transition hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-md focus-within:ring-2 focus-within:ring-navy/40">
       {image ? (
         <div className="relative aspect-[4/3] bg-beige">
           <Image
@@ -60,7 +64,12 @@ export function LectureHistoryCard({
         </p>
         <p className="text-xs font-medium text-navy/70">{entry.institution}</p>
         <h3 className="text-base font-semibold text-navy">
-          {entry.shortTitle ?? entry.title}
+          <Link
+            href={`/강의이력/${entry.slug}`}
+            className="text-navy no-underline after:absolute after:inset-0 after:content-[''] group-hover:underline"
+          >
+            {entry.shortTitle ?? entry.title}
+          </Link>
         </h3>
         {!compact ? (
           <p className="text-sm text-navy/65">
@@ -79,14 +88,8 @@ export function LectureHistoryCard({
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-wrap gap-2 pt-3">
-          <Link
-            href={`/강의이력/${entry.slug}`}
-            className="inline-flex min-h-10 items-center rounded-lg bg-navy px-3 text-xs font-medium text-white no-underline hover:bg-navy-light"
-          >
-            이력 자세히 보기
-          </Link>
-          {entry.blogUrl ? (
+        {entry.blogUrl ? (
+          <div className="relative z-10 mt-auto flex flex-wrap gap-2 pt-3">
             <a
               href={entry.blogUrl}
               target="_blank"
@@ -96,8 +99,8 @@ export function LectureHistoryCard({
               네이버 블로그 원문
               <span className="sr-only"> (새 창)</span>
             </a>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
     </article>
   );
