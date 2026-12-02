@@ -31,6 +31,11 @@ export type LectureFormatKind =
   | "career-talk"
   | "multi-session";
 
+export type LectureHistoryFaq = {
+  question: string;
+  answer: string;
+};
+
 export type LectureHistoryImage = {
   src: string;
   alt: string;
@@ -75,7 +80,8 @@ export type LectureHistoryEntry = {
   objectives?: string[];
   curriculum?: string[];
   highlights?: string[];
-  frequentlyAskedQuestions?: string[];
+  /** 이 강의에서 실제로 다룬 질문과 답. 화면과 FAQPage 구조화 데이터에 쓴다. */
+  frequentlyAskedQuestions?: LectureHistoryFaq[];
   /** 대표 이미지 (하위 호환) */
   imageSrc?: string;
   images?: LectureHistoryImage[];

@@ -231,7 +231,7 @@ export const lawyerLectures: LawyerLecture[] = [
   {
     venue: "부산광역시 자립지원전담기관",
     topic: "전세사기 예방·일상분쟁·주거생활 법률",
-    period: "2026.05 ~ 09",
+    period: "2026.05 ~ 10",
     audience: "청년·자립준비청년",
     summary: "전·월세 계약 점검, 보증금 보호와 일상·주거 분쟁 대응을 사례 중심으로 안내.",
   },
@@ -262,6 +262,13 @@ export const lawyerLectures: LawyerLecture[] = [
     period: "2026.07.02",
     audience: "청년",
     summary: "창원 지역 청년 대상 생활법률·예방 교육.",
+  },
+  {
+    venue: "부산중앙고등학교",
+    topic: "3학년 부동산 기초역량 강화교육 — 미리 맞는 부동산 예방접종",
+    period: "2026.11.30",
+    audience: "고등학교 3학년·예비 대학생",
+    summary: "시청각실 약 120명, 90분. 첫 자취·첫 집 계약, 등기부등본 읽기, 미성년자 계약, 전입신고·확정일자.",
   },
   {
     venue: "양산제일고등학교",

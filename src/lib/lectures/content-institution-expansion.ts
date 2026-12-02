@@ -262,6 +262,8 @@ export const lawyerLecture: LecturePageContent = {
     { href: "/media#lectures", label: "강의 사진" },
   ],
   historyIds: [
+    "busan-central-high-school-real-estate-2026-11-30",
+    "busan-self-support-jeonse-survival-2026-10-30",
     "citizen-library-life-law",
     "self-support-jeonse-prevention",
     "yangsan-high-school-career-talk",

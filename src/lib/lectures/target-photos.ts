@@ -69,6 +69,27 @@ export const targetPhotos = {
     width: 966,
     height: 725,
   },
+  busanCentralHigh: {
+    src: imagePaths.lectureBusanCentralHigh261130Lecture,
+    alt: "부산중앙고등학교 시청각실에서 3학년 학생들에게 첫 집 계약을 강의하는 안윤정 법무사",
+    caption: "부산중앙고등학교 3학년 부동산 기초역량 강화교육 (2026.11.30) 실제 현장",
+    width: 1008,
+    height: 756,
+  },
+  busanCentralHall: {
+    src: imagePaths.lectureBusanCentralHigh261130Hall,
+    alt: "부산중앙고등학교 시청각실을 가득 채운 3학년 학생들이 부동산 기초역량 강화교육을 듣는 모습",
+    caption: "부산중앙고등학교 3학년 약 120명이 함께한 90분 교육 (2026.11.30)",
+    width: 1008,
+    height: 756,
+  },
+  selfSupport261030: {
+    src: imagePaths.lectureSelfSupport261030Main,
+    alt: "부산광역시 자립지원전담기관에서 전세 경매 O·X 퀴즈를 진행하는 안윤정 법무사",
+    caption: "부산광역시 자립지원전담기관 전세사기 예방 교육 (2026.10.30) 실제 현장",
+    width: 2400,
+    height: 1800,
+  },
   changwon: {
     src: imagePaths.lectureChangwonYouthVision,
     alt: "창원청년비전센터 청년 생활법률 특강 현장",

@@ -22,6 +22,7 @@ export function buildLectureEventSchema(
     description: entry.summary,
     url,
     startDate: entry.date,
+    ...(entry.durationMinutes ? { duration: `PT${entry.durationMinutes}M` } : {}),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     inLanguage: "ko-KR",

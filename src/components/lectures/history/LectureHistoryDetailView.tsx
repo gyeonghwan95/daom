@@ -11,7 +11,9 @@ import {
 import {
   getLectureHistoryAudienceLabel,
   getLectureHistoryDisplayDate,
+  getLectureHistoryFaqs,
   getLectureHistoryPrimaryImage,
+  getRelatedLectureHistory,
   normalizeInstitutionType,
 } from "@/lib/lectures/history-helpers";
 import {
@@ -35,6 +37,8 @@ export function LectureHistoryDetailView({
   const galleryPhotos = (entry.images ?? []).filter((photo) => photo.src !== image?.src);
   const qualifications = getLawyerQualifications().slice(0, 5);
   const awards = getLawyerAwards().slice(0, 2);
+  const faqs = getLectureHistoryFaqs(entry).items;
+  const related = getRelatedLectureHistory(entry);
   const typeLabel =
     LECTURE_INSTITUTION_TYPE_LABELS[
       normalizeInstitutionType(entry.institutionType)
@@ -146,6 +150,46 @@ export function LectureHistoryDetailView({
                   className="object-cover"
                   sizes="(max-width:768px) 100vw, 40vw"
                 />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section className="space-y-3">
+        <h2 className="section-heading">자주 묻는 질문</h2>
+        <div className="space-y-3">
+          {faqs.map((faq) => (
+            <div
+              key={faq.question}
+              className="rounded-xl border border-beige-dark bg-white/80 p-4"
+            >
+              <h3 className="text-base font-semibold text-navy">{faq.question}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-navy/75 md:text-base">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {related.length > 0 ? (
+        <section className="space-y-3">
+          <h2 className="section-heading">비슷한 대상·주제의 다른 강의 기록</h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link href={`/강의이력/${item.slug}`} className="readability-link-card">
+                  <span>
+                    {item.institution} · {item.shortTitle ?? item.title}
+                    <span className="block text-xs text-navy/55">
+                      {getLectureHistoryDisplayDate(item)}
+                    </span>
+                  </span>
+                  <span className="readability-link-card__arrow" aria-hidden>
+                    →
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

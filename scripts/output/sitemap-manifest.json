@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T13:07:15.158Z",
+  "generatedAt": "2026-12-02T14:05:15.760Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
-  "totalUrls": 1628,
+  "totalUrls": 1630,
   "format": "urlset",
   "tierCounts": {
     "1": 49,
@@ -11,7 +11,7 @@
     "5": 200,
     "6": 552,
     "7": 53,
-    "8": 37
+    "8": 39
   },
   "excluded": [
     {
@@ -1264,7 +1264,7 @@
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-8-media.xml",
       "lastmod": "2026-11-01",
       "filename": "tier-8-media.xml",
-      "count": 37
+      "count": 39
     }
   ],
   "entries": [
@@ -10839,6 +10839,12 @@
       "lastmod": "2026-11-01"
     },
     {
+      "path": "/강의이력/busan-central-high-school-real-estate-2026-11-30",
+      "tier": 8,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-central-high-school-real-estate-2026-11-30",
+      "lastmod": null
+    },
+    {
       "path": "/강의이력/busan-citizen-library-life-law",
       "tier": 8,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-citizen-library-life-law",
@@ -10891,6 +10897,12 @@
       "tier": 8,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-self-support-jeonse-prevention",
       "lastmod": "2026-11-01"
+    },
+    {
+      "path": "/강의이력/busan-self-support-jeonse-survival-2026-10-30",
+      "tier": 8,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-self-support-jeonse-survival-2026-10-30",
+      "lastmod": null
     },
     {
       "path": "/강의이력/changwon-youth-vision-center",

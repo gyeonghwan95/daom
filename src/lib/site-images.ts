@@ -157,6 +157,12 @@ export const imagePaths = {
   lectureBSquare260929: "/image/강의-비스퀘어260929.jpg",
   lectureSelfSupport260930: "/image/강의-자립지원전담기관260930.jpg",
   lectureYouthSpace261002: "/image/강의-청년채움공간261002.jpg",
+  lectureSelfSupport261030Main: "/image/강의-자립지원전담기관261030-1.jpg",
+  lectureSelfSupport261030Second: "/image/강의-자립지원전담기관261030-2.jpg",
+  lectureSelfSupport261030Third: "/image/강의-자립지원전담기관261030-3.jpg",
+  lectureBusanCentralHigh261130Lecture: "/image/강의-부산중앙고261130-1.jpg",
+  lectureBusanCentralHigh261130Hall: "/image/강의-부산중앙고261130-2.jpg",
+  lectureBusanCentralHigh261130Portrait: "/image/강의-부산중앙고261130-3.jpg",
 } as const;
 
 const STOCK = imagePaths;

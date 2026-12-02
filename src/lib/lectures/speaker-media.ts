@@ -30,6 +30,20 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     alt: "부산광역시 자립지원전담기관 전세사기 예방교육 현장",
   },
   {
+    id: "busan-central-high",
+    src: imagePaths.lectureBusanCentralHigh261130Lecture,
+    title: "부동산 기초역량 강화교육",
+    institution: "부산중앙고등학교",
+    alt: "부산중앙고등학교 3학년 대상 부동산 기초역량 강화교육 현장",
+  },
+  {
+    id: "self-support-261030",
+    src: imagePaths.lectureSelfSupport261030Main,
+    title: "전세사기 예방 청년 필수 생존법",
+    institution: "부산광역시 자립지원전담기관",
+    alt: "부산광역시 자립지원전담기관 전세사기 예방 교육 현장",
+  },
+  {
     id: "yangsan",
     src: imagePaths.lectureYangsanHighSchool,
     title: "법무사 진로특강",

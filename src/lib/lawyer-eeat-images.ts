@@ -125,6 +125,16 @@ export const eeatLectureThumbs: Record<string, EeatThumbImage> = {
     "창원청년비전센터 법률 특강",
     imagePaths.lectureChangwonYouthVision,
   ),
+  비스퀘어: thumb(
+    "소개-강의-비스퀘어.jpg",
+    "비스퀘어 임팩트 스케일업 마스터 클래스 법인설립·등기 실무",
+    imagePaths.lectureBSquare260929,
+  ),
+  부산중앙고등학교: thumb(
+    "소개-강의-부산중앙고.jpg",
+    "부산중앙고 부동산 기초역량 강화교육",
+    imagePaths.lectureBusanCentralHigh261130Lecture,
+  ),
   양산제일고등학교: thumb(
     "소개-강의-양산제일고.jpg",
     "양산제일고 법무사 진로특강",
@@ -176,6 +186,8 @@ export const EEAT_DROP_IN_FILENAMES = [
   "소개-강의-해운대청년.jpg",
   "소개-강의-창원청년비전.jpg",
   "소개-강의-양산제일고.jpg",
+  "소개-강의-부산중앙고.jpg",
+  "소개-강의-비스퀘어.jpg",
   "소개-강의-LH창경.jpg",
   "소개-강의-찾아가는교육.jpg",
   "소개-언론-법률칼럼.jpg",

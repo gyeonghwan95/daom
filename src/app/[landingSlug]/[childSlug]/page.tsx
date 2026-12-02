@@ -64,6 +64,8 @@ import {
   getSoutheastPageDataBySlug,
 } from "@/lib/southeast-cases";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
+import { buildFaqPageSchema } from "@/lib/seo/json-ld";
+import { getLectureHistoryFaqs } from "@/lib/lectures/history-helpers";
 import { pageDataToMetadata } from "@/lib/pageData/metadata";
 import { createPageMetadata, getCanonicalUrl } from "@/lib/seo/metadata";
 import { normalizeRouteSlug } from "@/lib/seo/slug";
@@ -261,6 +263,7 @@ export default async function NestedKoreanLandingChildPage({ params }: Props) {
 
     const page = buildLectureHistoryDetailPageData(entry);
     const lectureEvent = buildLectureEventSchema(entry, page.path);
+    const historyFaqs = getLectureHistoryFaqs(entry);
 
     return (
       <PageContainer>
@@ -269,6 +272,9 @@ export default async function NestedKoreanLandingChildPage({ params }: Props) {
         <PageLeadThumbnail path={page.path} />
         <JsonLd data={buildJsonLdForPageData(page)} />
         {lectureEvent ? <JsonLd data={lectureEvent} /> : null}
+        {historyFaqs.explicit ? (
+          <JsonLd data={buildFaqPageSchema(historyFaqs.items, page.path)} />
+        ) : null}
         <article>
           <LectureHistoryDetailView entry={entry} />
         </article>

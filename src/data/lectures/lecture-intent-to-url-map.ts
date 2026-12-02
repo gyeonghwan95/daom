@@ -147,7 +147,7 @@ export const lectureIntentToUrlMap: LectureIntentMapEntry[] = [
     secondaryKeywords: ["부산 대학 특강 강사"],
     targetUrl: "/학교법률교육",
     action: "strengthen",
-    notes: "학교 출강 확인분(양산제일고)은 진로특강으로 연결, 일반화 금지",
+    notes: "학교 출강 확인분은 부산중앙고(생활법률·부동산 교육)와 양산제일고(진로특강). 진로는 진로특강으로 연결, 일반화 금지",
   },
   {
     id: "topic-jeonse",

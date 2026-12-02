@@ -64,6 +64,18 @@ export const trackRecordActivities: TrackRecordActivity[] = [
     kind: "상담",
   },
   {
+    date: "2026.11.30",
+    title: "3학년 부동산 기초역량 강화교육",
+    organization: "부산중앙고등학교",
+    kind: "강의",
+  },
+  {
+    date: "2026.10.30",
+    title: "전세사기 예방 청년 필수 생존법 교육",
+    organization: "부산광역시 자립지원전담기관",
+    kind: "강의",
+  },
+  {
     date: "2026.10.02",
     title: "청년 전·월세 계약 생존법 특강",
     organization: "해운대청년채움공간",

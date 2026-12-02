@@ -283,7 +283,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
       {spec.path === "/법무사진로특강" ? (
         <ContentSection id="public-career" title="공공 진로 행사와 이 강연의 차이">
           <p className="text-sm leading-relaxed text-navy/80 md:text-base">
-            교육청·도서관·청소년기관 행사는 그 기관 공고가 일정과 신청의 기준입니다. 이 페이지는 학교나 기관이 현직 법무사를 직업인 특강 강사로 부를 때의 주제, 시간, 문의입니다. 확인된 학교 진로특강은 양산제일고등학교 1건이고, 부산 학교 출강 실적으로 적지 않습니다.
+            교육청·도서관·청소년기관 행사는 그 기관 공고가 일정과 신청의 기준입니다. 이 페이지는 학교나 기관이 현직 법무사를 직업인 특강 강사로 부를 때의 주제, 시간, 문의입니다. 확인된 학교 진로특강은 양산제일고등학교 1건입니다. 부산중앙고등학교에서는 3학년 대상 부동산 기초역량 강화교육(2026-11-30)을 진행했으며, 진로특강과 구분해 적습니다.
           </p>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed">
             <li>

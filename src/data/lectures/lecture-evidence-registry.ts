@@ -37,6 +37,17 @@ export type LectureEvidenceRecord = {
 
 export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
   {
+    id: "ev-self-support-jeonse-survival-2026-10-30",
+    historyId: "busan-self-support-jeonse-survival-2026-10-30",
+    label: "전세사기 예방 청년 필수 생존법 교육",
+    institution: "부산광역시 자립지원전담기관",
+    date: "2026-10-30",
+    status: "COMPLETED_VERIFIED",
+    groups: { "busan-hub": "DIRECT", jeonse: "DIRECT", "life-law": "DIRECT", generic: "DIRECT" },
+    publicNote: "자립준비청년 대상 2시간 교육 — 정상·사기 계약서 비교, 등기부등본 갑구·을구 분석, 전입신고·확정일자, 경매 배당 순위, 피해 시 대응.",
+    sourceNote: "history.ts verified · 강의계획서·발표자료·현장 사진 확인",
+  },
+  {
     id: "ev-youth-space-jeonse-2026-10",
     historyId: "haeundae-youth-space-jeonse-2026-10-02",
     label: "청년 전·월세 계약·전세사기 예방 특강",
@@ -235,12 +246,14 @@ export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
   },
   {
     id: "ev-busan-high-school",
-    label: "부산 소재 고등학교 출강",
-    institution: "-",
-    status: "UNVERIFIED",
-    groups: { "high-school": "DIRECT" },
-    publicNote: "확인된 고교 출강은 양산제일고(경남) 1건 — 부산 고교 실적으로 표기하지 않음",
-    sourceNote: "history.ts school 유형은 양산제일고만 존재",
+    historyId: "busan-central-high-school-real-estate-2026-11-30",
+    label: "부동산 기초역량 강화교육 — 미리 맞는 부동산 예방접종",
+    institution: "부산중앙고등학교",
+    date: "2026-11-30",
+    status: "COMPLETED_VERIFIED",
+    groups: { "high-school": "DIRECT", jeonse: "DIRECT", "life-law": "DIRECT", "busan-hub": "DIRECT", generic: "DIRECT" },
+    publicNote: "3학년 약 120명 대상 90분 교육 — 첫 자취·첫 집 계약, 등기부등본 읽기, 미성년자 계약, 전입신고·확정일자, 청년 주거 지원.",
+    sourceNote: "history.ts verified · 학교 강의 일정표·발표자료·현장 사진 확인",
   },
 ];
 

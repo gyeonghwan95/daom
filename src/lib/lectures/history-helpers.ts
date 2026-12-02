@@ -1,6 +1,7 @@
 import {
   LECTURE_INSTITUTION_TYPE_LABELS,
   type LectureHistoryEntry,
+  type LectureHistoryFaq,
   type LectureInstitutionType,
 } from "@/lib/lectures/types";
 import { getVerifiedLectureHistory, isUmbrellaLectureEntry } from "@/data/lectures/history";
@@ -288,4 +289,63 @@ export function groupLectureHistoryByYear(
         ),
       ),
     }));
+}
+
+/**
+ * 상세 페이지 FAQ. 기록에 적어 둔 질문·답이 있으면 그대로(구조화 데이터에도 사용),
+ * 없으면 기록에 있는 값만으로 만든 안내 질문 3개를 화면에만 쓴다.
+ */
+export function getLectureHistoryFaqs(entry: LectureHistoryEntry): {
+  items: LectureHistoryFaq[];
+  explicit: boolean;
+} {
+  if (entry.frequentlyAskedQuestions?.length) {
+    return { items: entry.frequentlyAskedQuestions, explicit: true };
+  }
+  const audience = getLectureHistoryAudienceLabel(entry);
+  const date = getLectureHistoryDisplayDate(entry);
+  const topics = entry.topics.slice(0, 5).join(", ");
+  const time = entry.durationLabel ? ` 강의 시간은 ${entry.durationLabel}였습니다.` : "";
+  return {
+    explicit: false,
+    items: [
+      {
+        question: `${entry.institution} 강의는 누구를 대상으로 진행했나요?`,
+        answer: `${date}에 ${entry.institution}에서 ${audience}을(를) 대상으로 진행한 ${entry.format} 기록입니다.${time}`,
+      },
+      {
+        question: "이 강의에서는 어떤 주제를 다뤘나요?",
+        answer: `${topics} 등을 사례 중심으로 설명했습니다. ${entry.curriculum?.[0] ? `첫 순서는 ‘${entry.curriculum[0]}’이었습니다.` : ""}`.trim(),
+      },
+      {
+        question: `${audience} 대상 강의를 우리 기관에서도 요청할 수 있나요?`,
+        answer:
+          "가능합니다. 대상과 인원, 희망 시간과 장소, 원하는 주제를 알려 주시면 이 기록을 바탕으로 구성안을 안내합니다. 연락처만 남겨도 문의를 시작할 수 있습니다.",
+      },
+    ],
+  };
+}
+
+/** 같은 대상·주제·기관 유형으로 겹치는 다른 강의 기록(점수순, 최근순). */
+export function getRelatedLectureHistory(
+  entry: LectureHistoryEntry,
+  limit = 4,
+): LectureHistoryEntry[] {
+  const topics = new Set(entry.topics.map(normalize));
+  const audiences = new Set((entry.audiences ?? []).map(normalize));
+  const type = normalizeInstitutionType(entry.institutionType);
+  return getVerifiedLectureHistory()
+    .filter((other) => other.id !== entry.id && !isUmbrellaLectureEntry(other))
+    .map((other) => {
+      let score = 0;
+      for (const t of other.topics) if (topics.has(normalize(t))) score += 2;
+      for (const a of other.audiences ?? []) if (audiences.has(normalize(a))) score += 2;
+      if (normalizeInstitutionType(other.institutionType) === type) score += 1;
+      if (other.institution === entry.institution) score += 1;
+      return { other, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || (b.other.date ?? "").localeCompare(a.other.date ?? ""))
+    .slice(0, limit)
+    .map((x) => x.other);
 }

@@ -22,7 +22,7 @@ export function buildLectureHistoryHubPageData(): PageData {
     title: "안윤정 법무사 강의 이력",
     metaTitle: "안윤정 법무사 강의 이력 | 확인된 출강",
     metaDescription:
-      "부산 시민, 청년, 학생, 자립준비청년, 예비창업자, 기업·기관 임직원을 대상으로 진행한 생활법률, 전세사기 예방, 디지털 법률, 창업 법률교육 이력을 안내합니다.",
+      "부산중앙고등학교·부산광역시 자립지원전담기관·시민도서관·해운대청년채움공간·비스퀘어 등에서 시민·청년·학생·예비창업자에게 진행한 전세사기 예방·생활법률·창업법률 강의의 기관·일자·현장 사진 기록입니다.",
     h1: "안윤정 법무사 강의·특강 이력",
     intro:
       "실제로 다녀온 기관과 일정, 현장 사진으로 강의 이력을 정리했습니다. 더 자세한 현장 이야기는 네이버 블로그 원문에서 보실 수 있습니다.",
@@ -70,7 +70,7 @@ export function buildLectureHistoryDetailPageData(
     title: `${entry.shortTitle ?? entry.title}｜안윤정 법무사 강의 이력`,
     // 주제 페이지(예: /전세사기예방교육)와 같은 검색어를 두고 겹치지 않도록, 날짜·기관 중심의 "기록"으로 표기한다
     metaTitle: `${entry.shortTitle ?? entry.title} 기록${recordMonth(entry.date)}｜안윤정 법무사 강의 이력`,
-    metaDescription: `${dateLabel} ${entry.institution}에서 ${audience} 대상으로 진행한 강의 기록입니다. ${entry.summary.slice(0, 80)}`,
+    metaDescription: `${dateLabel} ${entry.institution}에서 ${audience} 대상으로 진행한 ${entry.shortTitle ?? entry.title} 강의 기록. 주요 주제: ${entry.topics.slice(0, 4).join("·")}. 강사 안윤정 법무사, 같은 주제의 기관 강의 문의 가능.`,
     h1: entry.title,
     intro: entry.summary,
     breadcrumbs: [

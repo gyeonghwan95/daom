@@ -281,6 +281,30 @@
   "format": "jpeg",
   "bytes": 133886
  },
+ "/image/강의-부산중앙고261130-1.jpg": {
+  "width": 1008,
+  "height": 756,
+  "format": "jpeg",
+  "bytes": 120828
+ },
+ "/image/강의-부산중앙고261130-2.jpg": {
+  "width": 1008,
+  "height": 756,
+  "format": "jpeg",
+  "bytes": 134431
+ },
+ "/image/강의-부산중앙고261130-3.jpg": {
+  "width": 1448,
+  "height": 1086,
+  "format": "jpeg",
+  "bytes": 271326,
+  "og": {
+   "src": "/_img/image/강의-부산중앙고261130-3.og.jpg",
+   "width": 1200,
+   "height": 900,
+   "format": "jpeg"
+  }
+ },
  "/image/강의-비스퀘어260929.jpg": {
   "width": 2912,
   "height": 1694,
@@ -368,6 +392,42 @@
    "src": "/_img/image/강의-자립지원전담기관260930.og.jpg",
    "width": 1200,
    "height": 642,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-자립지원전담기관261030-1.jpg": {
+  "width": 2400,
+  "height": 1800,
+  "format": "jpeg",
+  "bytes": 535017,
+  "og": {
+   "src": "/_img/image/강의-자립지원전담기관261030-1.og.jpg",
+   "width": 1200,
+   "height": 900,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-자립지원전담기관261030-2.jpg": {
+  "width": 2400,
+  "height": 1800,
+  "format": "jpeg",
+  "bytes": 526716,
+  "og": {
+   "src": "/_img/image/강의-자립지원전담기관261030-2.og.jpg",
+   "width": 1200,
+   "height": 900,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-자립지원전담기관261030-3.jpg": {
+  "width": 2400,
+  "height": 1800,
+  "format": "jpeg",
+  "bytes": 556576,
+  "og": {
+   "src": "/_img/image/강의-자립지원전담기관261030-3.og.jpg",
+   "width": 1200,
+   "height": 900,
    "format": "jpeg"
   }
  },
