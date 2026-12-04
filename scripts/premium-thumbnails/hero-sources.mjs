@@ -18,7 +18,7 @@ const Q = (x0, y0, x1, y1) => ({ box: [x0, y0, x1, y1], primary: false });
 
 export const HERO_SOURCES = {
   // ── 외근(법무사 본인)
-  "field-haeundae-1": { file: "외근_안윤정/외근_해운대구청.jpg", desc: "해운대구청 민원실 앞의 안윤정 법무사", faces: [P(0.4, 0.46, 0.5, 0.6)] },
+  "field-haeundae-1": { file: "외근_안윤정/외근_해운대구청.png", desc: "해운대구청 민원실 앞의 안윤정 법무사", faces: [P(0.47, 0.455, 0.56, 0.63)] },
   "field-haeundae-2": { file: "외근_안윤정/외근_해운대구청 (2).jpg", desc: "해운대구청 민원실 앞의 안윤정 법무사", faces: [P(0.43, 0.46, 0.53, 0.6)] },
   "field-suyeong": { file: "외근_안윤정/외근_수영구청.jpg", desc: "수영구청 등록면허세 창구의 안윤정 법무사", faces: [P(0.54, 0.49, 0.62, 0.6)] },
   "field-saha-1": { file: "외근_안윤정/외근_사하구청.jpg", desc: "사하구청 종합민원실 앞의 안윤정 법무사", faces: [P(0.5, 0.5, 0.59, 0.64)] },
