@@ -248,7 +248,10 @@ export const adultGuardianshipDiagnosis: Diagnosis = {
         ],
       },
     ],
-    [{ href: "/가족후견", label: "가족후견 안내" }],
+    [
+      { href: "/가족후견", label: "가족후견 안내" },
+      { href: "/부산가정법원성년후견", label: "부산 성년후견 법무사" },
+    ],
   ),
   outcomes: createStandardOutcomes(
     "성년후견",
