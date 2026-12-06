@@ -2301,3 +2301,10 @@ a.admin-page-identity__path:hover {
 .admin-dash-anchor {
   min-width: 0;
 }
+
+/* 스크롤 표 안의 정렬 표: 안쪽 가로 스크롤 상자를 풀어야 머리줄이 바깥 상자 기준으로 고정된다 */
+.admin-scroll-table .admin-table-wrap {
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}

@@ -78,12 +78,10 @@ export function DashboardPerformance({ report, error, loading, days }: Props) {
     const landings = report.landings.filter((r) => r.path !== "(other)");
     const converting = landings
       .filter((r) => r.clk + r.lead > 0)
-      .sort((a, b) => b.lead - a.lead || b.clk - a.clk || b.s - a.s)
-      .slice(0, 10);
+      .sort((a, b) => b.lead - a.lead || b.clk - a.clk || b.s - a.s);
     const leaking = landings
       .filter((r) => r.s >= MIN_RATE_BASE && r.clk === 0 && r.lead === 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 8);
+      .sort((a, b) => b.s - a.s);
     return {
       external,
       series,
@@ -258,32 +256,47 @@ export function DashboardPerformance({ report, error, loading, days }: Props) {
               />
             </div>
             <div className="admin-dash-block">
-              <h3 className="admin-dash-subtitle">상담·문의로 이어진 페이지</h3>
-              <SortableTable
-                rows={view.converting}
-                columns={landingColumns(true)}
-                rowKey={(r) => r.path}
-                label="상담·문의로 이어진 페이지"
-                initialSort="lead"
-                empty={`최근 ${days}일 동안 상담 연결이 생긴 페이지가 없습니다.`}
-              />
+              <h3 className="admin-dash-subtitle">
+                상담·문의로 이어진 페이지{view.converting.length ? ` (${view.converting.length}쪽)` : ""}
+              </h3>
+              {view.converting.length ? (
+                <div className="admin-scroll-table" tabIndex={0} aria-label="상담·문의로 이어진 페이지 표">
+                  <SortableTable
+                    rows={view.converting}
+                    columns={landingColumns(true)}
+                    rowKey={(r) => r.path}
+                    label="상담·문의로 이어진 페이지"
+                    initialSort="lead"
+                  />
+                </div>
+              ) : (
+                <p className="admin-empty">최근 {days}일 동안 상담 연결이 생긴 페이지가 없습니다.</p>
+              )}
             </div>
           </div>
 
           <div className="admin-dash-block">
-            <h3 className="admin-dash-subtitle">들어오지만 연락이 없는 페이지</h3>
+            <h3 className="admin-dash-subtitle">
+              들어오지만 연락이 없는 페이지{view.leaking.length ? ` (${view.leaking.length}쪽)` : ""}
+            </h3>
             <p className="admin-prose">
               세션 {MIN_RATE_BASE} 이상인데 전화·카톡·톡톡·예약·문의가 한 번도 없었던 첫 방문 페이지입니다. 상단 연락 버튼,
               비용 안내, 다음 단계 문장을 먼저 점검해 보세요.
             </p>
-            <SortableTable
-              rows={view.leaking}
-              columns={landingColumns(false)}
-              rowKey={(r) => r.path}
-              label="유입은 있으나 연락이 없는 페이지"
-              initialSort="s"
-              empty="해당하는 페이지가 없습니다."
-            />
+            {view.leaking.length ? (
+              // 해당 페이지를 모두 싣고, 많으면 고정 높이 안에서 스크롤한다(머리줄 고정)
+              <div className="admin-scroll-table" tabIndex={0} aria-label="유입은 있으나 연락이 없는 페이지 표">
+                <SortableTable
+                  rows={view.leaking}
+                  columns={landingColumns(false)}
+                  rowKey={(r) => r.path}
+                  label="유입은 있으나 연락이 없는 페이지"
+                  initialSort="s"
+                />
+              </div>
+            ) : (
+              <p className="admin-empty">해당하는 페이지가 없습니다.</p>
+            )}
           </div>
         </>
       )}
