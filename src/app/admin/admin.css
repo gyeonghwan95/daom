@@ -2134,3 +2134,170 @@ a.admin-page-identity__path:hover {
   font: inherit;
 }
 .admin-undelivered .admin-btn { justify-self: start; }
+
+/* ── 대시보드 분석 개선(2026-12-06) ──────────────────────────────
+   바로가기 줄, 고정 높이 스크롤 표(머리줄 고정), 30일 성과 구역 */
+.admin-dash-nav {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  margin: 0 0 0.85rem;
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.6rem;
+}
+.admin-dash-nav a {
+  flex: none;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.admin-dash-nav a:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.admin-dash-nav a.is-active {
+  background: #0f172a;
+  color: #fff;
+}
+@media (min-width: 960px) {
+  /* PC에서는 화면 위에 붙여 둔다(모바일은 관리자 메뉴가 이미 위에 붙어 있어 겹치지 않게 그대로 흐름에 둔다) */
+  .admin-dash-nav {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 6;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+}
+.admin-dashboard [id^="dash-"] {
+  scroll-margin-top: 4rem;
+}
+@media (max-width: 959px) {
+  .admin-dashboard [id^="dash-"] {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
+/* 고정 높이 스크롤 표: 항목이 늘어도 구역 높이는 그대로, 머리줄은 위에 고정 */
+.admin-scroll-table {
+  max-height: 28rem;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.55rem;
+}
+.admin-scroll-table--short {
+  max-height: 18rem;
+}
+.admin-scroll-table:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.admin-section .admin-scroll-table .admin-table,
+.admin-scroll-table .admin-table {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  min-width: 34rem;
+}
+@media (min-width: 960px) {
+  .admin-section .admin-scroll-table .admin-table,
+  .admin-scroll-table .admin-table {
+    min-width: 0;
+  }
+}
+.admin-scroll-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f8fafc;
+  box-shadow: inset 0 -1px 0 #e2e8f0;
+  white-space: nowrap;
+}
+.admin-scroll-table tbody tr:hover td {
+  background: #f8fafc;
+}
+.admin-scroll-table th.is-num,
+.admin-scroll-table td.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 머리줄을 눌러 정렬 */
+.admin-th-sort {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+}
+.admin-th-sort:hover {
+  color: #1d4ed8;
+}
+.admin-th-sort:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+/* 표 위 검색·건수 */
+.admin-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.admin-table-toolbar__search {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+  min-height: 2.1rem;
+}
+.admin-table-toolbar__count {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 웹 1위를 가져간 다른 곳 */
+.admin-rivals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.admin-rivals__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-right: 0.15rem;
+}
+
+/* 30일 성과 구역 */
+.admin-dash-block {
+  min-width: 0;
+  margin-top: 0.75rem;
+}
+.admin-dash-subtitle {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+.admin-dash-anchor {
+  min-width: 0;
+}

@@ -37,13 +37,16 @@ export function AdminSection({
   title,
   children,
   action,
+  id,
 }: {
   title: string;
   children: ReactNode;
   action?: ReactNode;
+  /** 대시보드 바로가기(DashboardSectionNav)용 앵커 */
+  id?: string;
 }) {
   return (
-    <section className="admin-section">
+    <section className="admin-section" id={id}>
       <div className="admin-section__head">
         <h2 className="admin-section__title">{title}</h2>
         {action}

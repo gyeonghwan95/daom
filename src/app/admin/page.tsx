@@ -8,6 +8,8 @@ import {
 } from "@/components/admin/AdminActionGrid";
 import { AdminInsightList } from "@/components/admin/AdminInsightList";
 import { AiResultsSection } from "@/components/admin/AiResultsSection";
+import { DashboardPerformance } from "@/components/admin/DashboardPerformance";
+import { DashboardSectionNav } from "@/components/admin/DashboardSectionNav";
 import { AdminIntentMix } from "@/components/admin/AdminIntentMix";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminErrorState, AdminLoading } from "@/components/admin/AdminState";
@@ -37,11 +39,18 @@ import {
 } from "@/lib/admin/ops-insights";
 import { formatPercent } from "@/lib/admin/url-display";
 import { mixByIntent } from "@/lib/admin/path-intent";
-import type { DashboardPayload } from "@/lib/admin-ops/types";
+import type { AcquisitionReport, DashboardPayload } from "@/lib/admin-ops/types";
+
+/** 대시보드의 흐름 구역(30일 성과·AI 결과)이 보는 기간 */
+const PERIOD_DAYS = 30;
 
 export default function AdminDashboardPage() {
   const { data, error, loading, refreshing, reload, retry } =
     useAdminResource<DashboardPayload>("/api/admin/dashboard");
+  // 30일 유입 리포트는 '최근 30일 성과'와 'AI 결과'가 함께 쓴다(한 번만 불러온다)
+  const acq = useAdminResource<AcquisitionReport>(
+    `/api/admin/acquisition?days=${PERIOD_DAYS}`,
+  );
 
   if (error && !data) {
     return (
@@ -86,8 +95,11 @@ export default function AdminDashboardPage() {
       <AdminPageHeader
         title="대시보드"
         generatedAt={data.generatedAt}
-        onRefresh={reload}
-        refreshing={refreshing}
+        onRefresh={() => {
+          reload();
+          acq.reload();
+        }}
+        refreshing={refreshing || acq.refreshing}
       >
         <Link href="/admin/notices" className="admin-btn admin-btn--primary">
           + 공지
@@ -100,6 +112,9 @@ export default function AdminDashboardPage() {
         숫자는 공개 페이지뷰입니다. 고유 방문자는 집계하지 않습니다. 관리자 세션·봇·/admin은 빠집니다.
       </p>
 
+      <DashboardSectionNav />
+
+      <div id="dash-today" className="admin-dash-anchor">
       <AdminStatStrip stats={briefing.stats} />
       <AdminActionGrid actions={briefing.actions} />
 
@@ -170,9 +185,23 @@ export default function AdminDashboardPage() {
           empty="지금은 긴급히 확인할 운영 이슈가 없습니다."
         />
       </AdminSection>
+      </div>
 
-      <AiResultsSection />
+      <DashboardPerformance
+        report={acq.data}
+        error={acq.error}
+        loading={acq.loading}
+        days={PERIOD_DAYS}
+      />
 
+      <AiResultsSection
+        report={acq.data}
+        error={acq.error}
+        loading={acq.loading}
+        days={PERIOD_DAYS}
+      />
+
+      <div id="dash-trend" className="admin-dash-anchor">
       <AdminSection title="시간대별 페이지뷰">
         <HourlyTrafficChart
           today={data.hourlyToday}
@@ -253,13 +282,14 @@ export default function AdminDashboardPage() {
           )}
         </AdminSection>
       </div>
+      </div>
 
-      <div className="admin-two-col">
+      <div id="dash-pages" className="admin-two-col admin-dash-anchor">
         <AdminSection title="오늘 유입 TOP 페이지">
           {data.topPathsToday.length === 0 ? (
             <p className="admin-empty">아직 측정되지 않음</p>
           ) : (
-            <AdminTableWrap>
+            <div className="admin-scroll-table" tabIndex={0} aria-label="오늘 유입 TOP 페이지 표">
             <table className="admin-table">
               <thead>
                 <tr>
@@ -284,7 +314,7 @@ export default function AdminDashboardPage() {
                 ))}
               </tbody>
             </table>
-            </AdminTableWrap>
+            </div>
           )}
         </AdminSection>
 
@@ -319,7 +349,7 @@ export default function AdminDashboardPage() {
         </AdminSection>
       </div>
 
-      <AdminSection title="최근 Activity">
+      <AdminSection id="dash-activity" title="최근 Activity">
         {!data.recentActivity?.length ? (
           <p className="admin-empty">최근 CTA·검색·계산기·문의 기록이 없습니다.</p>
         ) : (
@@ -349,7 +379,7 @@ export default function AdminDashboardPage() {
         )}
       </AdminSection>
 
-      <div className="admin-two-col">
+      <div id="dash-system" className="admin-two-col admin-dash-anchor">
         <AdminSection title="네이버 플레이스 (오늘)">
           {!data.naverPlaceTopPaths?.length ? (
             <p className="admin-empty">아직 측정되지 않음</p>
