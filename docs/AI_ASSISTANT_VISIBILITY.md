@@ -119,6 +119,8 @@ Bing에서 '다옴법무사사무소'를 검색하면 1위가 다른 지역의 '
 
 ### ① Cloudflare 봇 설정 확인 — Claude(Brave) 색인의 원인 후보
 
+> 2026-12-06 확인: 무료 요금제이며 Bot Fight Mode·AI Labyrinth·Precursor는 모두 꺼져 있습니다. AI Crawler and Agent access policies(Search·Training·Agents·개인 에이전트)도 모두 Allow이고, 배포된 robots.txt에도 차단 줄이 없습니다. Cloudflare 쪽은 원인이 아닙니다. Brave 색인이 적은 이유는 Brave가 방문 기반(Web Discovery Project)으로 색인을 넓히기 때문일 가능성이 큽니다. search.brave.com/submit-url 제출과 티스토리 링크 추가를 먼저 합니다.
+
 - Brave 검색 로봇은 자기 이름을 밝히지 않고 일반 브라우저처럼 접속합니다. 그래서 Cloudflare의 'Bot Fight Mode'나 'Super Bot Fight Mode'가 이 로봇을 막을 수 있습니다.
 - 확인 위치: Cloudflare 대시보드 → Security → Bots(또는 Settings → Bot traffic).
   - Bot Fight Mode가 켜져 있으면 끕니다.
