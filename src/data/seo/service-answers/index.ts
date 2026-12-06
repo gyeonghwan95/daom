@@ -9,13 +9,16 @@ import { EXTRA_ANSWERS } from "./extra";
 export type { ServiceAnswer } from "./types";
 import { SERVICE_RELATED as BASE_RELATED } from "./related";
 import { SERVICE_RELATED_KEYWORDS } from "./related-keywords";
+import { SERVICE_INTENT_LINKS } from "./intent-links";
 
 /** '함께 보는 업무' — 기존 항목 먼저, 검색어 앵커 추가분을 뒤에 붙이고 같은 링크는 한 번만(페이지당 3개까지) */
 export const SERVICE_RELATED: Record<string, readonly (readonly [string, string])[]> = (() => {
   const out: Record<string, (readonly [string, string])[]> = {};
-  for (const src of new Set([...Object.keys(BASE_RELATED), ...Object.keys(SERVICE_RELATED_KEYWORDS)])) {
+  const sources = [...Object.keys(SERVICE_INTENT_LINKS), ...Object.keys(BASE_RELATED), ...Object.keys(SERVICE_RELATED_KEYWORDS)];
+  for (const src of new Set(sources)) {
     const merged: (readonly [string, string])[] = [];
-    for (const link of [...(BASE_RELATED[src] ?? []), ...(SERVICE_RELATED_KEYWORDS[src] ?? [])]) {
+    // 의도 바로잡기 링크를 맨 앞에 — 3개 제한에 밀려 빠지지 않게(intent-links.ts)
+    for (const link of [...(SERVICE_INTENT_LINKS[src] ?? []), ...(BASE_RELATED[src] ?? []), ...(SERVICE_RELATED_KEYWORDS[src] ?? [])]) {
       if (!merged.some(([href]) => href === link[0])) merged.push(link);
     }
     out[src] = merged.slice(0, 3);

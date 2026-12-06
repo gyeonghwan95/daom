@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-28",
-  "note": "한 PRIMARY QUERY는 indexable URL 하나. supporting은 링크·문맥만. 2026-09-22: 등기전문·법인전문·법인등기·보상등기·울산 상속 ownership 정리. 2026-10-04: 서비스 유니버스 Wave 1 — 근저당 말소·공유물분할·개명·변제공탁·임차권등기·해산청산·집단·PF·가압류·집행문·불이행자명부·배당요구·등록부 정정·실종선고. 2026-10-24: 타지역+상속+법무사 city champions.",
+  "updated": "2026-12-06",
+  "note": "한 PRIMARY QUERY는 indexable URL 하나. supporting은 링크·문맥만. 2026-09-22: 등기전문·법인전문·법인등기·보상등기·울산 상속 ownership 정리. 2026-10-04: 서비스 유니버스 Wave 1 — 근저당 말소·공유물분할·개명·변제공탁·임차권등기·해산청산·집단·PF·가압류·집행문·불이행자명부·배당요구·등록부 정정·실종선고. 2026-10-24: 타지역+상속+법무사 city champions. 2026-12-06: 부산 의뢰 검색어 141개 실측(scripts/naver-rank/serp-check.mjs) — 담당 없던 53개 지정, 부산 매매등기 법무사 → /부산매매등기법무사.",
   "queries": {
     "부산 법무사": {
       "owner": "/",
@@ -1050,8 +1050,11 @@
       "aliasOf": "부산 부동산등기 법무사"
     },
     "부산 매매등기 법무사": {
-      "owner": "/부산소유권이전등기",
-      "intent": "procedure"
+      "owner": "/부산매매등기법무사",
+      "intent": "procedure",
+      "supporting": [
+        "/부산소유권이전등기"
+      ]
     },
     "부산 등기전문 법무사": {
       "owner": "/부산부동산등기전문법무사",
@@ -6635,6 +6638,247 @@
       "owner": "/상속등기비용",
       "intent": "cost",
       "note": "2026-11-29 3위, /업무사례/창원상속등기비용이 대신 잡힘"
+    },
+    "부산 법무사 사무실": {
+      "owner": "/부산법무사무소",
+      "intent": "hire-inflow"
+    },
+    "부산 법무사 무료 상담": {
+      "owner": "/부산법무사상담",
+      "intent": "hire-inflow"
+    },
+    "부산 법무사 비용": {
+      "owner": "/부산법무사비용",
+      "intent": "hire-inflow"
+    },
+    "부산 법무사 잘하는곳": {
+      "owner": "/부산법무사잘하는곳",
+      "intent": "hire-inflow"
+    },
+    "부산 여성 법무사": {
+      "owner": "/부산여성법무사",
+      "intent": "hire-inflow"
+    },
+    "해운대 법무사 사무실": {
+      "owner": "/부산법무사무소",
+      "intent": "hire-inflow"
+    },
+    "해운대 법무사 수수료": {
+      "owner": "/부산법무사비용",
+      "intent": "hire-inflow"
+    },
+    "부산 상속등기 필요서류": {
+      "owner": "/부산상속등기",
+      "intent": "hire-inflow"
+    },
+    "부산 상속포기 법무사 비용": {
+      "owner": "/상속포기비용",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 상속포기 비용"
+    },
+    "부산 상속포기 절차": {
+      "owner": "/부산가정법원상속포기",
+      "intent": "hire-inflow"
+    },
+    "부산한정승인 잘하는곳": {
+      "owner": "/부산한정승인",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 한정승인 법무사"
+    },
+    "부산 한정승인 신청방법": {
+      "owner": "/부산가정법원한정승인",
+      "intent": "hire-inflow"
+    },
+    "부산 상속재산분할": {
+      "owner": "/부산상속재산분할법무사",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 상속재산분할 법무사"
+    },
+    "부산 상속재산파산": {
+      "owner": "/부산상속재산파산",
+      "intent": "hire-inflow"
+    },
+    "부산 아파트 매매 법무사": {
+      "owner": "/부산아파트매매등기",
+      "intent": "hire-inflow"
+    },
+    "부산 셀프등기": {
+      "owner": "/부산셀프등기",
+      "intent": "hire-inflow"
+    },
+    "부산 근저당설정": {
+      "owner": "/부산근저당설정등기",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 근저당설정등기"
+    },
+    "부산 전세권설정": {
+      "owner": "/부산전세권설정등기",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 전세권설정등기"
+    },
+    "부산 가등기": {
+      "owner": "/부산가등기",
+      "intent": "hire-inflow"
+    },
+    "부산 신탁등기": {
+      "owner": "/부산신탁등기",
+      "intent": "hire-inflow"
+    },
+    "부산 이혼 재산분할 등기": {
+      "owner": "/부산이혼재산분할등기",
+      "intent": "hire-inflow"
+    },
+    "부산 보존등기": {
+      "owner": "/부산신축건물보존등기",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 보존등기 법무사"
+    },
+    "부산 멸실등기": {
+      "owner": "/부산건물멸실등기",
+      "intent": "hire-inflow"
+    },
+    "부산 주소변경 등기": {
+      "owner": "/부산등기명의인표시변경",
+      "intent": "hire-inflow"
+    },
+    "부산 등기권리증 분실": {
+      "owner": "/부산등기권리증분실",
+      "intent": "hire-inflow"
+    },
+    "부산 재개발 등기": {
+      "owner": "/부산재개발등기",
+      "intent": "hire-inflow"
+    },
+    "부산 신축 아파트 소유권이전": {
+      "owner": "/부산신축아파트소유권이전등기",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 신축아파트 소유권이전등기"
+    },
+    "부산 등기 대행": {
+      "owner": "/등기신청대행",
+      "intent": "hire-inflow"
+    },
+    "부산 1인 법인설립": {
+      "owner": "/부산1인법인설립",
+      "intent": "hire-inflow"
+    },
+    "부산 사단법인 설립": {
+      "owner": "/부산사단법인설립",
+      "intent": "hire-inflow"
+    },
+    "부산 법인등기 비용": {
+      "owner": "/부산법인등기비용",
+      "intent": "hire-inflow"
+    },
+    "부산 임원 임기만료 등기": {
+      "owner": "/부산임원임기만료등기",
+      "intent": "hire-inflow"
+    },
+    "부산 법인 과태료": {
+      "owner": "/부산법인등기과태료",
+      "intent": "hire-inflow"
+    },
+    "부산 지점설치 등기": {
+      "owner": "/부산지점설치등기",
+      "intent": "hire-inflow"
+    },
+    "부산 개인회생": {
+      "owner": "/부산개인회생",
+      "intent": "hire-inflow",
+      "supporting": [
+        "/개인회생파산"
+      ]
+    },
+    "부산 개인회생 비용": {
+      "owner": "/개인회생비용",
+      "intent": "hire-inflow"
+    },
+    "부산 파산 상담": {
+      "owner": "/부산개인파산상담",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 개인파산 상담"
+    },
+    "부산 지급명령": {
+      "owner": "/부산지방법원지급명령",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 지급명령 법무사"
+    },
+    "부산 가압류": {
+      "owner": "/부산가압류신청",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 가압류 신청"
+    },
+    "부산 가압류 취소": {
+      "owner": "/부산가압류취소",
+      "intent": "hire-inflow"
+    },
+    "부산 채권압류 추심명령": {
+      "owner": "/부산채권압류추심명령",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 채권압류 및 추심명령"
+    },
+    "부산 소액소송": {
+      "owner": "/부산소액소송",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 소액소송 법무사"
+    },
+    "부산 내용증명": {
+      "owner": "/내용증명작성준비",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 내용증명 법무사"
+    },
+    "부산 공탁": {
+      "owner": "/부산공탁",
+      "intent": "hire-inflow",
+      "supporting": [
+        "/공탁채권회수"
+      ]
+    },
+    "부산 개명": {
+      "owner": "/부산개명허가",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 개명 법무사"
+    },
+    "부산 개명 신청": {
+      "owner": "/부산개명허가",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 개명 법무사"
+    },
+    "부산 개명 대행": {
+      "owner": "/부산개명허가",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 개명 법무사"
+    },
+    "부산 성년후견": {
+      "owner": "/부산가정법원성년후견",
+      "intent": "hire-inflow",
+      "supporting": [
+        "/가족후견"
+      ]
+    },
+    "부산 성년후견 법무사": {
+      "owner": "/부산가정법원성년후견",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 성년후견"
+    },
+    "부산 전세보증금 반환": {
+      "owner": "/부산전세보증금반환법무사",
+      "intent": "hire-inflow",
+      "supporting": [
+        "/임대차전세"
+      ]
+    },
+    "부산 재산명시": {
+      "owner": "/부산재산명시",
+      "intent": "hire-inflow"
+    },
+    "부산 선박등기": {
+      "owner": "/부산선박등기",
+      "intent": "hire-inflow"
+    },
+    "양산 법무사": {
+      "owner": "/업무사례/양산법무사업무",
+      "intent": "hire-inflow"
     }
   }
 }
