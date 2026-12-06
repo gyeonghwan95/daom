@@ -33,6 +33,9 @@ export function trackCtaEvent(
   if (dest) meta.dest = dest;
   if (extra?.intent) meta.intent = extra.intent;
 
+  const contactKind = normalizeContactKind(kind);
+  if (contactKind) lastContactTrack = { kind: contactKind, at: Date.now() };
+
   if (kind === "phone") {
     void trackEvent({ type: "phone_click", path, meta });
     return;
@@ -54,6 +57,49 @@ export function trackCtaEvent(
     return;
   }
   void trackEvent({ type: "cta_click", path, meta });
+}
+
+type ContactKind = "phone" | "kakao" | "naver-talk";
+
+/** 방금 버튼 쪽에서 기록한 연락 클릭(보조 기록이 같은 클릭을 두 번 세지 않게) */
+let lastContactTrack: { kind: ContactKind; at: number } | null = null;
+const CONTACT_DEDUPE_MS = 1500;
+
+function normalizeContactKind(kind: string): ContactKind | null {
+  if (kind === "phone" || kind === "kakao") return kind;
+  if (kind === "naver-talk" || kind === "naver") return "naver-talk";
+  return null;
+}
+
+/** 링크 주소로 연락 수단을 가린다: 전화(tel:)·카카오톡 채널·네이버 톡톡 */
+export function contactKindFromHref(href: string | null | undefined): ContactKind | null {
+  if (!href) return null;
+  const raw = href.trim();
+  if (/^tel:/i.test(raw)) return "phone";
+  let host = "";
+  try {
+    host = new URL(raw, "https://example.invalid").hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  if (host === "pf.kakao.com" || host === "open.kakao.com") {
+    return "kakao";
+  }
+  if (host === "talk.naver.com") return "naver-talk";
+  return null;
+}
+
+/**
+ * 버튼 자체에 기록 코드가 없는 전화·카카오톡·톡톡 링크(본문 끝 대표 번호, 바닥글, PC 옆 상담 패널 등)를
+ * 문서 전체 클릭에서 보조로 기록한다. 버튼 쪽에서 방금 같은 수단을 기록했다면 건너뛴다.
+ */
+export function trackUntrackedContactClick(anchor: HTMLAnchorElement): void {
+  const href = anchor.getAttribute("href");
+  const kind = contactKindFromHref(href);
+  if (!kind) return;
+  const recent = lastContactTrack;
+  if (recent && recent.kind === kind && Date.now() - recent.at < CONTACT_DEDUPE_MS) return;
+  trackCtaEvent(kind, undefined, href ?? undefined);
 }
 
 /** SmartPlace outbound click — never blocks navigation */

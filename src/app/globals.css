@@ -5526,6 +5526,22 @@ body.mobile-menu-open .mobile-bottom-cta {
     @apply font-semibold underline-offset-2 hover:underline;
   }
 
+  /* 핵심 요약 — 주제에 맞는 계산기 한 줄(날짜·금액을 넣어 내 마감일·비용을 보는 지점) */
+  .article-summary__tool {
+    border: 1px solid color-mix(in srgb, var(--navy) 22%, var(--beige-dark));
+    @apply mt-5 flex flex-col gap-2.5 rounded-xl bg-white p-4 sm:flex-row sm:items-center sm:justify-between md:p-5;
+  }
+
+  .article-summary__tool-lead {
+    color: var(--text-body);
+    @apply text-[0.975rem] leading-[1.7] md:text-[1.015rem];
+  }
+
+  .article-summary__tool-link {
+    background: var(--navy);
+    @apply inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-4 text-sm font-semibold text-white no-underline hover:opacity-90;
+  }
+
   /* 핵심 요약 — "혼자 진행하면 막히기 쉬운 경우" 콜아웃(정보 탐색 → 상담 전환 지점) */
   .article-summary__triggers {
     border: 1px solid color-mix(in srgb, #c9a86a 45%, var(--beige-dark));

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:50:01.363Z",
+  "generatedAt": "2026-12-06T14:52:31.590Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1630,
   "format": "urlset",
@@ -1238,7 +1238,7 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-4-regions.xml",
-      "lastmod": "2026-11-25",
+      "lastmod": "2026-12-06",
       "filename": "tier-4-regions.xml",
       "count": 532
     },
@@ -1250,7 +1250,7 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-6-keywords.xml",
-      "lastmod": "2026-11-25",
+      "lastmod": "2026-12-06",
       "filename": "tier-6-keywords.xml",
       "count": 552
     },
@@ -3222,7 +3222,7 @@
       "path": "/부산공매낙찰등기",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B3%B5%EB%A7%A4%EB%82%99%EC%B0%B0%EB%93%B1%EA%B8%B0",
-      "lastmod": null
+      "lastmod": "2026-12-06"
     },
     {
       "path": "/부산공유물분할등기",
@@ -8100,19 +8100,19 @@
       "path": "/등기언제끝나나요",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%93%B1%EA%B8%B0%EC%96%B8%EC%A0%9C%EB%81%9D%EB%82%98%EB%82%98%EC%9A%94",
-      "lastmod": null
+      "lastmod": "2026-12-06"
     },
     {
       "path": "/등기얼마나걸리나요",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%93%B1%EA%B8%B0%EC%96%BC%EB%A7%88%EB%82%98%EA%B1%B8%EB%A6%AC%EB%82%98%EC%9A%94",
-      "lastmod": "2026-10-11"
+      "lastmod": "2026-12-06"
     },
     {
       "path": "/등기완료기간",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%93%B1%EA%B8%B0%EC%99%84%EB%A3%8C%EA%B8%B0%EA%B0%84",
-      "lastmod": "2026-10-11"
+      "lastmod": "2026-12-06"
     },
     {
       "path": "/등기접수",
@@ -9648,7 +9648,7 @@
       "path": "/왜상속등기비용이다를까",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%99%9C%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0%EB%B9%84%EC%9A%A9%EC%9D%B4%EB%8B%A4%EB%A5%BC%EA%B9%8C",
-      "lastmod": "2026-10-13"
+      "lastmod": "2026-12-06"
     },
     {
       "path": "/용호동법무사",

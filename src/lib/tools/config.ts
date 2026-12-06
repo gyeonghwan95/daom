@@ -275,10 +275,10 @@ export const toolDefinitions: ToolDefinition[] = [
     path: "/tools/jeonse-deposit-timeline",
     calculatorType: "jeonse-deposit-timeline",
     cardTitle: "전세보증금 반환 대응 일정",
-    cardDescription: "만료일 기준 독촴·권리 확보 참고",
+    cardDescription: "만료일 기준 독촉·권리 확보 참고",
     h1: "전세보증금 반환 대응 일정은 어떻게 잡을까요?",
     intro:
-      "전세 계약 만료일을 입력하면 독촴·협의·권리 확보 검토 일정을 참고용으로 안내합니다. 임차권등기명령·배당요구 기한은 별도 확인이 필요합니다.",
+      "전세 계약 만료일을 입력하면 독촉·협의·권리 확보 검토 일정을 참고용으로 안내합니다. 임차권등기명령·배당요구 기한은 별도 확인이 필요합니다.",
     metaDescriptionBase:
       "전세보증금 반환 대응 일정 계산기. 계약 만료 기준 참고 일정. 부산 법무사 임대차 상담.",
     primaryKeywords: ["전세보증금", "임차권등기명령", "부산 법무사"],

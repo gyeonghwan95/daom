@@ -1,3 +1,4 @@
+import { josa } from "@/lib/korean/josa";
 import type { SearchIntentContent } from "../types";
 
 type RemainingDefinition = {
@@ -9,6 +10,8 @@ type RemainingDefinition = {
   h1: string;
   eyebrow: string;
   focus: string;
+  /** 첫 문단 — 이 상황에서 가장 먼저 알아야 할 답. 없으면 공통 문장 */
+  lead?: string;
   caution: string;
   keywords: string[];
   situations: string[];
@@ -33,7 +36,10 @@ function buildRemainingRealEstateContent(
     h1: item.h1,
     eyebrow: item.eyebrow,
     heroParagraphs: [
-      `${item.title}는 ${item.focus}을(를) 찾는 분이 상담 전 절차와 서류를 확인하기 위한 안내입니다.`,
+      // 예전 문장("…을(를) 찾는 분이 상담 전 절차와 서류를 확인하기 위한 안내입니다")은 조사 틀이 그대로 보이고
+      // 답이 없어 바꿨다(2026-12-06). 첫 문단은 방문자가 바로 알아야 할 순서를 말한다.
+      item.lead ??
+        `${josa(item.focus, "은/는")} 등기 원인과 지금 등기부 상태를 먼저 확인한 뒤, 필요한 서류와 세금·접수 순서를 정하면 됩니다.`,
       item.caution,
       "부동산등기는 계약·원인·관할·세금·대출·권리관계에 따라 필요한 서류와 접수 순서가 달라집니다. 이 페이지는 일반 안내라서, 세금·허가·결과는 실제 서류를 확인한 뒤 정확히 말씀드립니다.",
       "상담 전에는 등기부, 계약서 또는 원인 서류, 당사자 관계, 대출·압류·임대차 여부를 함께 정리하면 안내가 빨라집니다.",
@@ -1350,6 +1356,8 @@ export const 부산공매낙찰등기Override = buildRemainingRealEstateContent(
   h1: "부산 공매 낙찰 후 소유권이전등기에서 확인할 사항",
   eyebrow: "공매 낙찰 이후 등기",
   focus: "공매 낙찰 후 소유권이전",
+  lead:
+    "공매로 낙찰받은 부동산은 낙찰자가 등기소에 직접 신청하지 않습니다. 매각대금을 다 낸 뒤 취득세를 신고·납부하고, 그 영수증과 등기 서류를 공매기관(한국자산관리공사 등)에 내면 공매기관이 등기소에 소유권이전과 압류 말소를 촉탁합니다.",
   caution:
     "공매는 법원경매와 절차·기관·서류가 다를 수 있습니다. 입찰 판단이나 권리분석 결과를 보장하지 않고 낙찰 이후 등기 실무를 중심으로 안내합니다.",
   keywords: [

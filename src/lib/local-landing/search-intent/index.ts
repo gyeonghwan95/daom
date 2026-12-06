@@ -1,4 +1,5 @@
 import { buildSearchIntentContent } from "./factory";
+import { SEARCH_INTENT_BODY_PATCHES } from "./overrides/body-patches-2026-12-06";
 import { searchIntentSeeds } from "./seeds";
 import type { SearchIntentContent } from "./types";
 import {
@@ -285,10 +286,10 @@ const contentCache = new Map<string, SearchIntentContent>();
 function ensureCache(): Map<string, SearchIntentContent> {
   if (contentCache.size === 0) {
     for (const seed of searchIntentSeeds) {
-      contentCache.set(
-        seed.slug,
-        CONTENT_OVERRIDES[seed.slug] ?? buildSearchIntentContent(seed),
-      );
+      const content = CONTENT_OVERRIDES[seed.slug] ?? buildSearchIntentContent(seed);
+      // 본문만 고치는 패치 — 주소·제목·H1·메타는 그대로 둔다
+      const patch = SEARCH_INTENT_BODY_PATCHES[seed.slug];
+      contentCache.set(seed.slug, patch ? { ...content, ...patch } : content);
     }
   }
   return contentCache;

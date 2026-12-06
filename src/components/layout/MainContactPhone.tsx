@@ -5,12 +5,16 @@ import { PageTrustNote } from "@/components/trust/PageTrustNote";
 import { NeighborhoodHubLinks } from "@/components/internal-links/NeighborhoodHubLinks";
 import { PeerPageLinks } from "@/components/internal-links/PeerPageLinks";
 import { SpecialistGuideLinks } from "@/components/internal-links/SpecialistGuideLinks";
-import { getPeerPagePath } from "@/lib/internal-links/peer-context";
+import { getPeerPagePath, wasToolCalloutShown } from "@/lib/internal-links/peer-context";
+import { pageToolCallout } from "@/lib/tools/page-tool-callout";
+import Link from "next/link";
 
 /** 모든 공개 일반 페이지의 본문 끝: 비용 문의 안내(말미) + 공식 상담 번호. 모바일은 하단 고정 바와 겹치는 번호 줄만 PC에서 두고, 네이버 예약·지도 버튼은 모든 화면에 둔다. */
 export function MainContactPhone() {
   const { phone } = getContactInfo();
   if (!phone) return null;
+  // 핵심 요약 상자가 없는 페이지(사례·용어·일부 업무 페이지)에도 주제 계산기 한 줄을 둔다 — 이미 보였으면 생략
+  const tool = wasToolCalloutShown() ? null : pageToolCallout(getPeerPagePath());
 
   return (
     <>
@@ -19,6 +23,14 @@ export function MainContactPhone() {
       <PeerPageLinks path={getPeerPagePath()} />
       <PageTrustNote />
       <div className="mt-10 border-t border-beige-dark pt-6">
+        {tool ? (
+          <div className="article-summary__tool mb-6 mt-0">
+            <p className="article-summary__tool-lead">{tool.lead}</p>
+            <Link href={tool.href} className="article-summary__tool-link">
+              {tool.cta} →
+            </Link>
+          </div>
+        ) : null}
         {/* 말미 비용 문의 안내 — 모든 본문형 페이지의 본문 끝 */}
         <CostInquiryNote variant="outro" />
         <p className="mt-5 text-sm leading-relaxed text-navy/75 max-lg:hidden sm:text-base">

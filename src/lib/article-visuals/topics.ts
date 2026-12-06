@@ -36,6 +36,7 @@ export type ArticleTopicKey =
   | "payment-order"
   | "provisional"
   | "auction"
+  | "public-sale"
   | "execution"
   | "deposit"
   | "rename"
@@ -547,6 +548,23 @@ export const ARTICLE_TOPICS: Record<ArticleTopicKey, ArticleTopic> = {
     cost: "court",
     photos: ["court-auction-room", "court-execution-desk", "court-seobu"],
   }),
+  // 공매(캠코 온비드)는 법원 경매와 기관·서류가 다르다 — '낙찰' 글자 때문에 경매 문구·법원 사진이 붙던 문제(2026-12-06)
+  "public-sale": T({
+    key: "public-sale",
+    noun: "공매 낙찰 등기",
+    afterIntro: [
+      "공매는 법원이 아니라 공매기관에 서류를 냅니다",
+      "매각결정통지서와 대금 납부 영수증부터 챙깁니다",
+    ],
+    beforeProcedures: [
+      "대금을 다 내면 공매기관이 소유권이전등기를 촉탁합니다",
+      "취득세를 낸 영수증을 공매기관 제출 서류에 함께 넣습니다",
+    ],
+    deadlineFact: "취득세는 대금 완납일부터 60일 안에 신고·납부합니다",
+    documentsFact: "매각결정통지서·대금 완납 영수증·취득세 영수증을 준비합니다",
+    cost: "registry",
+    photos: ["tax-acquisition-desk", "registry-bureau-lobby", "sale-cert"],
+  }),
   execution: T({
     key: "execution",
     noun: "강제집행",
@@ -833,6 +851,7 @@ const TOPIC_RULES: [RegExp, ArticleTopicKey][] = [
   [/재산명시|채무불이행자|채권회수|채무자재산|채권추심|debt-collection/i, "execution"],
   [/(상속|부모|사망|고인|돌아가신).*빚|빚.*상속/, "inheritance"],
   [/빚|보증채무/, "rehabilitation"],
+  [/공매|온비드|public-sale/i, "public-sale"],
   [/경매|입찰|낙찰|배당|매각|auction/i, "auction"],
   [/가압류|가처분|provisional/i, "provisional"],
   [/강제집행|압류|추심|execution/i, "execution"],

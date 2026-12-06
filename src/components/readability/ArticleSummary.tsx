@@ -1,6 +1,8 @@
 import { splitLongParagraph } from "@/lib/readability/split-paragraph";
 import Link from "next/link";
 import { SummaryTriggerActions } from "@/components/readability/SummaryTriggerActions";
+import { getPeerPagePath, markToolCalloutShown } from "@/lib/internal-links/peer-context";
+import { pageToolCallout } from "@/lib/tools/page-tool-callout";
 
 type ArticleSummaryProps = {
   /** 페이지 결론 2~3문장 */
@@ -30,6 +32,9 @@ export function ArticleSummary({
   // 일부 페이지(블로그 등)는 상황 문장 대신 '파산·개인회생·부산 법무사' 같은 주제어가 들어 있다 — 목록 대신 주제 줄로 보인다
   const isTopicWord = (t: string) => t.replace(/\s/g, "").length <= 7;
   const topicMode = triggers.filter(isTopicWord).length * 2 > triggers.length;
+  // 이 페이지 주제에 맞는 계산기(기한·비용·서류) — 없으면 그리지 않는다
+  const tool = pageToolCallout(getPeerPagePath());
+  if (tool) markToolCalloutShown();
 
   return (
     <aside
@@ -57,6 +62,15 @@ export function ArticleSummary({
               <li key={item}>{item}</li>
             ))}
           </ul>
+        </div>
+      ) : null}
+
+      {tool ? (
+        <div className="article-summary__tool">
+          <p className="article-summary__tool-lead">{tool.lead}</p>
+          <Link href={tool.href} className="article-summary__tool-link">
+            {tool.cta} →
+          </Link>
         </div>
       ) : null}
 

@@ -107,8 +107,10 @@ function baseFaqs(seed: SearchIntentSeed): ServiceFaq[] {
   const k = seed.label;
   const faqs: ServiceFaq[] = [
     {
-      question: `${k} 검색 시 무엇을 먼저 확인해야 하나요?`,
-      answer: `${eunNeun(k)} 보통 ‘견적만’이 아니라 서류·기한·관할·업무 범위가 맞는지 함께 보는 편이 안전합니다. ${seed.focus} 관점으로 필요 절차와 준비물을 먼저 정리해 보세요.`,
+      // 2026-12-06: '검색 시'·'‘견적만’이 아니라' 같은 어색한 틀 문장을 방문자 질문 그대로의 말로 바꿨다
+      // 이름이 이미 질문('…하나요', '…다를까')이면 질문이 두 번 겹치지 않게 주제어(focus)로 묻는다
+      question: `${/(요|까|다)\??$/.test(k) ? seed.focus : k}, 무엇부터 확인해야 하나요?`,
+      answer: "견적만 비교하기보다 서류·기한·관할·업무 범위가 내 사건에 맞는지 먼저 확인하는 편이 안전합니다. 필요한 절차와 준비물부터 정리해 보세요.",
     },
     {
       question: "법무사 수임료만 비교하면 되나요?",
@@ -173,7 +175,7 @@ function baseFaqs(seed: SearchIntentSeed): ServiceFaq[] {
 
 function defaultSearchIntents(seed: SearchIntentSeed): string[] {
   return [
-    `${eulReul(seed.label)} 검색하며 비용·서류·기간을 한눈에 보려는 경우`,
+    "비용·서류·기간을 한눈에 보려는 경우",
     `${seed.focus} 전에 준비물을 확인하려는 경우`,
     "직접 할지 법무사에게 맡길지 비교하려는 경우",
     "부산 관할 등기소·법원 위치를 확인하려는 경우",
