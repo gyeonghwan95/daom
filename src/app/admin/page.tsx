@@ -7,6 +7,7 @@ import {
   AdminTableWrap,
 } from "@/components/admin/AdminActionGrid";
 import { AdminInsightList } from "@/components/admin/AdminInsightList";
+import { AiResultsSection } from "@/components/admin/AiResultsSection";
 import { AdminIntentMix } from "@/components/admin/AdminIntentMix";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminErrorState, AdminLoading } from "@/components/admin/AdminState";
@@ -169,6 +170,8 @@ export default function AdminDashboardPage() {
           empty="지금은 긴급히 확인할 운영 이슈가 없습니다."
         />
       </AdminSection>
+
+      <AiResultsSection />
 
       <AdminSection title="시간대별 페이지뷰">
         <HourlyTrafficChart

@@ -1,5 +1,6 @@
 import {
   ADMIN_OPS_COOKIE,
+  aiHostFromUtmSource,
   classifyReferrer,
   getAdminSecrets,
   isExcludedAnalyticsPath,
@@ -144,7 +145,8 @@ export async function onRequestPost(context) {
   if (referrerType !== "internal" && body?.referrerType === "internal") {
     referrerType = "internal";
   } else if (referrerType === "direct" && body?.campaign) {
-    referrerType = "campaign";
+    // utm_source=chatgpt.com 처럼 출처 없이 온 AI 답변 링크는 AI 유입으로 센다
+    referrerType = aiHostFromUtmSource(body.campaign) ? "ai" : "campaign";
   }
 
   let result;

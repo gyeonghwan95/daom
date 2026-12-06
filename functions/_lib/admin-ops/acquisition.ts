@@ -8,6 +8,7 @@
 
 import {
   addKstDays,
+  aiHostFromUtmSource,
   bareAnalyticsHost,
   classifyReferrer,
   isExcludedAnalyticsPath,
@@ -92,10 +93,20 @@ export function sanitizeEntry(raw, requestHost) {
   const um = cleanUtm(raw.um, true);
   const uc = cleanUtm(raw.uc, false);
   let ch = host ? classifyReferrer(host, requestHost) : "direct";
-  if (ch === "direct" && us) ch = "campaign";
+  let refHost = host;
+  if (ch === "direct" && us) {
+    // referrer 없이 utm_source=chatgpt.com 등으로 온 방문은 AI 유입으로 센다
+    const aiHost = aiHostFromUtmSource(us);
+    if (aiHost) {
+      ch = "ai";
+      refHost = aiHost;
+    } else {
+      ch = "campaign";
+    }
+  }
   let lp = normalizePath(String(raw.lp || "/")).slice(0, 120);
   if (isExcludedAnalyticsPath(lp)) lp = "";
-  return { ch, host: ch === "internal" ? "" : host, us, um, uc, lp };
+  return { ch, host: ch === "internal" ? "" : refHost, us, um, uc, lp };
 }
 
 export function conversionKind(event) {

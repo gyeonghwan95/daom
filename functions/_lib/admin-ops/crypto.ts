@@ -108,6 +108,29 @@ function hostIsOrUnder(h, domain) {
   return h === domain || h.endsWith(`.${domain}`);
 }
 
+/** utm_source 짧은 이름 → AI 서비스 도메인 */
+const AI_UTM_ALIASES = {
+  chatgpt: "chatgpt.com",
+  openai: "chatgpt.com",
+  perplexity: "perplexity.ai",
+  gemini: "gemini.google.com",
+  copilot: "copilot.microsoft.com",
+  claude: "claude.ai",
+};
+
+/**
+ * 출처(referrer) 없이 utm_source만 붙어 온 AI 방문을 알아본다.
+ * ChatGPT는 답변 속 링크에 utm_source=chatgpt.com을 붙이지만 앱·일부 브라우저는 referrer를 보내지 않아
+ * 그대로 두면 '캠페인'으로 잡힌다. AI면 서비스 도메인을, 아니면 null을 돌려준다.
+ */
+export function aiHostFromUtmSource(source) {
+  const s = bareAnalyticsHost(String(source || "").trim());
+  if (!s) return null;
+  if (AI_UTM_ALIASES[s]) return AI_UTM_ALIASES[s];
+  const domain = AI_REFERRER_DOMAINS.find((d) => hostIsOrUnder(s, d));
+  return domain || null;
+}
+
 export function classifyReferrer(host, requestHost) {
   if (!host) return "direct";
   if (isOwnAnalyticsHost(host, requestHost)) return "internal";
