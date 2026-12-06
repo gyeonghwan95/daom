@@ -1,4 +1,4 @@
-import { DiagnosisPage } from "@/components/diagnosis/DiagnosisPage";
+import { DiagnosisPage } from "@/components/lazy/landing-islands";
 import { DiagnosisFAQ } from "@/components/diagnosis/DiagnosisFAQ";
 import { DiagnosisRelatedLinks } from "@/components/diagnosis/DiagnosisRelatedLinks";
 import { DiagnosisSeoProse } from "@/components/diagnosis/DiagnosisSeoProse";

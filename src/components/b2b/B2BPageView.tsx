@@ -8,8 +8,8 @@ import {
   CollaborationPrinciples,
   ProjectProcessTimeline,
 } from "@/components/b2b/CollaborationPrinciples";
-import { PartnerTypeGrid } from "@/components/b2b/PartnerTypeGrid";
-import { ProjectBriefForm } from "@/components/b2b/ProjectBriefForm";
+import { PartnerTypeGrid } from "@/components/lazy/landing-islands";
+import { ProjectBriefForm } from "@/components/lazy/landing-islands";
 import { SharePrintBar } from "@/components/b2b/SharePrintBar";
 import { WorkPurposeGrid } from "@/components/b2b/WorkPurposeGrid";
 import { ArticleVisualSlot } from "@/components/media/ArticleVisual";

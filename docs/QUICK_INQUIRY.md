@@ -55,7 +55,14 @@ INQUIRY_FROM_EMAIL=다옴법무사사무소 <noreply@xn--2j1br1na42lvxja38mk8r.k
 ```
 
 Telegram만 / Resend만 / 둘 다 가능합니다.  
-둘 다 실패할 때만 사용자에게 오류 + 전화 대체 CTA를 보여줍니다.
+둘 다 실패하면 문의를 **미전달 보관함**에 암호화해 둡니다(2026-12-06, `src/lib/quick-inquiry/core/undelivered.ts`).
+
+- 조건: Pages에 `ADMIN_KV` 바인딩과 32자 이상 `ADMIN_SESSION_SECRET`이 있어야 한다. 없으면 보관하지 않고 예전처럼 오류 + 전화 안내.
+- 보관: KV 키 `inquiry:undelivered` 한 개, AES-GCM 암호화, 최대 50건, 30일 지나면 자동 삭제.
+- 손님 화면: 접수 완료 화면에 "저장됐지만 확인이 늦을 수 있으니 급하면 전화" 안내(`InquiryQueuedNote`). 응답은 `{ ok: true, channels: [], queued: true }`.
+- 관리자: 대시보드에 '전달되지 않은 문의 N건' 경고 → `/admin/email#undelivered`에서 내용 확인 후 연락하고 **처리 완료**로 삭제(API `GET /api/admin/undelivered`, `DELETE /api/admin/undelivered/:id`).
+- `ADMIN_SESSION_SECRET`을 바꾸면 이전 보관분은 풀 수 없다(목록에는 남아 지울 수 있음). 바꾸기 전에 보관함을 비운다.
+- 개인정보처리방침 5·7·10항과 폼 안내 문구("전달 장애 때만 암호화해 최대 30일 보관")가 이 동작을 고지한다. 동작을 바꾸면 문구도 같이 고친다.
 
 ### 502 delivery_failed 점검
 

@@ -1,7 +1,7 @@
 import { getNapInfo } from "@/lib/business-info";
 import { LEGAL_PATHS, type LegalDocument } from "@/lib/legal/types";
 
-const EFFECTIVE = "2026-11-29";
+const EFFECTIVE = "2026-12-06";
 
 /** 개인정보처리방침 — 실제 문의 수집·전달 방식(메일·텔레그램·Turnstile) 반영 */
 export function getPrivacyPolicyDocument(): LegalDocument {
@@ -83,8 +83,9 @@ export function getPrivacyPolicyDocument(): LegalDocument {
           "문의·상담 회신: 회신 및 상담 목적 달성 시까지(통상 상담 종료 후 최대 1년 이내 검토·파기)",
           "전자상거래 등에서의 소비자보호에 관한 법률 등 관련 법령이 적용되는 기록: 해당 법령이 정한 기간",
           "이용자가 삭제를 요청하거나 동의를 철회한 경우: 지체 없이 파기(법령상 보관 의무가 있는 경우 제외)",
+          "전달 장애 시 임시 보관: 이메일·메신저 전달이 모두 실패한 문의에 한해, 회신을 위해 암호화하여 최대 30일 보관한 뒤 자동 삭제(담당자가 연락을 마치면 즉시 삭제)",
         ],
-        note: "웹사이트 서버에는 문의 본문을 장기 저장하지 않으며, 접수 즉시 사무소 연락 채널(이메일·메신저)로 전달하는 방식을 사용합니다.",
+        note: "웹사이트 서버에는 문의 본문을 장기 저장하지 않으며, 접수 즉시 사무소 연락 채널(이메일·메신저)로 전달하는 방식을 사용합니다. 전달이 실패한 경우에만 위 임시 보관을 적용합니다.",
       },
       {
         id: "third-party",
@@ -107,7 +108,7 @@ export function getPrivacyPolicyDocument(): LegalDocument {
           "이메일 발송: Resend 등 이메일 발송 서비스(문의 내용을 사무소 수신 메일로 전달, 문의자가 요청한 경우 접수 확인 메일 발송)",
           "메신저 알림: Telegram Bot API(설정된 경우, 문의 알림을 사무소 담당자에게 전달)",
           "봇·스팸 방지: Cloudflare Turnstile(자동화 제출 차단을 위한 검증)",
-          "호스팅·CDN: Cloudflare(웹사이트 전송·보안)",
+          "호스팅·CDN: Cloudflare(웹사이트 전송·보안, 전달 장애 시 암호화된 문의의 임시 보관)",
         ],
         note: "위탁·전달 목적이 달성되거나 계약이 종료되면 관련 정보는 해당 서비스의 정책 및 사무소 운영 절차에 따라 삭제·파기를 요청합니다.",
       },
@@ -143,6 +144,7 @@ export function getPrivacyPolicyDocument(): LegalDocument {
         bullets: [
           "문의 양식에 스팸·봇 방지(Turnstile) 및 허니팟 적용",
           "HTTPS 통신, 접근 권한 최소화",
+          "전달 장애로 임시 보관하는 문의는 암호화(AES-GCM)하여 저장하고, 관리자 인증을 거친 담당자만 열람",
           "초기 문의에서 민감정보 기재를 금지하는 안내",
           "담당자 외 불필요한 열람 제한",
         ],

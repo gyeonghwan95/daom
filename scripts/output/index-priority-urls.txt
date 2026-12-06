@@ -1,5 +1,5 @@
 # 다옴법무사사무소 — 색인 우선순위 URL 전체 목록
-# 생성: 2026-12-06T10:45:55.554Z
+# 생성: 2026-12-06T12:07:56.024Z
 # 사이트: https://xn--2j1br1na42lvxja38mk8r.kr
 # 총 URL: 1630 (제외 300)
 #
@@ -1926,14 +1926,14 @@ Tier 8 — 후순위 (언론·강의) (39개)
 # [EXCLUDED:noindex] /한정승인기한
 # [EXCLUDED:noindex] /한정승인보수표
 # [EXCLUDED:noindex] /한정승인준비서류
-# [EXCLUDED:redirect] /blog/external/224323008309
-# [EXCLUDED:redirect] /blog/external/224324132853
-# [EXCLUDED:redirect] /blog/external/224325288121
-# [EXCLUDED:redirect] /blog/external/224326475676
-# [EXCLUDED:redirect] /blog/external/224327594579
-# [EXCLUDED:redirect] /blog/external/224328572114
-# [EXCLUDED:redirect] /blog/external/224328590968
-# [EXCLUDED:redirect] /blog/external/224328626727
+# [EXCLUDED:redirect] /blog/external/224481423171
+# [EXCLUDED:redirect] /blog/external/224484241298
+# [EXCLUDED:redirect] /blog/external/224487809678
+# [EXCLUDED:redirect] /blog/external/224490862884
+# [EXCLUDED:redirect] /blog/external/224493990398
+# [EXCLUDED:redirect] /blog/external/224497657748
+# [EXCLUDED:redirect] /blog/external/224500645912
+# [EXCLUDED:redirect] /blog/external/224503464574
 # [EXCLUDED:redirect] /cases
 # [EXCLUDED:noindex] /glossary/acquisition-tax
 # [EXCLUDED:noindex] /glossary/answer-brief

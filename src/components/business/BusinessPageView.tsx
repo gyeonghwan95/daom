@@ -4,8 +4,8 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { CTASection } from "@/components/sections/CTASection";
-import { BusinessInquiryForm } from "@/components/business/BusinessInquiryForm";
-import { IntentSelector } from "@/components/counsel/IntentSelector";
+import { BusinessInquiryForm } from "@/components/lazy/landing-islands";
+import { IntentSelector } from "@/components/lazy/landing-islands";
 import {
   ContentSection,
   PageHero,

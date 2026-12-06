@@ -4,7 +4,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { CTASection } from "@/components/sections/CTASection";
-import { IntentSelector } from "@/components/counsel/IntentSelector";
+import { IntentSelector } from "@/components/lazy/landing-islands";
 import {
   ArticleSummary,
   ChecklistBox,

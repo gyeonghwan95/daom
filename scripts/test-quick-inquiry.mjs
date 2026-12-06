@@ -246,4 +246,44 @@ console.log("quick-inquiry handler");
   ok("duplicate submit → 429");
 }
 
+{
+  // 메일·텔레그램이 모두 실패하면 보관함에 암호화 저장하고 ok + queued로 답한다
+  const store = new Map();
+  const kv = {
+    async get(key) {
+      const v = store.get(key);
+      return v == null ? null : JSON.parse(v);
+    },
+    async put(key, value) {
+      store.set(key, value);
+    },
+  };
+  const res = await handleQuickInquiry(
+    new Request("http://localhost:3000/api/quick-inquiry", {
+      method: "POST",
+      headers: {
+        Origin: "http://localhost:3000",
+        "Content-Type": "application/json",
+        "CF-Connecting-IP": "203.0.113.31",
+      },
+      body: JSON.stringify({
+        message: "보관함 저장 확인용 문의 본문입니다",
+        contact: "01055556666",
+        consent: true,
+        website: "",
+        pageTitle: "홈",
+        pageUrl: "/",
+      }),
+    }),
+    { TURNSTILE_ALLOW_BYPASS: "1", ADMIN_KV: kv, ADMIN_SESSION_SECRET: "s".repeat(40) },
+  );
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.queued, true);
+  const raw = store.get("inquiry:undelivered");
+  assert.ok(raw && !raw.includes("01055556666"));
+  ok("no channel + KV → stored encrypted, ok/queued");
+}
+
 console.log("\nAll quick-inquiry checks passed.");

@@ -83,7 +83,7 @@ import { shouldShowNaverBlogMoreCta } from "@/lib/naver-blog/more-posts-cta";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
-import { CostEstimator } from "@/components/tools/CostEstimator";
+import { CostEstimator } from "@/components/lazy/landing-islands";
 import { CostEstimatorTeaser } from "@/components/tools/CostEstimatorTeaser";
 import { CostExampleSection } from "@/components/tools/CostExampleSection";
 import { getCostEstimatorKinds } from "@/lib/tools/cost-estimators";

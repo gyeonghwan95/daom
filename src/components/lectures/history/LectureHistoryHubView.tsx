@@ -1,6 +1,6 @@
 import { LawyerProfileNav } from "@/components/profile/LawyerProfileNav";
 import Link from "next/link";
-import { LectureHistoryFilter } from "@/components/lectures/history/LectureHistoryFilter";
+import { LectureHistoryFilter } from "@/components/lazy/landing-islands";
 import { LectureTrackRecordSummaryView } from "@/components/lectures/history/LectureTrackRecordSummary";
 import { getVerifiedLectureHistory } from "@/data/lectures/history";
 import { buildLectureTrackRecordSummary } from "@/lib/lectures/history-helpers";

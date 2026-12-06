@@ -1,5 +1,6 @@
 "use client";
 
+import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
 import { PostInquiryPhoneCta } from "@/components/consultation/PostInquiryPhoneCta";
@@ -54,6 +55,7 @@ export function QuickInquiryForm({
   const [resetSignal, setResetSignal] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [queued, setQueued] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
 
   const resetForm = useCallback(() => {
@@ -113,6 +115,7 @@ export function QuickInquiryForm({
       });
 
       if (result.ok) {
+        setQueued(Boolean(result.queued));
         setDone(true);
         resetForm();
         onSuccess?.();
@@ -161,6 +164,7 @@ export function QuickInquiryForm({
           </svg>
         </div>
         <h3 className="quick-inquiry__success-title">{copy.successTitle}</h3>
+        {queued ? <InquiryQueuedNote className="quick-inquiry__success-text" /> : null}
         <PostInquiryNextSteps />
         <PostInquiryPhoneCta
           className="quick-inquiry__success-phone-card"

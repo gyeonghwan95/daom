@@ -24,7 +24,13 @@ export type ValidatedInquiry = {
 };
 
 export type InquiryResult =
-  | { ok: true; channels: ("telegram" | "email")[]; receiptSent?: boolean }
+  | {
+      ok: true;
+      channels: ("telegram" | "email")[];
+      receiptSent?: boolean;
+      /** 이메일·텔레그램이 모두 실패해 미전달 보관함에 저장됨 — 확인이 늦어질 수 있다 */
+      queued?: boolean;
+    }
   | {
       ok: false;
       code:

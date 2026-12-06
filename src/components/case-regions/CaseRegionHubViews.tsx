@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CaseRegionExplorer } from "@/components/case-regions/CaseRegionExplorer";
+import { CaseRegionExplorer } from "@/components/lazy/landing-islands";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";

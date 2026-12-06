@@ -4,7 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isAdminPath } from "@/components/layout/PublicOnly";
 import { isSectionNavExcluded } from "@/lib/section-nav/get-sections-for-path";
-import { getInflowItemsForPath } from "@/lib/seo/inflow-policy";
+import { normalizeRouteSlug } from "@/lib/seo/slug";
+// 링크 표는 빌드 때 scripts/generate-inflow-rail.ts가 getInflowItemsForPath로 미리 계산한다(검색어 담당 표 전체를 브라우저에 보내지 않기 위해)
+import inflowRail from "@/generated/inflow-rail.json";
+
+type RailItem = { href: string; label: string; reason: string };
+const RAIL = inflowRail as Record<string, RailItem[]>;
+
+/** champion-query의 normalizeSeoPath와 같은 규칙 */
+function railKey(raw: string): string {
+  const decoded = normalizeRouteSlug(raw.split("?")[0] ?? raw);
+  if (!decoded || decoded === "/") return "/";
+  return decoded.startsWith("/") ? decoded : `/${decoded}`;
+}
 
 /**
  * 검색 유입 후 이탈을 사이트 안 대표 URL로 붙잡는 레일.
@@ -16,7 +28,7 @@ export function InflowIntentRail() {
   const pathname = usePathname();
   if (isAdminPath(pathname)) return null;
 
-  const items = getInflowItemsForPath(pathname ?? "/");
+  const items = RAIL[railKey(pathname ?? "/")] ?? [];
   if (items.length === 0) return null;
 
   const excludeNav = isSectionNavExcluded(pathname ?? "/");

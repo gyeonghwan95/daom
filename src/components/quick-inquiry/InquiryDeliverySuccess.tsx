@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ConsultationFeeNotice } from "@/components/consultation/ConsultationFeeNotice";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
 import { PostInquiryPhoneCta } from "@/components/consultation/PostInquiryPhoneCta";
+import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 
 type InquiryDeliverySuccessProps = {
   title?: string;
@@ -14,6 +15,8 @@ type InquiryDeliverySuccessProps = {
   onReset?: () => void;
   resetLabel?: string;
   showFeeNotice?: boolean;
+  /** 서버가 메일·텔레그램 대신 보관함에 저장했을 때(확인 지연 안내) */
+  queued?: boolean;
 };
 
 const successLinkClass =
@@ -28,6 +31,7 @@ export function InquiryDeliverySuccess({
   onReset,
   resetLabel = "새 문의 작성",
   showFeeNotice = false,
+  queued = false,
 }: InquiryDeliverySuccessProps) {
   return (
     <div
@@ -47,8 +51,9 @@ export function InquiryDeliverySuccess({
           />
         </svg>
       </div>
-      <h2 className="inquiry-form__success-title">{title}</h2>
-      {description || detail ? (
+      <h2 className="inquiry-form__success-title">{queued ? "문의가 접수되었습니다" : title}</h2>
+      {queued ? <InquiryQueuedNote className="inquiry-form__success-text" /> : null}
+      {!queued && (description || detail) ? (
         <p className="inquiry-form__success-text">
           {description}
           {detail ? ` (${detail})` : ""}

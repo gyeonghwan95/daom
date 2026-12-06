@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { siteFavicon } from "@/lib/site-images";
+import { siteFavicon } from "@/lib/site-images-core";
 import { siteConfig } from "@/lib/site";
 
 export function HeroBrand() {

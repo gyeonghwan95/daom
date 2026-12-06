@@ -1,4 +1,5 @@
 import { handleQuickInquiry } from "../_lib/quick-inquiry/handler";
+import type { UndeliveredEnv } from "../_lib/quick-inquiry/undelivered";
 
 type Env = {
   TELEGRAM_BOT_TOKEN?: string;
@@ -9,6 +10,9 @@ type Env = {
   INQUIRY_TO_EMAIL?: string;
   ALLOWED_ORIGINS?: string;
   NEXT_PUBLIC_SITE_URL?: string;
+  /** 이메일·텔레그램이 모두 실패한 문의를 암호화해 잠시 보관(관리자 /admin/email) */
+  ADMIN_KV?: UndeliveredEnv["ADMIN_KV"];
+  ADMIN_SESSION_SECRET?: string;
 };
 
 function jsonError(status: number, code: string, message: string, hint?: string): Response {

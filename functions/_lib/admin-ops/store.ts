@@ -22,6 +22,7 @@ import {
   mergeAcquisition,
   slimDayForAcquisition,
 } from "./acquisition";
+import { countUndelivered } from "../quick-inquiry/undelivered";
 
 /** Same-isolate GET memo. Does not reduce billed ops across isolates. */
 const READ_MEMO_MS = 15_000;
@@ -1085,6 +1086,17 @@ export async function buildDashboard(env) {
       title: `상담메일 실패 ${emailFailedToday}건`,
       detail: "Resend/Telegram 설정·도메인 인증·Secret을 확인하세요.",
       href: "/admin/email",
+    });
+  }
+  // 이메일·텔레그램이 모두 실패해 보관함에 남은 문의(src/lib/quick-inquiry/core/undelivered.ts)
+  const undeliveredCount = storageConfigured ? await countUndelivered(env) : 0;
+  if (undeliveredCount > 0) {
+    alerts.push({
+      id: "undelivered-inquiry",
+      level: "critical",
+      title: `전달되지 않은 문의 ${undeliveredCount}건`,
+      detail: "메일·텔레그램 전달이 모두 실패해 보관된 문의입니다. 내용을 확인해 연락한 뒤 처리 완료로 지우세요.",
+      href: "/admin/email#undelivered",
     });
   }
   if (lastEventAt) {

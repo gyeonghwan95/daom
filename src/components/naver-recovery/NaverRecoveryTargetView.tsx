@@ -5,7 +5,7 @@ import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
 import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
-import { EarlyConsultCta } from "@/components/consultation/EarlyConsultCta";
+import { EarlyConsultCta } from "@/components/lazy/landing-islands";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { LawyerTrustShowcase } from "@/components/trust/LawyerTrustShowcase";

@@ -4,6 +4,7 @@ import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminErrorState, AdminLoading } from "@/components/admin/AdminState";
 import { AdminSection } from "@/components/admin/MetricCard";
 import { PageIdentity } from "@/components/admin/PageIdentity";
+import { UndeliveredInquiries } from "@/components/admin/UndeliveredInquiries";
 import { useAdminResource } from "@/components/admin/useAdminResource";
 import { formatAdminActivityAt } from "@/lib/admin-ops/utils";
 import type { EmailLogEntry } from "@/lib/admin-ops/types";
@@ -46,8 +47,8 @@ export default function AdminEmailPage() {
         refreshing={refreshing}
       />
       <p className="admin-prose">
-        수신 주소는 마스킹되고 본문은 저장하지 않습니다. 강의문의·협업문의·일반문의는
-        유형 열에서 구분합니다.
+        수신 주소는 마스킹되고 본문은 저장하지 않습니다. 메일·텔레그램이 모두 실패한 문의만
+        암호화해 30일까지 보관합니다. 강의문의·협업문의·일반문의는 유형 열에서 구분합니다.
       </p>
 
       {failed.length > 0 ? (
@@ -57,6 +58,8 @@ export default function AdminEmailPage() {
         </p>
       ) : null}
       {data.message ? <p className="admin-alert admin-alert--info">{data.message}</p> : null}
+
+      <UndeliveredInquiries />
 
       <div className="admin-metric-grid">
         <div className="admin-metric">

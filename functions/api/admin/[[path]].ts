@@ -33,6 +33,7 @@ import {
   resolveNoticeStatus,
   saveNotices,
 } from "../../_lib/admin-ops/store";
+import { deleteUndelivered, listUndelivered } from "../../_lib/quick-inquiry/undelivered";
 
 const loginAttempts = new Map();
 
@@ -253,6 +254,28 @@ async function handleAdminRequest(context) {
         message: hasKv(env) ? undefined : "메일 로그 저장소 없음",
       },
     });
+  }
+
+  // 이메일·텔레그램이 모두 실패해 암호화 보관된 문의 — 관리자만 복호화해 본다
+  if (key === "undelivered" && method === "GET") {
+    const data = await listUndelivered(env);
+    return json({ ok: true, data });
+  }
+
+  if (key.startsWith("undelivered/") && method === "DELETE") {
+    const id = key.slice("undelivered/".length).split("/")[0];
+    if (!/^[0-9a-f]{8,32}$/.test(id)) return json({ ok: false, code: "bad_request" }, 400);
+    const removed = await deleteUndelivered(env, id);
+    if (!removed) return json({ ok: false, code: "not_found" }, 404);
+    await appendAudit(env, {
+      id: newId("audit"),
+      action: "undelivered_inquiry_done",
+      entityType: "inquiry",
+      entityId: id,
+      createdAt: new Date().toISOString(),
+      summary: "미전달 문의 처리 완료",
+    });
+    return json({ ok: true });
   }
 
   if (key === "monitoring" && method === "GET") {

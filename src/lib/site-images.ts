@@ -9,6 +9,9 @@ import {
   thumbnailPath,
 } from "@/lib/thumbnail-images";
 import { encodePublicSrc } from "@/lib/encode-public-src";
+import { PORTRAIT_FRONT_PATH, siteFavicon, sitePortrait } from "@/lib/site-images-core";
+
+export { siteFavicon };
 
 export type SiteImageAsset = {
   src: string;
@@ -131,7 +134,7 @@ export const imagePaths = {
   thumbComputerWork: "/image/썸네일-컴퓨터.png",
   thumbDrafting: "/image/썸네일-작성중.png",
   thumbPortraitBelow: "/image/썸네일-아래.jpg",
-  thumbPortraitFront: "/image/썸네일-정면.jpg",
+  thumbPortraitFront: PORTRAIT_FRONT_PATH,
   lectureBusanSelfSupportJeonse:
     "/image/강의-부산광역시자립지원전담기관전세사기예방.jpg",
   lectureHousingContractGuide: "/image/강의-주거계약실전가이드.jpg",
@@ -201,7 +204,6 @@ const stockShowcaseImages = [
   STOCK.stockLegalCourthouse,
 ] as const;
 
-export const siteFavicon = "/icon.png";
 
 export const siteImages = {
   logo: img(imagePaths.logo, "다옴법무사사무소 로고", 400, 120, false),
@@ -261,7 +263,7 @@ export const siteImages = {
   about: {
     profile: img(imagePaths.officeExterior, "안윤정 법무사 프로필", 800, 1000),
     /** 안윤정 법무사 대표 인물 사진 */
-    portrait: img(imagePaths.thumbPortraitFront, "안윤정 법무사", 720, 960),
+    portrait: sitePortrait,
     credentialInfographic: img(
       imagePaths.credentialInfographic,
       "부산 다옴법무사사무소 안윤정 법무사 전문이력 — 주요 이력·자격, 언론·방송 출연, 강의·교육 활동, 수상·위원 위촉, 기업 인증, 상담 연락처",

@@ -198,6 +198,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
     ...mapFromSearchParams(searchParams),
   }));
   const [submitted, setSubmitted] = useState(false);
+  const [queued, setQueued] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorSummary, setErrorSummary] = useState<string | null>(null);
   const [deliveryFailed, setDeliveryFailed] = useState(false);
@@ -317,6 +318,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
       });
 
       if (result.ok) {
+        setQueued(Boolean(result.queued));
         setSubmitted(true);
         setToken("");
         setResetSignal((n) => n + 1);
@@ -347,6 +349,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
       <div id="project-brief">
         <InquiryDeliverySuccess
           title="협업 문의가 정상적으로 전달되었습니다"
+          queued={queued}
           description="남겨주신 프로젝트 요약을 확인한 뒤 담당자가 연락드립니다. 메일 앱을 열 필요 없이 사무소로 바로 전달됩니다."
           detail={detailParts.join(" · ") || undefined}
           secondaryHref="/법무사협업"
@@ -852,7 +855,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
 
       <ul className="space-y-1 text-xs leading-relaxed text-navy/55">
         <li>제출하시면 사무소 이메일로 안전하게 전달됩니다.</li>
-        <li>남겨 주신 내용은 사무소 담당자에게 메시지·이메일로 전달되며, 사이트 데이터베이스에는 따로 저장하지 않습니다.</li>
+        <li>남겨 주신 내용은 사무소 담당자에게 메시지·이메일로 전달되며, 사이트 데이터베이스에는 따로 저장하지 않습니다(전달 장애 때만 암호화해 최대 30일 보관).</li>
         <li>초기 문의에는 민감한 원본서류를 첨부하지 마세요.</li>
       </ul>
     </form>

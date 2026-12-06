@@ -1,6 +1,5 @@
 import { ArticleVisualSlot } from "@/components/media/ArticleVisual";
 import type { Metadata } from "next";
-import nextDynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import {
   DiagnosisHubView,
@@ -27,6 +26,7 @@ import { NoticesPageView } from "@/components/notices/NoticesPageView";
 import { ShipSeoPageView } from "@/components/ship-seo/ShipSeoPageView";
 import { SearchIntentPageView } from "@/components/local-landing/SearchIntentPageView";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ConsultLandingPageView } from "@/components/lazy/landing-islands";
 import { setPeerPagePath } from "@/lib/internal-links/peer-context";
 import { PageDataTemplate } from "@/components/page-data/PageDataTemplate";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
@@ -70,11 +70,7 @@ import type { NationwidePageSlug } from "@/lib/nationwide";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { PageCoverBanner } from "@/components/sections/PageCoverBanner";
 
-const ConsultLandingPageView = nextDynamic(() =>
-  import("@/components/consult-wizard/ConsultLandingPageView").then(
-    (mod) => mod.ConsultLandingPageView,
-  ),
-);
+// 상담 랜딩 화면은 14쪽에서만 쓰인다. 서버 컴포넌트의 next/dynamic은 코드 분리가 안 돼(Next 문서) 클라이언트 입구에서 나눈다.
 
 type PageProps = {
   params: Promise<{ landingSlug: string }>;

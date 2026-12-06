@@ -82,6 +82,17 @@ const HERO_PREFIX = "/image/hero/";
 const HERO_WIDTHS = [640, 960];
 
 /**
+ * 2026-12-06: og-pages 대표 썸네일(본문 첫 화면 이미지 = LCP)은 같은 해상도(1280px) WebP 한 장만 만든다.
+ * 평균 176KB → 114KB. 글자가 구워진 이미지라 품질은 80(74보다 글자 가장자리가 깨끗함, 눈으로 비교).
+ * 화면에서는 MediaFrame이 <picture>의 source로만 쓰고 img src·og:image는 원본 JPG 그대로다(이미지 색인 주소 유지).
+ * 파일은 장당 1개(약 1,500개)만 늘린다 — Cloudflare Pages 파일 수 한도(20,000) 때문에 폭 단계는 만들지 않는다.
+ */
+const OG_PAGES_PREFIX = "/image/og-pages/";
+const PAGE_THUMB_WEBP_QUALITY = 80;
+const PAGE_THUMB_WEBP = path.join(ROOT, "src/generated/page-thumb-webp.json");
+const pageThumbWebpFile = (key) => path.join(OUT, `${key.replace(SOURCE_EXT, "")}.webp`);
+
+/**
  * 1200px 1:1 썸네일(og·카드·본문 대표 이미지)은 파생본을 만들지 않고 원본 JPG를 그대로 쓴다.
  * 고해상도 휴대폰에서도 1200px가 필요한 크기라 화질 손해가 없고, 장당 5개씩 늘던 파일 수를 아낀다.
  * (src/lib/image-variants.ts 는 파생본이 없으면 원본 경로를 그대로 돌려준다)
@@ -133,6 +144,15 @@ async function processFile(file) {
   const key = toKey(file);
   // 페이지별 대표 썸네일은 파생본·크기 표가 모두 필요 없다(share-image.ts가 크기 고정) — sharp를 열지 않는다
   if (isPageThumb(key)) {
+    if (key.startsWith(OG_PAGES_PREFIX)) {
+      const dest = pageThumbWebpFile(key);
+      if (!force && fs.existsSync(dest) && fs.statSync(dest).mtimeMs >= fs.statSync(file).mtimeMs) {
+        return { key, widths: [], written: 0, dims: {}, thumbWebp: true };
+      }
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      await sharp(file).rotate().webp({ quality: PAGE_THUMB_WEBP_QUALITY, effort: 5 }).toFile(dest);
+      return { key, widths: [], written: 1, dims: {}, thumbWebp: true };
+    }
     if (!key.startsWith(HERO_PREFIX)) return { key, widths: [], written: 0, dims: {} };
     const heroMtime = fs.statSync(file).mtimeMs;
     let heroWritten = 0;
@@ -229,8 +249,13 @@ const results = await runPool(sources, Math.max(1, Math.min(4, os.cpus().length)
 const manifest = {};
 const dimensions = {};
 const expected = new Set();
-for (const { key, widths, dims } of results.sort((a, b) => a.key.localeCompare(b.key))) {
+const pageThumbWebp = [];
+for (const { key, widths, dims, thumbWebp } of results.sort((a, b) => a.key.localeCompare(b.key))) {
   if (widths.length) manifest[key] = widths;
+  if (thumbWebp) {
+    pageThumbWebp.push(key);
+    expected.add(pageThumbWebpFile(key));
+  }
   // 페이지별 대표 썸네일은 모두 같은 크기 JPEG — src/lib/seo/share-image.ts가 고정값으로 처리(표를 키우지 않는다)
   if (!isPageThumb(key)) dimensions[key] = dims;
   for (const w of widths) expected.add(variantFile(key, w));
@@ -260,6 +285,7 @@ async function writeIfChanged(file, text) {
 fs.mkdirSync(path.dirname(MANIFEST), { recursive: true });
 await writeIfChanged(MANIFEST, `${JSON.stringify(manifest, null, 1)}\n`);
 await writeIfChanged(DIMENSIONS, `${JSON.stringify(dimensions, null, 1)}\n`);
+await writeIfChanged(PAGE_THUMB_WEBP, `${JSON.stringify(pageThumbWebp, null, 1)}\n`);
 
 const removed = removeStale(expected);
 const written = results.reduce((n, r) => n + r.written, 0);

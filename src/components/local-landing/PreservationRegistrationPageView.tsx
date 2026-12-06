@@ -21,7 +21,7 @@ import {
 } from "@/components/readability";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { getPreservationRegistrationContent } from "@/lib/local-landing/preservation-registration-content";
-import { PreservationB2BSections } from "@/components/b2b/PreservationB2BSections";
+import { PreservationB2BSections } from "@/components/lazy/landing-islands";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import { getConversionFaqsForPage } from "@/lib/service-conversion";

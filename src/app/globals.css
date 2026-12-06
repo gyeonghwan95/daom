@@ -9735,3 +9735,8 @@ ol.grid > li:only-child {
   min-height: 2.5rem;
   align-items: center;
 }
+
+/* 2026-12-06: 대표 썸네일을 <picture>(WebP 우선)로 감쌌다 — picture가 상자를 만들지 않게 해 img가 예전처럼 .media-frame의 직속 자식처럼 배치되게 한다 */
+.media-frame > picture {
+  display: contents;
+}

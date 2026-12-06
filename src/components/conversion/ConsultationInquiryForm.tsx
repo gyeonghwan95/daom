@@ -1,5 +1,6 @@
 "use client";
 
+import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { useCallback, useId, useMemo, useState } from "react";
 import Link from "next/link";
@@ -211,6 +212,7 @@ export function ConsultationInquiryForm({
   const [resetSignal, setResetSignal] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [queued, setQueued] = useState(false);
   const [receiptOutcome, setReceiptOutcome] = useState<{ to: string; sent: boolean } | null>(null);
   const contactIsEmail = clientParseContact(form.phone)?.kind === "email";
   const receiptTarget = !form.wantsReceipt
@@ -326,6 +328,7 @@ export function ConsultationInquiryForm({
       });
 
       if (result.ok) {
+        setQueued(Boolean(result.queued));
         setReceiptOutcome(
           receiptTarget ? { to: receiptTarget, sent: Boolean(result.receiptSent) } : null,
         );
@@ -379,6 +382,7 @@ export function ConsultationInquiryForm({
         <h2 className="inquiry-form__success-title">
           남겨 주셨습니다
         </h2>
+        {queued ? <InquiryQueuedNote className="inquiry-form__success-text" /> : null}
         {fieldLabel ? (
           <p className="inquiry-form__success-text">상담 분야: {fieldLabel}</p>
         ) : null}
@@ -449,7 +453,7 @@ export function ConsultationInquiryForm({
             : consultationCopy.contact}
         </p>
         <ul className="inquiry-form__reassure">
-          <li>제출하시면 안윤정 법무사에게 메시지·이메일로 바로 전달되며, 사이트에는 저장하지 않습니다</li>
+          <li>제출하시면 안윤정 법무사에게 메시지·이메일로 바로 전달되며, 사이트에는 저장하지 않습니다(전달 장애 때만 암호화해 최대 30일 보관)</li>
           <li>서류가 아직 없어도 됩니다. 알고 계신 상황만 적어 주세요</li>
           <li>급하시면 전화·카카오톡·네이버톡톡도 이용하실 수 있습니다</li>
         </ul>
@@ -799,7 +803,7 @@ export function ConsultationInquiryForm({
         <span>
           <PrivacyConsentLabel
             linkClassName="inquiry-form__link"
-            suffix="상담 목적 외 사용하지 않으며, 사이트 서버에 저장하지 않습니다."
+            suffix="상담 목적 외 사용하지 않으며, 사이트 서버에 저장하지 않습니다(전달 장애 때만 암호화해 최대 30일 보관)."
           />
         </span>
       </label>

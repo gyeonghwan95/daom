@@ -38,7 +38,7 @@ import {
 import { useConsultChatLaunch } from "@/hooks/useConsultChatLaunch";
 import { isConsultationPhoneOffered } from "@/lib/consultation-availability";
 import { encodePublicSrc } from "@/lib/encode-public-src";
-import { siteImages } from "@/lib/site-images";
+import { sitePortrait } from "@/lib/site-images-core";
 
 /**
  * 비용 문의 안내 — 본문형 페이지 공통(서두: HeroContactButtons·PageHero 등, 말미: MainContactPhone).
@@ -166,7 +166,7 @@ function DecisionCard({ className }: { className: string }) {
   const quote = lecture || b2b ? null : pickShortReviewQuote(pathname);
   const naverOn = isNaverSmartPlaceConfigured();
   const placement = "cost_intro";
-  const portrait = siteImages.about.portrait;
+  const portrait = sitePortrait;
   const showPhone = phoneVisible && !quiet;
   // PC에서 전화 칸을 처음부터 잡아 둔다: 시각이 확정된 뒤 칸이 생기며 버튼 배치가 움직이지 않게 한다(CLS 방지).
   const phoneSlot = Boolean(phone) && !quiet && !b2b && !lecture;

@@ -1,5 +1,6 @@
 "use client";
 
+import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
 import { PostInquiryPhoneCta } from "@/components/consultation/PostInquiryPhoneCta";
@@ -85,6 +86,7 @@ export function ConsultWizardShell() {
   const reducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const ids = useDialogIds("consult-wizard");
+  const [queued, setQueued] = useState(false);
   const [phase, setPhase] = useState<Phase>("form");
   const [draft, setDraft] = useState<ConsultWizardDraft>(() =>
     createEmptyDraft(),
@@ -345,6 +347,7 @@ export function ConsultWizardShell() {
       }
 
       clearConsultDraft();
+      setQueued(Boolean(result.queued));
       setPhase("success");
       trackConsultEvent({
         event: "consult_complete",
@@ -461,6 +464,7 @@ export function ConsultWizardShell() {
                   />
                 </svg>
               </div>
+              {queued ? <InquiryQueuedNote className="consult-wizard__success-text" /> : null}
               <PostInquiryNextSteps />
               <p className="consult-wizard__success-text consult-wizard__success-hint">
                 {copy.kakaoPhotoHint}

@@ -141,6 +141,7 @@ export function LectureInquiryForm({
   const startedRef = useRef(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [queued, setQueued] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [token, setToken] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -281,6 +282,7 @@ export function LectureInquiryForm({
       });
 
       if (result.ok) {
+        setQueued(Boolean(result.queued));
         setSubmitted(true);
         setToken("");
         setResetSignal((n) => n + 1);
@@ -332,6 +334,7 @@ export function LectureInquiryForm({
     return (
       <InquiryDeliverySuccess
         title="강의 문의가 전달되었습니다"
+        queued={queued}
         description="사무소 이메일로 접수되었습니다. 확인 후 빠르게 회신드립니다."
         detail={`${institution.trim() || "기관"} · ${topic}`}
         secondaryHref="/강사소개"

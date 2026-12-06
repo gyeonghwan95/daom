@@ -5,7 +5,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { PageCoverBanner } from "@/components/sections/PageCoverBanner";
 import { PageHero } from "@/components/readability";
 import { ArticleVisualSlot } from "@/components/media/ArticleVisual";
-import { CollabInquiryForm } from "@/components/local-landing/CollabInquiryForm";
+import { CollabInquiryForm } from "@/components/lazy/landing-islands";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import type { PageData } from "@/lib/pageData/types";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";

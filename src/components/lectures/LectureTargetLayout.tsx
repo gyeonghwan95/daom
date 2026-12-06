@@ -4,7 +4,7 @@ import { ContentSideMedia } from "@/components/layout/ContentSideMedia";
 import Image from "next/image";
 import Link from "next/link";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
-import { LectureInquiryForm } from "@/components/lectures/LectureInquiryForm";
+import { LectureInquiryForm } from "@/components/lazy/landing-islands";
 import {
   ContentSection,
   ProseParagraphs,

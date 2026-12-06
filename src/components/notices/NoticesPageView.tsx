@@ -1,6 +1,6 @@
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageContentSection } from "@/components/page/PageContentSection";
-import { PublicNoticeList } from "@/components/notices/PublicNoticeList";
+import { PublicNoticeList } from "@/components/lazy/landing-islands";
 import { siteImages } from "@/lib/site-images";
 
 /** Shared body for `/공지사항` and `/notices` */

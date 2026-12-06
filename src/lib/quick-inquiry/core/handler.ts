@@ -1,10 +1,12 @@
 import { checkDuplicate, checkRateLimit, hashDuplicateKey } from "./rate-limit";
 import { deliverInquiry, type NotifyEnv } from "./notify";
 import { canSendReceipt, sendReceiptEmail } from "./receipt";
+import { saveUndelivered, type UndeliveredEnv } from "./undelivered";
 import { validateInquiryBody } from "./validate";
 import type { InquiryResult } from "./types";
 
-export type QuickInquiryHandlerEnv = NotifyEnv & {
+export type QuickInquiryHandlerEnv = NotifyEnv &
+  UndeliveredEnv & {
   TURNSTILE_SECRET_KEY?: string;
   /** 로컬 전용. "1"이면 Secret 없이 통과(배포에서는 설정 금지). */
   TURNSTILE_ALLOW_BYPASS?: string;
@@ -242,6 +244,11 @@ export async function handleQuickInquiry(
 
   const delivered = await deliverInquiry(env, validated.data);
   if (!delivered.ok) {
+    // 두 경로가 모두 막혔을 때 문의를 잃지 않도록 암호화해 보관한다(관리자 /admin/email에서 확인).
+    if (await saveUndelivered(env, validated.data, delivered.code)) {
+      console.error("[quick-inquiry] undelivered_saved", delivered.code, delivered.hint ?? "");
+      return json({ ok: true, channels: [], queued: true }, 200);
+    }
     if (delivered.code === "no_channel") {
       const from = env.INQUIRY_FROM_EMAIL?.trim() ?? "";
       const looksLikeDomainOnly = Boolean(from) && !from.includes("@");

@@ -195,6 +195,22 @@ try {
   );
   console.log(`[build-static] deploy-version.json → ${commit}`);
 
+  // Cloudflare Pages 배포 파일 수 한도(20,000) — 넘으면 배포가 실패하므로 빌드에서 먼저 막는다(2026-12-06)
+  {
+    let files = 0;
+    (function count(dir) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) count(path.join(dir, entry.name));
+        else files += 1;
+      }
+    })(outDir);
+    if (files >= 20000) {
+      console.error(`\n[build-static] out/ 파일 ${files}개 — Cloudflare Pages 한도 20,000을 넘었습니다. 이미지 파생본 단계를 줄이세요.\n`);
+      process.exit(1);
+    }
+    console.log(`[build-static] out/ 파일 ${files}개${files >= 19000 ? " — 한도 20,000에 가깝습니다" : ""}`);
+  }
+
   // 다음 웹마스터도구 소유확인 PIN. robots.ts(MetadataRoute)는 주석 줄을 낼 수 없어 빌드 후 덧붙인다.
   const daumWebmasterPin =
     "#DaumWebMasterTool:a33efeb06d5866b650e4d43cac2d1ed0c031773680b33a86d7804bc74f469286:IvLhJkVn51ozGzUxUVcQlQ==";

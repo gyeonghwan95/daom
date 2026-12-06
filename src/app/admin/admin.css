@@ -2118,3 +2118,19 @@ a.admin-page-identity__path:hover {
 .admin-refresh-panel .admin-alert {
   margin: 0.75rem 0 0;
 }
+
+/* 미전달 문의 보관함(2026-12-06) */
+.admin-undelivered { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.admin-undelivered > li { display: grid; gap: 6px; }
+.admin-undelivered p { margin: 0; }
+.admin-undelivered__message {
+  margin: 0;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+}
+.admin-undelivered .admin-btn { justify-self: start; }

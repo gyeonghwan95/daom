@@ -112,6 +112,7 @@ export function BusinessInquiryForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [queued, setQueued] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [token, setToken] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -198,6 +199,7 @@ export function BusinessInquiryForm() {
       });
 
       if (result.ok) {
+        setQueued(Boolean(result.queued));
         setSubmitted(true);
         setToken("");
         setResetSignal((n) => n + 1);
@@ -226,6 +228,7 @@ export function BusinessInquiryForm() {
     return (
       <InquiryDeliverySuccess
         title="기업 업무 문의가 정상적으로 전달되었습니다"
+        queued={queued}
         description="남겨주신 내용을 확인한 뒤 담당자가 연락드립니다. 메일 앱을 열 필요 없이 사무소로 바로 전달됩니다."
         detail={form.workType || undefined}
         secondaryHref="/부산기업법률자문"

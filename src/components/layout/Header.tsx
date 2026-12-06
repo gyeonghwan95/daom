@@ -16,7 +16,7 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { NavMenuLink } from "@/components/layout/NavMenuLink";
 import { useHeaderSearch } from "@/components/search/SiteSearchControls";
 import { mainNavigation } from "@/lib/navigation";
-import { siteFavicon } from "@/lib/site-images";
+import { siteFavicon } from "@/lib/site-images-core";
 import { siteConfig } from "@/lib/site";
 
 const navItems = mainNavigation.filter((item) => !item.cta);
