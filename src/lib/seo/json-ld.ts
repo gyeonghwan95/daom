@@ -12,7 +12,7 @@ import { busanInheritanceHubReviewedOn } from "@/lib/local-landing/inheritance-c
 import { busanRenunciationHubReviewedOn } from "@/lib/local-landing/renunciation-hub-identity";
 import { getCanonicalUrl } from "@/lib/seo/metadata";
 import { resolveCanonicalPath } from "@/lib/seo/index-policy";
-import { getSocialProfileUrls, getAbsoluteAssetUrl } from "@/lib/seo/social";
+import { getSocialProfileUrls, getPersonProfileUrls, getAbsoluteAssetUrl } from "@/lib/seo/social";
 import { resolveShareImage } from "@/lib/seo/share-image";
 import { getPageOgThumbnail } from "@/data/seo/page-og-thumbnails";
 import { formatPhoneForDisplay, getBusinessEmail } from "@/lib/business-info";
@@ -42,6 +42,8 @@ import type { FaqItem } from "@/lib/faq-data";
 import type { ServiceFaq } from "@/types/service";
 import type { ContentMeta } from "@/types/content-mdx";
 import repeatedFaqMarkup from "@/data/seo/faq-markup-repeated.json";
+import { getAllPressArticles } from "@/lib/press-articles";
+import { findRemoteScope, isNationwideOverviewPath } from "@/lib/nationwide/remote-scope";
 import {
   lawyerActivities,
   lawyerCredentials,
@@ -193,6 +195,22 @@ function areaServedPlaces() {
   }));
 }
 
+/**
+ * 이름이 비슷한 다른 곳(이름에 '다옴'이 들어간 법무법인·특허사무소 등)과 AI·검색이 섞지 않도록 하는 한 줄 설명.
+ * Bing에서 '다옴법무사사무소'를 검색하면 다른 지역 '법무법인 다옴'이 1위로 나온다(2026-12-06 확인).
+ */
+const DISAMBIGUATING_DESCRIPTION =
+  "부산광역시 해운대구 센텀동로에 있는 법무사 사무소(대표 안윤정 법무사)로, 이름에 '다옴'이 들어간 다른 지역의 법무법인·특허사무소와는 별개의 사무소입니다.";
+
+/** 사무소 개업(대표 법무사 실무경력 '2025.06 ~ 현재'와 같은 값) */
+const FOUNDING_DATE = "2025-06";
+
+/** 법무사는 사무소 소재지 지방법무사회와 대한법무사협회에 가입해야 개업할 수 있다(법무사법) */
+const PROFESSIONAL_MEMBERSHIPS = [
+  { "@type": "Organization", name: "대한법무사협회", url: "https://www.kjaa.or.kr" },
+  { "@type": "Organization", name: "부산지방법무사회" },
+];
+
 export function buildOrganizationSchema(): SchemaObject {
   return compact({
     "@context": "https://schema.org",
@@ -206,6 +224,8 @@ export function buildOrganizationSchema(): SchemaObject {
     },
     image: getAbsoluteAssetUrl(siteImages.home.hero.src),
     description: seoBrand.defaultDescription,
+    disambiguatingDescription: DISAMBIGUATING_DESCRIPTION,
+    foundingDate: FOUNDING_DATE,
     address: postalAddress(),
     telephone: telephone(),
     faxNumber: faxNumberValue(),
@@ -234,6 +254,18 @@ export function buildPersonSchema(): SchemaObject {
     image: getAbsoluteAssetUrl(siteImages.about.profile.src),
     knowsAbout: KNOWS_ABOUT,
     areaServed: seoBrand.primaryRegion,
+    // 모든 페이지에서 "안윤정 법무사 = 이 블로그들을 쓰는 사람 = 자격 있는 법무사"로 읽히게 한다(상세 이력은 /about)
+    sameAs: getPersonProfileUrls(),
+    hasCredential: lawyerCredentials
+      .filter((c) => c.category === "국가자격" && (c.name === "법무사" || c.name === "공인중개사"))
+      .map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: c.name,
+        credentialCategory: c.category,
+        description: [c.detail, c.year].filter(Boolean).join(" · "),
+      })),
+    award: lawyerCredentials.filter((c) => c.category === "수상").map((c) => [c.name, c.year].filter(Boolean).join(" ")),
+    memberOf: PROFESSIONAL_MEMBERSHIPS,
   });
 }
 
@@ -245,6 +277,8 @@ export function buildLegalServiceSchema(): SchemaObject {
     name: seoBrand.siteName,
     alternateName: ["다옴법무사", "부산 다옴법무사사무소", "다옴법무사사무소 안윤정 법무사"],
     description: seoBrand.defaultDescription,
+    disambiguatingDescription: DISAMBIGUATING_DESCRIPTION,
+    foundingDate: FOUNDING_DATE,
     url: siteConfig.url,
     mainEntityOfPage: getCanonicalUrl(BUSAN_LAWYER_CHAMPION_PATH),
     hasMap: getNaverPlaceUrl(),
@@ -495,23 +529,67 @@ export function buildArticleListSchema(posts: ContentMeta[]): SchemaObject {
   });
 }
 
-export function buildServicePageSchema(serviceName: string, path: string): SchemaObject {
+/** 업무 페이지 핵심 답변(경로 → 답변). Service 설명을 일반 문구 대신 실제 답변 첫 문장으로 채운다 */
+const SERVICE_ANSWER_BY_PATH: Record<string, { name: string; answer: string }> = {
+  ...REAL_ESTATE_ANSWERS,
+  ...INHERITANCE_ANSWERS,
+  ...CORPORATE_ANSWERS,
+  ...COURT_FAMILY_ANSWERS,
+  ...EXTRA_ANSWERS,
+};
+
+function firstSentence(text: string): string {
+  const first = text.split(/(?<=[다요])\.\s/)[0].trim();
+  return first.endsWith(".") ? first : `${first}.`;
+}
+
+/**
+ * 페이지 고유 Service — "이 사무소가 이 업무를 부산에서 한다".
+ * description: 핵심 답변이 있는 업무 페이지는 그 첫 문장, 없으면 페이지 설명(있을 때), 그 밖에는 기본 문구(2026-12-06).
+ */
+export function buildServicePageSchema(serviceName: string, path: string, pageDescription?: string): SchemaObject {
   const canonical = getResolvedCanonicalUrl(path);
+  const answer = SERVICE_ANSWER_BY_PATH[path] ?? SERVICE_ANSWER_BY_PATH[resolveCanonicalPath(path)];
+  const description = answer
+    ? firstSentence(answer.answer)
+    : pageDescription?.trim() || `${seoBrand.siteName} ${serviceName} 상담·절차 안내`;
   return compact({
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${canonical}#service`,
     name: serviceName,
-    description: `${seoBrand.siteName} ${serviceName} 상담·절차 안내`,
+    ...(answer ? { serviceType: answer.name } : {}),
+    description,
     url: canonical,
     provider: { "@id": schemaIds.legalService },
     isPartOf: { "@id": schemaIds.website },
     mainEntityOfPage: { "@id": `${canonical}#webpage` },
-    areaServed: {
-      "@type": "City",
-      name: seoBrand.primaryRegion,
-    },
+    ...serviceReach(answer?.name ?? serviceName, resolveCanonicalPath(path)),
   });
+}
+
+/**
+ * 서비스 지역 — 전국에서 방문 없이 진행할 수 있는 업무는 부산광역시와 대한민국을 함께 내고, 진행 방법(availableChannel)을 붙인다(2026-12-06).
+ * "서울 사는데 상속포기" "비대면 법인설립"처럼 지역을 넓게 묻는 질문에서 AI가 전국 진행 가능 여부를 읽게 한다.
+ * 출석·대면이 필요한 업무(등기권리증 분실 등)와 부산 한정 업무는 지금처럼 부산광역시만 낸다.
+ */
+function serviceReach(serviceName: string, path: string): SchemaObject {
+  const busan = { "@type": "City", name: seoBrand.primaryRegion };
+  const scope = findRemoteScope(serviceName);
+  const overview = isNationwideOverviewPath(path);
+  if (!scope && !overview) return { areaServed: busan };
+  return {
+    areaServed: [busan, { "@type": "Country", name: "대한민국" }],
+    availableChannel: {
+      "@type": "ServiceChannel",
+      name: "전국 비대면 진행(전화·카카오톡·우편·전자 제출)",
+      description: scope
+        ? `${scope.how} 신청하는 곳: ${scope.where} ${scope.visit}`
+        : "부산에 방문하지 않아도 전화·카카오톡으로 상담하고 서류는 우편·전자로 주고받아 진행합니다. 법정 관할과 출석이 필요한 단계는 업무별로 안내합니다.",
+      serviceUrl: getCanonicalUrl("/contact/inquiry"),
+      ...(telephone() ? { servicePhone: { "@type": "ContactPoint", telephone: telephone(), contactType: "customer service" } } : {}),
+    },
+  };
 }
 
 export function buildLandingPageArticleSchema(
@@ -633,15 +711,29 @@ export function buildLawyerAboutSchemas(): SchemaObject[] {
       name: activity.organization,
       description: `${activity.title} (${activity.period ?? ""})`.trim(),
     })),
-    subjectOf: lawyerLectures.map((lecture) => ({
-      "@type": "EducationEvent",
-      name: lecture.topic,
-      location: {
-        "@type": "Place",
-        name: lecture.venue,
-      },
-      description: lecture.summary,
-    })),
+    subjectOf: [
+      ...lawyerLectures.map((lecture) => ({
+        "@type": "EducationEvent",
+        name: lecture.topic,
+        location: {
+          "@type": "Place",
+          name: lecture.venue,
+        },
+        description: lecture.summary,
+      })),
+      // 언론 보도 원문 — 제3자 출처가 "이 법무사가 실제로 활동한다"를 뒷받침한다(2026-12-06)
+      ...getAllPressArticles()
+        .filter((a) => a.originalUrl)
+        .map((a) => ({
+          // 방송 영상은 VideoObject 필수 항목(썸네일·업로드일)이 없어 CreativeWork로 둔다(구글 경고 방지)
+          "@type": /youtu/.test(a.originalUrl ?? "") ? "CreativeWork" : "NewsArticle",
+          name: a.title,
+          ...(/youtu/.test(a.originalUrl ?? "") ? {} : { headline: a.title }),
+          url: a.originalUrl,
+          ...(/^\d{4}-\d{2}-\d{2}/.test(a.publishedAt) ? { datePublished: a.publishedAt.slice(0, 10) } : {}),
+          publisher: { "@type": "Organization", name: a.source },
+        })),
+    ],
   });
 
   const profilePage = compact({

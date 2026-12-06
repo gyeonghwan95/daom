@@ -14,7 +14,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
-import { buildWebPageSchema } from "@/lib/seo/json-ld";
+import { buildServicePageSchema, buildWebPageSchema } from "@/lib/seo/json-ld";
 import { getShipBreadcrumbs } from "@/lib/ship-seo";
 import type { ShipSeoSpec } from "@/lib/ship-seo/types";
 import { HubChildLinks } from "@/components/seo/HubChildLinks";
@@ -30,6 +30,11 @@ type ShipSeoPageViewProps = {
  * H1 → 직접 답변 → 먼저 확인할 것 → 본문 → FAQ → 클러스터 링크 → CTA 순서.
  * 전화 버튼은 CTA 한 곳에만 둔다.
  */
+/** 제목의 첫 부분('｜'·'|' 앞)을 업무 이름으로 쓴다 — 페이지 고유 Service 스키마용 */
+function serviceNameOf(metaTitle: string): string {
+  return metaTitle.split(/[｜|]/)[0].trim();
+}
+
 export function ShipSeoPageView({ spec }: ShipSeoPageViewProps) {
   const { phone, kakao } = getContactInfo();
   const breadcrumbs = getShipBreadcrumbs(spec);
@@ -48,6 +53,7 @@ export function ShipSeoPageView({ spec }: ShipSeoPageViewProps) {
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={spec.path} />
       <PageLeadThumbnail path={spec.path} />
       <JsonLd data={webPage} />
+      <JsonLd data={buildServicePageSchema(serviceNameOf(spec.metaTitle), spec.path, spec.description)} />
       <FaqJsonLd faqs={spec.faqs} path={spec.path} />
       <article className="content-stack break-keep">
         <header>

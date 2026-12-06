@@ -54,7 +54,7 @@ export function buildJsonLdForPageData(
   ];
   if (!isExpertHub && page.category !== "glossary") {
     schemas.push(
-      buildServicePageSchema(page.serviceSchemaName ?? page.title, canonicalPath),
+      buildServicePageSchema(page.serviceSchemaName ?? page.title, canonicalPath, page.metaDescription),
     );
   }
 

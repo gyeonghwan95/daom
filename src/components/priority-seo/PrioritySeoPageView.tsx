@@ -18,7 +18,7 @@ import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
 import { getPriorityBreadcrumbs } from "@/lib/priority-seo";
 import type { PrioritySeoSpec } from "@/lib/priority-seo/types";
-import { buildWebPageSchema } from "@/lib/seo/json-ld";
+import { buildServicePageSchema, buildWebPageSchema } from "@/lib/seo/json-ld";
 import { HubChildLinks } from "@/components/seo/HubChildLinks";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
@@ -35,6 +35,14 @@ type PrioritySeoPageViewProps = {
  * H1 → 직접 답변 → 먼저 확인할 것 → (작은 문의 버튼) → 본문 → FAQ → 관련 안내 → CTA.
  * 사진은 첫 본문 섹션 뒤에 둬서 첫 화면을 답변에 쓴다. 전화 버튼은 하단 CTA에만 둔다.
  */
+/** 제목의 첫 부분('｜'·'|' 앞)을 업무 이름으로 쓴다 — 페이지 고유 Service 스키마용 */
+function serviceNameOf(metaTitle: string): string {
+  return metaTitle.split(/[｜|]/)[0].trim();
+}
+
+/** 업무가 아닌 안내(추천 기준) 페이지는 Service를 내지 않는다 */
+const NON_SERVICE_PATHS = new Set(["/부산법무사추천"]);
+
 export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
   const { phone, kakao } = getContactInfo();
   const breadcrumbs = getPriorityBreadcrumbs(spec);
@@ -63,6 +71,9 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={spec.path} />
       <PageLeadThumbnail path={spec.path} />
       <JsonLd data={webPage} />
+      {NON_SERVICE_PATHS.has(spec.path) ? null : (
+        <JsonLd data={buildServicePageSchema(serviceNameOf(spec.metaTitle), spec.path, spec.description)} />
+      )}
       <FaqJsonLd faqs={spec.faqs} path={spec.path} />
       <article className="content-stack break-keep">
         <header>

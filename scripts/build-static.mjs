@@ -219,6 +219,12 @@ try {
     cwd: ROOT,
   });
 
+  // AI 에이전트용 전체 페이지 목록(out/llms-pages.txt) — 동기화된 사이트맵과 빌드된 제목·설명 기준
+  execSync("node scripts/generate-llms-pages.mjs", {
+    stdio: "inherit",
+    cwd: ROOT,
+  });
+
   execSync("node scripts/validate-out-routes.mjs", {
     stdio: "inherit",
     cwd: ROOT,

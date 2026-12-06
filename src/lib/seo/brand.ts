@@ -4,6 +4,7 @@ export const seoBrand = {
   representativeName: "안윤정",
   jobTitle: "법무사",
   primaryRegion: "부산광역시",
+  // JSON-LD areaServed — 부산 16개 구·군 전체(각 구 담당 페이지가 있다)와 사무소 인근 동, 지역 페이지가 있는 양산시(2026-12-06)
   areaServed: [
     "부산광역시",
     "해운대구",
@@ -15,6 +16,18 @@ export const seoBrand = {
     "연제구",
     "동래구",
     "기장군",
+    "금정구",
+    "남구",
+    "부산진구",
+    "동구",
+    "중구",
+    "서구",
+    "영도구",
+    "사하구",
+    "사상구",
+    "북구",
+    "강서구",
+    "양산시",
   ],
   /** JSON-LD serviceType / knowsAbout 전문분야 */
   services: [

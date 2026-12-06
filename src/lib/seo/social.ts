@@ -18,11 +18,24 @@ function getNaverPlaceCanonicalUrls(): string[] {
  * 카카오 채널 채팅·네이버 톡톡(대화 창)과 naver.me 단축 주소는 프로필이 아니라서 뺐다.
  * 지도 3사(Google·카카오·Bing) 프로필은 business-profiles.ts에서 값이 있을 때만 들어간다.
  */
+/**
+ * 같은 사무소가 직접 운영하는 티스토리 블로그(글 70여 개, 제목 '다옴법무사사무소').
+ * Brave(Claude 검색)·Bing은 이 블로그를 사이트보다 먼저 색인하고 있어(2026-12-06 확인),
+ * sameAs로 묶어 "블로그 = 이 사무소"를 알린다.
+ */
+export const TISTORY_BLOG_URL = "https://law-yoon.tistory.com";
+
+/** 대표 법무사 본인이 쓰는 채널(Person sameAs) */
+export function getPersonProfileUrls(): string[] {
+  return [getNaverBlogUrl(), TISTORY_BLOG_URL].filter(Boolean);
+}
+
 export function getSocialProfileUrls(): string[] {
   return [
     ...getNaverPlaceCanonicalUrls(),
     ...getBusinessProfileUrls(),
     getNaverBlogUrl(),
+    TISTORY_BLOG_URL,
     // 자기 사이트 경로(/contact·/location)는 넣지 않는다.
   ].filter(Boolean);
 }

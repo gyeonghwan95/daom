@@ -17,7 +17,7 @@ import { PageTextCardFigure } from "@/components/media/PageTextCard";
 import { PageGallery } from "@/components/media/PageGallery";
 import { ContentSection } from "@/components/readability";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
-import { buildWebPageSchema } from "@/lib/seo/json-ld";
+import { buildServicePageSchema, buildWebPageSchema } from "@/lib/seo/json-ld";
 import type { NaverRecoveryTarget } from "@/lib/local-landing/naver-recovery-targets";
 import type { PageData } from "@/lib/pageData/types";
 import type {
@@ -65,6 +65,11 @@ function collectSectionHrefs(sections: unknown): string[] {
   return out;
 }
 
+/** 제목의 첫 부분('｜'·'|' 앞)을 업무 이름으로 쓴다 — 페이지 고유 Service 스키마용 */
+function serviceNameOf(metaTitle: string): string {
+  return metaTitle.split(/[｜|]/)[0].trim();
+}
+
 export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetViewProps) {
   const { spec, owner } = target;
   const { phone, kakao } = getContactInfo();
@@ -83,6 +88,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={webPage} />
+      <JsonLd data={buildServicePageSchema(serviceNameOf(owner.metaTitle), page.path, owner.description)} />
       <FaqJsonLd faqs={spec.faqs} path={page.path} />
       <article className="content-stack">
         <header>
