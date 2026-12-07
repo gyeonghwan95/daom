@@ -161,6 +161,10 @@ export const busanHubSpec: LectureTargetSpec = {
   photos: [targetPhotos.citizenWeek1, targetPhotos.moneyDispute],
   related: [
     { href: "/부산중학교특강", label: "부산 중학교 특강", description: "중학생 법률 특강·법교육" },
+    { href: "/세미나강연초청", label: "세미나·강연 초청", description: "초청 특강·연사 섭외·연수" },
+    { href: "/경남특강강사", label: "경남 특강 강사", description: "창원·진주·통영·사천·밀양" },
+    { href: "/경북특강강사", label: "경북 특강 강사", description: "포항·경주·구미·경산·안동" },
+    { href: "/대구특강강사", label: "대구 특강 강사", description: "학교·대학·기업·기관" },
     { href: "/법률강의", label: "법률 강의·생활법률 특강", description: "시민·기관 대상 연속 강좌 구성" },
     { href: "/기업법률교육", label: "기업 법률 특강", description: "임직원 계약·채권·법인 실무" },
     { href: "/부산대학교특강", label: "부산 대학교 특강", description: "비교과·진로·생활법률" },
@@ -273,6 +277,12 @@ export const enterpriseSpec: LectureTargetSpec = {
       title: "임원 변경·본점 이전 등기 기한을 놓친다",
       description:
         "결의일로부터 기한이 있는 등기를 총무 일정표에 올리는 방법을 실제 서류 흐름으로 설명합니다.",
+    },
+    {
+      title: "회사 직원 복지 교육으로 부동산 강의를 넣고 싶다",
+      description:
+        "신입사원의 첫 전·월세 계약, 내 집 마련 때 잔금 당일 흐름과 소유권이전·취득세 60일 기한, 부모님 상속 때 처음 할 일을 60~90분 부동산 강연으로 묶습니다. 매물 추천이나 투자 이야기는 하지 않습니다.",
+      href: "/부산부동산특강",
     },
     {
       title: "신입사원 온보딩에 법률 한 꼭지를 넣고 싶다",
@@ -391,6 +401,7 @@ export const enterpriseSpec: LectureTargetSpec = {
     { href: "/울산김해양산거제특강강사", label: "울산·김해·양산·거제 특강 강사", description: "부산 밖 기업·기관 출강" },
     { href: "/부산소상공인법률교육", label: "소상공인 법률 교육", description: "사업주 대상 계약·상가·미수금" },
     { href: "/상속특강", label: "상속 특강", description: "직원·고객 대상 상속·유언·증여" },
+    { href: "/부산부동산특강", label: "부산 부동산 특강", description: "회사 직원 전·월세·내 집 마련 강의" },
     { href: "/부산법률강사", label: "법률 강사 초빙 안내", description: "대상별 출강 범위 전체" },
     { href: "/창업법률교육", label: "창업 법률교육", description: "예비창업자·스타트업 대상" },
     { href: "/공공기관법률교육", label: "공공기관 법률교육", description: "직원·민원 응대 실무" },
@@ -409,8 +420,8 @@ export const enterpriseContent = buildTargetContent({
   title: "부산 기업 특강",
   metaTitle: "부산 기업 법률교육·기업 특강 강사｜직장인 생활법률·계약·채권 실무 강연",
   metaDescription:
-    "기업 법률교육·기업 특강 강사, 직장인 생활법률 교육을 준비하는 부산 교육 담당자를 위한 안내. 계약 체결 전 확인, 미수금 자료, 법인등기 기한, 직원 복지형 생활법률(전·월세·상속 첫 단계)을 직무별 60분~반일로 구성합니다. 2026년 9월 비스퀘어 창업팀 법인 실무 강의 기록이 있습니다.",
-  h1: "부산 기업 법률 특강, 임직원이 업무에서 바로 쓰는 계약·채권 실무",
+    "기업 법률교육·기업 특강 강사, 회사 직원교육·직장인 생활법률 안내. 직무별 계약·미수금·법인등기 기한과 직원 부동산 강의를 부산 기업에 60분~반일로 구성합니다.",
+  h1: "부산 기업 법률 특강, 회사 임직원이 업무에서 바로 쓰는 계약·채권 실무",
   eyebrow: "부산 기업 특강 · 강연 · 사내교육",
   faqs: [
     {
@@ -474,6 +485,8 @@ export const enterpriseContent = buildTargetContent({
     "부산 지급명령 실무 강의",
     "부산 공탁 실무 강의",
     "부산 사내특강",
+    "부산 회사 법률 특강",
+    "부산 회사 직원교육 강사",
   ],
   spec: enterpriseSpec,
 });
@@ -538,10 +551,10 @@ export const universitySpec: LectureTargetSpec = {
       bullets: ["아르바이트·근로계약서 기초", "중고거래·온라인 게시 분쟁", "돈을 빌려줄 때 남길 기록"],
     },
     {
-      title: "주거·전세계약 특강",
-      description: "기숙사 이후 첫 계약을 앞둔 학생",
+      title: "주거·부동산 계약 특강",
+      description: "기숙사 이후 첫 자취방·전월세 계약을 앞둔 학생",
       bullets: ["등기부 읽는 순서", "확정일자·전입신고", "보증금 보호 특약"],
-      href: "/전세사기예방교육",
+      href: "/부산부동산특강",
     },
     {
       title: "창업 법률 기초",
@@ -599,7 +612,7 @@ export const universitySpec: LectureTargetSpec = {
     },
   ],
   evidenceIntro:
-    "대학교 안에서 진행한 특강은 아직 공개할 수 있는 기록이 없습니다. 대학생과 같은 연령대인 청년·사회초년생 대상 강의 기록을 ‘관련 대상 강의’로 구분해 보여 드립니다.",
+    "대학교 안에서 진행한 특강은 아직 공개할 수 있는 기록이 없습니다. 대학생과 같은 연령대인 청년·사회초년생 대상 강의, 그리고 예비 대학생인 부산중앙고등학교 3학년 약 120명 대상 부동산 교육(2026-11-30) 기록을 ‘관련 대상 강의’로 구분해 보여 드립니다.",
   evidenceGap:
     "위 기록은 대학교 출강 실적이 아닙니다. 대학 특강이 진행되면 학교명·일자·주제를 확인한 뒤 강의 이력에 추가합니다.",
   approachTitle: "대학 특강 진행 방식",
@@ -629,6 +642,7 @@ export const universitySpec: LectureTargetSpec = {
   photos: [targetPhotos.haeundaeJobCafe],
   related: [
     { href: "/법무사진로특강", label: "법 관련 직업 진로특강", description: "중·고·대학 진로 구성" },
+    { href: "/부산부동산특강", label: "부산 부동산 특강", description: "대학생 자취방·전월세 계약" },
     { href: "/전세사기예방교육", label: "전세사기 예방교육·특강", description: "첫 전·월세 계약 실습" },
     { href: "/청년생활법률특강", label: "청년 법률 특강", description: "사회초년생 계약·금전" },
     { href: "/창업법률교육", label: "창업 법률교육", description: "창업동아리·창업지원단" },
@@ -646,7 +660,7 @@ export const universityContent = buildTargetContent({
   title: "부산 대학교 특강",
   metaTitle: "부산 대학교 특강 강사｜비교과·진로·생활법률 특강 구성",
   metaDescription:
-    "부산 대학교 비교과·진로 프로그램 담당자를 위한 특강 안내. 학년별 진로·생활법률·주거계약·창업 주제와 60~120분 구성, 강의계획서 준비를 정리했습니다.",
+    "부산 대학교 특강·강연 강사 안내. 비교과·진로 강의, 생활법률 특강, 자취방·전월세 부동산 강의, 창업 법률을 학년별 60~120분으로 구성하고 강의계획서를 드립니다.",
   h1: "부산 대학교 특강, 대상 학년과 비교과 목적에 맞춘 구성",
   eyebrow: "대학교 비교과 · 진로 · 생활법률 특강",
   faqs: [

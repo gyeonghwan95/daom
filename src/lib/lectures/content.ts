@@ -1,6 +1,8 @@
 import { lectureGapTopicPages } from "@/lib/lectures/content-gap-topics-2026-11-10";
 import { lectureSchoolTopicPages } from "@/lib/lectures/content-school-topics-2026-11-10";
 import { lectureRegionRealEstatePages } from "@/lib/lectures/content-region-realestate-2026-11-28";
+import { lectureHighSchoolRealEstatePages } from "@/lib/lectures/content-high-school-realestate-2026-12-07";
+import { lectureGyeongsangInvitePages } from "@/lib/lectures/content-gyeongsang-invite-2026-12-07";
 import { lectureInheritancePages } from "@/lib/lectures/content-inheritance-lecture-2026-11-28";
 import { expertHubPage } from "@/lib/lectures/content-expert-hub";
 import type { LecturePageContent } from "@/lib/lectures/types";
@@ -732,6 +734,8 @@ export const lecturePages: LecturePageContent[] = [
   ...lectureGapTopicPages,
   ...lectureSchoolTopicPages,
   ...lectureRegionRealEstatePages,
+  ...lectureHighSchoolRealEstatePages,
+  ...lectureGyeongsangInvitePages,
   ...lectureInheritancePages,
 ];
 

@@ -251,7 +251,7 @@ export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
     institution: "부산중앙고등학교",
     date: "2026-11-30",
     status: "COMPLETED_VERIFIED",
-    groups: { "high-school": "DIRECT", jeonse: "DIRECT", "life-law": "DIRECT", "busan-hub": "DIRECT", generic: "DIRECT" },
+    groups: { "high-school": "DIRECT", jeonse: "DIRECT", "life-law": "DIRECT", "busan-hub": "DIRECT", generic: "DIRECT", university: "RELATED" },
     publicNote: "3학년 약 120명 대상 90분 교육 — 첫 자취·첫 집 계약, 등기부등본 읽기, 미성년자 계약, 전입신고·확정일자, 청년 주거 지원.",
     sourceNote: "history.ts verified · 학교 강의 일정표·발표자료·현장 사진 확인",
   },

@@ -173,6 +173,7 @@ try {
   const outDir = path.join(ROOT, "out");
   if (!fs.existsSync(outDir)) {
     console.error("\n[build-static] 빌드는 완료됐지만 out/ 폴더가 없습니다.\n");
+    restoreApiRoutes();
     process.exit(1);
   }
 
@@ -206,6 +207,8 @@ try {
     })(outDir);
     if (files >= 20000) {
       console.error(`\n[build-static] out/ 파일 ${files}개 — Cloudflare Pages 한도 20,000을 넘었습니다. 이미지 파생본 단계를 줄이세요.\n`);
+      // process.exit는 finally를 건너뛰어 src/app/api가 _api_static_backup으로 옮겨진 채 남는다(2026-12-07) — 되돌린 뒤 종료
+      restoreApiRoutes();
       process.exit(1);
     }
     console.log(`[build-static] out/ 파일 ${files}개${files >= 19000 ? " — 한도 20,000에 가깝습니다" : ""}`);

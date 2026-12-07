@@ -46,6 +46,11 @@ export const careerSpec: LectureTargetSpec = {
         "여러 직업인이 동시에 도는 진로체험의 날은 40분 축약본으로, 진로캠프는 토크와 질문 카드를 붙입니다. 생활법률 수업과 같은 날이어도 교시를 나눕니다.",
     },
     {
+      title: "청소년수련관·진로체험지원센터·청년센터에서 진로 강연이 필요하다",
+      description:
+        "기관 진로 프로그램도 학교와 같은 구성을 50~90분으로 진행합니다. 기관 진로 프로그램으로 진행한 기록은 아직 없어, 양산제일고 진로특강과 청년센터 강의 기록을 함께 안내합니다.",
+    },
+    {
       title: "법무사 되는 법·현직자 멘토링을 요청받았다",
       description:
         "시험 자랑이 아니라 수습·개업·하루 업무 장면을 이야기합니다. 대학 법학과 진로특강이어도 학생 개인 상속·등기 상담은 수업 밖에서 안내합니다.",
@@ -374,6 +379,7 @@ export const highSchoolSpec: LectureTargetSpec = {
   ],
   photos: [targetPhotos.busanCentralHigh, targetPhotos.busanCentralHall],
   related: [
+    { href: "/부산고등학교부동산특강", label: "부산 고등학교 부동산 특강", description: "고3 수능 후 첫 집 계약·등기부" },
     { href: "/울산김해양산거제특강강사", label: "양산 특강 강사", description: "양산·울산·김해·거제 출강" },
     { href: "/부산중학교특강", label: "부산 중학교 특강", description: "45분 수업 구성" },
     { href: "/부산청소년법률교육", label: "청소년 법률 교육", description: "미성년자 계약·중고거래" },
