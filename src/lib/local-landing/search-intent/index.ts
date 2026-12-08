@@ -142,6 +142,8 @@ import { aiBriefingRegistryGuardianshipOverrides } from "./overrides/ai-briefing
 import { aiBriefingCivilOverrides } from "./overrides/ai-briefing-civil-2026-11-09";
 import { inheritanceGap20261111Overrides } from "./overrides/inheritance-gap-2026-11-11";
 import { busanGuardianshipEnforcement20261112Overrides } from "./overrides/busan-guardianship-enforcement-2026-11-12";
+import { missingWork20261208Overrides } from "./overrides/missing-work-2026-12-08";
+import { missingWorkScope20261209Overrides } from "./overrides/missing-work-scope-2026-12-09";
 import { busanSpecialtyRegistration20261118Overrides } from "./overrides/busan-specialty-registration-2026-11-18";
 import { genericRewrite20261118Overrides } from "./overrides/generic-rewrite-2026-11-18";
 
@@ -183,6 +185,8 @@ const CONTENT_OVERRIDES: Record<string, SearchIntentContent> = {
   ...busanGuardianshipEnforcement20261112Overrides,
   ...busanSpecialtyRegistration20261118Overrides,
   ...genericRewrite20261118Overrides,
+  ...missingWork20261208Overrides,
+  ...missingWorkScope20261209Overrides,
   등기관할과사무소위치: 등기관할과사무소위치Override,
   부산보상등기: 부산보상등기Override,
   공공기관법인등기: 공공기관법인등기Override,

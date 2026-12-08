@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "note": "한 PRIMARY QUERY는 indexable URL 하나. supporting은 링크·문맥만. 2026-09-22: 등기전문·법인전문·법인등기·보상등기·울산 상속 ownership 정리. 2026-10-04: 서비스 유니버스 Wave 1 — 근저당 말소·공유물분할·개명·변제공탁·임차권등기·해산청산·집단·PF·가압류·집행문·불이행자명부·배당요구·등록부 정정·실종선고. 2026-10-24: 타지역+상속+법무사 city champions. 2026-12-06: 부산 의뢰 검색어 141개 실측(scripts/naver-rank/serp-check.mjs) — 담당 없던 53개 지정, 부산 매매등기 법무사 → /부산매매등기법무사.",
   "queries": {
     "부산 법무사": {
@@ -7053,6 +7053,389 @@
       "owner": "/세미나강연초청",
       "intent": "lecture-hiring",
       "note": "2026-12-07 신규"
+    },
+    "통장압류 해제": {
+      "owner": "/통장압류해제신청",
+      "intent": "missing-work-exempt-seizure",
+      "supporting": [
+        "/situations/급여-압류-빚",
+        "/부산개인회생"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "통장압류 해제 신청": {
+      "owner": "/통장압류해제신청",
+      "intent": "missing-work-exempt-seizure",
+      "supporting": [
+        "/situations/급여-압류-빚",
+        "/부산개인회생"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "압류금지채권 범위변경 신청": {
+      "owner": "/통장압류해제신청",
+      "intent": "missing-work-exempt-seizure",
+      "supporting": [
+        "/situations/급여-압류-빚",
+        "/부산개인회생"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "급여압류 해제": {
+      "owner": "/통장압류해제신청",
+      "intent": "missing-work-exempt-seizure",
+      "supporting": [
+        "/situations/급여-압류-빚",
+        "/부산개인회생"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 통장압류 해제": {
+      "owner": "/통장압류해제신청",
+      "intent": "missing-work-exempt-seizure",
+      "supporting": [
+        "/situations/급여-압류-빚",
+        "/부산개인회생"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 경매 인도명령": {
+      "owner": "/부산경매인도명령",
+      "intent": "missing-work-auction-delivery-order",
+      "supporting": [
+        "/부산경매낙찰등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "경매 인도명령 신청": {
+      "owner": "/부산경매인도명령",
+      "intent": "missing-work-auction-delivery-order",
+      "supporting": [
+        "/부산경매낙찰등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부동산 인도명령": {
+      "owner": "/부산경매인도명령",
+      "intent": "missing-work-auction-delivery-order",
+      "supporting": [
+        "/부산경매낙찰등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "임대사업자 부기등기": {
+      "owner": "/임대사업자부기등기",
+      "intent": "missing-work-rental-annotation",
+      "supporting": [
+        "/부산말소등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "임대사업자 부기등기 말소": {
+      "owner": "/임대사업자부기등기",
+      "intent": "missing-work-rental-annotation",
+      "supporting": [
+        "/부산말소등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "임대사업자 부기등기 과태료": {
+      "owner": "/임대사업자부기등기",
+      "intent": "missing-work-rental-annotation",
+      "supporting": [
+        "/부산말소등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 임대사업자 부기등기": {
+      "owner": "/임대사업자부기등기",
+      "intent": "missing-work-rental-annotation",
+      "supporting": [
+        "/부산말소등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 신탁말소등기": {
+      "owner": "/부산신탁말소등기",
+      "intent": "missing-work-trust-cancellation",
+      "supporting": [
+        "/부산신탁등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "신탁말소등기": {
+      "owner": "/부산신탁말소등기",
+      "intent": "missing-work-trust-cancellation",
+      "supporting": [
+        "/부산신탁등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "신탁말소 비용": {
+      "owner": "/부산신탁말소등기",
+      "intent": "missing-work-trust-cancellation",
+      "supporting": [
+        "/부산신탁등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "담보신탁 해지 등기": {
+      "owner": "/부산신탁말소등기",
+      "intent": "missing-work-trust-cancellation",
+      "supporting": [
+        "/부산신탁등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "조상땅 찾기 상속": {
+      "owner": "/조상땅찾기상속등기",
+      "intent": "missing-work-ancestor-land",
+      "supporting": [
+        "/오래된상속토지정리",
+        "/부산재상속등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "조상땅찾기 후 절차": {
+      "owner": "/조상땅찾기상속등기",
+      "intent": "missing-work-ancestor-land",
+      "supporting": [
+        "/오래된상속토지정리",
+        "/부산재상속등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "조상땅 찾기 서류": {
+      "owner": "/조상땅찾기상속등기",
+      "intent": "missing-work-ancestor-land",
+      "supporting": [
+        "/오래된상속토지정리",
+        "/부산재상속등기"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "미성년후견인 선임": {
+      "owner": "/미성년후견인선임",
+      "intent": "missing-work-minor-guardian",
+      "supporting": [
+        "/미성년상속인"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "미성년후견인 신청": {
+      "owner": "/미성년후견인선임",
+      "intent": "missing-work-minor-guardian",
+      "supporting": [
+        "/미성년상속인"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 미성년후견인": {
+      "owner": "/미성년후견인선임",
+      "intent": "missing-work-minor-guardian",
+      "supporting": [
+        "/미성년상속인"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 성본변경": {
+      "owner": "/부산성본변경",
+      "intent": "missing-work-surname-change",
+      "supporting": [
+        "/부산개명허가"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "성본변경 법무사": {
+      "owner": "/부산성본변경",
+      "intent": "missing-work-surname-change",
+      "supporting": [
+        "/부산개명허가"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "자녀 성본 변경 절차": {
+      "owner": "/부산성본변경",
+      "intent": "missing-work-surname-change",
+      "supporting": [
+        "/부산개명허가"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 가족법인 설립": {
+      "owner": "/부산가족법인설립",
+      "intent": "missing-work-family-company",
+      "supporting": [
+        "/부산법인설립등기",
+        "/부산1인법인설립"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "가족법인 설립 절차": {
+      "owner": "/부산가족법인설립",
+      "intent": "missing-work-family-company",
+      "supporting": [
+        "/부산법인설립등기",
+        "/부산1인법인설립"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부동산 임대법인 설립": {
+      "owner": "/부산가족법인설립",
+      "intent": "missing-work-family-company",
+      "supporting": [
+        "/부산법인설립등기",
+        "/부산1인법인설립"
+      ],
+      "note": "2026-12-08 전용 페이지가 없던 업무 13쪽(자동완성 수요 확인)"
+    },
+    "부산 고소장 작성": {
+      "owner": "/부산고소장작성",
+      "intent": "missing-work-criminal-complaint-drafting",
+      "supporting": [
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "고소장 작성 법무사": {
+      "owner": "/부산고소장작성",
+      "intent": "missing-work-criminal-complaint-drafting",
+      "supporting": [
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "고소장 작성 대행": {
+      "owner": "/부산고소장작성",
+      "intent": "missing-work-criminal-complaint-drafting",
+      "supporting": [
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "사기 고소장 작성": {
+      "owner": "/부산고소장작성",
+      "intent": "missing-work-criminal-complaint-drafting",
+      "supporting": [
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "부산 명도소송": {
+      "owner": "/부산명도소송",
+      "intent": "missing-work-eviction-documents",
+      "supporting": [
+        "/가처분신청서류준비",
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "부산 명도소송 서류": {
+      "owner": "/부산명도소송",
+      "intent": "missing-work-eviction-documents",
+      "supporting": [
+        "/가처분신청서류준비",
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "명도소송 소장 작성": {
+      "owner": "/부산명도소송",
+      "intent": "missing-work-eviction-documents",
+      "supporting": [
+        "/가처분신청서류준비",
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "점유이전금지가처분 신청": {
+      "owner": "/부산명도소송",
+      "intent": "missing-work-eviction-documents",
+      "supporting": [
+        "/가처분신청서류준비",
+        "/민사소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "부산 제소전화해": {
+      "owner": "/부산제소전화해",
+      "intent": "missing-work-pre-suit-settlement",
+      "supporting": [
+        "/부산명도소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "제소전화해 신청": {
+      "owner": "/부산제소전화해",
+      "intent": "missing-work-pre-suit-settlement",
+      "supporting": [
+        "/부산명도소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "제소전화해 신청서 작성": {
+      "owner": "/부산제소전화해",
+      "intent": "missing-work-pre-suit-settlement",
+      "supporting": [
+        "/부산명도소송"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "임의후견계약": {
+      "owner": "/임의후견계약",
+      "intent": "missing-work-voluntary-guardianship",
+      "supporting": [
+        "/성년후견신청"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "임의후견감독인 선임": {
+      "owner": "/임의후견계약",
+      "intent": "missing-work-voluntary-guardianship",
+      "supporting": [
+        "/성년후견신청"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "부산 임의후견": {
+      "owner": "/임의후견계약",
+      "intent": "missing-work-voluntary-guardianship",
+      "supporting": [
+        "/성년후견신청"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "법무사 견적서": {
+      "owner": "/법무사견적서보는법",
+      "intent": "missing-work-fee-quote",
+      "supporting": [
+        "/소유권이전등기비용"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "법무사 견적서 항목": {
+      "owner": "/법무사견적서보는법",
+      "intent": "missing-work-fee-quote",
+      "supporting": [
+        "/소유권이전등기비용"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "법무사 견적서 일당": {
+      "owner": "/법무사견적서보는법",
+      "intent": "missing-work-fee-quote",
+      "supporting": [
+        "/소유권이전등기비용"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
+    },
+    "은행 법무사 견적": {
+      "owner": "/법무사견적서보는법",
+      "intent": "missing-work-fee-quote",
+      "supporting": [
+        "/소유권이전등기비용"
+      ],
+      "note": "2026-12-09 법무사 업무 범위를 명시해 다시 연 5쪽"
     }
   }
 }

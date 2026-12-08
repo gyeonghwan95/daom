@@ -2825,4 +2825,19 @@ export const searchIntentSeeds: SearchIntentSeed[] = [
     focus: "동산·채권담보권 설정·연장·말소 등기",
     ...corporateCase,
   },
+  // 2026-12-08 전용 페이지가 없던 업무 8쪽(overrides/missing-work-2026-12-08.ts)
+  { slug: "통장압류해제신청", label: "통장압류 해제 신청", category: "concern", serviceSlug: "personal-rehabilitation", keywords: ["통장압류 해제", "압류금지채권 범위변경 신청", "급여압류 해제"], focus: "압류금지채권 범위변경과 생계비 250만 원 기준", ...rehabCase },
+  { slug: "부산경매인도명령", label: "부산 경매 인도명령", category: "concern", serviceSlug: "payment-order", keywords: ["부산 경매 인도명령", "경매 인도명령 신청", "부동산 인도명령"], focus: "낙찰 대금 납부 후 6개월 안의 인도명령 신청" },
+  { slug: "임대사업자부기등기", label: "임대사업자 부기등기", category: "keyword", serviceSlug: "real-estate-registration", keywords: ["임대사업자 부기등기", "임대사업자 부기등기 말소", "임대사업자 부기등기 과태료"], focus: "등록임대주택 부기등기 신청과 등록 말소 후 말소", ...realEstateCase },
+  { slug: "부산신탁말소등기", label: "부산 신탁말소등기", category: "keyword", serviceSlug: "real-estate-registration", keywords: ["부산 신탁말소등기", "신탁말소등기", "담보신탁 해지 등기"], focus: "신탁재산귀속 소유권이전과 신탁말소 동시 신청", ...realEstateCase },
+  { slug: "조상땅찾기상속등기", label: "조상땅 찾기 후 상속등기", category: "concern", serviceSlug: "inheritance-registration", keywords: ["조상땅 찾기 상속", "조상땅찾기 상속등기", "조상땅찾기 후 절차"], focus: "조상땅 찾기 결과 확인 후 상속등기·소유권보존등기", ...inheritanceCase },
+  { slug: "미성년후견인선임", label: "미성년후견인 선임", category: "concern", serviceSlug: "inheritance-registration", keywords: ["미성년후견인 선임", "미성년후견인 신청", "단독 친권자 사망"], focus: "부모 사망 시 친권자 지정·미성년후견인 선임", ...inheritanceCase },
+  { slug: "부산성본변경", label: "부산 성본변경", category: "concern", serviceSlug: "inheritance-renunciation", keywords: ["부산 성본변경", "성본변경 법무사", "자녀 성본 변경 절차"], focus: "자녀의 복리를 위한 성·본 변경허가 청구" },
+  { slug: "부산가족법인설립", label: "부산 가족법인 설립", category: "keyword", serviceSlug: "company-establishment", keywords: ["부산 가족법인 설립", "가족법인 설립 절차", "부동산 임대법인 설립"], focus: "가족 주주 구성·지분·임원과 설립등기", ...corporateCase },
+  // 2026-12-09 법무사 업무 범위를 분명히 적어 다시 연 5쪽(overrides/missing-work-scope-2026-12-09.ts)
+  { slug: "부산고소장작성", label: "부산 고소장 작성", category: "concern", serviceSlug: "payment-order", keywords: ["부산 고소장 작성", "고소장 작성 법무사", "고소장 작성 대행"], focus: "고소인이 알려 준 사실·자료로 고소장 작성" },
+  { slug: "부산명도소송", label: "부산 명도소송", category: "concern", serviceSlug: "payment-order", keywords: ["부산 명도소송", "명도소송 소장 작성", "점유이전금지가처분 신청"], focus: "임대인 본인 소송의 가처분 신청서·소장·집행 신청서" },
+  { slug: "부산제소전화해", label: "부산 제소전화해", category: "concern", serviceSlug: "payment-order", keywords: ["부산 제소전화해", "제소전화해 신청", "제소전화해 신청서 작성"], focus: "합의 내용을 화해조서로 남기는 신청서" },
+  { slug: "임의후견계약", label: "임의후견계약", category: "concern", serviceSlug: "inheritance-registration", keywords: ["임의후견계약", "임의후견감독인 선임", "임의후견 절차"], focus: "임의후견 단계별 담당과 감독인 선임 청구", ...inheritanceCase },
+  { slug: "법무사견적서보는법", label: "법무사 견적서 보는 법", category: "checklist", serviceSlug: "ownership-transfer", keywords: ["법무사 견적서", "법무사 견적서 항목", "법무사 견적서 일당"], focus: "등기 견적서의 공과금·보수·실비 구분", ...realEstateCase },
 ];

@@ -1,10 +1,10 @@
 # 다옴법무사사무소 — 색인 우선순위 URL 전체 목록
-# 생성: 2026-12-06T14:52:31.956Z
+# 생성: 2026-12-08T15:04:04.418Z
 # 사이트: https://xn--2j1br1na42lvxja38mk8r.kr
-# 총 URL: 1630 (제외 300)
+# 총 URL: 1643 (제외 300)
 #
 # 형식: [Tier] URL\tpath
-# Tier 1 — 즉시 (핵심 전환·허브): 49개
+# Tier 1 — 즉시 (핵심 전환·허브): 62개
 # Tier 2 — 1주차 (지역·전국 허브): 25개
 # Tier 3 — 2주차 (광역·비용·자가진단·도구): 180개
 # Tier 4 — 3~4주차 (구·군·시·부산 업무사례): 532개
@@ -16,14 +16,20 @@
 ========================================================================
 
 ────────────────────────────────────────────────────────────────────────
-Tier 1 — 즉시 (핵심 전환·허브) (49개)
+Tier 1 — 즉시 (핵심 전환·허브) (62개)
 ────────────────────────────────────────────────────────────────────────
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr	/
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8C%80%EC%8A%B5%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0	/대습상속등기
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%AF%B8%EC%84%B1%EB%85%84%ED%9B%84%EA%B2%AC%EC%9D%B8%EC%84%A0%EC%9E%84	/미성년후견인선임
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B2%95%EB%AC%B4%EC%82%AC%EA%B2%AC%EC%A0%81%EC%84%9C%EB%B3%B4%EB%8A%94%EB%B2%95	/법무사견적서보는법
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B0%80%EC%95%95%EB%A5%98%EC%8B%A0%EC%B2%AD	/부산가압류신청
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B0%80%EC%A1%B1%EB%B2%95%EC%9D%B8%EC%84%A4%EB%A6%BD	/부산가족법인설립
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%EB%B2%95%EB%AC%B4%EC%82%AC	/부산강제집행법무사
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D	/부산개인회생
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B2%BD%EB%A7%A4%EC%9D%B8%EB%8F%84%EB%AA%85%EB%A0%B9	/부산경매인도명령
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B3%A0%EC%86%8C%EC%9E%A5%EC%9E%91%EC%84%B1	/부산고소장작성
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95%EB%AC%B4%EC%82%AC	/부산등기법무사
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%AA%85%EB%8F%84%EC%86%8C%EC%86%A1	/부산명도소송
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC	/부산법무사
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC%EB%AC%B4%EC%86%8C	/부산법무사무소
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC%EB%B9%84%EC%9A%A9	/부산법무사비용
@@ -38,7 +44,10 @@ Tier 1 — 즉시 (핵심 전환·허브) (49개)
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EB%B2%95%EB%AC%B4%EC%82%AC	/부산상속법무사
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EC%A0%84%EB%AC%B8%EB%B2%95%EB%AC%B4%EC%82%AC	/부산상속전문법무사
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0	/부산상속포기
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%84%B1%EB%B3%B8%EB%B3%80%EA%B2%BD	/부산성본변경
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%8B%A0%ED%83%81%EB%A7%90%EC%86%8C%EB%93%B1%EA%B8%B0	/부산신탁말소등기
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%97%AC%EC%84%B1%EB%B2%95%EB%AC%B4%EC%82%AC	/부산여성법무사
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%A0%9C%EC%86%8C%EC%A0%84%ED%99%94%ED%95%B4	/부산제소전화해
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90%EB%93%B1%EA%B8%B0%EA%B5%AD	/부산지방법원등기국
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%B1%84%EA%B6%8C%EC%95%95%EB%A5%98%EC%B6%94%EC%8B%AC%EB%AA%85%EB%A0%B9	/부산채권압류추심명령
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8	/부산한정승인
@@ -51,8 +60,12 @@ Tier 1 — 즉시 (핵심 전환·허브) (49개)
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC	/업무사례/부산법무사
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80/%EC%97%85%EB%AC%B4%EB%B3%84	/업무사례/업무별
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80/%EC%A7%80%EC%97%AD%EB%B3%84	/업무사례/지역별
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%9E%84%EB%8C%80%EC%82%AC%EC%97%85%EC%9E%90%EB%B6%80%EA%B8%B0%EB%93%B1%EA%B8%B0	/임대사업자부기등기
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%9E%84%EC%9D%98%ED%9B%84%EA%B2%AC%EA%B3%84%EC%95%BD	/임의후견계약
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%A0%84%EA%B5%AD%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0	/전국상속등기
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%A0%84%EA%B5%AD%EC%97%85%EB%AC%B4	/전국업무
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%A1%B0%EC%83%81%EB%95%85%EC%B0%BE%EA%B8%B0%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0	/조상땅찾기상속등기
+[T1] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%86%B5%EC%9E%A5%EC%95%95%EB%A5%98%ED%95%B4%EC%A0%9C%EC%8B%A0%EC%B2%AD	/통장압류해제신청
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%8A%B9%EB%B3%84%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8	/특별한정승인
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8%ED%9B%84%EC%A0%88%EC%B0%A8	/한정승인후절차
 [T1] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%95%B4%EC%9A%B4%EB%8C%80%EB%B2%95%EB%AC%B4%EC%82%AC	/해운대법무사
@@ -1926,7 +1939,6 @@ Tier 8 — 후순위 (언론·강의) (39개)
 # [EXCLUDED:noindex] /한정승인기한
 # [EXCLUDED:noindex] /한정승인보수표
 # [EXCLUDED:noindex] /한정승인준비서류
-# [EXCLUDED:redirect] /blog/external/224481423171
 # [EXCLUDED:redirect] /blog/external/224484241298
 # [EXCLUDED:redirect] /blog/external/224487809678
 # [EXCLUDED:redirect] /blog/external/224490862884
@@ -1934,6 +1946,7 @@ Tier 8 — 후순위 (언론·강의) (39개)
 # [EXCLUDED:redirect] /blog/external/224497657748
 # [EXCLUDED:redirect] /blog/external/224500645912
 # [EXCLUDED:redirect] /blog/external/224503464574
+# [EXCLUDED:redirect] /blog/external/224506715045
 # [EXCLUDED:redirect] /cases
 # [EXCLUDED:noindex] /glossary/acquisition-tax
 # [EXCLUDED:noindex] /glossary/answer-brief
