@@ -1,14 +1,14 @@
 {
   "summary": {
-    "keywords": 215,
+    "keywords": 222,
     "aibShown": 23,
     "aibCited": 14,
-    "web1": 99,
-    "web2to5": 58,
-    "mismatch": 65,
-    "absent": 43,
+    "web1": 103,
+    "web2to5": 59,
+    "mismatch": 64,
+    "absent": 45,
     "firstMeasuredAt": "2026-12-12T19:00:26.772Z",
-    "lastMeasuredAt": "2026-12-12T19:39:22.463Z"
+    "lastMeasuredAt": "2026-12-13T01:56:25.034Z"
   },
   "rows": [
     {
@@ -148,6 +148,23 @@
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": 5
+    },
+    {
+      "keyword": "다옴법무사사무소",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 1,
+      "webRank": 1,
+      "webPage": "/about",
+      "blogRank": 4,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /about",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "덕천동 개인회생",
@@ -1196,7 +1213,7 @@
     },
     {
       "keyword": "부산 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "cited",
       "aibPages": [
         "/부산법무사상담",
@@ -1268,7 +1285,7 @@
     },
     {
       "keyword": "부산 법무사 사무소",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "cited",
       "aibPages": [
         "/중부산등기소법인등기",
@@ -1287,7 +1304,7 @@
       "top1": "블로그 goodlegal0",
       "top1Own": false,
       "hasPrev": true,
-      "prevWebRank": 5
+      "prevWebRank": 4
     },
     {
       "keyword": "부산 법무사 사무소 추천",
@@ -1325,24 +1342,24 @@
     },
     {
       "keyword": "부산 법무사 상담",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
       "placeRank": null,
       "webRank": 1,
-      "webPage": "/부산법무사추천",
+      "webPage": "/부산법무사상담",
       "blogRank": null,
       "owner": "/부산법무사상담",
-      "intentMatch": false,
-      "top1": "우리 사이트 /부산법무사추천",
+      "intentMatch": true,
+      "top1": "우리 사이트 /부산법무사상담",
       "top1Own": true,
       "hasPrev": true,
-      "prevWebRank": 4
+      "prevWebRank": 1
     },
     {
       "keyword": "부산 법무사 상속",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -1352,9 +1369,9 @@
       "blogRank": null,
       "owner": "/부산상속법무사",
       "intentMatch": null,
-      "top1": "법무사허성엽사무소.com /home",
+      "top1": "법무사허성엽사무소.com /TFQ7m",
       "top1Own": false,
-      "hasPrev": false,
+      "hasPrev": true,
       "prevWebRank": null
     },
     {
@@ -1410,7 +1427,7 @@
     },
     {
       "keyword": "부산 법무사 추천",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "cited",
       "aibPages": [
         "/부산법무사비교",
@@ -1420,15 +1437,15 @@
       ],
       "aibBlog": false,
       "placeRank": null,
-      "webRank": 1,
+      "webRank": 4,
       "webPage": "/부산법무사추천",
       "blogRank": null,
       "owner": "/부산법무사추천",
       "intentMatch": true,
-      "top1": "우리 사이트 /부산법무사추천",
-      "top1Own": true,
+      "top1": "지식iN kin",
+      "top1Own": false,
       "hasPrev": true,
-      "prevWebRank": 3
+      "prevWebRank": 1
     },
     {
       "keyword": "부산 법원 근처 법무사",
@@ -1840,7 +1857,7 @@
     },
     {
       "keyword": "부산 상속 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -1853,6 +1870,23 @@
       "top1": "지식iN kin",
       "top1Own": false,
       "hasPrev": true,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속 법무사 안윤정",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/부산상속전문법무사",
+      "blogRank": 2,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /부산상속전문법무사",
+      "top1Own": true,
+      "hasPrev": false,
       "prevWebRank": null
     },
     {
@@ -1908,7 +1942,7 @@
     },
     {
       "keyword": "부산 상속 전문 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -1959,7 +1993,7 @@
     },
     {
       "keyword": "부산 상속등기 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -2007,6 +2041,23 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "부산 상속법무사",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": null,
+      "webPage": null,
+      "blogRank": null,
+      "owner": "/부산상속법무사",
+      "intentMatch": null,
+      "top1": "지식iN kin",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "부산 상속재산분할",
@@ -2061,7 +2112,7 @@
     },
     {
       "keyword": "부산 상속전문 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -2073,12 +2124,29 @@
       "intentMatch": null,
       "top1": "지식iN kin",
       "top1Own": false,
+      "hasPrev": true,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속전문 법무사 안윤정",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/부산상속전문법무사",
+      "blogRank": 2,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /부산상속전문법무사",
+      "top1Own": true,
       "hasPrev": false,
       "prevWebRank": null
     },
     {
       "keyword": "부산 상속포기",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "shown",
       "aibPages": [],
       "aibBlog": false,
@@ -2095,7 +2163,7 @@
     },
     {
       "keyword": "부산 상속포기 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "shown",
       "aibPages": [],
       "aibBlog": false,
@@ -2108,6 +2176,23 @@
       "top1": "법무사허성엽사무소.com /TFQ7m",
       "top1Own": false,
       "hasPrev": true,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속포기 법무사 다옴",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 1,
+      "webRank": 1,
+      "webPage": "/부산상속전문법무사",
+      "blogRank": 3,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /부산상속전문법무사",
+      "top1Own": true,
+      "hasPrev": false,
       "prevWebRank": null
     },
     {
@@ -2999,7 +3084,7 @@
     },
     {
       "keyword": "부산 한정승인 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "cited",
       "aibPages": [
         "/부산진구한정승인"
@@ -3011,7 +3096,7 @@
       "blogRank": null,
       "owner": "/부산한정승인",
       "intentMatch": null,
-      "top1": "블로그 lawoondivorce-affair",
+      "top1": "법무사허성엽사무소.com /TFQ7m",
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": null
@@ -3154,7 +3239,7 @@
     },
     {
       "keyword": "부산법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "cited",
       "aibPages": [
         "/부산법무사상담",
@@ -3171,6 +3256,23 @@
       "top1": "bsajar.kabl.kr /index.do",
       "top1Own": false,
       "hasPrev": true,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산상속법무사",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": null,
+      "webPage": null,
+      "blogRank": null,
+      "owner": "/부산상속법무사",
+      "intentMatch": null,
+      "top1": "지식iN kin",
+      "top1Own": false,
+      "hasPrev": false,
       "prevWebRank": null
     },
     {
@@ -3434,7 +3536,7 @@
     },
     {
       "keyword": "센텀 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -3499,6 +3601,23 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "안윤정 법무사",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/about",
+      "blogRank": 2,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /about",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "양산 법무사",
@@ -3642,7 +3761,7 @@
     },
     {
       "keyword": "해운대 법무사",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "cited",
       "aibPages": [
         "/송정동법무사"
@@ -3651,13 +3770,13 @@
       "placeRank": null,
       "webRank": 2,
       "webPage": "/송정동법무사",
-      "blogRank": 6,
+      "blogRank": 5,
       "owner": "/해운대법무사",
       "intentMatch": false,
       "top1": "daehanlaw.com /contact",
       "top1Own": false,
       "hasPrev": true,
-      "prevWebRank": 3
+      "prevWebRank": 2
     },
     {
       "keyword": "해운대 법무사 사무실",

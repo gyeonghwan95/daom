@@ -136,7 +136,7 @@ const pressArticles: PressArticle[] = [
     },
     gallery: siteImages.press.trendHotIssueGallery,
     relatedLinks: [
-      { href: "/부산법무사", label: "부산 법무사 안윤정" },
+      { href: "/", label: "부산 법무사 안윤정" },
       { href: "/부산상속등기", label: "부산 상속등기" },
       { href: "/전세사기예방교육", label: "전세사기 예방교육" },
       { href: "/법률강의", label: "법률 강의·특강" },

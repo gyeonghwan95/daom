@@ -602,7 +602,7 @@ export const 부산법무사잘하는곳Override: SearchIntentContent = {
     { href: "/부산상속법무사", label: "부산 상속 법무사" },
   ],
   relatedGuideLinks: [{ href: "/contact/inquiry?from=부산법무사잘하는곳", label: "상황만 남기고 상담하기" }],
-  breadcrumbParent: { href: "/부산법무사", label: "부산 법무사" },
+  breadcrumbParent: { href: "/부산법무사", label: "다옴법무사사무소 업무 안내" },
   bottomCtaText: "업무명을 몰라도 괜찮습니다. 상황만 남겨 주시면 어떤 업무이고 무엇부터 확인할지 먼저 말씀드립니다.",
   serviceSlug: "inheritance-registration",
 };
