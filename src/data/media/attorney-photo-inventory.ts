@@ -233,6 +233,14 @@ export const EXCLUDED_IMAGE_NOTES: { src: string; reason: string }[] = [
     src: "/image/활동-청년예산언박싱2.png",
     reason: "방송 캡처·청중 얼굴 노출 — 대표이미지 제외, 히어로·활동 전용",
   },
+  {
+    src: "/image/활동-부산일자리위원회-기념사진.jpg",
+    reason: "부산시 공식 단체 기념사진(위원 20여 명 얼굴) — 대표이미지 제외, 일자리위원회 활동 카드·소개 슬라이드 전용",
+  },
+  {
+    src: "/image/활동-부산일자리위원회-회의.jpg",
+    reason: "부산시 공식 회의 사진(다른 위원 얼굴) — 대표이미지 제외, 일자리위원회 활동 카드 전용",
+  },
   { src: "/image/로고.png", reason: "로고 단독 — 대표이미지 금지" },
 ];
 

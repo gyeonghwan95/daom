@@ -21,6 +21,12 @@ export type TrackRecordActivity = {
 /** 위원회 참여현황 — PDF 기간 그대로 */
 export const trackRecordCommittees: TrackRecordCommittee[] = [
   {
+    period: "2026.12 ~ 2028.11",
+    title: "위원(민간위원·청년 분야)",
+    organization: "부산광역시 일자리위원회",
+    status: "활동중",
+  },
+  {
     period: "2026.06 ~ 2027.06",
     title: "1기 청년자문단 자문위원",
     organization: "기획예산처",
@@ -62,6 +68,12 @@ export const trackRecordActivities: TrackRecordActivity[] = [
     title: "부산지방법원 동부지원 무료법률상담",
     organization: "부산지방법무사협회",
     kind: "상담",
+  },
+  {
+    date: "2026.12.11",
+    title: "일자리위원회 위원 위촉장 수여·민선9기 일자리대책 종합계획(안) 심의",
+    organization: "부산광역시 일자리위원회",
+    kind: "자문",
   },
   {
     date: "2026.11.30",

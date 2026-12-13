@@ -22,7 +22,7 @@ export type ExternalActivityItem = {
 };
 
 export type LawyerActivitySection = {
-  id: "community" | "policy" | "external" | "education";
+  id: "community" | "jobs" | "policy" | "external" | "education";
   title: string;
   subtitle: string;
   homeSummary: string;
@@ -140,6 +140,22 @@ const externalActivityEntries: ExternalActivityItem[] = [
       1200,
       675,
     ),
+  },
+  {
+    id: "busan-jobs-meeting-2026",
+    category: "정책 자문",
+    title: "2026년 부산광역시 일자리위원회",
+    subtitle: "위촉장 수여·민선9기 일자리대책 종합계획(안) 심의",
+    period: "2026.12.11",
+    image: siteImages.about.policy.busanJobsBanner,
+  },
+  {
+    id: "busan-jobs-committee",
+    category: "정책 자문",
+    title: "부산광역시 일자리위원회",
+    subtitle: "위원(민간위원 · 청년 분야)",
+    period: "2026.12 ~ 2028.11",
+    image: siteImages.about.policy.busanJobsCertificate,
   },
   {
     id: "youth-budget-unboxing",
@@ -289,6 +305,57 @@ export const lawyerActivitySections: LawyerActivitySection[] = [
       {
         title: "국제 교류 가교",
         body: "부산지방법무사회와 나가사키 사법서사회 협약 행사(2025.07.02)에서 사회 및 일본어 통역을 맡아 국제 법무 교류의 가교 역할을 수행합니다.",
+      },
+    ],
+  },
+  {
+    // 2026-12-11 위촉·첫 회의. 사실은 부산시 회의자료(심의자료·위원 명단)와 위촉장 기준.
+    // 종합계획은 위원회 심의 뒤 공시되는 안(案)이라 바뀔 수 있음을 함께 적는다.
+    id: "jobs",
+    title: "부산광역시 일자리위원회 위원으로 활동합니다",
+    subtitle:
+      "2026년 12월 부산광역시 일자리위원회 위원(민간위원·청년 분야)으로 위촉되었습니다. 위촉기간은 2026년 12월 1일부터 2028년 11월 30일까지입니다.",
+    homeSummary:
+      "부산광역시 일자리위원회 위원으로 위촉되어 민선9기 일자리대책 종합계획(안) 심의에 참여했습니다.",
+    image: siteImages.about.policy.busanJobsCertificate,
+    highlights: [
+      {
+        title: "2026.12.11 위촉장 수여와 첫 회의",
+        body: "부산시청 12층 소회의실2에서 열린 2026년 부산광역시 일자리위원회에서 신규 위원 위촉장을 받고, 민선9기 부산광역시 일자리대책 종합계획(안) 심의에 참여했습니다. 위원회는 부산시·관계 행정기관·시의회·경제계·노동계·출자출연기관과 분야별 전문가 등 20명으로 구성되며, 민간 위촉직 가운데 청년 분야 위원을 맡았습니다.",
+      },
+      {
+        title: "심의한 종합계획(안)",
+        body: "지역주도·미래산업·기업성장·청년정착·포용고용의 5대 전략 아래 청년 첫경력 보장제, 청년 장기근속·주거 지원, 창업·벤처 지원, 소상공인 경영안정 지원 같은 사업이 담겼습니다. 위원회 심의와 의견 반영을 거쳐 공시되는 안이라 세부 내용은 바뀔 수 있습니다.",
+      },
+      {
+        title: "법무사가 일자리 논의에 보태는 것",
+        body: "사무실과 강의 현장에서 청년 창업자의 법인설립등기, 사회 초년생의 전·월세 계약처럼 일을 시작하며 처음 마주하는 절차를 자주 봅니다. 지원 제도가 있어도 서류와 절차가 어려우면 쓰이지 못하는 만큼, 청년과 소상공인이 실제로 이용할 수 있는 절차인지 현장의 시선으로 의견을 내겠습니다.",
+      },
+    ],
+    roles: [
+      {
+        title: "일자리위원회 위원 위촉장",
+        subtitle: "다옴법무사사무소 법무사 안윤정",
+        period: "위촉기간 2026.12.1 ~ 2028.11.30",
+        image: siteImages.about.policy.busanJobsCertificate,
+      },
+      {
+        title: "신규 위원 위촉 기념사진",
+        subtitle: "부산시청 12층 소회의실2",
+        period: "2026.12.11",
+        image: siteImages.about.policy.busanJobsGroupPhoto,
+      },
+      {
+        title: "일자리대책 종합계획(안) 심의",
+        subtitle: "질의응답·자유토론",
+        period: "2026.12.11",
+        image: siteImages.about.policy.busanJobsMeeting,
+      },
+      {
+        title: "위원회 심의자료",
+        subtitle: "민선9기 부산광역시 일자리대책 종합계획(안)",
+        period: "2026.12.11",
+        image: siteImages.about.policy.busanJobsMaterials,
       },
     ],
   },

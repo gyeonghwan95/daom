@@ -120,6 +120,7 @@ export function getAboutHeroSlides(): AboutHeroSlideRows {
     toHeroSlide(imagePaths.activityLhCollab, "LH·부산창경 협업"),
     toHeroSlide(imagePaths.activityNagasaki, "나가사키 사법서사회 자매결연"),
     toHeroSlide(imagePaths.activityYouthSpace, "해운대청년채움공간 강의"),
+    toHeroSlide(imagePaths.activityBusanJobsGroupPhoto, "부산시 일자리위원회 위촉"),
     toHeroSlide(imagePaths.activityBusanYouthPolicy, "부산 청년정책조정위원회"),
     toHeroSlide(imagePaths.activityHaeundaePolicy, "해운대구 정책자문"),
     toHeroSlide(imagePaths.activityPeaceUnification, "민주평화통일자문회의"),
@@ -175,7 +176,7 @@ export function getAboutAppeal(): AboutAppeal {
   proof.push({
     value: `${appointments.length}건`,
     label: "공공 위촉",
-    hint: "청년·구정·민주평통",
+    hint: "일자리·청년·구정·민주평통",
   });
 
   if (press.length > 0) {

@@ -71,6 +71,11 @@ export const eeatAwardThumbs: Record<string, EeatThumbImage> = {
 
 /** 위원 위촉 — title 키 */
 export const eeatAppointmentThumbs: Record<string, EeatThumbImage> = {
+  "부산광역시 일자리위원회 위원": thumb(
+    "소개-위원-일자리위원회.jpg",
+    "부산광역시 일자리위원회 위원 위촉장",
+    imagePaths.activityBusanJobsCertificate,
+  ),
   "민주평화통일자문회의 자문위원": thumb(
     "소개-위원-민주평통.jpg",
     "민주평화통일자문회의 자문위원",
@@ -180,6 +185,7 @@ export const EEAT_DROP_IN_FILENAMES = [
   "소개-위원-민주평통.jpg",
   "소개-위원-청년정책조정.jpg",
   "소개-위원-청년자문단.jpg",
+  "소개-위원-일자리위원회.jpg",
   "소개-위원-해운대정책.jpg",
   "소개-강의-시민도서관.jpg",
   "소개-강의-자립지원전담.jpg",
