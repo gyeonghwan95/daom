@@ -31,7 +31,7 @@ export function NaverBlogExternalLayout({ post }: NaverBlogExternalLayoutProps) 
             네이버 블로그
           </span>
           <h1 className="page-title mt-4">{post.title}</h1>
-          <p className="mt-4 text-sm text-navy/60 md:text-base">
+          <p className="mt-4 text-sm text-navy/70 md:text-base">
             {formatNaverBlogDate(post.pubDate)}
             {post.category ? ` · ${post.category}` : ""}
           </p>

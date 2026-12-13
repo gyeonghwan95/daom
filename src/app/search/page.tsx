@@ -37,7 +37,7 @@ export default function SearchPage() {
       >
         <Suspense
           fallback={
-            <p className="text-sm text-navy/65">검색 화면을 준비하는 중…</p>
+            <p className="text-sm text-navy/70">검색 화면을 준비하는 중…</p>
           }
         >
           <SearchPageClient />

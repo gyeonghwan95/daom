@@ -9,10 +9,10 @@ import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { RelatedRecommendationsDisplay } from "@/components/internal-links/RelatedRecommendationsDisplay";
 import { ReadabilityCTA as ConsultationCTA } from "@/components/readability/ReadabilityCTA";
 import { ContentSection } from "@/components/readability/ContentSection";
+import { HeroContactButtons } from "@/components/cta/HeroContactButtons";
 import { PageHeroBase as PageHero } from "@/components/readability/PageHeroBase";
 import { PageTableOfContents } from "@/components/readability/PageTableOfContents";
 import { SummaryBox } from "@/components/readability/SummaryBox";
-import { WarningBox } from "@/components/readability/WarningBox";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import type { RecommendationGroups } from "@/lib/internal-links";
 import type { PageData } from "@/lib/pageData/types";
@@ -100,22 +100,13 @@ export function ToolCalculatorView({
         ctaLabel={consultationInquiryCopy.ctaShort}
         showDiagnosisCta={false}
         showAboutLawyerCta
+        showConsultCtas={false}
       />
 
-      <SummaryBox items={summaryBullets} />
-
-      <PageTableOfContents items={tocItems} />
-
       <ContentSection id="calculator" title="대략 검토하기">
-        <p className="text-sm text-navy/65 md:text-base">
+        <p className="text-sm text-navy/70 md:text-base">
           아래 정보를 입력하면 참고용 결과를 안내합니다. 확정 산출이 아닙니다.
         </p>
-        <WarningBox title="계산기 안내">
-          <p>
-            계산 결과는 대략적인 참고용입니다. 실제 금액과 판단은 사안에 따라
-            달라질 수 있으니, 궁금한 점은 언제든 물어봐 주세요.
-          </p>
-        </WarningBox>
         <div className="rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/20 to-beige/30 p-5 sm:p-6">
           <ToolDisclaimer />
           <div className="mt-5">
@@ -144,6 +135,14 @@ export function ToolCalculatorView({
           </div>
         </div>
       </ContentSection>
+
+      {/* 상담 카드는 계산기 뒤에 — 계산기 페이지는 도구가 본론이라 H1 바로 아래에 둔다(2026-12-12) */}
+      <HeroContactButtons placement="page_hero" />
+
+      <SummaryBox items={summaryBullets} />
+
+      <PageTableOfContents items={tocItems} />
+
 
       {guideSections.map((section, sectionIndex, all) => (
         <Fragment key={section.id}>

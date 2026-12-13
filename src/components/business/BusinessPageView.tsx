@@ -133,7 +133,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
               key={item.label}
               className="rounded-xl border border-beige-dark bg-cream/40 px-4 py-3"
             >
-              <dt className="text-xs text-navy/55">{item.label}</dt>
+              <dt className="text-xs text-navy/70">{item.label}</dt>
               <dd className="mt-1 text-sm font-medium text-navy">{item.value}</dd>
             </div>
           ))}

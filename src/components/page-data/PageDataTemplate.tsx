@@ -32,10 +32,7 @@ import {
   isInheritanceFlagshipPage,
   isInheritanceJourneyPage,
 } from "@/lib/inheritance/journey";
-import {
-  getChampionArticleSummary,
-  shouldDeferNationwideBanner,
-} from "@/lib/local-landing/champion-article-summaries";
+import { getChampionArticleSummary } from "@/lib/local-landing/champion-article-summaries";
 import {
   buildPageTocItems,
   sectionHasVisibleContent,
@@ -204,7 +201,6 @@ export function PageDataTemplate({
   const showInheritanceJourney =
     isInheritanceJourneyPage(page.slug) && !isInheritanceSurgeryTarget;
   const showInheritanceExtras = isInheritanceFlagshipPage(page.slug);
-  const deferNationwideBanner = shouldDeferNationwideBanner(page.slug);
   const championSummary = getChampionArticleSummary(page.slug);
   const introSlots = partitionPageIntro(page.introParagraphs, {
     dedicatedConclusion: championSummary?.conclusion,
@@ -344,12 +340,6 @@ export function PageDataTemplate({
         );
       })()}
 
-      {showRemoteBanner && !deferNationwideBanner ? (
-        <NationwideServiceCard
-          headline={getNationwideBannerHeadline(page.slug)}
-        />
-      ) : null}
-
       {heroAddon}
 
       {page.slug === "상속" ? (
@@ -374,12 +364,6 @@ export function PageDataTemplate({
         checkItems={championSummary?.checkItems ?? summaryCheckItems}
         consultTriggers={championSummary?.consultTriggers ?? summaryConsultTriggers}
       />
-
-      {showRemoteBanner && deferNationwideBanner ? (
-        <NationwideServiceCard
-          headline={getNationwideBannerHeadline(page.slug)}
-        />
-      ) : null}
 
       {isCorporateLegalOps ? <CorporateLegalOperationsModules /> : null}
 
@@ -528,6 +512,13 @@ export function PageDataTemplate({
       <WorkRecordInline path={page.path} slot={1} />
 
       <QueryAnswerSection path={page.path} />
+
+      {/* 전국 의뢰 안내는 본문 뒤, 자주 묻는 질문 앞에 — 첫 화면은 제목·요약·본문이 먼저 보이게(2026-12-12) */}
+      {showRemoteBanner ? (
+        <NationwideServiceCard
+          headline={getNationwideBannerHeadline(page.slug)}
+        />
+      ) : null}
 
       {displayFaqs.length > 0 ? (
         <ContentSection id="faq" title="자주 묻는 질문">

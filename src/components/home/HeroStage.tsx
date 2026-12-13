@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useSyncExternalStore,
   useRef,
   useState,
   type KeyboardEvent,
@@ -296,19 +297,37 @@ function StageVisual({
   );
 }
 
+function subscribeAutoplayPreference(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+/**
+ * 움직임 줄이기, 데이터 절약 모드, 느린 회선(2G·3G)에서는 영상을 자동으로 받지 않고 포스터만 보여 준다.
+ * 재생 버튼을 누르면 그때부터 받는다. (홈 영상 약 0.5MB가 첫 로드에 같이 받아지던 것을 피한다)
+ */
+function readAutoplayAllowed(): boolean {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || /^(slow-2g|2g|3g)$/.test(conn?.effectiveType ?? "")) return false;
+  return true;
+}
+
 export function HeroStage() {
   const reduced = useReducedMotion();
   const labelId = useId();
   const [index, setIndex] = useState(0);
-  const [userPlaying, setUserPlaying] = useState(() => {
-    if (typeof window === "undefined") return true;
-    // 움직임 줄이기, 데이터 절약 모드, 느린 회선(2G·3G)에서는 영상을 자동으로 받지 않고 포스터만 보여 준다.
-    // 재생 버튼을 누르면 그때부터 받는다. (홈 영상 약 0.5MB가 첫 로드에 같이 받아지던 것을 피한다)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (conn?.saveData || /^(slow-2g|2g|3g)$/.test(conn?.effectiveType ?? "")) return false;
-    return true;
-  });
+  // 자동 재생 여부: 서버 HTML은 항상 '재생'으로 그리고, 브라우저에서 설정을 읽어 바로 맞춘다.
+  // 첫 상태를 useState 초기값으로 브라우저 설정에서 정하면 움직임 줄이기 사용자에게 하이드레이션 오류가 났다(2026-12-12 점검).
+  const autoplayAllowed = useSyncExternalStore(
+    subscribeAutoplayPreference,
+    readAutoplayAllowed,
+    () => true,
+  );
+  // 사용자가 재생/정지를 직접 누르면 그 선택을 따른다.
+  const [userChoice, setUserChoice] = useState<boolean | null>(null);
+  const userPlaying = userChoice ?? autoplayAllowed;
   const [pageVisible, setPageVisible] = useState(true);
   // 슬라이드 13장이 화면 같은 자리에 겹쳐 있어 loading="lazy"가 듣지 않았다(첫 로드에 약 0.7MB).
   // 첫 화면은 지금·다음 슬라이드만 받고, 페이지가 한가해진 뒤 나머지를 받아 둬서 썸네일로 건너뛰어도 바로 보이게 한다.
@@ -373,7 +392,7 @@ export function HeroStage() {
     advancingRef.current = false;
     setIndex(((next % length) + length) % length);
     resetFill();
-    if (resume) setUserPlaying(true);
+    if (resume) setUserChoice(true);
   }, [resetFill]);
 
   const advance = useCallback(() => {
@@ -481,7 +500,7 @@ export function HeroStage() {
       const target = event.target as HTMLElement;
       if (target.closest("button")) return;
       event.preventDefault();
-      setUserPlaying((value) => !value);
+      setUserChoice(!userPlaying);
     }
   };
 
@@ -549,7 +568,7 @@ export function HeroStage() {
             className="home-hero-stage__play"
             aria-pressed={userPlaying}
             aria-label={userPlaying ? "일시정지" : "재생"}
-            onClick={() => setUserPlaying((value) => !value)}
+            onClick={() => setUserChoice(!userPlaying)}
           >
             {userPlaying ? <PauseGlyph /> : <PlayGlyph />}
           </button>

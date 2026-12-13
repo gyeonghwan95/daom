@@ -16,7 +16,7 @@ export function PartnerRelatedCard({
 }: PartnerRelatedCardProps) {
   return (
     <aside className="mt-10 rounded-xl border border-beige-dark bg-beige/25 p-5 md:p-6">
-      <p className="text-xs font-semibold uppercase tracking-wide text-navy/50">
+      <p className="text-xs font-semibold uppercase tracking-wide text-navy/70">
         기업·전문직
       </p>
       <h2 className="mt-2 text-lg font-semibold text-navy">{title}</h2>

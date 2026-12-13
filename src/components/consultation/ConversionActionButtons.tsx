@@ -125,7 +125,7 @@ export function ConversionActionButtons({
         className={
           theme === "dark"
             ? "text-center text-xs text-white/75"
-            : "text-center text-xs text-navy/60"
+            : "text-center text-xs text-navy/70"
         }
       >
         {consultationInquiryCopy.oneMinuteShort}

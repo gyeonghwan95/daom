@@ -61,7 +61,7 @@ export function CoreLandingCases({
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {cases.map((item) => (
           <li key={item.slug} className="rounded-xl border border-beige-dark bg-cream/50 p-4">
-            <p className="text-xs font-medium text-navy/60">
+            <p className="text-xs font-medium text-navy/70">
               {item.category} · {item.region}
             </p>
             <Link
@@ -123,7 +123,7 @@ export function CoreLandingProcess({ path }: { path: string }) {
       <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {steps.map((step, index) => (
           <li key={step.title} className="rounded-xl bg-white/80 p-4">
-            <p className="text-xs font-semibold text-navy/60">{index + 1}단계</p>
+            <p className="text-xs font-semibold text-navy/70">{index + 1}단계</p>
             <p className="mt-1 text-[0.97rem] font-semibold text-navy">{step.title}</p>
             <p className="mt-2 text-sm leading-relaxed text-navy/75">{step.body}</p>
           </li>

@@ -15,7 +15,7 @@ import {
   sanitizeNoticeText,
   sessionCookieHeader,
   verifyPassword,
-  verifySessionToken,
+  verifySessionPayload,
 } from "../../_lib/admin-ops/crypto";
 import {
   appendAudit,
@@ -86,13 +86,27 @@ function rateLimited(ip) {
   return row.count > 5;
 }
 
+/**
+ * 로그아웃하면 그 시각 이전에 발급된 세션을 모두 무효로 한다(쿠키를 지우는 것만으로는 복사된 토큰이 만료까지 살아 있었다).
+ * 관리자 경로에서만 읽으므로 공개 페이지의 KV 사용량과는 무관하다.
+ */
+const SESSION_REVOKED_BEFORE_KEY = "admin:session-revoked-before";
+
+async function isSessionActive(request, env, secrets) {
+  const token = parseCookie(request.headers.get("Cookie"), ADMIN_OPS_COOKIE);
+  const payload = await verifySessionPayload(token, secrets.secret);
+  if (!payload) return false;
+  if (!hasKv(env)) return true;
+  const revokedBefore = Number((await env.ADMIN_KV.get(SESSION_REVOKED_BEFORE_KEY)) || 0);
+  return Number(payload.iat || 0) >= revokedBefore;
+}
+
 async function requireAdmin(request, env) {
   const secrets = getAdminSecrets(env);
   if (!secrets.configured) {
     return { ok: false, response: json({ ok: false, code: "not_configured" }, 503) };
   }
-  const token = parseCookie(request.headers.get("Cookie"), ADMIN_OPS_COOKIE);
-  const valid = await verifySessionToken(token, secrets.secret);
+  const valid = await isSessionActive(request, env, secrets);
   if (!valid) {
     return { ok: false, response: json({ ok: false, code: "unauthorized" }, 401) };
   }
@@ -148,8 +162,7 @@ async function handleAdminRequest(context) {
         storageConfigured: hasKv(env),
       });
     }
-    const token = parseCookie(request.headers.get("Cookie"), ADMIN_OPS_COOKIE);
-    const authenticated = await verifySessionToken(token, secrets.secret);
+    const authenticated = await isSessionActive(request, env, secrets);
     return json({
       ok: true,
       authenticated,
@@ -197,6 +210,11 @@ async function handleAdminRequest(context) {
   if (key === "logout" && method === "POST") {
     const csrf = assertSameOrigin(request);
     if (csrf) return csrf;
+    // 유효한 세션으로 로그아웃할 때만 서버 쪽 무효화를 기록한다(아무나 관리자 세션을 끊지 못하게)
+    const secrets = getAdminSecrets(env);
+    if (secrets.configured && hasKv(env) && (await isSessionActive(request, env, secrets))) {
+      await env.ADMIN_KV.put(SESSION_REVOKED_BEFORE_KEY, String(Date.now()));
+    }
     return json({ ok: true }, 200, { "Set-Cookie": clearSessionCookieHeader() });
   }
 

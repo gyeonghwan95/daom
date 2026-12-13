@@ -53,7 +53,7 @@ export function ThumbnailCard({ item, priority = false }: ThumbnailCardProps) {
         </div>
         <div className="px-3 py-2.5">
           {categoryKo ? (
-            <p className="text-xs font-medium tracking-wide text-navy/45">
+            <p className="text-xs font-medium tracking-wide text-navy/70">
               {categoryKo}
             </p>
           ) : null}

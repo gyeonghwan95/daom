@@ -23,7 +23,7 @@ export function PressCard({ article }: PressCardProps) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
         />
-        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-white/90 px-2 py-0.5 text-[0.6875rem] font-semibold text-navy backdrop-blur-sm sm:bottom-3 sm:left-3 sm:px-3 sm:py-1 sm:text-xs">
+        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-navy backdrop-blur-sm sm:bottom-3 sm:left-3 sm:px-3 sm:py-1 sm:text-xs">
           {article.source}
         </span>
       </div>
@@ -31,7 +31,7 @@ export function PressCard({ article }: PressCardProps) {
         <h3 className="line-clamp-3 text-sm font-semibold leading-snug text-navy group-hover:text-navy-light md:text-base">
           {article.title}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-xs text-navy/60 md:text-sm">
+        <p className="mt-1.5 line-clamp-2 text-xs text-navy/70 md:text-sm">
           {article.publishedAtDisplay}
           {metaExtra ? ` · ${metaExtra}` : ""}
         </p>

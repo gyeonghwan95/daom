@@ -6,7 +6,7 @@ type OfficeHoursDetailProps = {
 
 export function OfficeHoursDetail({ variant = "default" }: OfficeHoursDetailProps) {
   const isFooter = variant === "footer";
-  const labelClass = isFooter ? "text-white/50" : "font-semibold text-navy";
+  const labelClass = isFooter ? "text-white/60" : "font-semibold text-navy";
   const valueClass = isFooter
     ? "mt-1 font-medium text-white/90"
     : "mt-1 text-navy/80";

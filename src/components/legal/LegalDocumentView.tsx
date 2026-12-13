@@ -55,7 +55,7 @@ export function LegalDocumentView({
 
       <article className="content-stack">
         <header>
-          <p className="text-sm font-medium text-navy/60">법적 고지</p>
+          <p className="text-sm font-medium text-navy/70">법적 고지</p>
           <h1 className="page-title mt-1">{document.h1}</h1>
           <p className="body-text mt-4 max-w-3xl">{document.intro}</p>
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy/70">

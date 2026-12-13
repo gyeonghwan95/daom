@@ -81,7 +81,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
         </div>
         <p className="body-text mt-4">{guide.intro}</p>
         <CostInquiryNote variant="intro" className="mt-5" />
-        <p className="mt-3 text-xs leading-relaxed text-navy/60">
+        <p className="mt-3 text-xs leading-relaxed text-navy/70">
           {RESOURCE_BRAND} · 근거 확인일 {RESOURCE_VERIFIED_ON} · 자료 버전 v{RESOURCE_VERSION} · {guide.scope}
         </p>
         <div className="mt-4">
@@ -140,7 +140,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
               </thead>
               <tbody>
                 {guide.sheet.example ? (
-                  <tr className="border-t border-beige-dark italic text-navy/60">
+                  <tr className="border-t border-beige-dark italic text-navy/70">
                     {guide.sheet.example.map((c, i) => (
                       <td key={i} className="px-3 py-2.5">{c}</td>
                     ))}
@@ -198,7 +198,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
             <div className="text-[0.95rem] leading-relaxed text-navy/85">
               <p>한 장 이미지(PNG)는 가족 단체방·메신저용, A4 PDF는 인쇄해 빈칸을 채우는 용도입니다. 두 파일 모두 이 페이지와 같은 내용이며 원문 주소와 확인일이 적혀 있습니다.</p>
               <p className="mt-2">원문 주소 <span className="font-semibold">{readableUrl(guide.slug)}</span></p>
-              <p className="mt-2 text-sm text-navy/60">주민등록번호나 서류 원본 사진 대신 확인사항만 공유하세요.</p>
+              <p className="mt-2 text-sm text-navy/70">주민등록번호나 서류 원본 사진 대신 확인사항만 공유하세요.</p>
             </div>
           </div>
         </Section>
@@ -214,14 +214,14 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs leading-relaxed text-navy/60">
+          <p className="mt-3 text-xs leading-relaxed text-navy/70">
             {RESOURCE_VERIFIED_ON}에 국가법령정보센터·찾기쉬운 생활법령정보 원문을 확인했습니다. 법령은 바뀔 수 있고, 이 자료는 일반 안내이지 개별 사건의 결론이 아닙니다.
           </p>
         </Section>
 
         {relatedCases.length ? (
           <Section id="related-cases" title="비슷한 실제 처리 사례">
-            <p className="mb-3 text-sm text-navy/65">사무소에서 실제로 진행한 사건을 개인정보를 빼고 정리했습니다. 내 상황과 비교해 보세요.</p>
+            <p className="mb-3 text-sm text-navy/70">사무소에서 실제로 진행한 사건을 개인정보를 빼고 정리했습니다. 내 상황과 비교해 보세요.</p>
             <ul className="grid gap-2 sm:grid-cols-2">
               {relatedCases.map((c) => (
                 <li key={c.slug}>

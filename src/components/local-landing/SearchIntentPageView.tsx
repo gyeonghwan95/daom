@@ -210,10 +210,6 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         showNationwideChip={showNationwide}
       />
 
-      {showNationwide ? (
-        <NationwideServiceCard headline={getNationwideBannerHeadline(page.slug)} />
-      ) : null}
-
       {COURT_KIND[page.slug] ? <CourtJurisdictionBox kind={COURT_KIND[page.slug]} /> : null}
 
       {content.situationNav?.length ? (
@@ -452,6 +448,11 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
       <CoreLandingEvidence path={page.path} />
 
       <QueryAnswerSection path={page.path} />
+
+      {/* 전국 의뢰 안내는 본문 뒤에 — H1 옆 '전국 의뢰 가능' 표시가 첫 화면에서 같은 뜻을 전한다(2026-12-12) */}
+      {showNationwide ? (
+        <NationwideServiceCard headline={getNationwideBannerHeadline(page.slug)} />
+      ) : null}
 
       <ContentSection id="faq" title={heading("자주 묻는 질문")}>
         <FAQAccordion items={displayFaqs} />

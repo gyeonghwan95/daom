@@ -664,7 +664,7 @@ export function ConsultationInquiryForm({
               className="inquiry-form__input"
               placeholder={prompt.placeholder}
             />
-            <span className="mt-1 block text-xs text-navy/55">
+            <span className="mt-1 block text-xs text-navy/70">
               기한이 가까운 문의부터 먼저 연락드립니다. 정확히 모르시면 대략만 적어 주세요.
             </span>
           </label>
@@ -754,7 +754,7 @@ export function ConsultationInquiryForm({
         <span>
           접수 확인 메일 받기 (선택)
           {form.wantsReceipt && contactIsEmail ? (
-            <span className="block text-xs text-navy/60">위 연락처 메일로 보내 드립니다.</span>
+            <span className="block text-xs text-navy/70">위 연락처 메일로 보내 드립니다.</span>
           ) : null}
         </span>
       </label>

@@ -31,7 +31,7 @@ export function InheritanceJourneyNav({
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-navy/65">
+          <p className="text-xs font-semibold tracking-wide text-navy/70">
             상속 절차 여정
           </p>
           <p className="mt-1 text-sm font-semibold text-navy sm:text-base">
@@ -60,7 +60,7 @@ export function InheritanceJourneyNav({
                 }
                 aria-current={active ? "step" : undefined}
               >
-                <span className="text-[11px] font-semibold opacity-80">
+                <span className="text-xs font-semibold opacity-80">
                   {stage.step}
                 </span>
                 <span className="mt-0.5 text-xs font-semibold leading-tight sm:text-xs">

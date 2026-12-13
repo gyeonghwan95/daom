@@ -43,7 +43,7 @@ export function CaseRegionExplorer() {
         <label htmlFor="case-region-search" className="block text-sm font-semibold text-navy">
           지역 검색
         </label>
-        <p className="mt-1 text-xs text-navy/60">
+        <p className="mt-1 text-xs text-navy/70">
           구·군, 동, 센텀, 서면, 동부지원 등 생활권·기관명으로 검색하세요.
         </p>
         <input
@@ -94,7 +94,7 @@ export function CaseRegionExplorer() {
               : `${DISTRICT_METAS.find((d) => d.key === districtKey)?.name ?? ""} 지역`}
         </h2>
         {results.length === 0 ? (
-          <p className="mt-3 text-sm text-navy/65">
+          <p className="mt-3 text-sm text-navy/70">
             검색 결과가 없습니다. 구·군 탭을 이용하거나{" "}
             <Link href="/contact" className="underline">
               상담 문의
@@ -112,7 +112,7 @@ export function CaseRegionExplorer() {
                   <span className="text-sm font-semibold text-navy">
                     {entry.displayName} 법무사
                   </span>
-                  <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-navy/60">
+                  <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-navy/70">
                     {entry.context}
                   </span>
                 </Link>
@@ -125,7 +125,7 @@ export function CaseRegionExplorer() {
       {!query.trim() && districtKey === "all" && sortedAlpha.length > 0 ? (
         <section>
           <h2 className="section-heading text-lg">가나다순 주요 지역</h2>
-          <p className="mt-1 text-sm text-navy/65">
+          <p className="mt-1 text-sm text-navy/70">
             일부 대표 지역만 표시합니다. 나머지는 검색·구·군 탭으로 찾아 주세요.
           </p>
           <ul className="mt-4 columns-2 gap-x-6 text-sm md:columns-3 lg:columns-4">

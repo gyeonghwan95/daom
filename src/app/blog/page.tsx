@@ -42,7 +42,7 @@ export default function BlogPage() {
           className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] mt-12 border-t border-beige-dark pt-10 md:mt-16 md:pt-12"
         >
           <h2 className="section-heading">사이트 칼럼</h2>
-          <p className="mt-2 text-sm leading-relaxed text-navy/65 sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-navy/70 sm:text-base">
             다옴법무사사무소가 직접 작성한 법률 안내 글입니다.
           </p>
           <ul className="listing-card-grid mt-6">

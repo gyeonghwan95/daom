@@ -72,7 +72,7 @@ export function CollabInquiryForm() {
         </p>
       ) : null}
 
-      <p className="text-sm text-navy/60">
+      <p className="text-sm text-navy/70">
         바로 보기:{" "}
         <Link href="/partners" className="underline">
           협업 안내

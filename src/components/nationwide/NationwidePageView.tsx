@@ -39,16 +39,16 @@ export function NationwidePageView({
                   <span className="text-base font-semibold text-navy">
                     {card.name}
                   </span>
-                  <span className="mt-1 text-xs font-medium text-navy/55">
+                  <span className="mt-1 text-xs font-medium text-navy/70">
                     {card.typeLabel} · {card.visitLabel}
                   </span>
                   <span className="mt-2 text-sm leading-relaxed text-navy/75">
                     {card.summary}
                   </span>
-                  <span className="mt-3 text-xs leading-relaxed text-navy/60">
+                  <span className="mt-3 text-xs leading-relaxed text-navy/70">
                     신청 관할: {card.jurisdictionNote}
                   </span>
-                  <span className="mt-2 text-xs text-navy/55">
+                  <span className="mt-2 text-xs text-navy/70">
                     준비서류 예: {card.documents.slice(0, 2).join(", ")}
                   </span>
                 </Link>

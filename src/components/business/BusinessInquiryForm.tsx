@@ -254,7 +254,7 @@ export function BusinessInquiryForm() {
       aria-busy={submitting}
     >
       <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/70">
           이메일 문의 접수
         </p>
         <h2 className="text-lg font-semibold text-navy">기업 업무 문의</h2>

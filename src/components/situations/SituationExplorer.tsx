@@ -274,7 +274,7 @@ export function SituationExplorer({
                 >
                   <span className="text-xs font-semibold text-navy-light">NEW</span>
                   <h3 className="mt-1 font-semibold text-navy">{item.cardTitle}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-navy/65">
+                  <p className="mt-1 text-sm leading-relaxed text-navy/70">
                     {item.cardDescription}
                   </p>
                 </Link>
@@ -287,7 +287,7 @@ export function SituationExplorer({
       {filteredGroups.length === 0 ? (
         <div className="glossary-search__empty" role="status">
           <p className="text-base font-semibold text-navy">검색 결과가 없습니다</p>
-          <p className="mt-2 text-sm leading-relaxed text-navy/65">
+          <p className="mt-2 text-sm leading-relaxed text-navy/70">
             다른 키워드로 검색하거나 분류 필터를 바꿔 보세요.
           </p>
           <button

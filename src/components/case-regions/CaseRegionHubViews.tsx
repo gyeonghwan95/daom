@@ -32,7 +32,7 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
       <JsonLd data={buildJsonLdForPageData(page)} />
 
       <header className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/70">
           Case guides
         </p>
         <h1 className="page-title">{page.h1}</h1>
@@ -105,7 +105,7 @@ function CaseList({
   return (
     <div>
       <h3 className="text-lg font-bold text-navy">{title}</h3>
-      <p className="mt-1 text-sm text-navy/65">{note}</p>
+      <p className="mt-1 text-sm text-navy/70">{note}</p>
       <ul className="mt-3 grid gap-3 md:grid-cols-2">
         {items.map((c) => (
           <li key={c.slug}>
@@ -178,7 +178,7 @@ export function CaseRegionsByServiceView({ page }: { page: PageData }) {
         <div className="mt-4">
           <RelatedContentGrid links={links} />
         </div>
-        <p className="mt-6 text-sm text-navy/65">
+        <p className="mt-6 text-sm text-navy/70">
           지역까지 함께 보려면{" "}
           <Link href="/업무사례/지역별" className="underline">
             지역별 업무 사례

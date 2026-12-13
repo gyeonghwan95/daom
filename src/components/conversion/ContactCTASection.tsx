@@ -29,7 +29,7 @@ export function ContactCTASection({
         pageSlug={pageSlug}
         diagnosisHref={diagnosisHref}
       />
-      <p className="text-center text-sm text-navy/65">
+      <p className="text-center text-sm text-navy/70">
         {consultationInquiryCopy.oneMinuteShort}
       </p>
     </section>

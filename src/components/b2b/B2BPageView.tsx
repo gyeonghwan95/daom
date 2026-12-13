@@ -102,7 +102,7 @@ export function B2BPageView({ page }: B2BPageViewProps) {
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />
 
       {categoryLabel && !isHub && !isInquiry ? (
-        <p className="text-xs font-semibold tracking-wide text-navy/50">
+        <p className="text-xs font-semibold tracking-wide text-navy/70">
           {categoryLabel}
         </p>
       ) : null}
@@ -281,7 +281,7 @@ export function B2BPageView({ page }: B2BPageViewProps) {
         </div>
       </section>
       {!isInquiry ? (
-        <p className="text-center text-sm text-navy/60">
+        <p className="text-center text-sm text-navy/70">
           개인 의뢰 상담은{" "}
           <Link href="/contact" className="underline">
             상담 안내

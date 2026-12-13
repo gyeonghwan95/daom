@@ -254,29 +254,38 @@ async function sign(encodedPayload, secret) {
 export async function createSessionToken(secret) {
   const payload = {
     sub: "OWNER_ADMIN",
+    // 발급 시각(ms) — 로그아웃 때 저장하는 '이 시각 이전 세션 무효' 기준과 비교한다
+    iat: Date.now(),
     exp: Math.floor(Date.now() / 1000) + ADMIN_OPS_MAX_AGE_SEC,
   };
   const encoded = b64urlFromText(JSON.stringify(payload));
   return `${encoded}.${await sign(encoded, secret)}`;
 }
 
-export async function verifySessionToken(token, secret) {
-  if (!token || !secret) return false;
+/** 서명·만료를 확인하고 유효하면 내용(sub·iat·exp)을, 아니면 null을 돌려준다. */
+export async function verifySessionPayload(token, secret) {
+  if (!token || !secret) return null;
   const [encoded, signature] = token.split(".");
-  if (!encoded || !signature) return false;
+  if (!encoded || !signature) return null;
   const expected = await sign(encoded, secret);
-  if (expected.length !== signature.length) return false;
+  if (expected.length !== signature.length) return null;
   let diff = 0;
   for (let i = 0; i < expected.length; i += 1) {
     diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
   }
-  if (diff !== 0) return false;
+  if (diff !== 0) return null;
   try {
     const payload = JSON.parse(textFromB64url(encoded));
-    return payload.sub === "OWNER_ADMIN" && payload.exp > Math.floor(Date.now() / 1000);
+    return payload.sub === "OWNER_ADMIN" && payload.exp > Math.floor(Date.now() / 1000)
+      ? payload
+      : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export async function verifySessionToken(token, secret) {
+  return (await verifySessionPayload(token, secret)) !== null;
 }
 
 export async function verifyPassword(input, password, secret) {

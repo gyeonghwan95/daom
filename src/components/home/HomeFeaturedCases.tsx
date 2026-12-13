@@ -52,7 +52,7 @@ export function HomeFeaturedCases() {
                     {c.title}
                   </h3>
                   {/* 검색용 설명문을 CSS로 3줄에서 자르면 문장 중간에서 끊겼다 — 완결된 문장만(약 3줄) */}
-                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-navy/65">{cardSummary(c.description, 60)}</p>
+                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-navy/70">{cardSummary(c.description, 60)}</p>
                   <span className="mt-3 text-sm font-semibold text-navy-light">사례 자세히 보기 →</span>
                 </div>
               </Link>

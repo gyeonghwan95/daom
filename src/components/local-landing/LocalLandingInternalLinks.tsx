@@ -152,7 +152,7 @@ export function LocalLandingInternalLinks({
           </ul>
         </section>
       ) : null}
-      <p className="text-sm text-navy/60">
+      <p className="text-sm text-navy/70">
         전국 의뢰·관할 특례 안내는{" "}
         <Link
           href="/업무사례/전국업무사례"

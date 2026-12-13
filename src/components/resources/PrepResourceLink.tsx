@@ -26,7 +26,7 @@ export function PrepResourceLink({ byPath }: PrepResourceLinkProps) {
       <Link href={item.href} className="font-semibold underline underline-offset-2" data-cta="prep-resource">
         {item.title}
       </Link>
-      <span className="text-navy/60"> — 가족·담당자와 공유할 PNG·PDF</span>
+      <span className="text-navy/70"> — 가족·담당자와 공유할 PNG·PDF</span>
     </p>
   );
 }

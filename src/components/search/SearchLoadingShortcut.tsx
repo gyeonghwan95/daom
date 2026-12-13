@@ -21,10 +21,10 @@ export function SearchLoadingShortcut({ query, onNavigate }: SearchLoadingShortc
           className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-beige-dark bg-white px-4 py-3 text-navy no-underline hover:bg-beige/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
         >
           <span className="text-[0.9375rem] font-semibold">{champion.label} 안내</span>
-          <span className="shrink-0 text-xs text-navy/60">바로가기</span>
+          <span className="shrink-0 text-xs text-navy/70">바로가기</span>
         </Link>
       ) : null}
-      <p className="text-sm text-navy/60" aria-live="polite">
+      <p className="text-sm text-navy/70" aria-live="polite">
         {champion ? "관련 글을 더 찾는 중…" : "검색 준비 중…"}
       </p>
     </div>

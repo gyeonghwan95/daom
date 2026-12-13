@@ -203,7 +203,7 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
             <span className="font-semibold text-navy/80">사무소 위치 · </span>
             {spec.officeNote}
           </p>
-          <p className="mt-2 text-xs text-navy/55">
+          <p className="mt-2 text-xs text-navy/70">
             {spec.reviewNote} 최종 수정 {getEffectiveModified(spec.path, spec.dateModified)}.
           </p>
         </aside>

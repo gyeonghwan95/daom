@@ -68,16 +68,16 @@ export function HomeInsights() {
           />
                 </div>
                 <div className="flex flex-1 flex-col p-4 md:p-5">
-                  <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-navy-light sm:text-xs">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-navy-light sm:text-xs">
                     {item.type}
                   </span>
                   <h3 className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-navy group-hover:text-navy-light md:text-base">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-navy/60 sm:text-sm">
+                  <p className="mt-1.5 flex-1 text-xs leading-relaxed text-navy/70 sm:text-sm">
                     {cardSummary(item.excerpt, 56)}
                   </p>
-                  <span className="mt-2 text-[0.6875rem] text-navy/45 sm:text-xs">
+                  <span className="mt-2 text-xs text-navy/70 sm:text-xs">
                     {item.meta}
                   </span>
                 </div>

@@ -44,7 +44,7 @@ export function NaverBlogSectionClient({
             네이버 블로그 바로가기 →
           </a>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-navy/65">
+        <p className="mt-4 text-sm leading-relaxed text-navy/70">
           네이버 블로그 최신 글을 불러오지 못했습니다. 아래 링크에서 직접
           확인해 주세요.
         </p>
@@ -67,12 +67,12 @@ export function NaverBlogSectionClient({
           <h2 className="mt-2 text-xl font-bold text-navy md:text-2xl">
             네이버 블로그 최신 글
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-navy/65">
+          <p className="mt-2 text-sm leading-relaxed text-navy/70">
             네이버 블로그에 올라온 최신 글입니다. 자세한 내용은 네이버
             블로그에서 확인하실 수 있습니다.
           </p>
           {feed.fetchedAt ? (
-            <p className="mt-1 text-xs text-navy/45">
+            <p className="mt-1 text-xs text-navy/70">
               마지막 업데이트: {formatFeedFetchedAt(feed.fetchedAt)}
             </p>
           ) : null}
@@ -113,7 +113,7 @@ export function NaverBlogSectionClient({
         })}
       </ul>
 
-      <p className="mt-6 text-center text-sm text-navy/55 sm:text-left">
+      <p className="mt-6 text-center text-sm text-navy/70 sm:text-left">
         더 많은 글은{" "}
         <a
           href={blogUrl}

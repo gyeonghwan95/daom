@@ -32,7 +32,7 @@ export function SearchGuidesHubView() {
           showDiagnosisCta={false}
           showAboutLawyerCta
         >
-          <p className="mt-3 text-sm text-navy/65">
+          <p className="mt-3 text-sm text-navy/70">
             ‘전문’이라는 표현은 특정 자격·인증을 뜻하지 않으며,
             실제 업무 절차를 중심으로 안내합니다.
           </p>
@@ -60,7 +60,7 @@ export function SearchGuidesHubView() {
             className="scroll-mt-24"
           >
             <h2 className="section-heading">{group.label}</h2>
-            <p className="mt-2 text-sm text-navy/60">
+            <p className="mt-2 text-sm text-navy/70">
               {group.entries.filter((e) => e.existing).length > 0
                 ? "이미 있는 안내와 추가로 정리한 주제를 함께 모았습니다."
                 : "주제별 상담 전 안내입니다."}
@@ -74,9 +74,9 @@ export function SearchGuidesHubView() {
                   >
                     <span className="font-semibold text-navy">{entry.label}</span>
                     {entry.existing ? (
-                      <span className="mt-1 text-xs text-navy/45">기존 안내 페이지</span>
+                      <span className="mt-1 text-xs text-navy/70">기존 안내 페이지</span>
                     ) : (
-                      <span className="mt-1 text-xs text-navy/45">추가 안내</span>
+                      <span className="mt-1 text-xs text-navy/70">추가 안내</span>
                     )}
                   </Link>
                 </li>

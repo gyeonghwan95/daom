@@ -29,7 +29,7 @@ export function CollaborationDirectory() {
                     {link.label}
                   </span>
                   {link.description ? (
-                    <span className="mt-1 block text-xs leading-relaxed text-navy/65 md:text-sm">
+                    <span className="mt-1 block text-xs leading-relaxed text-navy/70 md:text-sm">
                       {link.description}
                     </span>
                   ) : null}

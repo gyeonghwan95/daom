@@ -525,7 +525,7 @@ export function buildPageDataFromLocalLanding(
         { href: "/search-guides#guide-rehab", label: "개인회생·파산 안내 더 보기" },
         { href: "/부산개인회생법무사", label: "부산 개인회생 법무사" },
         { href: "/부산개인파산법무사", label: "부산 개인파산 법무사" },
-        { href: "/개인회생체크리스트", label: "개인회생 체크리스트" },
+        { href: "/개인회생필요서류", label: "개인회생 필요서류" },
         { href: "/왜개인회생비용이다를까", label: "왜 개인회생 비용이 다를까" },
       ],
     });
@@ -603,7 +603,7 @@ export function buildPageDataFromLocalLanding(
       links: [
         { href: "/부산개인회생법무사", label: "소득·채무·재산으로 가능성 보기" },
         { href: "/부산개인파산법무사", label: "개인파산 법무사 상담 안내" },
-        { href: "/개인회생체크리스트", label: "개인회생 체크리스트" },
+        { href: "/개인회생필요서류", label: "개인회생 필요서류" },
         { href: "/개인회생자가진단", label: "개인회생 자가진단" },
         { href: "/개인파산자가진단", label: "개인파산 자가진단" },
       ],

@@ -56,7 +56,7 @@ export function ProjectProcessTimeline({
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-navy/55">{note}</p>
+      <p className="mt-3 text-xs text-navy/70">{note}</p>
     </div>
   );
 }

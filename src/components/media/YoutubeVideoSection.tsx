@@ -117,7 +117,7 @@ export function YoutubeVideoSection({
   if (!featured) return null;
 
   const titleClass = isDark ? "text-white" : "text-navy";
-  const descClass = isDark ? "text-white/60" : "text-navy/65";
+  const descClass = isDark ? "text-white/60" : "text-navy/70";
   const linkClass = isDark
     ? "text-white/70 hover:text-white"
     : "text-navy-light hover:text-navy";
@@ -215,7 +215,7 @@ export function YoutubeVideoSection({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`tap-44 inline-flex font-medium hover:underline ${linkClass} ${
-                  isCompact ? "mt-1 text-[0.6875rem] sm:text-xs" : "mt-2 text-xs"
+                  isCompact ? "mt-1 text-xs sm:text-xs" : "mt-2 text-xs"
                 }`}
               >
                 YouTube →

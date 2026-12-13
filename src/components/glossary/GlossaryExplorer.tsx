@@ -203,7 +203,7 @@ export function GlossaryExplorer({ groups, allTerms }: GlossaryExplorerProps) {
           <p className="text-base font-semibold text-navy">
             &apos;{deferredQuery}&apos;에 맞는 용어를 찾지 못했습니다
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-navy/65">
+          <p className="mt-2 text-sm leading-relaxed text-navy/70">
             용어 이름으로 다시 검색하거나, 상황별 안내에서 지금 할 일을 고르세요.
           </p>
           <button
@@ -229,7 +229,7 @@ export function GlossaryExplorer({ groups, allTerms }: GlossaryExplorerProps) {
                     <h3 className="mt-2 text-lg font-semibold text-navy group-hover:text-navy-dark">
                       {term.term}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/65">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70">
                       {term.cardDescription}
                     </p>
                     <span className="mt-4 text-sm font-semibold text-navy-light group-hover:text-navy">

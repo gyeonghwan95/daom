@@ -105,7 +105,7 @@ export function GyeongnamHubExplorer({ items, filters, coreLinks }: Props) {
         >
           경남 지역·업무 검색
         </label>
-        <p className="mt-1 text-xs text-navy/60">
+        <p className="mt-1 text-xs text-navy/70">
           예: 김해, 장유, 물금, 사송, 진해, 비용, 본점이전
         </p>
         <input
@@ -180,7 +180,7 @@ export function GyeongnamHubExplorer({ items, filters, coreLinks }: Props) {
           ))}
         </ul>
         {results.length === 0 ? (
-          <p className="text-sm text-navy/60">
+          <p className="text-sm text-navy/70">
             검색 결과가 없습니다. 김해·양산·창원 상속등기 안내를 이용해 주세요.
           </p>
         ) : null}

@@ -119,9 +119,6 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
         sideImage={hasPageLeadThumbnail(page.path) ? undefined : siteImages.home.trust}
       />
 
-      {showNationwide ? (
-        <NationwideServiceCard headline="부산에 방문하지 않아도 상담과 진행이 가능합니다" />
-      ) : null}
 
       <p className="text-sm font-medium text-navy">{content.officeLine}</p>
 
@@ -297,6 +294,11 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
 
       <QueryAnswerSection path={page.path} />
 
+
+      {/* 전국 의뢰 안내는 본문 뒤, 자주 묻는 질문 앞에(2026-12-12) */}
+      {showNationwide ? (
+        <NationwideServiceCard headline="부산에 방문하지 않아도 상담과 진행이 가능합니다" />
+      ) : null}
 
       <ContentSection id="faq" title="자주 묻는 질문">
         <FAQAccordion items={content.faqs} />

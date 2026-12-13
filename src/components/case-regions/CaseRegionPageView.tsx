@@ -47,7 +47,7 @@ export function CaseRegionPageView({
       <JsonLd data={buildJsonLdForPageData(page)} />
 
       <header className="space-y-3 border-b border-beige-dark pb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/70">
           Regional case guide
         </p>
         <h1 className="page-title max-w-4xl">{page.h1}</h1>

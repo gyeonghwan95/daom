@@ -595,7 +595,7 @@ export function buildMultiRegionInheritancePageData(): PageData {
       {
         question: "한 번에 모든 지역 등기를 신청할 수 있나요?",
         answer:
-          "관할 특례·신청 구조에 따라 달라집니다. 무조건 일괄 접수된다고 섣불리 판단하지 않고 목록을 본 뒤 안내합니다.",
+          "관할 특례·신청 구조에 따라 달라집니다. 무조건 일괄 접수된다고 성급하게 판단하지 않고 목록을 본 뒤 안내합니다.",
       },
       {
         question: "일부만 먼저 등기할 수 있나요?",

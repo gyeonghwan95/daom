@@ -18,7 +18,7 @@ export function StationServiceSection({ station, content }: Props) {
       id={id}
       className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] border-t border-beige-dark/80 pt-8"
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-navy/45">
+      <p className="text-xs font-medium uppercase tracking-wide text-navy/70">
         {station.lines.join(" · ")}
         {station.transfer ? " · 환승" : ""}
         {station.district ? ` · ${station.district}` : ""}

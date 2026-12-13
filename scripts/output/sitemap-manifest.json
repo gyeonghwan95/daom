@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-08T15:04:04.006Z",
+  "generatedAt": "2026-12-12T19:45:25.760Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
-  "totalUrls": 1643,
+  "totalUrls": 1644,
   "format": "urlset",
   "tierCounts": {
     "1": 62,
     "2": 25,
     "3": 180,
-    "4": 532,
+    "4": 533,
     "5": 200,
     "6": 552,
     "7": 53,
@@ -43,7 +43,19 @@
       "reason": "noindex"
     },
     {
+      "path": "/개인회생상담",
+      "reason": "noindex"
+    },
+    {
+      "path": "/개인회생실수모음",
+      "reason": "noindex"
+    },
+    {
       "path": "/개인회생준비서류",
+      "reason": "noindex"
+    },
+    {
+      "path": "/개인회생체크리스트",
       "reason": "noindex"
     },
     {
@@ -172,6 +184,10 @@
     },
     {
       "path": "/선박등기준비서류",
+      "reason": "noindex"
+    },
+    {
+      "path": "/소유권이전등기기간",
       "reason": "noindex"
     },
     {
@@ -1003,14 +1019,6 @@
       "reason": "noindex"
     },
     {
-      "path": "/blog/external/224484241298",
-      "reason": "redirect"
-    },
-    {
-      "path": "/blog/external/224487809678",
-      "reason": "redirect"
-    },
-    {
       "path": "/blog/external/224490862884",
       "reason": "redirect"
     },
@@ -1032,6 +1040,14 @@
     },
     {
       "path": "/blog/external/224506715045",
+      "reason": "redirect"
+    },
+    {
+      "path": "/blog/external/224509350418",
+      "reason": "redirect"
+    },
+    {
+      "path": "/blog/external/224511944508",
       "reason": "redirect"
     },
     {
@@ -1240,7 +1256,7 @@
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-4-regions.xml",
       "lastmod": "2026-12-06",
       "filename": "tier-4-regions.xml",
-      "count": 532
+      "count": 533
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-5-local.xml",
@@ -3277,6 +3293,12 @@
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B2%BD%EB%A7%A4%EB%82%99%EC%B0%B0%EB%93%B1%EA%B8%B0",
       "lastmod": "2026-11-15"
+    },
+    {
+      "path": "/부산고등학교부동산특강",
+      "tier": 4,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90%EB%B6%80%EB%8F%99%EC%82%B0%ED%8A%B9%EA%B0%95",
+      "lastmod": null
     },
     {
       "path": "/부산공동대표변경등기",
@@ -7401,28 +7423,10 @@
       "lastmod": "2026-11-09"
     },
     {
-      "path": "/개인회생상담",
-      "tier": 6,
-      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EC%83%81%EB%8B%B4",
-      "lastmod": null
-    },
-    {
-      "path": "/개인회생실수모음",
-      "tier": 6,
-      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EC%8B%A4%EC%88%98%EB%AA%A8%EC%9D%8C",
-      "lastmod": "2026-10-13"
-    },
-    {
       "path": "/개인회생여성법무사",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EC%97%AC%EC%84%B1%EB%B2%95%EB%AC%B4%EC%82%AC",
       "lastmod": "2026-11-25"
-    },
-    {
-      "path": "/개인회생체크리스트",
-      "tier": 6,
-      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8",
-      "lastmod": "2026-10-13"
     },
     {
       "path": "/개인회생파산",
@@ -7545,10 +7549,22 @@
       "lastmod": null
     },
     {
+      "path": "/경남특강강사",
+      "tier": 6,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B2%BD%EB%82%A8%ED%8A%B9%EA%B0%95%EA%B0%95%EC%82%AC",
+      "lastmod": null
+    },
+    {
       "path": "/경매낙찰후전세권확인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B2%BD%EB%A7%A4%EB%82%99%EC%B0%B0%ED%9B%84%EC%A0%84%EC%84%B8%EA%B6%8C%ED%99%95%EC%9D%B8",
       "lastmod": "2026-10-11"
+    },
+    {
+      "path": "/경북특강강사",
+      "tier": 6,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B2%BD%EB%B6%81%ED%8A%B9%EA%B0%95%EA%B0%95%EC%82%AC",
+      "lastmod": null
     },
     {
       "path": "/경상도비대면상속등기",
@@ -8017,6 +8033,12 @@
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8B%A8%EC%88%9C%EC%8A%B9%EC%9D%B8%EA%B3%BC%EC%88%99%EB%A0%A4%EA%B8%B0%EA%B0%84",
       "lastmod": "2026-11-12"
+    },
+    {
+      "path": "/대구특강강사",
+      "tier": 6,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8C%80%EA%B5%AC%ED%8A%B9%EA%B0%95%EA%B0%95%EC%82%AC",
+      "lastmod": null
     },
     {
       "path": "/대표이사한명만남는경우",
@@ -9333,6 +9355,12 @@
       "lastmod": null
     },
     {
+      "path": "/세미나강연초청",
+      "tier": 6,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%84%B8%EB%AF%B8%EB%82%98%EA%B0%95%EC%97%B0%EC%B4%88%EC%B2%AD",
+      "lastmod": null
+    },
+    {
       "path": "/셀프상속등기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%85%80%ED%94%84%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0",
@@ -9354,12 +9382,6 @@
       "path": "/소유권이전등기과태료",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%86%8C%EC%9C%A0%EA%B6%8C%EC%9D%B4%EC%A0%84%EB%93%B1%EA%B8%B0%EA%B3%BC%ED%83%9C%EB%A3%8C",
-      "lastmod": "2026-11-25"
-    },
-    {
-      "path": "/소유권이전등기기간",
-      "tier": 6,
-      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%86%8C%EC%9C%A0%EA%B6%8C%EC%9D%B4%EC%A0%84%EB%93%B1%EA%B8%B0%EA%B8%B0%EA%B0%84",
       "lastmod": "2026-11-25"
     },
     {

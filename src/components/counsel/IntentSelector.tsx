@@ -127,7 +127,7 @@ export function IntentSelector({
                 </h3>
                 <p className="mt-1 text-sm text-navy/70">{item.note}</p>
                 {item.documents?.length ? (
-                  <p className="mt-2 text-xs text-navy/55">
+                  <p className="mt-2 text-xs text-navy/70">
                     준비자료: {item.documents.join(", ")}
                   </p>
                 ) : null}

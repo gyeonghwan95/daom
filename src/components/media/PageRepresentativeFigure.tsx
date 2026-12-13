@@ -38,7 +38,7 @@ export function PageRepresentativeFigure({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2 text-center text-sm text-navy/60">
+        <figcaption className="mt-2 text-center text-sm text-navy/70">
           {caption}
         </figcaption>
       ) : null}

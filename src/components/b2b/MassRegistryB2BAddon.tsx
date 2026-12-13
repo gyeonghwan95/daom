@@ -10,7 +10,7 @@ export function MassRegistryB2BAddon() {
   return (
     <div className="space-y-8 border-t border-beige-dark pt-8 md:space-y-10 md:pt-10">
       <section id="b2b-project" className="scroll-mt-[calc(var(--header-height)+1rem)]">
-        <p className="text-xs font-semibold uppercase tracking-wide text-navy/50">
+        <p className="text-xs font-semibold uppercase tracking-wide text-navy/70">
           Business & Project Collaboration
         </p>
         <h2 className="section-heading mt-2">
@@ -58,7 +58,7 @@ export function MassRegistryB2BAddon() {
       <section id="project-example">
         <h2 className="section-heading">프로젝트 검토 예시</h2>
         <div className="mt-3 rounded-xl border border-dashed border-navy/25 bg-beige/20 p-4">
-          <p className="text-xs font-medium text-navy/60">
+          <p className="text-xs font-medium text-navy/70">
             이해를 돕기 위한 예시이며 실제 수임 사례가 아닙니다.
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/80">

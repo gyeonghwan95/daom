@@ -157,7 +157,7 @@ export function NaverSmartPlaceCta({
   return (
     <span className={`inline-flex flex-col gap-1.5 ${fullWidth ? "w-full" : ""}`}>
       {anchor}
-      <span className="text-xs leading-relaxed text-navy/60">{copy.hint}</span>
+      <span className="text-xs leading-relaxed text-navy/70">{copy.hint}</span>
     </span>
   );
 }

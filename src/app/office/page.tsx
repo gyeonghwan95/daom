@@ -63,7 +63,7 @@ function FigureWithCaption({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/55 sm:text-sm">
+        <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/70 sm:text-sm">
           {caption}
         </figcaption>
       ) : null}
@@ -134,7 +134,7 @@ export default function OfficePage() {
                         <span className="block text-base font-semibold md:text-lg">
                           안윤정 법무사 소개
                         </span>
-                        <span className="mt-0.5 block text-sm text-navy/60">
+                        <span className="mt-0.5 block text-sm text-navy/70">
                           자격·이력·강의·공공 협업을 한곳에서 확인
                         </span>
                       </span>
@@ -152,7 +152,7 @@ export default function OfficePage() {
               className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
             >
               <h2 className="section-heading">사무소 공간</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/65">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/70">
                 해운대 청년채움공간 내 사무소 위치와 상담 환경을 먼저 살펴보세요.
               </p>
               <div className="profile-card-grid mt-5">
@@ -271,7 +271,7 @@ export default function OfficePage() {
                     naverPlacement="office_page"
                   />
                 </div>
-                <p className="mt-4 text-sm text-navy/60">
+                <p className="mt-4 text-sm text-navy/70">
                   <InquiryStartButton
                     source="cta"
                     className="inline bg-transparent p-0 font-medium text-navy-light underline-offset-2 hover:underline"
@@ -363,7 +363,7 @@ export default function OfficePage() {
                     className="flex h-full flex-col rounded-xl border border-beige-dark bg-white px-4 py-3.5 transition-colors hover:border-navy/25 hover:bg-beige/40"
                   >
                     <span className="font-semibold text-navy">{link.label}</span>
-                    <span className="mt-1 text-sm text-navy/60">{link.hint}</span>
+                    <span className="mt-1 text-sm text-navy/70">{link.hint}</span>
                   </Link>
                 </li>
               ))}
@@ -376,7 +376,7 @@ export default function OfficePage() {
               className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] rounded-2xl border border-beige-dark bg-white p-5 md:p-8"
             >
               <h2 className="section-heading">사무소 영상 안내</h2>
-              <p className="mt-2 text-sm text-navy/65">
+              <p className="mt-2 text-sm text-navy/70">
                 방문 전 사무소 분위기와 상담 환경을 영상으로 확인해 보세요.
               </p>
               <div className="mt-6">
@@ -394,7 +394,7 @@ export default function OfficePage() {
             className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
           >
             <h2 className="section-heading">위치 한눈에 보기</h2>
-            <p className="mt-2 text-sm text-navy/65">
+            <p className="mt-2 text-sm text-navy/70">
               약도 이미지입니다. 상세 지도·주차·동선은 오시는 길에서 이어서 확인하세요.
             </p>
             <div className="mt-4">
@@ -410,7 +410,7 @@ export default function OfficePage() {
                   fullWidth
                   label="네이버 지도에서 위치 보기"
                 />
-                <p className="mt-2 text-center text-xs leading-relaxed text-navy/55">
+                <p className="mt-2 text-center text-xs leading-relaxed text-navy/70">
                   네이버 지도에서 길찾기와 방문 예약을 함께 이용할 수 있습니다.
                 </p>
               </div>

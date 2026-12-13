@@ -38,7 +38,7 @@ export function CaseExplorerCard({ record }: CaseExplorerCardProps) {
             {record.situationTags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-navy/10 bg-cream/60 px-2 py-0.5 text-[0.7rem] font-medium text-navy/65"
+                className="rounded-md border border-navy/10 bg-cream/60 px-2 py-0.5 text-xs font-medium text-navy/70"
               >
                 {tag}
               </span>

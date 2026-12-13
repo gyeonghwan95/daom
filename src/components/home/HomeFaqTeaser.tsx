@@ -27,7 +27,7 @@ export function HomeFaqTeaser() {
                 <span className="flex items-start justify-between gap-3">
                   <span>{faq.question}</span>
                   <span
-                    className="mt-0.5 shrink-0 text-navy/40 transition-transform group-open:rotate-180"
+                    className="mt-0.5 shrink-0 text-navy/70 transition-transform group-open:rotate-180"
                     aria-hidden
                   >
                     ▾

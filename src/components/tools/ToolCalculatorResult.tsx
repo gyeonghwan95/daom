@@ -55,7 +55,7 @@ function Checklist({ items }: { items: string[] }) {
           className="flex gap-3 rounded-xl border border-beige-dark bg-white px-4 py-3.5 text-sm leading-relaxed text-navy/80"
         >
           <span
-            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-navy/15 text-[0.6rem] font-bold text-navy/45"
+            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-navy/15 text-xs font-bold text-navy/70"
             aria-hidden
           >
             ✓
@@ -167,7 +167,7 @@ export function ToolCalculatorResultView({
       />
 
       <ResultSection id="tool-diagnosis" title="관련 자가진단">
-        <p className="mb-4 text-sm text-navy/65">
+        <p className="mb-4 text-sm text-navy/70">
           질문에 답하며 위험도와 다음 절차를 확인할 수 있습니다.
         </p>
         <LinkGrid links={tool.diagnosisLinks} />

@@ -18,7 +18,7 @@ export function LectureHistoryTimeline({ items }: LectureHistoryTimelineProps) {
             className="mb-4 text-lg font-semibold text-navy"
           >
             {group.yearLabel}
-            <span className="ml-2 text-sm font-normal text-navy/55">
+            <span className="ml-2 text-sm font-normal text-navy/70">
               {group.items.length}건
             </span>
           </h3>

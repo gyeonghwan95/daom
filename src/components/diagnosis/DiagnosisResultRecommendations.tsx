@@ -61,7 +61,7 @@ export function DiagnosisResultRecommendations({
       >
         함께 보면 좋은 글
       </h3>
-      <p className="mt-2 text-sm text-navy/65">
+      <p className="mt-2 text-sm text-navy/70">
         절차·비용·서류를 더 자세히 확인할 수 있는 안내입니다.
       </p>
 

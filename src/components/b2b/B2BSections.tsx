@@ -31,7 +31,7 @@ export function B2BSections({ sections, workRecordPath }: { sections: B2BSection
                 ))}
               </ul>
               {section.note ? (
-                <p className="mt-3 max-w-3xl text-sm text-navy/60">{section.note}</p>
+                <p className="mt-3 max-w-3xl text-sm text-navy/70">{section.note}</p>
               ) : null}
             </>
           ) : null}
@@ -103,13 +103,13 @@ export function B2BSections({ sections, workRecordPath }: { sections: B2BSection
                 </table>
               </div>
               {section.note ? (
-                <p className="mt-2 text-sm text-navy/60">{section.note}</p>
+                <p className="mt-2 text-sm text-navy/70">{section.note}</p>
               ) : null}
             </>
           ) : null}
           {section.kind === "example" ? (
             <div className="mt-3 rounded-xl border border-dashed border-navy/25 bg-beige/20 p-4">
-              <p className="text-xs font-medium text-navy/60">{section.disclaimer}</p>
+              <p className="text-xs font-medium text-navy/70">{section.disclaimer}</p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-navy/80">
                 {section.items.map((item) => (
                   <li key={item}>{item}</li>

@@ -25,6 +25,29 @@ export const consultWizardCopy = {
   namePlaceholder: "예: 김OO",
   contactLabel: "전화번호 또는 이메일",
   contactHint: "둘 중 하나만 남겨주셔도 됩니다.",
+  /** 선호 연락 방법에 맞춰 바뀌는 연락처 칸(휴대폰에서 맞는 키보드가 뜨도록) */
+  contactByPreference: {
+    any: {
+      label: "전화번호 또는 이메일",
+      hint: "전화번호를 적어 주세요. 이메일로 받으시려면 위에서 ‘이메일’을 고르시면 됩니다.",
+      placeholder: "예: 010-1234-5678",
+    },
+    phone: {
+      label: "전화번호",
+      hint: "통화가 어려우시면 위에서 ‘문자’를 고르셔도 됩니다.",
+      placeholder: "예: 010-1234-5678",
+    },
+    sms: {
+      label: "휴대폰 번호",
+      hint: "문자로 먼저 안내드립니다.",
+      placeholder: "예: 010-1234-5678",
+    },
+    email: {
+      label: "이메일",
+      hint: "답장은 이 주소로 보내 드립니다.",
+      placeholder: "예: name@example.com",
+    },
+  },
   prefLabel: "선호 연락 방법",
   timeLabel: "연락하기 편한 시간",
   timeNotice:

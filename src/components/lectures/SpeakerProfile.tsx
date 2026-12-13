@@ -32,7 +32,7 @@ export function SpeakerProfile({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm text-navy/60">{lawyerProfileMeta.organization}</p>
+          <p className="text-sm text-navy/70">{lawyerProfileMeta.organization}</p>
           <h3
             id="speaker-profile-heading"
             className="text-xl font-bold text-navy md:text-2xl"
@@ -55,7 +55,7 @@ export function SpeakerProfile({
 
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             출강지역
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">
@@ -63,7 +63,7 @@ export function SpeakerProfile({
           </dd>
         </div>
         <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             주요 대상
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">
@@ -71,7 +71,7 @@ export function SpeakerProfile({
           </dd>
         </div>
         <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             기본 강의시간
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">
@@ -79,19 +79,19 @@ export function SpeakerProfile({
           </dd>
         </div>
         <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             온라인
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">협의 가능</dd>
         </div>
         <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             프로필·계획서
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">요청 시 제공</dd>
         </div>
         <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             일정 문의
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">
@@ -125,7 +125,7 @@ export function SpeakerProfile({
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-navy/60">
+            <p className="mt-3 text-sm text-navy/70">
               상세 이력은{" "}
               <Link
                 href="/강의이력"

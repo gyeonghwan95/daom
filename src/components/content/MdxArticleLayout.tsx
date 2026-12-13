@@ -95,7 +95,7 @@ export function MdxArticleLayout({
           <p className="mt-3 text-base leading-relaxed text-navy/75 md:text-lg">
             {meta.description}
           </p>
-          <p className="mt-4 text-sm text-navy/60 md:text-base">
+          <p className="mt-4 text-sm text-navy/70 md:text-base">
             {formatContentDate(meta.date)} · {meta.author} · {meta.office}
           </p>
         </header>

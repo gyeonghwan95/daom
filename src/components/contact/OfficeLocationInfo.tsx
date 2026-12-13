@@ -75,7 +75,7 @@ export function OfficeLocationInfo({
         {/* 약도 아래 전폭 정보 */}
         <div className="mt-6 w-full space-y-4">
           <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
-            <p className="text-xs font-semibold tracking-[0.12em] text-navy/45 uppercase">
+            <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
               사무소 정보
             </p>
             <dl className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -128,7 +128,7 @@ export function OfficeLocationInfo({
 
           <div className="grid w-full gap-4 lg:grid-cols-[1.4fr_1fr]">
             <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
-              <p className="text-xs font-semibold tracking-[0.12em] text-navy/45 uppercase">
+              <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
                 운영시간
               </p>
               <dl className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -159,7 +159,7 @@ export function OfficeLocationInfo({
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
-                <p className="text-xs font-semibold tracking-[0.12em] text-navy/45 uppercase">
+                <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
                   교통
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-navy/85 sm:text-[0.95rem]">
@@ -167,13 +167,13 @@ export function OfficeLocationInfo({
                 </p>
               </div>
               <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
-                <p className="text-xs font-semibold tracking-[0.12em] text-navy/45 uppercase">
+                <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
                   주차
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-navy/85 sm:text-[0.95rem]">
                   {officeLocation.parking}
                 </p>
-                <p className="mt-1.5 text-sm text-navy/55">{officeLocation.room}</p>
+                <p className="mt-1.5 text-sm text-navy/70">{officeLocation.room}</p>
               </div>
             </div>
           </div>
@@ -201,7 +201,7 @@ export function OfficeLocationInfo({
               showHint
             />
           </div>
-          <p className="mt-4 text-sm text-navy/60">
+          <p className="mt-4 text-sm text-navy/70">
             <Link
               href="/contact"
               className="font-medium text-navy-light underline-offset-2 hover:underline"
@@ -227,7 +227,7 @@ function InfoItem({
 }) {
   return (
     <div className={className}>
-      <dt className="text-xs font-semibold tracking-wide text-navy/50">{label}</dt>
+      <dt className="text-xs font-semibold tracking-wide text-navy/70">{label}</dt>
       <dd className="mt-1.5 text-sm font-medium leading-relaxed text-navy/90 sm:text-[0.95rem]">
         {value}
       </dd>

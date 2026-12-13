@@ -48,11 +48,11 @@ export function ShowcaseImageCard({
         <h3 className="line-clamp-2 text-base font-semibold leading-snug text-navy group-hover:text-navy-light">
           {title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-navy/60">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-navy/70">
           {subtitle}
         </p>
         {meta && (
-          <p className="mt-3 text-xs font-medium text-navy/40">{meta}</p>
+          <p className="mt-3 text-xs font-medium text-navy/70">{meta}</p>
         )}
       </div>
     </motion.article>

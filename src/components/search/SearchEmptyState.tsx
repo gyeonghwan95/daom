@@ -13,7 +13,7 @@ export function SearchEmptyState({ query, onNavigate }: SearchEmptyStateProps) {
       <p className="font-medium text-navy">
         ‘{query}’에 해당하는 페이지를 찾지 못했습니다.
       </p>
-      <ul className="mt-3 list-disc space-y-1 pl-5 text-navy/65">
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-navy/70">
         <li>검색어를 짧게 입력해보세요.</li>
         <li>업무명이나 지역명으로 검색해보세요.</li>
         <li>상담이 필요한 경우 문의 페이지를 이용할 수 있습니다.</li>

@@ -177,7 +177,7 @@ export function SoutheastHubExplorer({
           ))}
         </ul>
         {results.length === 0 ? (
-          <p className="text-sm text-navy/60">검색 결과가 없습니다.</p>
+          <p className="text-sm text-navy/70">검색 결과가 없습니다.</p>
         ) : null}
       </section>
     </div>

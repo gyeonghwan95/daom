@@ -100,14 +100,6 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
         )}
       />
 
-      {shouldShowNationwideRegionChip(
-        page.path,
-        page.slug,
-        page.serviceSlug,
-      ) ? (
-        <NationwideRemoteBanner />
-      ) : null}
-
       <SummaryBox items={summaryBullets} />
 
       <ArticleVisualSlot
@@ -196,6 +188,15 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
           </p>
         </InfoCard>
       </ContentSection>
+
+      {/* 전국 의뢰 안내는 본문 뒤에(2026-12-12) */}
+      {shouldShowNationwideRegionChip(
+        page.path,
+        page.slug,
+        page.serviceSlug,
+      ) ? (
+        <NationwideRemoteBanner />
+      ) : null}
 
       <DiagnosisFAQ items={diagnosis.faqs} />
 

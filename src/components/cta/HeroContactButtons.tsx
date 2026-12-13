@@ -55,7 +55,7 @@ export function HeroContactButtons({
         <span className="underline-offset-4 group-hover:underline">
           안윤정 법무사는 누구일까?
         </span>
-        <span aria-hidden className="text-navy/40">
+        <span aria-hidden className="text-navy/70">
           ›
         </span>
       </Link>

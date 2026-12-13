@@ -42,12 +42,12 @@ export function LectureHistoryCard({
           />
         </div>
       ) : (
-        <div className="flex aspect-[4/3] items-center justify-center bg-cream px-4 text-center text-sm text-navy/60">
+        <div className="flex aspect-[4/3] items-center justify-center bg-cream px-4 text-center text-sm text-navy/70">
           {typeLabel}
         </div>
       )}
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-xs text-navy/55">
+        <p className="text-xs text-navy/70">
           <time
             dateTime={
               entry.date && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
@@ -72,7 +72,7 @@ export function LectureHistoryCard({
           </Link>
         </h3>
         {!compact ? (
-          <p className="text-sm text-navy/65">
+          <p className="text-sm text-navy/70">
             {getLectureHistoryAudienceLabel(entry)}
             {entry.durationLabel ? ` · ${entry.durationLabel}` : ""}
             {` · ${entry.format}`}

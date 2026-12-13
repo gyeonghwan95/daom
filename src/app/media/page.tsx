@@ -49,7 +49,7 @@ export default function MediaPage() {
             className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] card-surface p-5 md:p-8"
           >
             <h2 className="section-heading">영상</h2>
-            <p className="mt-2 text-sm text-navy/65">
+            <p className="mt-2 text-sm text-navy/70">
               서울경제TV ‘조영구의 트렌드 핫이슈’ 출연 영상과 사무소 안내, 박문각 합격 인터뷰 영상입니다.
             </p>
             <div className="mt-6">
@@ -94,7 +94,7 @@ export default function MediaPage() {
             className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] card-surface p-5 md:p-8"
           >
             <h2 className="section-heading">언론보도</h2>
-            <p className="mt-2 text-sm text-navy/65">
+            <p className="mt-2 text-sm text-navy/70">
               다옴법무사사무소 안윤정 법무사 관련 언론 보도와 기사입니다.
             </p>
             <div className="mt-6">

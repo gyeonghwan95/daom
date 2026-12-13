@@ -39,7 +39,7 @@ export function WorkRecordInline({ path, slot }: { path: string; slot: 0 | 1 }) 
           실제로 진행한 업무
         </p>
         <p className="mt-2 text-balance text-[1.05rem] font-bold leading-snug text-navy sm:text-lg">{record.caption}</p>
-        <p className="mt-2 text-sm leading-relaxed text-navy/65">{note}</p>
+        <p className="mt-2 text-sm leading-relaxed text-navy/70">{note}</p>
       </figcaption>
     </figure>
   );

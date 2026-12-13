@@ -92,7 +92,7 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
             <div>
               <p className="text-[0.9375rem] font-semibold text-navy">{item.label}</p>
               {item.description ? (
-                <p className="mt-1.5 text-xs leading-relaxed text-navy/65">
+                <p className="mt-1.5 text-xs leading-relaxed text-navy/70">
                   {item.description}
                 </p>
               ) : null}
@@ -106,7 +106,7 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
                       onClick={closeMenu}
                     >
                       {link.label}
-                      <span aria-hidden className="text-navy/40 transition-transform group-hover:translate-x-0.5">
+                      <span aria-hidden className="text-navy/70 transition-transform group-hover:translate-x-0.5">
                         →
                       </span>
                     </Link>
@@ -137,7 +137,7 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
           >
             {columnGroups.map((group) => (
               <div key={group.title} className="min-w-0">
-                <p className="mb-2 border-b border-beige-dark pb-1.5 text-xs font-semibold tracking-wide text-navy/55">
+                <p className="mb-2 border-b border-beige-dark pb-1.5 text-xs font-semibold tracking-wide text-navy/70">
                   {group.title}
                 </p>
                 <ul className="space-y-0.5">

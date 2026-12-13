@@ -105,7 +105,7 @@ export function LectureHistoryFilter({ items }: LectureHistoryFilterProps) {
         </div>
       </div>
 
-      <p className="text-sm text-navy/60" aria-live="polite">
+      <p className="text-sm text-navy/70" aria-live="polite">
         강의 이력 {filtered.length}건
       </p>
 

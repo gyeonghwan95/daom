@@ -46,7 +46,7 @@ export function PressArticleLayout({ article }: PressArticleLayoutProps) {
             {article.source}
           </span>
           <h1 className="page-title mt-4">{article.title}</h1>
-          <p className="mt-4 text-sm text-navy/60 md:text-base">
+          <p className="mt-4 text-sm text-navy/70 md:text-base">
             {article.publishedAtDisplay}
             {article.topic
               ? ` · ${article.topic}`

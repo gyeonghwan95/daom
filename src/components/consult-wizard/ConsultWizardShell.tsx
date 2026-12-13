@@ -91,6 +91,9 @@ export function ConsultWizardShell() {
   const [draft, setDraft] = useState<ConsultWizardDraft>(() =>
     createEmptyDraft(),
   );
+  const contactField =
+    copy.contactByPreference[draft.contactPreference] ?? copy.contactByPreference.any;
+  const contactIsEmail = draft.contactPreference === "email";
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
@@ -253,6 +256,15 @@ export function ConsultWizardShell() {
       }
     }
     setErrors(nextErrors);
+    const firstInvalidId = nextErrors.contact
+      ? ids.contactId
+      : nextErrors.consent
+        ? ids.consentId
+        : null;
+    if (firstInvalidId) {
+      // 오류 문구만 읽히고 초점이 닫기 버튼에 남지 않도록, 고칠 칸으로 옮긴다(렌더 뒤).
+      requestAnimationFrame(() => document.getElementById(firstInvalidId)?.focus());
+    }
     return Object.keys(nextErrors).length === 0;
   };
 
@@ -645,7 +657,7 @@ export function ConsultWizardShell() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-navy/65">{copy.timeNotice}</p>
+                <p className="mt-2 text-xs leading-relaxed text-navy/70">{copy.timeNotice}</p>
               </fieldset>
 
               <label
@@ -666,29 +678,7 @@ export function ConsultWizardShell() {
                 />
               </label>
 
-              <label className="consult-wizard__field" htmlFor={ids.contactId}>
-                <span className="consult-wizard__field-label">
-                  {copy.contactLabel}
-                </span>
-                <input
-                  id={ids.contactId}
-                  className="quick-inquiry__input"
-                  value={draft.contact}
-                  onChange={(e) => update({ contact: e.target.value })}
-                  inputMode="email"
-                  autoComplete="tel email"
-                  disabled={submitting}
-                />
-                <span className="consult-wizard__field-hint">
-                  {copy.contactHint}
-                </span>
-                {errors.contact ? (
-                  <span className="quick-inquiry__error" role="alert">
-                    {errors.contact}
-                  </span>
-                ) : null}
-              </label>
-
+              {/* 연락 방법을 먼저 고르면 아래 칸의 이름·키보드(숫자/이메일)가 그에 맞게 바뀐다 */}
               <fieldset className="consult-wizard__fieldset">
                 <legend>{copy.prefLabel}</legend>
                 <div className="consult-wizard__chips" role="group">
@@ -706,6 +696,43 @@ export function ConsultWizardShell() {
                 </div>
               </fieldset>
 
+              <label className="consult-wizard__field" htmlFor={ids.contactId}>
+                <span className="consult-wizard__field-label">
+                  {contactField.label}
+                </span>
+                <input
+                  id={ids.contactId}
+                  className="quick-inquiry__input"
+                  value={draft.contact}
+                  onChange={(e) => update({ contact: e.target.value })}
+                  inputMode={contactIsEmail ? "email" : "tel"}
+                  autoComplete={contactIsEmail ? "email" : "tel"}
+                  placeholder={contactField.placeholder}
+                  aria-invalid={errors.contact ? true : undefined}
+                  aria-describedby={
+                    errors.contact
+                      ? `${ids.contactId}-hint ${ids.contactId}-error`
+                      : `${ids.contactId}-hint`
+                  }
+                  disabled={submitting}
+                />
+                <span
+                  id={`${ids.contactId}-hint`}
+                  className="consult-wizard__field-hint"
+                >
+                  {contactField.hint}
+                </span>
+                {errors.contact ? (
+                  <span
+                    id={`${ids.contactId}-error`}
+                    className="quick-inquiry__error"
+                    role="alert"
+                  >
+                    {errors.contact}
+                  </span>
+                ) : null}
+              </label>
+
               <label className="consult-wizard__consent" htmlFor={ids.consentId}>
                 <input
                   id={ids.consentId}
@@ -713,6 +740,7 @@ export function ConsultWizardShell() {
                   className="quick-inquiry__checkbox"
                   checked={draft.consent}
                   onChange={(e) => update({ consent: e.target.checked })}
+                  aria-invalid={errors.consent ? true : undefined}
                   disabled={submitting}
                 />
                 <span>

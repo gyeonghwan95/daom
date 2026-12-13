@@ -14,7 +14,7 @@ type BusinessCredentialStripProps = {
 function DocIcon() {
   return (
     <svg
-      className="h-4 w-4 shrink-0 text-navy/55"
+      className="h-4 w-4 shrink-0 text-navy/70"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
@@ -54,7 +54,7 @@ export function BusinessCredentialStrip({
         <div className="min-w-0 space-y-2">
           <p className="text-sm font-semibold text-navy md:text-base">{label}</p>
           <p className="text-sm leading-relaxed text-navy/70">{support}</p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-navy/65 sm:text-sm">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-navy/70 sm:text-sm">
             {credentials.map((item) => (
               <li key={item.id} className="inline-flex items-center gap-1.5">
                 <DocIcon />
@@ -62,12 +62,12 @@ export function BusinessCredentialStrip({
                   <span className="font-medium text-navy/80">{item.shortLabel}</span>
                   <span className="sr-only"> {item.officialName} 보유</span>
                   {item.showExpiryPublicly && item.validUntil ? (
-                    <span className="text-navy/45">
+                    <span className="text-navy/70">
                       {" "}
                       · 유효 {formatCredentialExpiry(item.validUntil)}
                     </span>
                   ) : (
-                    <span className="text-navy/45"> · 현재 유효</span>
+                    <span className="text-navy/70"> · 현재 유효</span>
                   )}
                 </span>
               </li>

@@ -61,7 +61,7 @@ export function InquiryAltChannels({
       className={`@container rounded-xl border border-beige-dark bg-beige/35 p-4 md:p-5 ${className}`.trim()}
     >
       <p className="text-sm font-semibold text-navy md:text-[0.95rem]">{title}</p>
-      <p className="mt-1 text-xs leading-relaxed text-navy/65 md:text-sm">{description}</p>
+      <p className="mt-1 text-xs leading-relaxed text-navy/70 md:text-sm">{description}</p>
       <ul
         className={`mt-3 grid grid-cols-2 gap-2 [&>li:last-child:nth-child(odd)]:col-span-2 ${
           items.length >= 4 ? "@xl:grid-cols-4" : items.length === 3 ? "@xl:grid-cols-3" : ""

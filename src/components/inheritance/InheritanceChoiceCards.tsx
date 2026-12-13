@@ -73,7 +73,7 @@ export function InheritanceChoiceCards({
       aria-label="상속 절차 선택"
       className="rounded-xl border border-beige-dark bg-[var(--surface-muted)] p-4 sm:p-5"
     >
-      <p className="text-xs font-semibold tracking-wide text-navy/65">
+      <p className="text-xs font-semibold tracking-wide text-navy/70">
         지금 상황에 가까운 안내
       </p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">

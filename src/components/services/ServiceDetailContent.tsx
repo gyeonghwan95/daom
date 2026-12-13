@@ -136,7 +136,7 @@ export function ServiceDetailContent({ service }: ServiceDetailContentProps) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-navy/60">
+        <p className="mt-4 text-sm text-navy/70">
           사건마다 추가 서류가 필요할 수 있습니다. 상담 시 정확한 목록을
           안내해 드립니다.
         </p>

@@ -81,7 +81,7 @@ function RegionCoverageCore({ path }: { path: string }) {
             {note}
           </p>
         ))}
-        <p className="text-xs leading-relaxed text-navy/60">
+        <p className="text-xs leading-relaxed text-navy/70">
           관할 등기소 출처: 등기소의 설치와 관할구역에 관한 규칙 별표(2026. 7. 1. 시행). 상속·유증 등기는 관할 특례로 다른
           등기소에서도 신청할 수 있어, 표의 등기소에 직접 가지 않아도 됩니다.
         </p>
@@ -132,7 +132,7 @@ export function NeighborhoodJurisdiction({ path }: { path: string }) {
           </table>
         </div>
         {table.note ? <p className="text-sm text-navy/80">{table.note}</p> : null}
-        <p className="text-xs leading-relaxed text-navy/60">
+        <p className="text-xs leading-relaxed text-navy/70">
           상속·유증 등기는 관할 특례(부동산등기법 제7조의3)로 다른 등기소에서도 신청할 수 있어, 위 등기소에 직접 가지 않고
           부산에서 서류를 받아 진행합니다.
         </p>
@@ -199,7 +199,7 @@ function InheritanceCourtSection({ path }: { path: string }) {
           에서 순서를 확인할 수 있습니다.
         </p>
         {rows.length > 0 ? (
-          <p className="text-xs leading-relaxed text-navy/60">
+          <p className="text-xs leading-relaxed text-navy/70">
             신고 법원 출처: 각급 법원의 설치와 관할구역에 관한 법률 별표 5(가정법원과 그 지원의 관할구역, 2026. 3. 17. 개정).
           </p>
         ) : null}

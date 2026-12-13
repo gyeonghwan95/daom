@@ -315,7 +315,7 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
                 : `${lawyerProfileMeta.organization} 대표로 ${lawyerProfileMeta.officeArea}에서 법무사 업무를 수행합니다. 실무경력, 자격, 수상, 위원 위촉, 강의, 언론을 출처가 확인된 기록만 모았습니다. 날짜별 위원회·강의 표는 바로 아래에서 이어집니다.`}
             </p>
             {compact ? (
-              <p className="mt-2 text-xs font-medium text-navy/55">
+              <p className="mt-2 text-xs font-medium text-navy/70">
                 프로필·안내 최종 확인: {homeReviewedOn}
               </p>
             ) : null}
@@ -396,7 +396,7 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-sm leading-relaxed text-navy/65">
+                <p className="mt-4 text-sm leading-relaxed text-navy/70">
                   방송·신문 인터뷰와 강의 현장 사진은 프로필과 언론 페이지에서 보실 수 있습니다.
                 </p>
               </EeatSection>

@@ -9,13 +9,13 @@ type BreadcrumbProps = {
 export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="breadcrumb" className="mb-6 flex items-center justify-between gap-3 md:mb-8">
-      <ol className="flex min-w-0 flex-1 flex-wrap items-center gap-1 text-sm text-navy/60 md:text-base">
+      <ol className="flex min-w-0 flex-1 flex-wrap items-center gap-1 text-sm text-navy/70 md:text-base">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
             <li key={`${item.label}-${index}`} className="flex items-center gap-1">
               {index > 0 && (
-                <span className="text-navy/40" aria-hidden="true">
+                <span className="text-navy/70" aria-hidden="true">
                   /
                 </span>
               )}

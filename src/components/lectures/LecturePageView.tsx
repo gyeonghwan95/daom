@@ -144,7 +144,7 @@ function SpeakerLayout({
             key={item.label}
             className="rounded-xl border border-navy/10 bg-cream/50 px-4 py-3"
           >
-            <dt className="text-xs font-semibold tracking-wide text-navy/55">
+            <dt className="text-xs font-semibold tracking-wide text-navy/70">
               {item.label}
             </dt>
             <dd className="mt-1 text-sm font-medium text-navy">{item.value}</dd>
@@ -210,7 +210,7 @@ function SpeakerLayout({
               <TopicLinkCard key={card.title} card={card} />
             ))}
           </div>
-          <p className="mt-3 text-sm text-navy/65">
+          <p className="mt-3 text-sm text-navy/70">
             주제별 상세 구성은{" "}
             <Link
               href="/법률강의"
@@ -596,7 +596,7 @@ function HubLayout({
               <InstitutionCard key={card.title} card={card} />
             ))}
           </div>
-          <p className="mt-3 text-sm text-navy/65">
+          <p className="mt-3 text-sm text-navy/70">
             도서관·기관·법무사 강의 전용 안내는{" "}
             <Link
               href="/부산도서관법률특강"
@@ -950,7 +950,7 @@ function SummaryGrid({
           key={item.label}
           className="rounded-xl border border-navy/10 bg-cream/50 p-4"
         >
-          <dt className="text-xs font-semibold tracking-wide text-navy/55">
+          <dt className="text-xs font-semibold tracking-wide text-navy/70">
             {item.label}
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">{item.value}</dd>

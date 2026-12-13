@@ -280,9 +280,10 @@ export function ServicesIndexTemplate() {
             연결됩니다.
           </p>
           <div className="mt-6 space-y-8">
-            {SERVICE_HUB_SECTIONS.map((section) => (
+            {SERVICE_HUB_SECTIONS.map((section, index) => (
               <RelatedLinks
                 key={section.title}
+                id={`service-hub-${index + 1}`}
                 title={section.title}
                 links={section.links}
               />
@@ -300,7 +301,11 @@ export function ServicesIndexTemplate() {
             질문에 답하면 절차·서류·비용·기한 방향을 안내받을 수 있습니다.
           </p>
           <div className="mt-4">
-            <RelatedLinks title="자가진단" links={getFeaturedDiagnosisLinks()} />
+            <RelatedLinks
+              id="diagnosis-links"
+              title="자가진단"
+              links={getFeaturedDiagnosisLinks()}
+            />
           </div>
         </section>
 
@@ -314,13 +319,22 @@ export function ServicesIndexTemplate() {
             관련 절차·서류·비용·지역 안내를 모았습니다.
           </p>
           <div className="mt-4">
-            <RelatedLinks title="토픽 안내" links={getAllTopicHubLinks()} />
+            <RelatedLinks
+              id="topic-hub-links"
+              title="토픽 안내"
+              links={getAllTopicHubLinks()}
+            />
           </div>
         </section>
 
         <div className="space-y-8">
-          <RelatedLinks title="업무 분야" links={getAllServiceLinks()} />
           <RelatedLinks
+            id="service-links"
+            title="업무 분야"
+            links={getAllServiceLinks()}
+          />
+          <RelatedLinks
+            id="office-links"
             title="사무소 안내"
             links={serviceHubLinks}
           />

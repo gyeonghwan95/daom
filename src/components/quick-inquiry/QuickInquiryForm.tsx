@@ -228,7 +228,7 @@ export function QuickInquiryForm({
             name="contact"
             type="text"
             inputMode="email"
-            autoComplete="tel email"
+            autoComplete="tel"
             value={contact}
             onChange={(e) => setContact(e.target.value)}
             placeholder={copy.contactPlaceholder}

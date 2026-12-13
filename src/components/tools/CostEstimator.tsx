@@ -199,7 +199,7 @@ ${url}`);
               />
             </>
           )}
-          <p className="mt-4 text-xs leading-relaxed text-navy/55">
+          <p className="mt-4 text-xs leading-relaxed text-navy/70">
             참고용 계산입니다. 감면·중과 요건, 지역, 서류에 따라 실제 신고 금액은 달라질 수 있습니다.
           </p>
         </div>
@@ -210,7 +210,7 @@ ${url}`);
             className="block rounded-xl border border-beige-dark bg-cream/40 px-5 py-4 text-sm leading-relaxed text-navy/80 hover:bg-cream/70"
           >
             <span className="block">“{costReview}”</span>
-            <span className="mt-1.5 block text-xs font-semibold text-navy/60">
+            <span className="mt-1.5 block text-xs font-semibold text-navy/70">
               네이버 플레이스 방문자 후기{REVIEW_TOTAL > 0 ? ` ${REVIEW_TOTAL}건 보기` : " 보기"} →
             </span>
           </NaverPlaceReviewLink>

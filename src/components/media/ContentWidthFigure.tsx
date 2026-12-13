@@ -35,7 +35,7 @@ export function ContentWidthFigure({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/60">
+        <figcaption className="mt-2 text-center text-xs leading-relaxed text-navy/70">
           {caption}
         </figcaption>
       ) : null}

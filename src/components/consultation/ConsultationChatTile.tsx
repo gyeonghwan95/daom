@@ -72,7 +72,7 @@ export function ConsultationChatTile({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-navy">{shown}</span>
-          <span className="block text-xs text-navy/55">탭하여 바로 상담</span>
+          <span className="block text-xs text-navy/70">탭하여 바로 상담</span>
         </span>
         <span className="consultation-chat-tile__chevron" aria-hidden>
           →
@@ -95,7 +95,7 @@ export function ConsultationChatTile({
               sizes="120px"
             />
           </div>
-          <p className="mt-3 text-center text-xs leading-relaxed text-navy/55">
+          <p className="mt-3 text-center text-xs leading-relaxed text-navy/70">
             {style.hint}
           </p>
         </div>

@@ -48,7 +48,7 @@ export function PracticeHubPageView({
         showDiagnosisCta={false}
         showAboutLawyerCta
       >
-        {note ? <p className="mt-3 text-sm text-navy/65">{note}</p> : null}
+        {note ? <p className="mt-3 text-sm text-navy/70">{note}</p> : null}
       </PageHero>
 
       <ArticleVisualSlot

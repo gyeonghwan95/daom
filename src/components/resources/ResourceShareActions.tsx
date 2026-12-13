@@ -64,10 +64,10 @@ export function ResourceShareActions({ slug, title, pageUrl, pngHref, pdfHref, f
     <div className="print:hidden">
       <div className="flex flex-wrap gap-2">
         <a href={pngHref} download={`${fileBase}.png`} className={btn} onClick={() => track("png", pngHref)}>
-          이미지 저장 <span className="text-xs font-normal text-navy/60">PNG</span>
+          이미지 저장 <span className="text-xs font-normal text-navy/70">PNG</span>
         </a>
         <a href={pdfHref} download={`${fileBase}.pdf`} className={btn} onClick={() => track("pdf", pdfHref)}>
-          PDF 받기 <span className="text-xs font-normal text-navy/60">A4</span>
+          PDF 받기 <span className="text-xs font-normal text-navy/70">A4</span>
         </a>
         <button
           type="button"
@@ -88,7 +88,7 @@ export function ResourceShareActions({ slug, title, pageUrl, pngHref, pdfHref, f
           </button>
         ) : null}
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-navy/60">
+      <p className="mt-2 text-xs leading-relaxed text-navy/70">
         휴대폰에서 저장이 안 되면{" "}
         <a href={pngHref} target="_blank" rel="noopener" className="underline underline-offset-2" onClick={() => track("png-open", pngHref)}>
           이미지를 열고

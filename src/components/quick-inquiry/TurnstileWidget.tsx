@@ -146,7 +146,7 @@ export function TurnstileWidget({ onToken, onError, resetSignal = 0 }: Turnstile
     if (status === "loading") {
       return (
         <div className="quick-inquiry__turnstile">
-          <p className="mt-1 text-xs text-navy/55">보안 확인 준비 중…</p>
+          <p className="mt-1 text-xs text-navy/70">보안 확인 준비 중…</p>
         </div>
       );
     }
@@ -163,11 +163,11 @@ export function TurnstileWidget({ onToken, onError, resetSignal = 0 }: Turnstile
   return (
     <div className="quick-inquiry__turnstile">
       <p className="quick-inquiry__turnstile-label mb-2 text-xs font-medium text-navy/70">
-        보안 확인 <span className="text-navy/45">(필수)</span>
+        보안 확인 <span className="text-navy/70">(필수)</span>
       </p>
       <div ref={hostRef} className="quick-inquiry__turnstile-host min-h-[65px]" />
       {!ready && !failed ? (
-        <p className="mt-1 text-xs text-navy/55">보안 확인 준비 중…</p>
+        <p className="mt-1 text-xs text-navy/70">보안 확인 준비 중…</p>
       ) : null}
       {failed ? (
         <>

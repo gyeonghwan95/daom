@@ -51,7 +51,7 @@ export function ResourceInquiry({ slug, button, intent, message, facts, topic, k
           </li>
         ))}
       </ul>
-      <p className="mt-1.5 text-xs text-navy/60">모르는 항목은 ‘모름’이라고 적으셔도 됩니다. 서류를 다 갖춘 뒤에 문의하지 않으셔도 됩니다.</p>
+      <p className="mt-1.5 text-xs text-navy/70">모르는 항목은 ‘모름’이라고 적으셔도 됩니다. 서류를 다 갖춘 뒤에 문의하지 않으셔도 됩니다.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link href={href} className="btn-primary inline-flex min-h-11 items-center justify-center px-4" onClick={() => track("inquiry", href)}>
           {button}

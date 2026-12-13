@@ -158,7 +158,7 @@ export function HomeBusanGuide() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-navy/60">
+          <p className="mt-2 text-xs leading-relaxed text-navy/70">
             출처: {CONSULT_PLACES.map((p) => p.linkLabel).join(", ")} · 부산가정법원·부산회생법원 법률상담안내(2026년 10월 18일 확인).
             일정은 기관 사정으로 바뀔 수 있으니 방문 전 각 기관에 확인하세요. 공공기관 채용·입찰 공고는 사무소를 찾는 안내가 아닙니다.
           </p>
@@ -227,7 +227,7 @@ export function HomeBusanGuide() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-navy/60">
+            <p className="mt-2 text-xs leading-relaxed text-navy/70">
               2021년부터 부산진·중부산·금정등기소 사무는 부산지방법원 등기국으로 통합되었습니다. 출처: 등기정보광장, 부산지방법원 동부·서부지원 안내.
             </p>
           </div>

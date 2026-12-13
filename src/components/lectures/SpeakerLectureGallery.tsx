@@ -29,7 +29,7 @@ export function SpeakerLectureGallery({
             <p className="text-sm font-semibold text-navy md:text-base">
               실제 강의 현장
             </p>
-            <p className="mt-1 text-sm text-navy/65">
+            <p className="mt-1 text-sm text-navy/70">
               도서관·청년기관·학교·공공 협업 등 확인된 출강 사진입니다. (
               {speakerLectureGallery.length}장면)
             </p>
@@ -97,7 +97,7 @@ function LecturePhotoCard({
       {!compact ? (
         <figcaption className="space-y-0.5 px-3 py-2.5">
           <p className="truncate text-sm font-medium text-navy">{item.title}</p>
-          <p className="truncate text-xs text-navy/55">{item.institution}</p>
+          <p className="truncate text-xs text-navy/70">{item.institution}</p>
         </figcaption>
       ) : null}
     </figure>

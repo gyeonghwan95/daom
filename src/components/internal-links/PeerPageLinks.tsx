@@ -14,7 +14,7 @@ export function PeerPageLinks({ path }: { path: string }) {
       <h2 id="peer-links-heading" className="section-heading">
         {set.title}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-navy/65">{set.description}</p>
+      <p className="mt-2 text-sm leading-relaxed text-navy/70">{set.description}</p>
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {set.links.map((link) => (
           <li key={link.href}>

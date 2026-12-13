@@ -50,7 +50,7 @@ export function LectureTrackRecordSummaryView({
             key={item.label}
             className="rounded-xl border border-beige-dark bg-white px-4 py-3"
           >
-            <p className="text-xs text-navy/55">{item.label}</p>
+            <p className="text-xs text-navy/70">{item.label}</p>
             <p className="mt-1 text-lg font-semibold text-navy">{item.value}</p>
           </li>
         ))}

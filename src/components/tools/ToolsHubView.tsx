@@ -41,7 +41,7 @@ export function ToolsHubView({ page }: ToolsHubViewProps) {
 
       <section id="tool-cards">
         <h2 className="section-heading">계산기 목록</h2>
-        <p className="mt-2 text-sm leading-relaxed text-navy/65 sm:text-base">
+        <p className="mt-2 text-sm leading-relaxed text-navy/70 sm:text-base">
           필요한 도구를 선택해 기한·비용·서류를 대략 검토해 보세요. 결과는 참고용이며 상담·서류 확인이 필요할 수 있습니다.
         </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -54,7 +54,7 @@ export function ToolsHubView({ page }: ToolsHubViewProps) {
                 <h3 className="text-lg font-semibold text-navy group-hover:text-navy-dark">
                   {tool.cardTitle}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/65">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70">
                   {tool.cardDescription}
                 </p>
                 <span className="mt-4 text-sm font-semibold text-navy-light group-hover:text-navy">

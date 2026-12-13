@@ -12,7 +12,7 @@ export function HomeB2BSection() {
         linkLabel="사무소 소개"
         className="mb-8 rounded-2xl border border-beige-dark"
       />
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/50">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">
         Business & Professional Collaboration
       </p>
       <h2

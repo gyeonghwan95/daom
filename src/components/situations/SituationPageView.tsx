@@ -177,11 +177,6 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
         showNationwideChip={showNationwide}
       />
 
-      {showNationwide ? (
-        <NationwideServiceCard
-          headline="부산에 방문하지 않아도 상담과 진행이 가능합니다"
-        />
-      ) : null}
 
       {slug === "payment-order-certified-mail" ? (
         <ServiceConversionEnhancements
@@ -217,7 +212,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}
         </div>
-        <p className="mt-6 text-sm leading-relaxed text-navy/65">
+        <p className="mt-6 text-sm leading-relaxed text-navy/70">
           <Link
             href={category.path}
             className="font-semibold text-navy-light hover:text-navy"
@@ -291,7 +286,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
       </ContentSection>
 
       <ContentSection id="diagnosis-links" title="관련 자가진단">
-        <p className="mb-4 text-sm text-navy/65 md:text-base">
+        <p className="mb-4 text-sm text-navy/70 md:text-base">
           질문에 답하며 위험도와 다음 절차를 확인할 수 있습니다.
         </p>
         <RelatedContentGrid links={situation.diagnosisLinks} />
@@ -317,9 +312,14 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
         </ContentSection>
       ) : null}
 
-      <div id="faq">
-        <DiagnosisFAQ items={page.faqs} />
-      </div>
+      {/* 전국 의뢰 안내는 본문 뒤, 자주 묻는 질문 앞에(2026-12-12) */}
+      {showNationwide ? (
+        <NationwideServiceCard
+          headline="부산에 방문하지 않아도 상담과 진행이 가능합니다"
+        />
+      ) : null}
+
+      <DiagnosisFAQ items={page.faqs} />
 
       {slug === "payment-order-certified-mail" ? (
         <>

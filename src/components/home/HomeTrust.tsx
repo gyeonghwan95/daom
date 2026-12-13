@@ -46,7 +46,7 @@ export function HomeTrust() {
                 <StaggerItem key={point.title} as="div">
                   <div className="border-b border-navy/8 pb-5 last:border-0">
                     <h3 className="font-semibold text-navy">{point.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-navy/65 md:text-base">
+                    <p className="mt-1 text-sm leading-relaxed text-navy/70 md:text-base">
                       {point.body}
                     </p>
                   </div>

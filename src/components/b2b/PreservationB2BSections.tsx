@@ -318,25 +318,25 @@ export function PreservationB2BSections() {
           </p>
           <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-navy/55">건물 소재지</dt>
+              <dt className="text-navy/70">건물 소재지</dt>
               <dd className="min-h-6 border-b border-dashed border-navy/20">
                 {prep.location}
               </dd>
             </div>
             <div>
-              <dt className="text-navy/55">건물 유형</dt>
+              <dt className="text-navy/70">건물 유형</dt>
               <dd className="min-h-6 border-b border-dashed border-navy/20">
                 {prep.buildingType}
               </dd>
             </div>
             <div>
-              <dt className="text-navy/55">건축주 유형</dt>
+              <dt className="text-navy/70">건축주 유형</dt>
               <dd className="min-h-6 border-b border-dashed border-navy/20">
                 {prep.ownerType}
               </dd>
             </div>
             <div>
-              <dt className="text-navy/55">희망 일정</dt>
+              <dt className="text-navy/70">희망 일정</dt>
               <dd className="min-h-6 border-b border-dashed border-navy/20">
                 {prep.schedule}
               </dd>
@@ -360,7 +360,7 @@ export function PreservationB2BSections() {
           </ul>
           <p className="mt-5 text-sm font-medium text-navy">담당자 메모</p>
           <div className="mt-2 min-h-24 rounded border border-dashed border-navy/25" />
-          <p className="mt-4 text-xs text-navy/60">
+          <p className="mt-4 text-xs text-navy/70">
             문의: 협업 문의 · 신축건물 보존등기 안내 · 다옴법무사사무소
           </p>
         </div>

@@ -39,7 +39,7 @@ export function QueryAnswerSection({ path }: { path: string }) {
           {answer.caution}
         </p>
       ) : null}
-      <p className="mt-3 text-xs leading-relaxed text-navy/55">
+      <p className="mt-3 text-xs leading-relaxed text-navy/70">
         근거: {answer.basis}. 작성·검토 안윤정 법무사(다옴법무사사무소), 2026-11-15 기준 일반 안내이며 개별 사건은 서류를 보고
         따로 안내합니다.
       </p>

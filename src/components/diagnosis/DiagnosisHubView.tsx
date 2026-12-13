@@ -65,7 +65,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
               */}
               <article className="card-surface flex h-full flex-col px-4 py-5 md:px-5">
                 <h3 className="text-lg font-semibold text-navy">{category.title}</h3>
-                <p className="mt-1 text-sm text-navy/60">{category.description}</p>
+                <p className="mt-1 text-sm text-navy/70">{category.description}</p>
                 <ul className="mt-3 flex flex-1 flex-col gap-0.5">
                   {category.diagnosisSlugs.map((slug) => (
                     <li key={slug}>
@@ -75,7 +75,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
                       >
                         <span>{diagnosisLabel(topics, slug)}</span>
                         <span
-                          className="shrink-0 text-navy/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-navy"
+                          className="shrink-0 text-navy/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-navy"
                           aria-hidden
                         >
                           →
@@ -87,7 +87,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
                 {category.topicHubHref ? (
                   <Link
                     href={category.topicHubHref}
-                    className="mt-2 inline-flex min-h-11 w-fit items-center text-xs font-semibold text-navy/65 underline-offset-4 hover:text-navy hover:underline"
+                    className="mt-2 inline-flex min-h-11 w-fit items-center text-xs font-semibold text-navy/70 underline-offset-4 hover:text-navy hover:underline"
                   >
                     {category.title} 종합 안내 보기
                   </Link>
@@ -108,7 +108,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
                 className="interactive-surface card-surface flex min-h-[4.5rem] flex-col justify-center px-4 py-4 hover:bg-beige/40 md:px-5"
               >
                 <span className="font-semibold text-navy">{item.label}</span>
-                <span className="mt-1 text-sm text-navy/55">
+                <span className="mt-1 text-sm text-navy/70">
                   절차·서류·비용·기한 확인
                 </span>
               </Link>

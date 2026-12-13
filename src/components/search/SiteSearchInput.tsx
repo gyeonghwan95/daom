@@ -28,7 +28,7 @@ export function SiteSearchInput({
 }: SiteSearchInputProps) {
   return (
     <div className="relative flex min-w-0 flex-1 items-center">
-      <span className="pointer-events-none absolute left-3 text-navy/45">
+      <span className="pointer-events-none absolute left-3 text-navy/70">
         <SearchIcon size={18} />
       </span>
       <input
@@ -43,7 +43,7 @@ export function SiteSearchInput({
         aria-controls={listboxActive && listboxId ? listboxId : undefined}
         aria-activedescendant={activeDescendant || undefined}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-beige-dark bg-white py-2.5 pl-10 pr-10 text-sm text-navy placeholder:text-navy/40 focus:border-navy/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/25 lg:text-[15px]"
+        className="w-full rounded-lg border border-beige-dark bg-white py-2.5 pl-10 pr-10 text-sm text-navy placeholder:text-navy/65 focus:border-navy/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/25 lg:text-[15px]"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
@@ -51,7 +51,7 @@ export function SiteSearchInput({
       {value ? (
         <button
           type="button"
-          className="absolute right-1.5 inline-flex min-h-9 min-w-9 items-center justify-center rounded-md text-navy/55 hover:bg-beige hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className="absolute right-1.5 inline-flex min-h-9 min-w-9 items-center justify-center rounded-md text-navy/70 hover:bg-beige hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           aria-label="입력 내용 지우기"
           onClick={onClear}
         >

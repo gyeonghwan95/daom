@@ -427,7 +427,7 @@ export const HIGH_INTENT_QUERIES: HighIntentQueryRow[] = [
     cluster: "personal-rehabilitation",
     intent: "rehab-filing-steps",
     primaryChampion: HIGH_INTENT_CHAMPIONS.PERSONAL_REHABILITATION,
-    supporting: ["/부산개인회생신청", "/개인회생체크리스트"],
+    supporting: ["/부산개인회생신청", "/개인회생필요서류"],
     competing: ["/부산개인회생신청"],
     coverage: "partial",
     cannibalization: "watch",

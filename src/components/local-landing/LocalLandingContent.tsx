@@ -203,7 +203,7 @@ export function LocalLandingContent({ page }: LocalLandingContentProps) {
           <p className="text-base leading-relaxed text-navy/80 md:text-lg">
             {page.costGuide}
           </p>
-          <p className="mt-3 text-sm text-navy/60">
+          <p className="mt-3 text-sm text-navy/70">
             정확한 견적은 사건 내용 확인 후 안내합니다. 숨겨진 비용 없이 항목별로 설명해 드립니다.
           </p>
         </div>

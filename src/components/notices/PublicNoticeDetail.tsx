@@ -53,7 +53,7 @@ export function PublicNoticeDetail() {
   const state = id ? loadState : "missing";
 
   if (state === "loading") {
-    return <p className="body-text text-navy/60">불러오는 중…</p>;
+    return <p className="body-text text-navy/70">불러오는 중…</p>;
   }
 
   if (state === "missing") {

@@ -110,19 +110,11 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
       >
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <KeywordBadges keywords={badgeKeywords} max={8} />
-          <p className="text-sm text-navy/55">
+          <p className="text-sm text-navy/70">
             {formatContentDate(record.date)} · {record.category}
           </p>
         </div>
       </PageHero>
-
-      {shouldShowNationwideRegionChip(
-        page.path,
-        page.slug,
-        page.serviceSlug,
-      ) ? (
-        <NationwideRemoteBanner />
-      ) : null}
 
       <WarningBox title="사례 안내">
         <p>{CASE_DISCLAIMER}</p>
@@ -191,6 +183,15 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
             ))}
           </div>
         </ContentSection>
+      ) : null}
+
+      {/* 전국 의뢰 안내는 본문 뒤에(2026-12-12) */}
+      {shouldShowNationwideRegionChip(
+        page.path,
+        page.slug,
+        page.serviceSlug,
+      ) ? (
+        <NationwideRemoteBanner />
       ) : null}
 
       {serviceLinks.length > 0 ? (

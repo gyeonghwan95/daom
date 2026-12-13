@@ -71,7 +71,7 @@ export function RelatedRecommendationsDisplay({
       <h2 id="related-recommendations-heading" className="section-heading">
         {title}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-navy/65">
+      <p className="mt-2 text-sm leading-relaxed text-navy/70">
         지금 보신 내용과 함께 많이 확인하시는 안내입니다.
       </p>
 

@@ -19,7 +19,7 @@ export function OfficeLocationGallery({
         className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
       >
         <h2 className="section-heading">위치 지도</h2>
-        <p className="mt-2 text-sm text-navy/65">
+        <p className="mt-2 text-sm text-navy/70">
           {officeLocation.fullAddress} · {officeLocation.accessSummary}
         </p>
         <div className="mt-4">
@@ -33,7 +33,7 @@ export function OfficeLocationGallery({
           className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
         >
           <h2 className="section-heading">사무소 찾아오시는 길</h2>
-          <p className="mt-2 text-sm text-navy/65">
+          <p className="mt-2 text-sm text-navy/70">
             건물 입구와 사무소 위치를 단계별로 안내합니다.
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -62,7 +62,7 @@ export function OfficeLocationGallery({
           className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
         >
           <h2 className="section-heading">주차 안내</h2>
-          <p className="mt-2 text-sm text-navy/65">
+          <p className="mt-2 text-sm text-navy/70">
             방문 전 주차 위치를 확인해 주세요. 자세한 안내가 필요하시면 전화로 문의해 주세요.
           </p>
           <div className="relative mt-4 overflow-hidden rounded-xl border border-beige-dark bg-white">

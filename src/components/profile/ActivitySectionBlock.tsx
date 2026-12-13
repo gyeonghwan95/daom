@@ -33,11 +33,11 @@ function RoleCardList({ roles }: { roles: ActivityRole[] }) {
               {role.title}
             </h3>
             {role.subtitle ? (
-              <p className="mt-1.5 text-xs leading-relaxed text-navy/65 md:text-sm">
+              <p className="mt-1.5 text-xs leading-relaxed text-navy/70 md:text-sm">
                 {role.subtitle}
               </p>
             ) : null}
-            <p className="mt-1.5 text-xs text-navy/55 md:text-sm">{role.period}</p>
+            <p className="mt-1.5 text-xs text-navy/70 md:text-sm">{role.period}</p>
           </div>
         </li>
       ))}
@@ -54,7 +54,7 @@ function RoleTextList({ roles }: { roles: ActivityRole[] }) {
           className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
         >
           <span className="font-medium text-navy">{role.title}</span>
-          <span className="shrink-0 text-sm text-navy/55">{role.period}</span>
+          <span className="shrink-0 text-sm text-navy/70">{role.period}</span>
         </li>
       ))}
     </ul>

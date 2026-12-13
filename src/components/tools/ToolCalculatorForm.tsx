@@ -55,7 +55,7 @@ function AmountField({
         required
       />
       {readable ? (
-        <p id={`${id}-readable`} className="mt-1 text-xs text-navy/60">
+        <p id={`${id}-readable`} className="mt-1 text-xs text-navy/70">
           {readable}
         </p>
       ) : null}
@@ -186,7 +186,7 @@ export function ToolCalculatorForm({
                 aria-describedby="knownDate-help"
                 required
               />
-              <p id="knownDate-help" className="mt-1.5 text-xs leading-relaxed text-navy/60">
+              <p id="knownDate-help" className="mt-1.5 text-xs leading-relaxed text-navy/70">
                 사망 사실을 알고 그로써 내가 상속인이 된 것을 안 날입니다. 재산이 있다는 것을 안 날이 아니며, 사망일과
                 다를 수 있습니다.
               </p>

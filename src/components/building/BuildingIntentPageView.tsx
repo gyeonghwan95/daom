@@ -164,9 +164,6 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
         sideImage={hasPageLeadThumbnail(page.path) ? undefined : siteImages.home.trust}
       />
 
-      {showNationwide ? (
-        <NationwideServiceCard headline="타 지역 건물등기도 비대면으로 끝까지 진행할 수 있습니다" />
-      ) : null}
 
       <p className="text-sm font-medium text-navy">{content.officeLine}</p>
 
@@ -216,7 +213,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
                         className="block rounded-xl border border-beige-dark/80 bg-cream/30 p-3 no-underline hover:bg-cream/60"
                       >
                         <span className="font-medium text-navy">{link.label}</span>
-                        <p className="mt-1 text-xs text-navy/65">{link.description}</p>
+                        <p className="mt-1 text-xs text-navy/70">{link.description}</p>
                       </Link>
                     </li>
                   ))}
@@ -273,6 +270,11 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
 
       <QueryAnswerSection path={page.path} />
 
+
+      {/* 전국 의뢰 안내는 본문 뒤, 자주 묻는 질문 앞에(2026-12-12) */}
+      {showNationwide ? (
+        <NationwideServiceCard headline="타 지역 건물등기도 비대면으로 끝까지 진행할 수 있습니다" />
+      ) : null}
 
       <ContentSection id="faq" title="자주 묻는 질문">
         <FAQAccordion items={content.faqs} />

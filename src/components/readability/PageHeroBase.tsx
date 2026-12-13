@@ -40,6 +40,11 @@ export type PageHeroProps = {
   answerSlot?: ReactNode;
   /** 도입 문단 뒤 사무소 정보 자리(서버 PageHero가 OfficeProfileCard를 넣는다) */
   profileSlot?: ReactNode;
+  /**
+   * false면 히어로 안의 상담 카드·버튼을 그리지 않는다. 계산기처럼 도구가 본론인 페이지가
+   * 도구를 H1 바로 아래에 두고 상담 카드는 도구 뒤에 따로 놓을 때 쓴다(기본 true).
+   */
+  showConsultCtas?: boolean;
   children?: ReactNode;
 };
 
@@ -72,6 +77,7 @@ export function PageHeroBase({
   sideImage,
   answerSlot,
   profileSlot,
+  showConsultCtas = true,
   children,
 }: PageHeroProps) {
   const descriptions =
@@ -159,7 +165,7 @@ export function PageHeroBase({
             >
               {ctaLabel}
               <span
-                className="text-navy/45 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="text-navy/70 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden
               >
                 →
@@ -206,8 +212,8 @@ export function PageHeroBase({
       {titleBlock}
       <ContentSideMedia media={sideMedia} size="compact" className={sideMedia ? "mt-4 md:mt-5" : ""}>
         {copyBlock}
-        {costIntro}
-        {ctaBlock}
+        {showConsultCtas ? costIntro : null}
+        {showConsultCtas ? ctaBlock : null}
       </ContentSideMedia>
     </header>
   );

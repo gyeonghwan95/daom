@@ -116,7 +116,7 @@ export function HomeContactClosing() {
           </div>
         </Reveal>
 
-        <p className="mt-6 text-center text-xs text-navy/45">
+        <p className="mt-6 text-center text-xs text-navy/70">
           {consultationCopy.inquiryNotice}
         </p>
         <ConsultationFeeNotice className="mt-2 text-center" />

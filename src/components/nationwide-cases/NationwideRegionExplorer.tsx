@@ -87,7 +87,7 @@ export function NationwideRegionExplorer({ items, groups }: Props) {
         >
           지역 검색
         </label>
-        <p className="mt-1 text-xs text-navy/60">
+        <p className="mt-1 text-xs text-navy/70">
           예: 서울, 강남, 수원, 분당, 송도, 제주, 창원, 대구, 세종
         </p>
         <input
@@ -147,7 +147,7 @@ export function NationwideRegionExplorer({ items, groups }: Props) {
           ))}
           <li className="rounded-xl border border-beige-dark bg-beige/30 p-4 shadow-sm">
             <p className="font-semibold text-navy">부산</p>
-            <p className="mt-1 text-xs text-navy/65">
+            <p className="mt-1 text-xs text-navy/70">
               부산 부동산은 부산 상속등기 안내에서 이어서 보실 수 있습니다.
             </p>
             <Link

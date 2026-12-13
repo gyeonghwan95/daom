@@ -117,7 +117,7 @@ export function LawyerAtAGlance() {
         <h2 id="at-a-glance-heading" className="section-heading">
           안윤정 법무사, 한눈에 보기
         </h2>
-        <p className="text-sm text-navy/60">궁금한 항목을 누르면 자세한 내용으로 이어집니다</p>
+        <p className="text-sm text-navy/70">궁금한 항목을 누르면 자세한 내용으로 이어집니다</p>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">

@@ -38,7 +38,7 @@ export function FeaturedLectureHistory({
         <LectureHistoryGrid items={featured.slice(0, 6)} />
       </section>
       {recent.length ? (
-        <p className="text-sm text-navy/65">
+        <p className="text-sm text-navy/70">
           최근 확인된 강의는{" "}
           <Link
             href="/강의이력"

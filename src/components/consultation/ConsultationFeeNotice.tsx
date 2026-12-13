@@ -8,9 +8,9 @@ export function ConsultationFeeNotice({
   theme = "muted",
 }: ConsultationFeeNoticeProps) {
   const themeClass = {
-    light: "text-navy/50",
-    dark: "text-white/45",
-    muted: "text-navy/45",
+    light: "text-navy/70",
+    dark: "text-white/60",
+    muted: "text-navy/70",
   }[theme];
 
   return (

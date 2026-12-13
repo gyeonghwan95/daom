@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SidebarConsultationPanelFixed } from "@/components/consultation/SidebarConsultationPanelFixed";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { filterAvailableSections } from "@/lib/section-nav/filter-available-sections";
@@ -23,7 +23,25 @@ type NavLayout = {
   width: number;
 };
 
+/** 왼쪽 칸(목차·상담 패널)이 보이는 폭 — Tailwind lg와 같다 */
+const DESKTOP_QUERY = "(min-width: 64rem)";
+
+function subscribeDesktop(onChange: () => void) {
+  const media = window.matchMedia(DESKTOP_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+const readDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
+
 export function SectionNavigator({ sections }: SectionNavigatorProps) {
+  /*
+   * 목차와 상담 패널은 데스크톱에서만 보이고, 원래도 브라우저가 위치를 계산한 뒤에야 나타났다(그 전엔 투명).
+   * 그래서 서버 HTML에는 넣지 않고 브라우저에서 데스크톱 폭일 때만 그린다 — 보이는 화면은 같다.
+   * 예전에는 색인 페이지 1,553쪽의 본문이 H1보다 먼저 같은 상담 안내 문구로 시작해(휴대폰에선 숨김),
+   * 검색 로봇에게 모든 페이지가 같은 글로 시작하는 것처럼 읽혔다(2026-12-13 점검).
+   */
+  const isDesktop = useSyncExternalStore(subscribeDesktop, readDesktop, () => false);
   const reduced = useReducedMotion();
   const anchorRef = useRef<HTMLDivElement>(null);
   const tocRef = useRef<HTMLElement>(null);
@@ -128,7 +146,7 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
       window.removeEventListener("resize", syncTocFooter);
       resizeObserver.disconnect();
     };
-  }, [showToc, availableSections.length, isReady]);
+  }, [showToc, availableSections.length, isReady, isDesktop]);
 
   const scrollToSection = useCallback(
     (id: string) => {
@@ -210,7 +228,7 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
         aria-hidden
       />
 
-      {showToc ? (
+      {isDesktop && showToc ? (
         <nav
           ref={tocRef}
           aria-label="페이지 목차"
@@ -244,7 +262,7 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
                     className={`block w-full border-l-2 py-1.5 pl-3 text-left text-[13px] leading-snug transition-colors duration-300 ${
                       isActive
                         ? "border-navy font-semibold text-navy"
-                        : "border-transparent text-navy/55 hover:border-navy/25 hover:text-navy"
+                        : "border-transparent text-navy/70 hover:border-navy/25 hover:text-navy"
                     }`}
                   >
                     {section.label}
@@ -256,11 +274,13 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
         </nav>
       ) : null}
 
-      <SidebarConsultationPanelFixed
-        left={layout.left}
-        width={layout.width}
-        isReady={isReady}
-      />
+      {isDesktop ? (
+        <SidebarConsultationPanelFixed
+          left={layout.left}
+          width={layout.width}
+          isReady={isReady}
+        />
+      ) : null}
     </>
   );
 }

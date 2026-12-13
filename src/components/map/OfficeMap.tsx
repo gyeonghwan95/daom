@@ -189,7 +189,7 @@ export function OfficeMap({ compact = false }: OfficeMapProps) {
           ) : (
             <>
               {mode === "loading" && (
-                <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-beige/30 text-sm text-navy/55">
+                <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-beige/30 text-sm text-navy/70">
                   지도를 불러오는 중…
                 </div>
               )}

@@ -27,7 +27,7 @@ export const HIRE_INTENT_100_TARGETS: readonly HireIntentQueryChampion[] = [
   { query: "부산 매매등기", champion: "/부산소유권이전등기", family: "real-estate" },
   { query: "소유권이전등기 서류", champion: "/소유권이전등기서류", family: "real-estate" },
   { query: "소유권이전등기 필요서류", champion: "/소유권이전등기필요서류", family: "real-estate" },
-  { query: "소유권이전등기 기간", champion: "/소유권이전등기기간", family: "real-estate" },
+  { query: "소유권이전등기 기간", champion: "/부산소유권이전등기", family: "real-estate" },
   { query: "소유권이전등기 과태료", champion: "/소유권이전등기과태료", family: "real-estate" },
   { query: "부산 신축아파트 소유권이전등기", champion: "/부산신축아파트소유권이전등기", family: "real-estate" },
   { query: "부산 오피스텔 소유권이전등기", champion: "/부산오피스텔소유권이전등기", family: "real-estate" },

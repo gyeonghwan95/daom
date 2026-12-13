@@ -123,7 +123,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
                   key={fact.label}
                   className="rounded-xl border border-navy/10 bg-cream/50 px-3 py-2"
                 >
-                  <dt className="text-xs font-semibold text-navy/55">{fact.label}</dt>
+                  <dt className="text-xs font-semibold text-navy/70">{fact.label}</dt>
                   <dd className="mt-0.5 text-sm font-medium leading-snug text-navy">
                     {fact.value}
                   </dd>
@@ -210,7 +210,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
             <span className="font-semibold text-navy/80">다른 지역에 계신 경우 · </span>
             {spec.remoteNote}
           </p>
-          <p className="mt-2 text-xs text-navy/55">
+          <p className="mt-2 text-xs text-navy/70">
             {spec.reviewNote} 최종 수정 {getEffectiveModified(page.path, spec.dateModified)}.
           </p>
         </aside>
@@ -320,7 +320,7 @@ export function BlockView({ block }: { block: NrBlock }) {
         <ul className="space-y-3">
           {block.items.map((record) => (
             <li key={record.title} className="rounded-xl border border-navy/10 bg-cream/40 p-4">
-              <span className="text-xs font-semibold tracking-wide text-navy/55">
+              <span className="text-xs font-semibold tracking-wide text-navy/70">
                 {STATUS_LABEL[record.status]}
               </span>
               <h3 className="mt-0.5 font-semibold text-navy">{record.title}</h3>

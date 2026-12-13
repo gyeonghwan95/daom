@@ -40,7 +40,7 @@ export function SearchResultItem({
               <SearchHighlight text={item.title} query={query} />
             </p>
             {item.description ? (
-              <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-navy/60">
+              <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-navy/70">
                 <SearchHighlight text={item.description} query={query} />
               </p>
             ) : null}

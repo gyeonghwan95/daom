@@ -21,7 +21,7 @@ type BusinessCredentialTrustPanelProps = {
 function DocIcon() {
   return (
     <svg
-      className="mt-0.5 h-5 w-5 shrink-0 text-navy/50"
+      className="mt-0.5 h-5 w-5 shrink-0 text-navy/70"
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
@@ -81,7 +81,7 @@ export function BusinessCredentialTrustPanel({
       <p className="body-text mt-3 max-w-3xl text-navy/80">{body}</p>
 
       {showSearchNameNote ? (
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/60">
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">
           일반적으로 여성기업 인증, 중소기업 인증, 창업기업 인증이라고도
           검색하지만 공식 문서명은 각각 여성기업확인서, 중소기업확인서,
           창업기업확인서입니다.
@@ -105,9 +105,9 @@ export function BusinessCredentialTrustPanel({
                   {item.officialName} 보유
                 </p>
                 {expiry ? (
-                  <p className="mt-2 text-xs text-navy/55">{expiry}</p>
+                  <p className="mt-2 text-xs text-navy/70">{expiry}</p>
                 ) : null}
-                <p className="mt-2 text-xs leading-relaxed text-navy/50">
+                <p className="mt-2 text-xs leading-relaxed text-navy/70">
                   {item.description}
                 </p>
               </div>

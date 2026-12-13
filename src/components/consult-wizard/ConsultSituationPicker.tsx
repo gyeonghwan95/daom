@@ -20,7 +20,7 @@ export function ConsultSituationPicker({ pageTitle, className = "" }: ConsultSit
       role="group"
       aria-labelledby="consult-picker-heading"
     >
-      <p className="text-xs font-semibold text-navy/60">상담하기 · 상황 선택</p>
+      <p className="text-xs font-semibold text-navy/70">상담하기 · 상황 선택</p>
       <h2 id="consult-picker-heading" className="mt-1 text-lg font-bold text-navy">
         어떤 상황인가요?
       </h2>
@@ -38,7 +38,7 @@ export function ConsultSituationPicker({ pageTitle, className = "" }: ConsultSit
               className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-beige-dark bg-cream/40 px-4 py-3 text-left text-[0.95rem] font-semibold text-navy transition hover:border-navy/40 hover:bg-white"
             >
               <span>{situation.label}</span>
-              <span aria-hidden className="text-navy/40">
+              <span aria-hidden className="text-navy/70">
                 →
               </span>
             </InquiryStartButton>

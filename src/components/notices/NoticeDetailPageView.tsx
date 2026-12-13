@@ -23,7 +23,7 @@ export function NoticeDetailPageView() {
           { href: "/contact", label: "상담 신청" },
         ]}
       >
-        <Suspense fallback={<p className="body-text text-navy/60">불러오는 중…</p>}>
+        <Suspense fallback={<p className="body-text text-navy/70">불러오는 중…</p>}>
           <PublicNoticeDetail />
         </Suspense>
       </PageContentSection>

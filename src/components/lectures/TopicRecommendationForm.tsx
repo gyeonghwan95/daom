@@ -217,13 +217,13 @@ export function TopicRecommendationForm() {
               >
                 {topic.title}
               </Link>
-              <p className="mt-1 text-xs text-navy/65">
+              <p className="mt-1 text-xs text-navy/70">
                 추천 목차: {topic.outline.join(" · ")}
               </p>
             </li>
           ))}
         </ul>
-        <p className="text-xs text-navy/55">{result.note}</p>
+        <p className="text-xs text-navy/70">{result.note}</p>
         <Link href="/강의문의" className="btn-primary inline-flex">
           추천 주제로 문의하기
         </Link>

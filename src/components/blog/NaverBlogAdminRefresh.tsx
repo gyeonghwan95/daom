@@ -70,7 +70,7 @@ export function NaverBlogAdminRefresh({
             관리자 모드 · 네이버 블로그 RSS를 즉시 갱신합니다.
           </p>
           {fetchedAt ? (
-            <p className="mt-1 text-xs text-navy/50">
+            <p className="mt-1 text-xs text-navy/70">
               마지막 갱신: {formatFeedFetchedAt(fetchedAt)}
             </p>
           ) : null}

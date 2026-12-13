@@ -153,7 +153,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               >
                 {siteConfig.name}
               </p>
-              <p className="truncate text-[0.6875rem] text-navy/50">메뉴</p>
+              <p className="truncate text-xs text-navy/70">메뉴</p>
             </div>
           )}
 
@@ -222,12 +222,12 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                             <span className="block text-[0.9375rem] leading-tight">
                               {item.label}
                             </span>
-                            <span className="mt-0.5 block text-[0.6875rem] font-normal text-navy/45">
+                            <span className="mt-0.5 block text-xs font-normal text-navy/70">
                               {item.description ?? "하위 메뉴 보기"}
                             </span>
                           </span>
                           <span
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-beige text-navy/55"
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-beige text-navy/70"
                             aria-hidden
                           >
                             <ChevronRightIcon />
@@ -261,7 +261,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                             {item.label}
                           </span>
                           {item.description ? (
-                            <span className="mt-0.5 block text-[0.6875rem] font-normal text-navy/45">
+                            <span className="mt-0.5 block text-xs font-normal text-navy/70">
                               {item.description}
                             </span>
                           ) : null}
@@ -275,7 +275,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               <section aria-labelledby="mobile-nav-quick" className="px-3 pt-5">
                 <h2
                   id="mobile-nav-quick"
-                  className="px-1 pb-2 text-[0.6875rem] font-semibold tracking-[0.06em] text-navy/50"
+                  className="px-1 pb-2 text-xs font-semibold tracking-[0.06em] text-navy/70"
                 >
                   자주 찾는 업무
                 </h2>
@@ -342,7 +342,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               aria-hidden
             >
               <div className="h-11 w-full bg-gradient-to-t from-cream via-cream/95 to-transparent" />
-              <p className="absolute bottom-2 rounded-full border border-beige-dark bg-white/95 px-2.5 py-1 text-[0.6875rem] font-medium text-navy/65 shadow-sm">
+              <p className="absolute bottom-2 rounded-full border border-beige-dark bg-white/95 px-2.5 py-1 text-xs font-medium text-navy/70 shadow-sm">
                 아래로 더 보기
               </p>
             </div>
@@ -443,9 +443,9 @@ function MobileNavSubmenu({
           <span className="block text-[0.9375rem] font-semibold text-navy">
             {hubLabel}
           </span>
-          <span className="mt-0.5 block text-xs text-navy/50">{hubHint}</span>
+          <span className="mt-0.5 block text-xs text-navy/70">{hubHint}</span>
         </span>
-        <span className="text-navy/35" aria-hidden>
+        <span className="text-navy/70" aria-hidden>
           <ChevronRightIcon />
         </span>
       </Link>
@@ -479,12 +479,12 @@ function MobileNavSubmenu({
                   <span className="min-w-0 flex-1 text-[0.8125rem] font-semibold text-navy">
                     {group.title}
                   </span>
-                  <span className="text-[0.6875rem] text-navy/40">
+                  <span className="text-xs text-navy/70">
                     {links.length}
                   </span>
                   <span
                     className={[
-                      "text-navy/40 transition-transform",
+                      "text-navy/70 transition-transform",
                       expanded ? "rotate-90" : "",
                     ].join(" ")}
                     aria-hidden
@@ -495,7 +495,7 @@ function MobileNavSubmenu({
               ) : (
                 <h2
                   id={`mobile-nav-group-${groupIndex}`}
-                  className="border-b border-beige-dark/80 px-4 py-2.5 text-[0.6875rem] font-semibold tracking-[0.06em] text-navy/45"
+                  className="border-b border-beige-dark/80 px-4 py-2.5 text-xs font-semibold tracking-[0.06em] text-navy/70"
                 >
                   {group.title}
                 </h2>
@@ -532,7 +532,7 @@ function MobileNavSubmenu({
                             {link.label}
                           </span>
                           {linkActive ? (
-                            <span className="shrink-0 text-[0.625rem] font-semibold tracking-wide text-navy/55">
+                            <span className="shrink-0 text-xs font-semibold tracking-wide text-navy/70">
                               현재
                             </span>
                           ) : (

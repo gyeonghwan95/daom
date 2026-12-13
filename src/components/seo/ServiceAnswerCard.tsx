@@ -52,7 +52,7 @@ export function ServiceAnswerCard({ path }: { path?: string }) {
       className="mt-4 rounded-2xl border border-beige-dark bg-white px-4 py-4 sm:px-5 md:mt-5"
     >
       {/* 라벨은 문단이 아니게 — H1 다음 첫 문단이 곧 답변 문장이 되도록 */}
-      <div className="text-xs font-semibold tracking-wide text-navy/60">핵심 답변</div>
+      <div className="text-xs font-semibold tracking-wide text-navy/70">핵심 답변</div>
       <p className="mt-1.5 text-[0.95rem] leading-relaxed text-navy sm:text-base">{a.answer}</p>
       <table className="mt-3 w-full border-collapse text-left text-sm">
         <caption className="sr-only">{a.name} 한눈에 보기</caption>
@@ -89,7 +89,7 @@ export function ServiceAnswerCard({ path }: { path?: string }) {
       {(SERVICE_QA[key.replace(/\/$/, "")] ?? []).length > 0 ? (
         // 네이버 자동완성에 실제로 뜬 세부 질문 — 상단 목차(h2/h3) 구조를 바꾸지 않도록 제목 태그 없이 질문·답으로 둔다
         <div className="mt-3 border-t border-beige-dark/70 pt-2.5" data-service-qa>
-          <div className="text-xs font-semibold tracking-wide text-navy/60">자주 검색되는 질문</div>
+          <div className="text-xs font-semibold tracking-wide text-navy/70">자주 검색되는 질문</div>
           {(SERVICE_QA[key.replace(/\/$/, "")] ?? []).map((item) => (
             <div key={item.q} className="mt-2">
               <p className="text-sm font-medium text-navy">Q. {item.q}</p>

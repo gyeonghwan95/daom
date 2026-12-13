@@ -158,7 +158,7 @@ export function CasesExplorerGrid({ cases }: CasesExplorerGridProps) {
         </div>
       </div>
 
-      <p className="text-sm text-navy/65">
+      <p className="text-sm text-navy/70">
         {filtered.length}건의 사례
         {activeCount > 0 ? " (필터 적용)" : ""}
       </p>
@@ -174,7 +174,7 @@ export function CasesExplorerGrid({ cases }: CasesExplorerGridProps) {
       ) : (
         <div className="rounded-2xl border border-beige-dark bg-beige/25 px-5 py-10 text-center">
           <p className="text-base font-medium text-navy">조건에 맞는 사례가 없습니다.</p>
-          <p className="mt-2 text-sm text-navy/65">
+          <p className="mt-2 text-sm text-navy/70">
             필터를 조정하거나 상담으로 비슷한 사례를 안내받아 보세요.
           </p>
           <button

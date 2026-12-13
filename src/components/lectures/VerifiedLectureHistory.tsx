@@ -52,7 +52,7 @@ function HistoryCard({
         </div>
       ) : null}
       <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs font-medium text-navy/55">
+        <p className="text-xs font-medium text-navy/70">
           {formatDate(entry)}
           {" · "}
           {LECTURE_INSTITUTION_TYPE_LABELS[entry.institutionType] ??
@@ -65,10 +65,10 @@ function HistoryCard({
         </h3>
         <p className="mt-1 text-sm text-navy/70">{entry.institution}</p>
         {entry.audience ? (
-          <p className="mt-1 text-xs text-navy/55">대상: {entry.audience}</p>
+          <p className="mt-1 text-xs text-navy/70">대상: {entry.audience}</p>
         ) : null}
         {entry.durationLabel || entry.durationMinutes ? (
-          <p className="mt-0.5 text-xs text-navy/55">
+          <p className="mt-0.5 text-xs text-navy/70">
             시간:{" "}
             {entry.durationLabel ??
               (entry.durationMinutes
@@ -80,7 +80,7 @@ function HistoryCard({
           {entry.summary}
         </p>
         {entry.topics.length ? (
-          <p className="mt-2 text-xs text-navy/55">
+          <p className="mt-2 text-xs text-navy/70">
             주제: {entry.topics.slice(0, 3).join(" · ")}
           </p>
         ) : null}
@@ -128,7 +128,7 @@ export function VerifiedLectureHistory({
     <section className="verified-lecture-history space-y-4">
       <div>
         <h2 className="text-lg font-semibold text-navy md:text-xl">{title}</h2>
-        <p className="mt-1 text-sm text-navy/65">{description}</p>
+        <p className="mt-1 text-sm text-navy/70">{description}</p>
       </div>
       <div className="profile-card-grid">
         {items.map((entry) => (
@@ -139,7 +139,7 @@ export function VerifiedLectureHistory({
           />
         ))}
       </div>
-      <p className="text-sm text-navy/65">
+      <p className="text-sm text-navy/70">
         전체 목록은{" "}
         <Link
           href="/강의이력"

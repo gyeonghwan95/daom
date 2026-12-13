@@ -60,7 +60,7 @@ export function HomeServicesSection({
                       <h3 className="text-lg font-semibold text-navy">
                         {service.title}
                       </h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/65 md:text-base">
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/70 md:text-base">
                         {service.description.split("—")[0]?.trim() ??
                           service.description}
                       </p>

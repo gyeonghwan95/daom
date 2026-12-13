@@ -114,7 +114,7 @@ export function SearchPageClient() {
       </form>
 
       {!deferredQuery ? (
-        <p className="text-sm text-navy/65">
+        <p className="text-sm text-navy/70">
           업무명, 지역명, 강의 주제 등으로 검색해 보세요.
         </p>
       ) : loading ? (
@@ -123,7 +123,7 @@ export function SearchPageClient() {
         <SearchEmptyState query={deferredQuery} />
       ) : (
         <div className="space-y-3">
-          <p className="text-sm text-navy/65" aria-live="polite">
+          <p className="text-sm text-navy/70" aria-live="polite">
             검색 결과 {totalCount}개
             {filter !== "all" ? ` · ${SEARCH_FILTER_LABELS[filter]}` : null}
           </p>
@@ -141,7 +141,7 @@ export function SearchPageClient() {
                     <SearchHighlight text={item.title} query={deferredQuery} />
                   </p>
                   {item.description ? (
-                    <p className="mt-1 line-clamp-2 text-sm text-navy/65">
+                    <p className="mt-1 line-clamp-2 text-sm text-navy/70">
                       <SearchHighlight
                         text={item.description}
                         query={deferredQuery}

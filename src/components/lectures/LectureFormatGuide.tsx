@@ -106,7 +106,7 @@ export function LectureFormatGuide({
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {format.title}
               </h3>
-              <p className="mt-2 text-xs font-semibold tracking-wide text-navy/55">
+              <p className="mt-2 text-xs font-semibold tracking-wide text-navy/70">
                 적합한 경우
               </p>
               <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-navy/75">
@@ -114,7 +114,7 @@ export function LectureFormatGuide({
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs font-semibold tracking-wide text-navy/55">
+              <p className="mt-3 text-xs font-semibold tracking-wide text-navy/70">
                 구성 예시
               </p>
               <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm text-navy/75">

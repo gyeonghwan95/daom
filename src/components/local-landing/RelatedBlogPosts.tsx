@@ -15,7 +15,7 @@ export function RelatedBlogPosts({ posts }: RelatedBlogPostsProps) {
         className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] card-surface p-5 md:p-8"
       >
         <h2 className="section-heading">법률 정보 더 보기</h2>
-        <p className="mt-2 text-sm text-navy/65">
+        <p className="mt-2 text-sm text-navy/70">
           더 많은 법률정보는 네이버 블로그에서 확인하실 수 있습니다.
         </p>
         <a
@@ -36,7 +36,7 @@ export function RelatedBlogPosts({ posts }: RelatedBlogPostsProps) {
       className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)] card-surface p-5 md:p-8"
     >
       <h2 className="section-heading">관련 칼럼</h2>
-      <p className="mt-2 text-sm text-navy/65">
+      <p className="mt-2 text-sm text-navy/70">
         같은 주제의 법률 정보를 더 읽어보실 수 있습니다.
       </p>
       <ul className="mt-4 space-y-2">
@@ -57,7 +57,7 @@ export function RelatedBlogPosts({ posts }: RelatedBlogPostsProps) {
       >
         블로그 안내 보기 →
       </Link>
-      <p className="mt-4 text-sm text-navy/65">
+      <p className="mt-4 text-sm text-navy/70">
         더 많은 법률정보는{" "}
         <a
           href={naverBlogUrl}

@@ -9,7 +9,7 @@ export function BusanRegistryTable() {
   const offices = Object.values(BUSAN_REGISTRY_OFFICES);
   return (
     <table className="mt-3 w-full border-collapse text-left text-sm" data-registry-table>
-      <caption className="mb-1 text-left text-xs font-semibold text-navy/60">
+      <caption className="mb-1 text-left text-xs font-semibold text-navy/70">
         부산 부동산 소재지별 관할 등기소
       </caption>
       <thead>
@@ -28,7 +28,7 @@ export function BusanRegistryTable() {
             <td className="py-2 pr-3 text-navy/80">{o.districts.join("·")}</td>
             <td className="py-2 leading-relaxed text-navy/80">
               {o.name}
-              <span className="block text-xs text-navy/55">{o.address}</span>
+              <span className="block text-xs text-navy/70">{o.address}</span>
             </td>
           </tr>
         ))}

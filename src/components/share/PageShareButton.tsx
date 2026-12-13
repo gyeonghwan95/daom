@@ -127,7 +127,7 @@ export function PageShareButton({
       aria-label={copy.label}
       className={`absolute top-full z-40 mt-2 w-[min(19rem,calc(100vw-2rem))] ${variant === "bar" ? "left-0 sm:left-auto sm:right-0" : menuAlign === "end" ? "right-0" : "left-0"} rounded-2xl border border-navy/10 bg-white p-3 text-left shadow-[0_18px_40px_-18px_rgba(30,58,95,0.45)]`}
     >
-      <p className="px-1 text-xs font-semibold text-navy/60">이 안내를 그대로 보냅니다</p>
+      <p className="px-1 text-xs font-semibold text-navy/70">이 안내를 그대로 보냅니다</p>
       <div className="mt-2 grid gap-1.5">
         <button
           type="button"

@@ -54,7 +54,7 @@ export function ResourceHubView() {
           처음 문의할 때 무엇을 알려주면 되는지를 정리했습니다. 직접 신청하는 방법 안내나 서식 모음이 아니라, 의뢰 전에
           상황과 가지고 있는 자료를 정리하는 자료입니다.
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-navy/65">
+        <p className="mt-3 text-sm leading-relaxed text-navy/70">
           자료마다 빈 정리표와 한 장 이미지(PNG)·A4 PDF가 있어 가족 단체방이나 회사 담당자에게 그대로 보낼 수 있습니다.
           연락처나 가입 없이 볼 수 있고, 체크 표시는 저장되지 않습니다. 근거 확인일 {RESOURCE_VERIFIED_ON}.
         </p>

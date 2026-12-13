@@ -36,7 +36,7 @@ export function ContactBox() {
           <p className="text-sm leading-relaxed text-navy/75 sm:text-base">
             {consultationCopy.inquiryNotice}
           </p>
-          <p className="text-sm leading-relaxed text-navy/65">
+          <p className="text-sm leading-relaxed text-navy/70">
             <strong className="font-semibold text-navy/80">네이버톡톡</strong>은
             채팅 문의이고,{" "}
             <strong className="font-semibold text-navy/80">네이버 상담 예약</strong>

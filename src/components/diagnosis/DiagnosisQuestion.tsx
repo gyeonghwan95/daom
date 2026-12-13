@@ -39,13 +39,13 @@ export function DiagnosisQuestion({
       >
         {question.question}
         {question.required ? (
-          <span className="ml-2 align-middle text-xs font-semibold uppercase tracking-wide text-navy/45">
+          <span className="ml-2 align-middle text-xs font-semibold uppercase tracking-wide text-navy/70">
             필수
           </span>
         ) : null}
       </h3>
       {question.description ? (
-        <p id={descriptionId} className="mt-3 text-sm leading-relaxed text-navy/60 sm:text-base">
+        <p id={descriptionId} className="mt-3 text-sm leading-relaxed text-navy/70 sm:text-base">
           {question.description}
         </p>
       ) : null}

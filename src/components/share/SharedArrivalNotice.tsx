@@ -58,7 +58,7 @@ export function SharedArrivalNotice() {
             <button
               type="button"
               onClick={() => setAudience(null)}
-              className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-navy/60 hover:text-navy"
+              className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-navy/70 hover:text-navy"
             >
               먼저 읽어볼게요
             </button>

@@ -179,9 +179,9 @@ export function MetroRemoteTargetView({ spec, breadcrumbs }: MetroRemoteTargetVi
             <span className="font-semibold text-navy/85">
               {spec.author.role} {spec.author.name}
             </span>
-            <span className="text-navy/60"> · {spec.author.officeNote}</span>
+            <span className="text-navy/70"> · {spec.author.officeNote}</span>
           </p>
-          <p className="mt-1 text-xs text-navy/55">
+          <p className="mt-1 text-xs text-navy/70">
             근거 {spec.author.sources.join(", ")} · 최종 수정 {getEffectiveModified(spec.path, spec.dateModified)}
           </p>
         </aside>

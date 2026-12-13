@@ -24,7 +24,7 @@ export function AdminPageClient({ reviewsFetchedAt }: AdminPageClientProps) {
   }
 
   if (loading) {
-    return <p className="text-sm text-navy/60">세션 확인 중…</p>;
+    return <p className="text-sm text-navy/70">세션 확인 중…</p>;
   }
 
   if (!configured) {

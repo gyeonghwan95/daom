@@ -121,7 +121,7 @@ function CardGrid({
             <p className="mt-1 text-sm leading-relaxed text-navy/75">
               {item.description}
             </p>
-            <p className="mt-2 text-xs text-navy/55">{item.topics}</p>
+            <p className="mt-2 text-xs text-navy/70">{item.topics}</p>
           </Link>
         ))}
       </div>

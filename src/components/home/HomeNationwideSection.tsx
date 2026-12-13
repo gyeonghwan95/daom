@@ -34,7 +34,7 @@ export function HomeNationwideSection() {
       className="home-section mx-auto w-full max-w-6xl px-4 py-10 md:py-14"
       aria-labelledby="home-nationwide-heading"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/45">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">
         Nationwide matters
       </p>
       <h2

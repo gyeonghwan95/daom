@@ -68,7 +68,7 @@ function QualificationBadge({
           className={
             isAward
               ? "mt-1.5 text-sm font-medium text-amber-900/75"
-              : "mt-1.5 text-sm text-navy/65"
+              : "mt-1.5 text-sm text-navy/70"
           }
         >
           {detail}

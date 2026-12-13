@@ -354,7 +354,7 @@ export function LectureInquiryForm({
       aria-busy={submitting}
     >
       <div className="space-y-1.5">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/50">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy/70">
           {isTarget ? "출강 문의" : "강의 문의"}
         </p>
         {isTarget ? null : (
@@ -403,7 +403,7 @@ export function LectureInquiryForm({
         <details className="rounded-xl border border-navy/15 bg-white px-4 py-3">
           <summary className="cursor-pointer text-sm font-semibold text-navy">
             기관·대상·일정 더 적기
-            <span className="ml-2 text-xs font-medium text-navy/45">
+            <span className="ml-2 text-xs font-medium text-navy/70">
               선택 · 비워 두셔도 됩니다
             </span>
           </summary>
@@ -661,7 +661,7 @@ export function LectureInquiryForm({
         />
       </div>
       {!agree ? (
-        <p className="-mt-2 text-center text-xs text-navy/55">
+        <p className="-mt-2 text-center text-xs text-navy/70">
           개인정보 수집에 동의하시면 메일을 보낼 수 있습니다.
         </p>
       ) : null}
@@ -673,7 +673,7 @@ export function LectureInquiryForm({
         description="강의 일정·주제·대상만 전화나 카카오톡, 네이버톡톡으로 먼저 말씀하셔도 됩니다. 같은 담당 법무사가 직접 확인합니다."
       />
 
-      <p className="text-center text-xs text-navy/55">
+      <p className="text-center text-xs text-navy/70">
         보통 영업일 기준 빠르게 회신드립니다.{" "}
         <Link
           href="/강사소개"
@@ -726,7 +726,7 @@ function Field({
         {required ? (
           <RequiredBadge />
         ) : (
-          <span className="text-xs font-medium text-navy/40">선택</span>
+          <span className="text-xs font-medium text-navy/70">선택</span>
         )}
       </span>
       {children}

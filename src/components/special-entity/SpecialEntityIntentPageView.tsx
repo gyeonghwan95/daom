@@ -335,7 +335,7 @@ export function SpecialEntityIntentPageView({
                         className="block rounded-xl border border-beige-dark/80 bg-cream/30 p-3 no-underline hover:bg-cream/60"
                       >
                         <span className="font-medium text-navy">{link.label}</span>
-                        <p className="mt-1 text-xs text-navy/65">{link.description}</p>
+                        <p className="mt-1 text-xs text-navy/70">{link.description}</p>
                       </Link>
                     </li>
                   ))}

@@ -32,7 +32,7 @@ export function LawyerTrackRecordTables({
       aria-labelledby="track-record-heading"
     >
       <div>
-        <p className="text-sm font-medium text-navy/60">활동 기록</p>
+        <p className="text-sm font-medium text-navy/70">활동 기록</p>
         <h2 id="track-record-heading" className="section-heading mt-1">
           위원회·강의 실적
         </h2>
@@ -165,7 +165,7 @@ export function LawyerTrackRecordTables({
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-navy/60">
+        <p className="mt-3 text-sm text-navy/70">
           최근 {activities.length}건을 표시합니다. 시민도서관·청년기관 연속 특강과
           공익 상담 이력은{" "}
           <Link

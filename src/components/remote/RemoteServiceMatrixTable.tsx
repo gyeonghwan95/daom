@@ -107,7 +107,7 @@ export function RemoteServiceMatrixTable({
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-navy/60">
+      <p className="mt-3 text-xs text-navy/70">
         A · {getRemoteSuitabilityLabel("A")} / B ·{" "}
         {getRemoteSuitabilityLabel("B")} / C · {getRemoteSuitabilityLabel("C")}
       </p>

@@ -212,7 +212,7 @@ export function LectureTopicFinder() {
 
   return (
     <div className="lecture-topic-finder rounded-2xl border border-navy/10 bg-cream/30 p-4 md:p-6">
-      <p className="text-sm text-navy/65">
+      <p className="text-sm text-navy/70">
         대상·목적·시간만 고르면 맞는 강의 방향과 문의에 필요한 정보를
         안내합니다. 추천 결과는 상담을 돕기 위한 참고용입니다.
       </p>
@@ -270,7 +270,7 @@ export function LectureTopicFinder() {
           </div>
           <button
             type="button"
-            className="mt-3 text-sm text-navy/60 underline-offset-2 hover:underline"
+            className="mt-3 text-sm text-navy/70 underline-offset-2 hover:underline"
             onClick={() => setStep(1)}
           >
             이전
@@ -304,7 +304,7 @@ export function LectureTopicFinder() {
           </div>
           <button
             type="button"
-            className="mt-3 text-sm text-navy/60 underline-offset-2 hover:underline"
+            className="mt-3 text-sm text-navy/70 underline-offset-2 hover:underline"
             onClick={() => setStep(2)}
           >
             이전
@@ -314,7 +314,7 @@ export function LectureTopicFinder() {
 
       {step === 4 && result ? (
         <div id="finder-result" className="mt-5 space-y-3 rounded-xl border border-beige-dark bg-white p-4">
-          <p className="text-xs font-semibold tracking-wide text-navy/55">
+          <p className="text-xs font-semibold tracking-wide text-navy/70">
             추천 결과
           </p>
           <h3 className="text-lg font-semibold text-navy">{result.title}</h3>
@@ -353,7 +353,7 @@ export function LectureTopicFinder() {
           </div>
           <button
             type="button"
-            className="text-sm text-navy/60 underline-offset-2 hover:underline"
+            className="text-sm text-navy/70 underline-offset-2 hover:underline"
             onClick={() => {
               setStep(1);
               setAudience(null);

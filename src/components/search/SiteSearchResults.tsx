@@ -47,7 +47,7 @@ export function SiteSearchResults({
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-navy/60" aria-live="polite">
+      <p className="text-xs text-navy/70" aria-live="polite">
         검색 결과 {totalCount}개
         {totalCount > results.length
           ? ` (상위 ${results.length}개 표시)`

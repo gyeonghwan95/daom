@@ -25,7 +25,7 @@ export default function Error({ error, reset }: ErrorProps) {
       className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-4 py-16"
       role="alert"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/50">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/70">
         일시적인 오류
       </p>
       <h1 className="mt-2 text-2xl font-semibold text-navy">

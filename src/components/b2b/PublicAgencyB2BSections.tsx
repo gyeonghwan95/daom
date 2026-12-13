@@ -7,7 +7,7 @@ export function PublicAgencyB2BSections() {
         id="agency-quick-inquiry"
         className="scroll-mt-[calc(var(--header-height)+1rem)]"
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-navy/50">
+        <p className="text-xs font-semibold uppercase tracking-wide text-navy/70">
           기관 담당자용
         </p>
         <h2 className="section-heading mt-2">기관 담당자용 빠른 문의</h2>

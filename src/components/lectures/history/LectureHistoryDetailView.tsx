@@ -47,7 +47,7 @@ export function LectureHistoryDetailView({
   return (
     <div className="space-y-10 md:space-y-12">
       <header className="space-y-3">
-        <p className="text-sm text-navy/60">
+        <p className="text-sm text-navy/70">
           {typeLabel} · {entry.city}
           {entry.district ? ` · ${entry.district}` : ""}
         </p>
@@ -182,7 +182,7 @@ export function LectureHistoryDetailView({
                 <Link href={`/강의이력/${item.slug}`} className="readability-link-card">
                   <span>
                     {item.institution} · {item.shortTitle ?? item.title}
-                    <span className="block text-xs text-navy/55">
+                    <span className="block text-xs text-navy/70">
                       {getLectureHistoryDisplayDate(item)}
                     </span>
                   </span>
@@ -293,7 +293,7 @@ export function LectureHistoryDetailView({
 function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-beige-dark bg-cream/40 px-3 py-3">
-      <dt className="text-xs text-navy/55">{label}</dt>
+      <dt className="text-xs text-navy/70">{label}</dt>
       <dd className="mt-1 text-sm font-medium text-navy">{value}</dd>
     </div>
   );

@@ -12,14 +12,14 @@ export function DiagnosisProgress({ step, total, finished }: DiagnosisProgressPr
     <div className="diagnosis-wizard__progress border-b border-navy/8 bg-gradient-to-r from-beige/70 via-cream to-beige/40 px-4 py-5 sm:px-7">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-navy-light">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy-light">
             자가진단
           </p>
           <p className="mt-1 text-sm font-semibold text-navy" id="diagnosis-progress-label">
             {finished ? "진단 결과" : `질문 ${Math.min(currentStep, total)} / ${total}`}
           </p>
         </div>
-        <span className="text-sm font-semibold tabular-nums text-navy/55" aria-hidden>
+        <span className="text-sm font-semibold tabular-nums text-navy/70" aria-hidden>
           {percent}%
         </span>
       </div>

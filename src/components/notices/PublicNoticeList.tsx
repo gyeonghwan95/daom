@@ -31,7 +31,7 @@ export function PublicNoticeList() {
   }, []);
 
   if (notices == null) {
-    return <p className="body-text text-navy/60">공지사항을 불러오는 중…</p>;
+    return <p className="body-text text-navy/70">공지사항을 불러오는 중…</p>;
   }
 
   if (error) {

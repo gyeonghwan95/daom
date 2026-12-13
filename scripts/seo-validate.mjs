@@ -171,8 +171,24 @@ function assertCanonicalHelper() {
   console.log("[seo:validate] canonical helper OK");
 }
 
+/**
+ * 색인 정책의 대표(canonical) 페이지가 다시 정리되면 연쇄(A→B→C)나 noindex 대표가 생긴다(2026-12-13 /소유권이전등기기한).
+ * 대표는 항상 색인되는 마지막 페이지여야 한다.
+ */
+function assertIndexPolicyCanonicals() {
+  const policy = JSON.parse(fs.readFileSync(path.join(ROOT, "seo/index-policy.json"), "utf8"));
+  const noindex = new Set(policy.noindex ?? []);
+  const overrides = policy.canonicalOverrides ?? {};
+  for (const [from, to] of Object.entries(overrides)) {
+    if (overrides[to]) fail(`index-policy canonical chain: ${from} → ${to} → ${overrides[to]} (대표를 ${overrides[to]}로 바로 지정)`);
+    if (noindex.has(to)) fail(`index-policy canonical target is noindex: ${from} → ${to}`);
+  }
+  console.log(`[seo:validate] index-policy canonicals OK (${Object.keys(overrides).length})`);
+}
+
 assertRss();
 assertRobotsSource();
+assertIndexPolicyCanonicals();
 assertSitemapManifest();
 assertCanonicalHelper();
 console.log(`[seo:validate] all checks passed (${SITE})`);

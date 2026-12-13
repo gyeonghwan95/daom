@@ -16,7 +16,7 @@ export function ConsultEmpathyLead() {
     <>
       <p className="readability-hero__empathy">{line}</p>
       {boundary ? (
-        <p className="mt-2 text-xs leading-relaxed text-navy/65 md:text-sm" role="note">
+        <p className="mt-2 text-xs leading-relaxed text-navy/70 md:text-sm" role="note">
           {boundary}
         </p>
       ) : null}

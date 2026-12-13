@@ -16,7 +16,7 @@ export function NapInfoBlock({
   const nap = getNapInfo();
   const isFooter = variant === "footer";
 
-  const labelClass = isFooter ? "text-white/50" : "font-semibold text-navy";
+  const labelClass = isFooter ? "text-white/60" : "font-semibold text-navy";
   const valueClass = isFooter
     ? "mt-1 font-medium text-white/90"
     : "mt-1 text-navy/80";
@@ -32,7 +32,7 @@ export function NapInfoBlock({
       className={
         isFooter
           ? "mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm lg:grid-cols-3"
-          : "grid gap-x-4 gap-y-5 sm:grid-cols-2"
+          : "grid grid-cols-2 gap-x-4 gap-y-5"
       }
     >
       <div>
@@ -43,7 +43,7 @@ export function NapInfoBlock({
         <dt className={labelClass}>대표자</dt>
         <dd className={valueClass}>{nap.representative}</dd>
       </div>
-      <div className={isFooter ? "col-span-2" : "sm:col-span-2"}>
+      <div className="col-span-2">
         <dt className={labelClass}>주소</dt>
         <dd className={`${valueClass} leading-relaxed`}>{nap.address}</dd>
       </div>
@@ -61,9 +61,10 @@ export function NapInfoBlock({
       </div>
       <div>
         <dt className={labelClass}>팩스</dt>
-        <dd className={valueClass}>{nap.fax}</dd>
+        {/* 옆 칸 전화번호(누르기 쉽게 44px 높이)와 글자 높이를 맞춘다 */}
+        <dd className={`${valueClass} flex min-h-11 items-center`}>{nap.fax}</dd>
       </div>
-      <div>
+      <div className={isFooter ? undefined : "col-span-2 sm:col-span-1"}>
         <dt className={labelClass}>이메일</dt>
         <dd className={isFooter ? "mt-1" : valueClass}>
           <a
@@ -74,7 +75,7 @@ export function NapInfoBlock({
           </a>
         </dd>
       </div>
-      <div>
+      <div className={isFooter ? undefined : "col-span-2 sm:col-span-1"}>
         <dt className={labelClass}>홈페이지</dt>
         <dd className={isFooter ? "mt-1" : valueClass}>
           <a
@@ -90,7 +91,7 @@ export function NapInfoBlock({
           className={
             isFooter
               ? "col-span-2 lg:col-span-3"
-              : "sm:col-span-2 border-t border-beige-dark pt-5"
+              : "col-span-2 border-t border-beige-dark pt-5"
           }
         >
           <dt className={labelClass}>운영시간</dt>
@@ -98,7 +99,7 @@ export function NapInfoBlock({
             <OfficeHoursDetail variant={isFooter ? "footer" : "default"} />
             <span
               className={
-                isFooter ? "mt-3 block text-white/60" : "mt-3 block text-navy/60"
+                isFooter ? "mt-3 block text-white/60" : "mt-3 block text-navy/70"
               }
             >
               {nap.openingHoursNote}
@@ -107,7 +108,7 @@ export function NapInfoBlock({
         </div>
       ) : null}
       {showBusinessRegistration ? (
-        <div className={isFooter ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-2"}>
+        <div className={isFooter ? "sm:col-span-2 lg:col-span-3" : "col-span-2"}>
           <dt className={labelClass}>사업자등록번호</dt>
           <dd className={valueClass}>{nap.businessRegistrationNumber}</dd>
         </div>

@@ -13,7 +13,7 @@ export function ResourceChecklist({ checks }: { checks: ResourceCheck[] }) {
 
   return (
     <div>
-      <p className="text-sm text-navy/60 print:hidden" aria-live="polite">
+      <p className="text-sm text-navy/70 print:hidden" aria-live="polite">
         확인한 항목 {count} / {checks.length} · 체크 표시는 이 화면을 닫으면 지워집니다
       </p>
       <ol className="mt-3 space-y-3">
@@ -35,7 +35,7 @@ export function ResourceChecklist({ checks }: { checks: ResourceCheck[] }) {
                   className="mt-1 h-5 w-5 shrink-0 accent-[var(--navy,#152a45)] print:hidden"
                 />
                 <label htmlFor={id} className="text-base font-bold leading-snug text-navy md:text-lg">
-                  <span className="mr-1 text-navy/50">{i + 1}.</span>
+                  <span className="mr-1 text-navy/70">{i + 1}.</span>
                   {check.title}
                 </label>
               </div>

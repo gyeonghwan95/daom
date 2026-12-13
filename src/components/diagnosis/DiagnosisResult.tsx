@@ -50,7 +50,7 @@ function Checklist({ items }: { items: string[] }) {
           className="flex gap-3 rounded-xl border border-beige-dark bg-white px-4 py-3.5 text-sm leading-relaxed text-navy/80"
         >
           <span
-            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-navy/15 text-[0.6rem] font-bold text-navy/45"
+            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-navy/15 text-xs font-bold text-navy/70"
             aria-hidden
           >
             ✓
@@ -95,7 +95,7 @@ export function DiagnosisResult({
           {summary.highlights.length > 0 ? (
             <ul className="mt-4 space-y-2 border-t border-beige-dark/80 pt-4">
               {summary.highlights.map((item) => (
-                <li key={item} className="text-sm text-navy/65">
+                <li key={item} className="text-sm text-navy/70">
                   · {item}
                 </li>
               ))}
@@ -118,13 +118,13 @@ export function DiagnosisResult({
           ) : null}
         </div>
         <p className="mt-3 text-sm leading-relaxed text-navy/75">{risk.hint}</p>
-        <p className="mt-2 text-xs leading-relaxed text-navy/55">
+        <p className="mt-2 text-xs leading-relaxed text-navy/70">
           법률적 결론이 아닌 참고 안내이며, 사실관계·서류에 따라 달라질 수 있습니다.
         </p>
       </div>
 
       <div className="diagnosis-result__hero">
-        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-navy-light">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy-light">
           Diagnosis Result
         </p>
         <h3 id="diagnosis-result-heading" className="mt-2 text-2xl font-bold text-navy sm:text-3xl">
@@ -149,7 +149,7 @@ export function DiagnosisResult({
       </ResultSection>
 
       <ResultSection id="diagnosis-documents" title="준비 서류">
-        <p className="mb-3 text-sm text-navy/60">
+        <p className="mb-3 text-sm text-navy/70">
           업무·상황에 따라 추가 서류가 필요할 수 있습니다. 아래는 우선 확인하면 좋은
           항목입니다.
         </p>

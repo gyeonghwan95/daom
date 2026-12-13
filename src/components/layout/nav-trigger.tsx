@@ -8,7 +8,7 @@ export function NavChevron({ open }: { open: boolean }) {
       fill="none"
       aria-hidden
       className={[
-        "ml-1 shrink-0 text-navy/40 transition-transform duration-200 motion-reduce:transition-none",
+        "ml-1 shrink-0 text-navy/70 transition-transform duration-200 motion-reduce:transition-none",
         open ? "rotate-180" : "",
       ].join(" ")}
     >

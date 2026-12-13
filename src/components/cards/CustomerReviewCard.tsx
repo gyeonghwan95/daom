@@ -28,7 +28,7 @@ export function CustomerReviewCard({
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-navy">{review.nickname}</p>
-          <p className="mt-1 text-xs text-navy/55">
+          <p className="mt-1 text-xs text-navy/70">
             {review.created}
             {review.visitCount && review.visitCount > 1
               ? ` · ${review.visitCount}번째 방문`

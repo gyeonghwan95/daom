@@ -30,7 +30,7 @@ export function SpeakerProfileSection({
   return (
     <div className="lecture-print-profile space-y-5 rounded-2xl border border-navy/10 bg-cream/40 p-5 md:p-6">
       <div>
-        <p className="text-sm text-navy/60">{lawyerProfileMeta.organization}</p>
+        <p className="text-sm text-navy/70">{lawyerProfileMeta.organization}</p>
         <h3 className="text-xl font-bold text-navy md:text-2xl">
           {lawyerProfileMeta.fullTitle}
         </h3>
@@ -50,7 +50,7 @@ export function SpeakerProfileSection({
               >
                 <p className="text-sm font-medium text-navy">{item.name}</p>
                 {item.detail ? (
-                  <p className="mt-0.5 text-xs text-navy/65">{item.detail}</p>
+                  <p className="mt-0.5 text-xs text-navy/70">{item.detail}</p>
                 ) : null}
               </li>
             ))}
@@ -65,7 +65,7 @@ export function SpeakerProfileSection({
                 className="rounded-xl border border-beige-dark bg-white px-3 py-2.5"
               >
                 <p className="text-sm font-medium text-navy">{item.name}</p>
-                <p className="mt-0.5 text-xs text-navy/65">
+                <p className="mt-0.5 text-xs text-navy/70">
                   {[item.detail, item.year].filter(Boolean).join(" · ")}
                 </p>
               </li>
@@ -95,7 +95,7 @@ export function SpeakerProfileSection({
               key={item.title}
               className="rounded-xl border border-beige-dark bg-white px-4 py-3"
             >
-              <p className="text-xs font-medium text-navy/55">{item.period}</p>
+              <p className="text-xs font-medium text-navy/70">{item.period}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy">
                 {item.title}
               </p>

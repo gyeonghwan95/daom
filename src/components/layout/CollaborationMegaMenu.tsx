@@ -68,7 +68,7 @@ export function CollaborationMegaMenu({
               if (!links.length) return null;
               return (
                 <div key={area.id} className="min-w-0">
-                  <p className="mb-2 border-b border-beige-dark pb-1.5 text-xs font-semibold tracking-wide text-navy/50">
+                  <p className="mb-2 border-b border-beige-dark pb-1.5 text-xs font-semibold tracking-wide text-navy/70">
                     {area.title}
                   </p>
                   <ul className="space-y-0.5">

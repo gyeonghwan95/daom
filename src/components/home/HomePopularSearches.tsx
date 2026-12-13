@@ -199,7 +199,6 @@ const POPULAR_SEARCH_CARDS = [
 export function HomePopularSearches() {
   return (
     <section
-      id="home-popular-searches"
       className="relative w-full border-t border-beige-dark bg-white py-14 md:py-20"
     >
       <Container>
@@ -221,7 +220,7 @@ export function HomePopularSearches() {
                 <span className="text-base font-semibold text-navy md:text-lg">
                   {card.label}
                 </span>
-                <span className="mt-1 text-sm text-navy/65">{card.hint}</span>
+                <span className="mt-1 text-sm text-navy/70">{card.hint}</span>
               </Link>
             </li>
           ))}

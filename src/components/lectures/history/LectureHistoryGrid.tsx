@@ -12,7 +12,7 @@ export function LectureHistoryGrid({
 }: LectureHistoryGridProps) {
   if (items.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-beige-dark bg-cream/40 px-4 py-8 text-center text-sm text-navy/65">
+      <p className="rounded-2xl border border-dashed border-beige-dark bg-cream/40 px-4 py-8 text-center text-sm text-navy/70">
         조건에 맞는 그동안 다녀온 강의이 없습니다. 검색어나 필터를 바꿔 보세요.
       </p>
     );

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { ContactNapStrip } from "@/components/contact/ContactNapStrip";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { NationwideServiceCard } from "@/components/nationwide/NationwideServiceCard";
 import { ArticleVisualSlot } from "@/components/media/ArticleVisual";
@@ -58,11 +57,11 @@ export default function ContactPage() {
         ]}
         showConsultationCTA={false}
       >
-        <ContactNapStrip />
+        {/* 연락처는 한 번만, 첫 화면 바로 아래에 둔다(예전엔 요약 띠와 전체 목록이 두 번 나왔다) */}
+        <ContactSection />
         <NationwideServiceCard />
         <BusinessCredentialSlot path="/contact" slug="contact" />
         <ArticleVisualSlot path="/contact" slot="before-cta" />
-        <ContactSection />
         <section
           id="inquiry-process"
           className="mt-10 scroll-mt-[calc(var(--header-height)+1rem)]"

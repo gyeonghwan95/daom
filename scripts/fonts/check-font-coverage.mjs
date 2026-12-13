@@ -19,6 +19,10 @@ const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/fonts/font-subs
 const covered = new Set(Object.values(meta).flatMap((m) => m.codepoints));
 
 const missing = new Map(); // 글자 -> 쓰인 페이지 수
+// ks 조각(약 177KB)은 거의 쓰지 않는 글자 묶음이다. 여기 든 글자가 공통 문구(헤더·푸터·상담 안내)에 들어가면
+// 거의 모든 페이지가 이 조각을 통째로 받는다(2026-12: '여쭤'의 '쭤' 한 글자로 1,952쪽이 받았다).
+const ksCodepoints = new Set(meta.ks?.codepoints ?? []);
+const ksUsage = new Map(); // ks 글자 -> 쓰인 페이지 수
 let pages = 0;
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,6 +35,7 @@ function walk(dir) {
       const text = html.replace(/<[^>]+>/g, "\n");
       for (const ch of new Set(text)) {
         const cp = ch.codePointAt(0);
+        if (ksCodepoints.has(cp)) ksUsage.set(ch, (ksUsage.get(ch) || 0) + 1);
         if (cp < 0x20 || cp === 0xa0 || covered.has(cp)) continue;
         missing.set(ch, (missing.get(ch) || 0) + 1);
       }
@@ -44,7 +49,15 @@ const rows = [...missing].sort((a, b) => b[1] - a[1]);
 const hangul = rows.filter(([c]) => isHangul(c));
 console.log(`페이지 ${pages}개 검사, 글꼴 미포함 글자 ${rows.length}종(한글 ${hangul.length}자)`);
 if (rows.length) console.log("  " + rows.slice(0, 40).map(([c, n]) => `${c}(${n})`).join(" "));
-if (strict && hangul.length > 5) {
+// 페이지의 10% 넘게 쓰이는 ks 글자는 문구를 바꾸거나 build-font-subsets.py 를 다시 돌려 앞 조각으로 옮긴다.
+const ksWide = [...ksUsage].filter(([, n]) => n > pages * 0.1).sort((a, b) => b[1] - a[1]);
+if (ksWide.length) {
+  console.warn(
+    `ks 조각(드문 글자)을 많은 페이지가 받습니다: ${ksWide.map(([c, n]) => `${c}(${n}쪽)`).join(" ")}` +
+      " — 공통 문구의 글자를 바꾸거나 글꼴 조각을 다시 만드세요.",
+  );
+}
+if (strict && (hangul.length > 5 || ksWide.length)) {
   console.error("한글 미포함 글자가 많습니다. scripts/fonts/build-font-subsets.py 를 다시 실행하세요.");
   process.exit(1);
 }

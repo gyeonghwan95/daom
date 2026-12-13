@@ -169,7 +169,7 @@ export function LawyerTrustShowcase() {
                       <span className="h-2 w-2 shrink-0 rounded-full bg-[#b08d57]" aria-hidden />
                       {f.label}
                     </span>
-                    <span className="mt-0.5 block truncate pl-4 text-xs text-navy/55">{f.sub}</span>
+                    <span className="mt-0.5 block truncate pl-4 text-xs text-navy/70">{f.sub}</span>
                   </figcaption>
                   <TrustInfographicViewer
                     image={f.img}
@@ -182,7 +182,7 @@ export function LawyerTrustShowcase() {
               ))}
             </div>
             <div className="mt-3 flex flex-col items-stretch gap-3 @lg:flex-row @lg:items-center @lg:justify-between">
-              <p className="text-center text-xs leading-relaxed text-navy/60 @lg:text-left">
+              <p className="text-center text-xs leading-relaxed text-navy/70 @lg:text-left">
                 이미지를 누르면 원본 전체를 크게 볼 수 있습니다.
               </p>
               <Link
@@ -196,7 +196,7 @@ export function LawyerTrustShowcase() {
                 안윤정 법무사는 누구일까?
                 {/* 좁은 폰(카드 폭 384px 미만)에서는 화살표를 빼야 글자가 한 줄에 들어간다 */}
                 <span
-                  className="hidden text-navy/50 transition-transform duration-200 group-hover:translate-x-0.5 @sm:inline"
+                  className="hidden text-navy/70 transition-transform duration-200 group-hover:translate-x-0.5 @sm:inline"
                   aria-hidden
                 >
                   →

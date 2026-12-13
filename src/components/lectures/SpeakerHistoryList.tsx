@@ -22,7 +22,7 @@ export function SpeakerHistoryList({
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-navy md:text-lg">{title}</h2>
-          <p className="mt-1 text-sm text-navy/60">
+          <p className="mt-1 text-sm text-navy/70">
             확인된 출강 {lines.length}건 · 기관·주제·일정을 기준으로 정리했습니다.
           </p>
         </div>
@@ -48,12 +48,12 @@ export function SpeakerHistoryList({
                     {line.title}
                   </span>
                   {line.meta ? (
-                    <span className="mt-0.5 block text-xs text-navy/45">
+                    <span className="mt-0.5 block text-xs text-navy/70">
                       {line.meta}
                     </span>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-xs text-navy/60 sm:text-right">
+                <span className="shrink-0 text-xs text-navy/70 sm:text-right">
                   {line.institution}
                 </span>
               </Link>
@@ -64,12 +64,12 @@ export function SpeakerHistoryList({
                     {line.title}
                   </span>
                   {line.meta ? (
-                    <span className="mt-0.5 block text-xs text-navy/45">
+                    <span className="mt-0.5 block text-xs text-navy/70">
                       {line.meta}
                     </span>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-xs text-navy/60">
+                <span className="shrink-0 text-xs text-navy/70">
                   {line.institution}
                 </span>
               </div>

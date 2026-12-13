@@ -29,7 +29,7 @@ export function B2BHero({
   const { kakao } = getContactInfo();
   return (
     <header className="b2b-hero space-y-5 border-b border-beige-dark pb-8 md:space-y-6 md:pb-10">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55 md:text-sm">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/70 md:text-sm">
         <span className="mr-2 rounded bg-navy/10 px-1.5 py-0.5 normal-case tracking-normal text-navy/80">
           법무사 업무 협업 안내
         </span>
@@ -55,7 +55,7 @@ export function B2BHero({
           className="btn-primary inline-flex min-h-12 items-center px-6"
         >
           {!hideInquiryBadge && !primaryCta.href.startsWith("#") ? (
-            <span className="mr-2 rounded bg-white/20 px-1.5 py-0.5 text-[0.65rem] font-semibold tracking-wide">
+            <span className="mr-2 rounded bg-white/20 px-1.5 py-0.5 text-xs font-semibold tracking-wide">
               협업 문의
             </span>
           ) : null}
@@ -117,7 +117,7 @@ export function B2BHero({
               className="rounded-lg border border-beige-dark/80 bg-white/70 px-3 py-3"
             >
               <p className="text-sm font-semibold text-navy">{item.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-navy/65">
+              <p className="mt-1 text-xs leading-relaxed text-navy/70">
                 {item.detail}
               </p>
             </li>

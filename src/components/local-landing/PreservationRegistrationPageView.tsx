@@ -130,7 +130,7 @@ export function PreservationRegistrationPageView({
               <p className="mt-2 text-sm leading-relaxed text-navy/85 md:text-base">
                 {card.description}
               </p>
-              <p className="mt-3 text-xs text-navy/60 md:text-sm">
+              <p className="mt-3 text-xs text-navy/70 md:text-sm">
                 {card.keywords.join(" · ")}
               </p>
             </InfoCard>

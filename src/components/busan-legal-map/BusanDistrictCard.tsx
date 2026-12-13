@@ -23,7 +23,7 @@ export function BusanDistrictCard({ district }: BusanDistrictCardProps) {
         </div>
         <p className="mt-2 text-sm leading-relaxed text-navy/70">{district.context}</p>
         {registry ? (
-          <p className="mt-2 text-xs leading-relaxed text-navy/55">
+          <p className="mt-2 text-xs leading-relaxed text-navy/70">
             부동산등기 관할: {registry.name}
           </p>
         ) : null}
@@ -56,7 +56,7 @@ export function BusanDistrictCard({ district }: BusanDistrictCardProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy-light">
           주요 상담 주제
         </p>
-        <p className="mt-1.5 text-sm leading-relaxed text-navy/65">
+        <p className="mt-1.5 text-sm leading-relaxed text-navy/70">
           {district.keywords.join(", ")}
         </p>
       </div>

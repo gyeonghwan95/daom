@@ -67,7 +67,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
                     sizes="(max-width: 64rem) 100vw, 14rem"
                   />
                 </div>
-                <figcaption className="mt-2 text-xs leading-relaxed text-navy/60">
+                <figcaption className="mt-2 text-xs leading-relaxed text-navy/70">
                   {heroPhoto.caption}
                 </figcaption>
               </figure>
@@ -81,7 +81,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
                 key={fact.label}
                 className="rounded-xl border border-navy/10 bg-cream/50 px-3 py-2"
               >
-                <dt className="text-xs font-semibold text-navy/55">{fact.label}</dt>
+                <dt className="text-xs font-semibold text-navy/70">{fact.label}</dt>
                 <dd className="mt-0.5 text-sm font-medium text-navy">{fact.value}</dd>
               </div>
             ))}
@@ -129,11 +129,11 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
               key={item.length}
               className="rounded-xl border border-navy/10 bg-white/80 p-4"
             >
-              <p className="text-xs font-semibold tracking-wide text-navy/55">
+              <p className="text-xs font-semibold tracking-wide text-navy/70">
                 {item.length}
               </p>
               <p className="mt-1 font-semibold text-navy">{item.title}</p>
-              <p className="mt-1 text-sm text-navy/65">{item.fit}</p>
+              <p className="mt-1 text-sm text-navy/70">{item.fit}</p>
               <ol className="mt-2 list-decimal space-y-0.5 pl-5 text-sm text-navy/80">
                 {item.outline.map((line) => (
                   <li key={line}>{line}</li>
@@ -171,7 +171,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 18rem"
                 />
                 <span className="block px-3.5 pb-3.5 pt-3">
-                  <span className="text-xs font-semibold text-navy/55">
+                  <span className="text-xs font-semibold text-navy/70">
                     {badge}
                     {item.date ? ` · ${item.date}` : ""}
                   </span>
@@ -219,7 +219,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
                     sizes="(max-width: 640px) 100vw, 22rem"
                   />
                 </div>
-                <figcaption className="mt-1.5 text-xs text-navy/60">{photo.caption}</figcaption>
+                <figcaption className="mt-1.5 text-xs text-navy/70">{photo.caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -405,7 +405,7 @@ function CardGrid({ cards }: { cards: LectureTargetCard[] }) {
             </ul>
           ) : null}
           {withMedia && card.image ? (
-            <p className="mt-2 text-xs leading-relaxed text-navy/55">{card.image.caption}</p>
+            <p className="mt-2 text-xs leading-relaxed text-navy/70">{card.image.caption}</p>
           ) : null}
           </div>
         </div>

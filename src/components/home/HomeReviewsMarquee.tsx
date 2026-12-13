@@ -25,7 +25,7 @@ export function HomeReviewsMarquee({
     return (
       <div className="flex h-[14rem] flex-col justify-center rounded-2xl border border-dashed border-beige-dark bg-cream/60 px-5 py-6 text-center md:h-[15.5rem]">
         <p className="text-sm font-semibold text-navy">고객 후기</p>
-        <p className="mt-2 text-sm leading-relaxed text-navy/65">
+        <p className="mt-2 text-sm leading-relaxed text-navy/70">
           네이버 플레이스 방문자 리뷰를 준비 중입니다.
         </p>
         <div className="mt-4 flex flex-col items-center gap-2">
@@ -56,7 +56,7 @@ export function HomeReviewsMarquee({
             고객 후기
           </h3>
           {countLabel ? (
-            <p className="mt-0.5 text-xs font-medium text-navy/55">{countLabel}</p>
+            <p className="mt-0.5 text-xs font-medium text-navy/70">{countLabel}</p>
           ) : null}
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-3">

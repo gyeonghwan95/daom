@@ -80,12 +80,12 @@ export function ArticleVisualFigure({ placement, asset, className = "" }: Articl
         <div
           className={`${ASPECT_CLASS[aspect]} flex items-center justify-center px-4`}
         >
-          <p className="body-text text-center text-sm text-navy/60">
+          <p className="body-text text-center text-sm text-navy/70">
             {placement.overlayText ?? "관련 안내 이미지"}
           </p>
         </div>
         {placement.caption ? (
-          <figcaption className="border-t border-beige-dark px-4 py-2.5 text-sm text-navy/65">
+          <figcaption className="border-t border-beige-dark px-4 py-2.5 text-sm text-navy/70">
             {placement.caption}
           </figcaption>
         ) : null}
@@ -138,7 +138,7 @@ export function ArticleVisualFigure({ placement, asset, className = "" }: Articl
                 className={`mb-2.5 block h-[2px] w-9 bg-[#d6b77a] md:mb-3 md:w-11 ${alignRight ? "ml-auto" : overlayPos === "center" ? "mx-auto" : ""}`}
               />
               {placement.eyebrow ? (
-                <p className="mb-1.5 text-[0.7rem] font-medium tracking-[0.08em] text-[#ecd9ad] [text-shadow:0_1px_8px_rgba(10,19,32,0.6)] md:mb-2 md:text-[0.78rem]">
+                <p className="mb-1.5 text-xs font-medium tracking-[0.08em] text-[#ecd9ad] [text-shadow:0_1px_8px_rgba(10,19,32,0.6)] md:mb-2 md:text-[0.78rem]">
                   {placement.eyebrow}
                 </p>
               ) : null}
