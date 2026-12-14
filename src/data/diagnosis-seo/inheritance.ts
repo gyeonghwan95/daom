@@ -135,7 +135,9 @@ export const inheritanceRenunciationSeo: DiagnosisSeoPack = {
 };
 
 export const qualifiedAcceptanceSeo: DiagnosisSeoPack = {
-  metaTitle: "한정승인 절차·상속채무 자가진단 | 부산 한정승인 법무사",
+  // 2026-12-14: '| 부산 한정승인 법무사' 꼬리가 담당 페이지(/부산한정승인)의 헤드 검색어와 겹쳐, /부산한정승인 제목 검색에 이 페이지가 대신 노출됨.
+  // 다른 자가진단(/상속포기자가진단)과 같은 꼬리로 맞춘다.
+  metaTitle: "한정승인 절차·상속채무 자가진단 | 다옴법무사사무소",
   metaDescription:
     "한정승인 절차와 상속채무 처리 방향을 자가진단으로 점검하세요. 상속포기와 한정승인 차이, 부산 가정법원 제출 서류·3개월 기한을 안내합니다.",
   h1: "부산 한정승인 자가진단 — 상속채무·절차·상속포기와의 차이",

@@ -556,9 +556,28 @@ export function buildLocalLandingPage(
     directionsNote,
     ctaDescription: consultationCopy.default,
     relatedBlogHrefs: getRelatedBlogPosts(config.serviceSlug),
-    relatedServiceLinks: [{ href: "/about", label: "안윤정 법무사 소개" }],
+    relatedServiceLinks: [
+      ...busanInheritanceOwnerLink(config),
+      { href: "/about", label: "안윤정 법무사 소개" },
+    ],
     relatedRegionLinks: parentAndNeighborhoodLinks(config),
   };
+}
+
+/**
+ * 구·군 단위 상속 페이지 → 부산 전체 담당 페이지 링크 1개 (2026-12-14).
+ * 해운대·동래·연제·금정·기장 등 이 템플릿의 구별 상속 페이지는 담당 페이지로 가는 링크가 없었다.
+ */
+const BUSAN_INHERITANCE_OWNER: Record<string, { href: string; label: string }> = {
+  "inheritance-registration": { href: "/부산상속등기", label: "부산 상속등기 법무사 — 부산 전체 서류·진행 순서" },
+  "inheritance-renunciation": { href: "/부산상속포기", label: "부산 상속포기 법무사 — 3개월 기한·다음 순위 상속인" },
+  "qualified-acceptance": { href: "/부산한정승인", label: "부산 한정승인 법무사 — 상속채무가 걱정될 때" },
+};
+
+function busanInheritanceOwnerLink(config: LocalLandingConfig): { href: string; label: string }[] {
+  const owner = BUSAN_INHERITANCE_OWNER[config.serviceSlug];
+  if (!owner || owner.href === `/${config.slug}`) return [];
+  return [owner];
 }
 
 function resolveLocalLandingPage(config: LocalLandingConfig): LocalLandingPage | null {
