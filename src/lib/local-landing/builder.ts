@@ -33,11 +33,25 @@ import { buildBusanCompanyEstablishmentPage } from "./company-establishment-busa
 import { buildBusanPersonalRehabilitationPage } from "./personal-rehabilitation-busan";
 import { hubPathForRegionKey } from "@/lib/geo/busan-district-hubs";
 import {
+  BUSAN_FAMILY_COURT,
   BUSAN_REGISTRY_OFFICES,
   buildJurisdictionGuideForRegionKey,
+  busanFamilyCourtFiling,
   getRegistryOfficeForRegionKey,
 } from "@/lib/geo/busan-registry";
 import { josa } from "@/lib/korean/josa";
+
+/** 부산지방법원 서부지원 재판관할 지역의 regionKey → 소속 구(상속포기·한정승인 신고처 안내에서 "서부지원이 아니다"를 덧붙일 곳) */
+const WEST_BRANCH_DISTRICT_BY_KEY: Record<string, string> = {
+  seogu: "서구",
+  seo: "서구",
+  buk: "북구",
+  sasang: "사상구",
+  saha: "사하구",
+  gangseo: "강서구",
+  myeongji: "강서구",
+  ecodelta: "강서구",
+};
 
 const legalIssuesByService: Record<string, string[]> = {
   "inheritance-registration": [
@@ -468,14 +482,30 @@ export function buildLocalLandingPage(
     config.serviceSlug === "director-change";
   const commercialOffice = BUSAN_REGISTRY_OFFICES.deunggiguk;
   // 업무마다 실제 접수처가 다르다: 포기·한정승인은 가정법원, 법인은 상업등기(부산 전역 등기국), 그 밖은 부동산 소재지 등기소.
+  // 부산 구·군 페이지는 신고처(부산가정법원)를 이름·주소로 답하고, 서부지원 지역은 신고처가 아니라는 점을 덧붙인다(2026-12-16).
+  const busanFiling =
+    isFamilyService && (regionOffice || config.regionKey === "busan")
+      ? busanFamilyCourtFiling(config.regionLabel, WEST_BRANCH_DISTRICT_BY_KEY[config.regionKey] ?? null, serviceLabel)
+      : null;
   const jurisdictionGuide = isFamilyService
     ? {
         title: `${config.regionLabel} ${serviceLabel} 신고 관할`,
-        address: "고인의 마지막 주소지(상속개시지)를 관할하는 가정법원",
-        accessNote: `상속인이 ${config.regionLabel}에 산다는 이유만으로 관할이 정해지지 않습니다(가사소송법 제44조 제1항 제6호).`,
-        jurisdictionNote: regionOffice
-          ? `${serviceLabel}은 등기소가 아니라 가정법원 신고 사건입니다. 상속재산에 ${config.regionLabel} 부동산이 있으면 이후 상속등기는 ${regionOffice.name}(${regionOffice.address}) 관할이고, 상속등기는 관할이 아닌 등기소에서도 처리할 수 있습니다(부동산등기법 제7조의3).`
-          : `${serviceLabel}은 등기소가 아니라 가정법원 신고 사건입니다.`,
+        address: busanFiling
+          ? `${BUSAN_FAMILY_COURT.name} · ${BUSAN_FAMILY_COURT.address}`
+          : "고인의 마지막 주소지(상속개시지)를 관할하는 가정법원",
+        accessNote: busanFiling
+          ? `${busanFiling.where} 상속인이 어디에 사는지가 아니라 고인의 마지막 주소지로 정합니다(가사소송법 제44조 제1항 제6호).`
+          : `상속인이 ${config.regionLabel}에 산다는 이유만으로 관할이 정해지지 않습니다(가사소송법 제44조 제1항 제6호).`,
+        // 화면에는 jurisdictionNote·practicalNotes만 나오므로(pageData/builders.ts "관할·접근 안내") 신고처 문장을 맨 앞에 둔다
+        jurisdictionNote: [
+          busanFiling?.where ?? null,
+          busanFiling?.westBranchNote ?? null,
+          regionOffice
+            ? `${josa(serviceLabel, "은/는")} 등기소가 아니라 가정법원 신고 사건입니다. 상속재산에 ${config.regionLabel} 부동산이 있으면 이후 상속등기는 ${regionOffice.name}(${regionOffice.address}) 관할이고, 상속등기는 관할이 아닌 등기소에서도 처리할 수 있습니다(부동산등기법 제7조의3).`
+            : `${josa(serviceLabel, "은/는")} 등기소가 아니라 가정법원 신고 사건입니다.`,
+        ]
+          .filter(Boolean)
+          .join(" "),
         practicalNotes: [
           "신고 기한은 상속개시 있음을 안 날부터 3개월입니다(민법 제1019조 제1항).",
           "가족관계·처분 이력을 신고 전에 맞춰 둡니다.",

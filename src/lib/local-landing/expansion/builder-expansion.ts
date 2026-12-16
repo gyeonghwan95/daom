@@ -32,7 +32,9 @@ import {
   getRegionHubIdentity,
 } from "../region-hub-identity";
 import {
+  BUSAN_FAMILY_COURT,
   buildJurisdictionGuideForRegionKey,
+  busanFamilyCourtFiling,
   getRegistryOfficeForRegionKey,
 } from "@/lib/geo/busan-registry";
 import { formatPlaceList, withRegionLabel } from "../region-label";
@@ -63,11 +65,14 @@ export function getJurisdictionGuide(
   ) {
     const label =
       config.serviceSlug === "inheritance-renunciation" ? "상속포기" : "한정승인";
+    // 부산 16개 구·군 모두 부산가정법원 한 곳(지원 없음, 별표 5). 고인의 마지막 주소가 부산 밖이면 그 지역 가정법원
+    const filing = busanFamilyCourtFiling("부산", null, label);
     return {
       title: `부산 ${label} 관할`,
-      address: "관할 가정법원",
-      accessNote: "피상속인 마지막 주소지 등을 기준으로 관할이 정해집니다.",
-      jurisdictionNote: `${label}은 가정법원 신고 사건입니다. 부동산 등기소 접수와 창구가 다릅니다.`,
+      address: `${BUSAN_FAMILY_COURT.name} · ${BUSAN_FAMILY_COURT.address}`,
+      accessNote: `${filing.where} 고인의 마지막 주소가 부산 밖이면 그 지역 가정법원에 신고합니다.`,
+      // 화면에는 jurisdictionNote·practicalNotes만 나오므로(pageData/builders.ts "관할·접근 안내") 신고처를 맨 앞에 둔다
+      jurisdictionNote: `${filing.where} ${josa(label, "은/는")} 가정법원 신고 사건이라 부동산 등기소 접수와 창구가 다릅니다.`,
       practicalNotes: [
         "3개월 기한을 달력에 표시하세요.",
         "가족관계·처분 이력을 신고 전에 맞춰 주세요.",

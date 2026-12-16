@@ -106,7 +106,8 @@ export const ARTICLE_TOPICS: Record<ArticleTopicKey, ArticleTopic> = {
     penaltyFact: "상속포기는 과태료보다 3개월 기한이 중요합니다",
     documentsFact: "가족관계 서류는 고인 기준으로 먼저 발급합니다",
     cost: "court",
-    photos: ["renunciation-filing", "renunciation-decision", "court-dongbu"],
+    // 신고처는 부산가정법원이라 동부지원(지방법원) 사진은 신고처로 오해된다(2026-12-16) — 사무소 서류 작성 사진으로
+    photos: ["renunciation-filing", "renunciation-decision", "office-seal-winter"],
   }),
   // 민법 제1028조(한정승인), 제1019조, 제1032조 이하(청산)
   "qualified-acceptance": T({
@@ -124,7 +125,7 @@ export const ARTICLE_TOPICS: Record<ArticleTopicKey, ArticleTopic> = {
     penaltyFact: "한정승인은 과태료보다 3개월 기한이 중요합니다",
     documentsFact: "재산 목록에 적을 자료부터 모읍니다",
     cost: "court",
-    photos: ["renunciation-decision", "office-review-autumn", "court-dongbu"],
+    photos: ["renunciation-decision", "office-review-autumn", "office-seal-winter"],
   }),
   "renounce-or-qualified": T({
     key: "renounce-or-qualified",
@@ -140,7 +141,7 @@ export const ARTICLE_TOPICS: Record<ArticleTopicKey, ArticleTopic> = {
     deadlineFact: "두 절차 모두 상속을 안 날부터 3개월 안에 신고합니다",
     documentsFact: "가족관계 서류는 고인 기준으로 먼저 발급합니다",
     cost: "court",
-    photos: ["renunciation-filing", "renunciation-decision", "court-dongbu"],
+    photos: ["renunciation-filing", "renunciation-decision", "office-seal-winter"],
   }),
   // 지방세법 제20조 제1항: 상속 취득세는 상속개시일이 속한 달 말일부터 6개월(외국 주소 상속인 9개월)
   "inheritance-registration": T({

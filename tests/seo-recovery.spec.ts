@@ -110,7 +110,10 @@ test("모든 색인 대상 페이지 본문에 공식 상담 전화가 표시된
 
 test("홈 첫 화면의 부산 법무사 안내와 수정일 신호를 유지한다", () => {
   const home = pages.get("/")!;
-  assert.ok(home.mainText.includes("부산 법무사를 찾고 있다면"));
+  // 2026-12-16: '부산 법무사'를 한 문단에 세 번 넣던 첫 문단을 자연스럽게 고쳤다. 검색어는 H1·제목이 맡는다.
+  assert.ok(home.h1s.some((h: string) => h.includes("부산 법무사")));
+  assert.ok(home.mainText.includes("부산 법무사 안윤정"));
+  assert.ok(home.mainText.includes("업무명을 몰라도 괜찮습니다"));
   assert.ok(home.mainText.includes("사무소는 부산 해운대구 센텀에 있습니다"));
   assert.ok(home.mainText.includes("법원 무료 법률상담을 찾는 경우"));
   // 2026-11 홈 안내 문구 개편: "등기·신청 업무를 맡기려는 경우" 제목이 "맡길 일은 여기"로 바뀌었다(본문 설명은 그대로)

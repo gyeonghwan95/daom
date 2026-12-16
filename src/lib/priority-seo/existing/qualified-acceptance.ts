@@ -88,7 +88,7 @@ export const qualifiedAcceptanceSpec: PrioritySeoSpec = {
           kind: "list",
           items: [
             ["기간은 상속인마다 따로 계산합니다. 앞 순위 가족이 포기해 뒤늦게 상속인이 된 사람은 그 사실을 안 날부터 셉니다"],
-            ["신고는 고인의 마지막 주소지를 관할하는 가정법원에 합니다. 고인이 부산에 살았다면 부산가정법원입니다"],
+            ["신고는 고인의 마지막 주소지를 관할하는 가정법원에 합니다. 고인이 부산에 살았다면 사하·강서·북구·사상·서구를 포함해 구·군과 관계없이 부산가정법원(연제구 법원로 31)입니다. 부산가정법원에는 지원이 없고, 부산지방법원 동부·서부지원은 한정승인 신고처가 아닙니다(각급 법원의 설치와 관할구역에 관한 법률 별표 5)"],
           ],
         },
       ],
@@ -288,5 +288,5 @@ export const qualifiedAcceptanceSpec: PrioritySeoSpec = {
   },
   officeNote: PRIORITY_OFFICE_NOTE,
   reviewNote: INHERITANCE_REVIEW_NOTE,
-  dateModified: "2026-10-14",
+  dateModified: "2026-12-16",
 };

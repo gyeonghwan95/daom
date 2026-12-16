@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T10:20:46.094Z",
+  "generatedAt": "2026-12-16T11:22:31.741Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1644,
   "format": "urlset",
@@ -1019,14 +1019,6 @@
       "reason": "noindex"
     },
     {
-      "path": "/blog/external/224490862884",
-      "reason": "redirect"
-    },
-    {
-      "path": "/blog/external/224493990398",
-      "reason": "redirect"
-    },
-    {
       "path": "/blog/external/224497657748",
       "reason": "redirect"
     },
@@ -1048,6 +1040,14 @@
     },
     {
       "path": "/blog/external/224511944508",
+      "reason": "redirect"
+    },
+    {
+      "path": "/blog/external/224515084726",
+      "reason": "redirect"
+    },
+    {
+      "path": "/blog/external/224516495744",
       "reason": "redirect"
     },
     {
@@ -1236,7 +1236,7 @@
   "subSitemaps": [
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-1-core.xml",
-      "lastmod": "2026-11-25",
+      "lastmod": "2026-12-16",
       "filename": "tier-1-core.xml",
       "count": 62
     },
@@ -1254,19 +1254,19 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-4-regions.xml",
-      "lastmod": "2026-12-06",
+      "lastmod": "2026-12-16",
       "filename": "tier-4-regions.xml",
       "count": 533
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-5-local.xml",
-      "lastmod": "2026-11-25",
+      "lastmod": "2026-12-16",
       "filename": "tier-5-local.xml",
       "count": 200
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-6-keywords.xml",
-      "lastmod": "2026-12-06",
+      "lastmod": "2026-12-16",
       "filename": "tier-6-keywords.xml",
       "count": 552
     },
@@ -1288,7 +1288,7 @@
       "path": "/",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/대습상속등기",
@@ -1426,7 +1426,7 @@
       "path": "/부산상속법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/부산상속전문법무사",
@@ -1480,7 +1480,7 @@
       "path": "/부산한정승인",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-12"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/부산한정후견",
@@ -2998,7 +2998,7 @@
       "path": "/동래구상속포기",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8F%99%EB%9E%98%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/동래구임원변경등기",
@@ -3016,7 +3016,7 @@
       "path": "/동래구한정승인",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8F%99%EB%9E%98%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/동래역법무사",
@@ -4366,7 +4366,7 @@
       "path": "/부산진구상속포기",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/부산진구소유권이전등기",
@@ -4384,7 +4384,7 @@
       "path": "/부산진구한정승인",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/부산진등기소법무사",
@@ -4636,7 +4636,7 @@
       "path": "/사상구상속포기",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%82%AC%EC%83%81%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/사상구임원변경등기",
@@ -4648,7 +4648,7 @@
       "path": "/사상구한정승인",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%82%AC%EC%83%81%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/사상법무사",
@@ -6034,7 +6034,7 @@
       "path": "/해운대구상속포기",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/해운대구임원변경등기",
@@ -6046,7 +6046,7 @@
       "path": "/해운대구한정승인",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/해운대비영리법인설립",
@@ -6166,7 +6166,7 @@
       "path": "/업무사례/고령성주상속등기법무사",
       "tier": 5,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80/%EA%B3%A0%EB%A0%B9%EC%84%B1%EC%A3%BC%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-10-16"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/업무사례/고성군상속등기법무사",
@@ -7366,7 +7366,7 @@
       "path": "/강서구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%84%9C%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/강서구선박등기",
@@ -7384,7 +7384,7 @@
       "path": "/강서구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%84%9C%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/개금동법무사",
@@ -7768,7 +7768,7 @@
       "path": "/금정구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B8%88%EC%A0%95%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/금정구임원변경등기",
@@ -7780,7 +7780,7 @@
       "path": "/금정구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B8%88%EC%A0%95%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/기관특강주제추천",
@@ -7840,7 +7840,7 @@
       "path": "/기장군상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B8%B0%EC%9E%A5%EA%B5%B0%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/기장군임원변경등기",
@@ -7858,7 +7858,7 @@
       "path": "/기장군한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B8%B0%EC%9E%A5%EA%B5%B0%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/기장법무사",
@@ -7930,7 +7930,7 @@
       "path": "/남구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%82%A8%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/남구임원변경등기",
@@ -7942,7 +7942,7 @@
       "path": "/남구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%82%A8%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/남부산등기소법무사",
@@ -8092,7 +8092,7 @@
       "path": "/동구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8F%99%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/동구임원변경등기",
@@ -8104,7 +8104,7 @@
       "path": "/동구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%8F%99%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/동부지원상속등기",
@@ -8698,7 +8698,7 @@
       "path": "/부곡동한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EA%B3%A1%EB%8F%99%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/부동산과거주지가다른상속등기",
@@ -8830,7 +8830,7 @@
       "path": "/북구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%81%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/북구임원변경등기",
@@ -8842,7 +8842,7 @@
       "path": "/북구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%81%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/북부산등기소법무사",
@@ -9010,7 +9010,7 @@
       "path": "/사하구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%82%AC%ED%95%98%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/사하구임원변경등기",
@@ -9028,7 +9028,7 @@
       "path": "/사하구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%82%AC%ED%95%98%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/사회복지법인설립등기",
@@ -9208,7 +9208,7 @@
       "path": "/상속포기비용",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0%EB%B9%84%EC%9A%A9",
-      "lastmod": "2026-11-08"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/상속포기상담",
@@ -9268,7 +9268,7 @@
       "path": "/서구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%84%9C%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/서구소유권이전등기",
@@ -9286,7 +9286,7 @@
       "path": "/서구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%84%9C%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/서류가없어도상담가능",
@@ -9466,7 +9466,7 @@
       "path": "/수영구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%88%98%EC%98%81%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/수영구임원변경등기",
@@ -9484,7 +9484,7 @@
       "path": "/수영구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%88%98%EC%98%81%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/신용회복과개인회생차이",
@@ -9604,7 +9604,7 @@
       "path": "/연제구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%B0%EC%A0%9C%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/연제구임원변경등기",
@@ -9616,7 +9616,7 @@
       "path": "/연제구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%B0%EC%A0%9C%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-10-10"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/연지동법무사",
@@ -9670,7 +9670,7 @@
       "path": "/영도구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%81%EB%8F%84%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/영도구선박등기",
@@ -9688,7 +9688,7 @@
       "path": "/영도구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%81%EB%8F%84%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/영어조합법인설립",
@@ -10186,7 +10186,7 @@
       "path": "/중구상속포기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%A4%91%EA%B5%AC%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/중구임원변경등기",
@@ -10198,7 +10198,7 @@
       "path": "/중구한정승인",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%A4%91%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/중동법무사",
@@ -10444,7 +10444,7 @@
       "path": "/한정승인비용",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8%EB%B9%84%EC%9A%A9",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-16"
     },
     {
       "path": "/한정승인상담",

@@ -4,6 +4,7 @@
  * 상업등기·선박등기·동산·채권담보등기는 부산 전역이 등기국 관할.
  * 개별 사건의 접수 창구는 상담 시 소재지로 다시 확인한다.
  */
+import { josa } from "@/lib/korean/josa";
 
 export type BusanRegistryOfficeId =
   | "deunggiguk"
@@ -101,6 +102,44 @@ const REGION_KEY_TO_OFFICE: Record<string, BusanRegistryOfficeId> = {
   myeongji: "seobu",
   ecodelta: "seobu",
 };
+
+/**
+ * 상속포기·한정승인 신고처(가정법원) — 부동산등기 관할과 다르다.
+ * 근거: 각급 법원의 설치와 관할구역에 관한 법률 [별표 5](2024. 12. 20. 개정) — 부산가정법원은 지원 없이 부산광역시 전체 관할.
+ * 주소: 대법원 각급법원 안내(2026-12-16 확인) — 부산가정법원 (47510) 부산광역시 연제구 법원로 31.
+ * 2026-12-16 네이버 AI 브리핑이 '서구·북구·사상구·사하구·강서구는 서부지원(강서구 명지)에 신고'라고 잘못 요약하고 있어,
+ * 그 지역 페이지에서 서부지원(지방법원 지원)이 신고처가 아니라는 점을 분명히 적는다.
+ */
+export const BUSAN_FAMILY_COURT = {
+  name: "부산가정법원",
+  address: "부산광역시 연제구 법원로 31",
+  basis: "각급 법원의 설치와 관할구역에 관한 법률 별표 5",
+} as const;
+
+/** 부산지방법원 서부지원 재판관할 구(대법원 서부지원 관할구역 안내) — 상속포기·한정승인 신고처로 헷갈리기 쉬운 지역 */
+export const BUSAN_WEST_BRANCH_DISTRICTS = ["서구", "북구", "사상구", "사하구", "강서구"] as const;
+
+/** 부산 구·군의 상속포기·한정승인 신고처 안내 문장. 부산 구·군에만 쓴다(호출하는 쪽에서 부산인지 확인). */
+export function busanFamilyCourtFiling(
+  place: string,
+  district: string | null,
+  serviceName: string,
+): { where: string; westBranchNote: string | null } {
+  const court = `${BUSAN_FAMILY_COURT.name}(${BUSAN_FAMILY_COURT.address})`;
+  // "부산이었다면"·"사하구였다면" — 받침에 따라 이었다면/였다면
+  // 조사는 괄호 앞 낱말로 정한다: "부곡동(금정구)이었다면"
+  const bare = place.replace(/\s*\([^)]*\)$/u, "");
+  const hasBatchim = josa(bare, "이/가").endsWith("이");
+  const wasPlace = hasBatchim ? `${place}이었다면` : `${place}였다면`;
+  const placeTopic = `${place}${hasBatchim ? "은" : "는"}`;
+  const westWork = district === "사하구" || district === "강서구" ? "재판과 부동산등기(서부지원 등기과)를" : "재판을";
+  return {
+    where: `고인의 마지막 주소가 ${wasPlace} ${serviceName} 신고처는 ${court}입니다. 부산가정법원에는 지원이 없어 부산 16개 구·군 사건을 모두 이곳에서 받습니다(${BUSAN_FAMILY_COURT.basis}).`,
+    westBranchNote: district && (BUSAN_WEST_BRANCH_DISTRICTS as readonly string[]).includes(district)
+      ? `${placeTopic} 부산지방법원 서부지원(강서구 명지) 관할 지역이지만, 서부지원은 지방법원 지원이라 ${serviceName} 신고처가 아닙니다. 서부지원은 이 지역의 민사·형사 ${westWork} 맡습니다.`
+      : null,
+  };
+}
 
 const MERGED_OFFICE_NOTE =
   "중부산등기소·부산진등기소는 2021년부터 부산지방법원 등기국으로 통합되어 별도 접수 창구로 운영되지 않습니다.";

@@ -1,6 +1,11 @@
 import { getSeoEntityById } from "@/data/seo";
-import { BUSAN_REGISTRY_OFFICES, type BusanRegistryOffice } from "@/lib/geo/busan-registry";
+import {
+  BUSAN_REGISTRY_OFFICES,
+  busanFamilyCourtFiling,
+  type BusanRegistryOffice,
+} from "@/lib/geo/busan-registry";
 import { getRegionHubIdentity } from "@/lib/local-landing/region-hub-identity";
+import { josa } from "@/lib/korean/josa";
 import type { PageSection } from "@/lib/pageData/types";
 import type { SeoLandingSpec } from "./types";
 
@@ -8,7 +13,8 @@ import type { SeoLandingSpec } from "./types";
  * 지역×업무 랜딩마다 그 지역의 실제 접수처를 적는다(지역명만 바꾼 문서가 되지 않도록).
  * 관할: src/lib/geo/busan-registry.ts(등기정보광장·법원 등기과 안내 기준).
  * 법령: 부동산등기법 제7조·제7조의3, 가사소송법 제44조 제1항 제6호, 민법 제1019조 제1항, 상법 제183조·제317조 제4항.
- * 가정법원 이름은 공식 관할구역을 확인하지 못해 단정하지 않고 상속개시지 원칙만 적는다.
+ * 가정법원: 부산 구·군은 부산가정법원(지원 없음, 각급 법원의 설치와 관할구역에 관한 법률 별표 5 — 2026-12-16 확인)으로 적는다.
+ * 부산 밖 지역은 상속개시지 원칙만 적는다.
  */
 
 const REGISTRY_SERVICES = new Set(["inheritance-registration", "real-estate-registration"]);
@@ -89,12 +95,19 @@ export function buildRegionJurisdictionSection(spec: SeoLandingSpec): PageSectio
   }
 
   if (FAMILY_SERVICES.has(service)) {
+    // 부산 구·군이면 신고처(부산가정법원)를 이름·주소로 바로 답한다(2026-12-16 법률 별표 5 확인).
+    const busanFiling = district && office ? busanFamilyCourtFiling(where, district, serviceName) : null;
     return {
       id: "region-jurisdiction",
       title: `${label} ${serviceName}, 어디에 신고하나요?`,
-      body: `${serviceName}은 등기소가 아니라 가정법원에 신고합니다. 관할은 고인의 마지막 주소지(상속개시지)를 관할하는 가정법원이며(가사소송법 제44조 제1항 제6호), 상속인이 ${label}에 산다는 이유만으로 정해지지 않습니다.`,
+      body: busanFiling
+        ? `${josa(serviceName, "은/는")} 등기소가 아니라 가정법원에 신고합니다. ${busanFiling.where} 관할은 상속인의 주소가 아니라 고인의 마지막 주소지(상속개시지)로 정합니다(가사소송법 제44조 제1항 제6호).`
+        : `${josa(serviceName, "은/는")} 등기소가 아니라 가정법원에 신고합니다. 관할은 고인의 마지막 주소지(상속개시지)를 관할하는 가정법원이며(가사소송법 제44조 제1항 제6호), 상속인이 ${label}에 산다는 이유만으로 정해지지 않습니다.`,
       items: [
-        `고인의 마지막 주소가 ${where}였다면 그 주소를 기준으로 관할 가정법원을 확인합니다.`,
+        busanFiling?.westBranchNote ?? null,
+        busanFiling
+          ? `상속인이 다른 지역에 살아도 고인의 마지막 주소가 ${where}라면 신고처는 같습니다.`
+          : `고인의 마지막 주소가 ${where}였다면 그 주소를 기준으로 관할 가정법원을 확인합니다.`,
         office
           ? `상속재산에 ${label} 부동산이 있으면 이후 상속등기는 ${office.name}(${office.address}) 관할입니다. 상속등기는 관할이 아닌 등기소에서도 처리할 수 있습니다(부동산등기법 제7조의3).`
           : null,

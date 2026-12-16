@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getMainLandingHubLinks } from "@/lib/seo/internal-links";
 
 export function HomeLandingHubLinks() {
-  const links = getMainLandingHubLinks();
+  // 홈에 그리는 목록이라 홈 자신을 가리키는 항목은 뺀다
+  const links = getMainLandingHubLinks().filter((link) => link.href !== "/");
 
   return (
     <nav

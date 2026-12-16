@@ -3092,7 +3092,8 @@ body.mobile-menu-open .mobile-bottom-cta {
     scroll-snap-type: x proximity;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
+    /* pan-x만 두면 이 줄 위에서 세로로 쓸었을 때 페이지가 내려가지 않는다 — 가로·세로는 브라우저가 손 방향으로 고른다 */
+    touch-action: manipulation;
   }
 
   .home-hero-stage__list::-webkit-scrollbar {
@@ -9764,21 +9765,28 @@ ol.grid > li:only-child {
  * 풀페이지 규칙(@layer components)을 여기서 되돌린다 — 그래서 이 블록은 레이어 밖, 파일 맨 끝에 둔다.
  * (2026-12-12: 휴대폰에서 긴 섹션이 잘리고 '아래로 더 보기'가 글을 가리며 푸터가 보이지 않던 문제) */
 @media (max-width: 63.999rem), (prefers-reduced-motion: reduce) {
+  /*
+   * touch-action: Swiper 기본 CSS의 .swiper-vertical { touch-action: pan-x }와 슬라이드 안쪽의 pan-y가 겹치면
+   * 세로로 쓸어도 페이지가 움직이지 않는다(교집합 = none). 2026-12-16 휴대폰 첫 화면 스크롤 불가의 원인.
+   */
   .home-fullpage-swiper,
   body.has-mobile-cta .home-fullpage-swiper {
     height: auto;
     overflow: visible;
+    touch-action: auto;
   }
 
   .home-fullpage-swiper > .swiper-wrapper {
     display: block;
     height: auto;
     transform: none;
+    touch-action: auto;
   }
 
   .home-fullpage-slide {
     height: auto;
     overflow: visible;
+    touch-action: auto;
   }
 
   .home-fullpage-slide__inner {
@@ -9786,6 +9794,7 @@ ol.grid > li:only-child {
     overflow: visible;
     overscroll-behavior: auto;
     scroll-behavior: auto;
+    touch-action: auto;
   }
 
   .home-fullpage-slide + .home-fullpage-slide {
