@@ -1,10 +1,10 @@
 {
   "summary": {
-    "keywords": 223,
+    "keywords": 246,
     "aibShown": 26,
     "aibCited": 14,
-    "web1": 104,
-    "web2to5": 60,
+    "web1": 114,
+    "web2to5": 72,
     "mismatch": 70,
     "absent": 47,
     "firstMeasuredAt": "2026-12-12T19:00:26.772Z",
@@ -116,6 +116,23 @@
       "prevWebRank": 6
     },
     {
+      "keyword": "기장 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 1,
+      "webRank": 1,
+      "webPage": "/기장법무사",
+      "blogRank": null,
+      "owner": "/기장상속등기",
+      "intentMatch": false,
+      "top1": "우리 사이트 /기장법무사",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "기장군 법무사",
       "measuredAt": "2026-12-12T19:00:26.772Z",
       "aib": "none",
@@ -148,6 +165,23 @@
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": 5
+    },
+    {
+      "keyword": "남구 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 4,
+      "webPage": "/남구법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "hero-sangsok.com /남구/상속법무사",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "다옴법무사사무소",
@@ -199,6 +233,23 @@
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": 5
+    },
+    {
+      "keyword": "동래 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/동래구법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /동래구법무사",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "동래구 법무사",
@@ -318,6 +369,23 @@
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": 14
+    },
+    {
+      "keyword": "부산 가정법원 상속포기",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/부산가정법원상속포기",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /부산가정법원상속포기",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "부산 가족간 매매 등기",
@@ -1761,6 +1829,23 @@
       "prevWebRank": null
     },
     {
+      "keyword": "부산 부동산 상속",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/업무사례/김해상속등기법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "youtube.com /channel/UCYXtKCGupGR5rWkhfYKgs4Q",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "부산 부동산등기",
       "measuredAt": "2026-12-12T19:00:26.772Z",
       "aib": "none",
@@ -1863,6 +1948,40 @@
       "prevWebRank": null
     },
     {
+      "keyword": "부산 상속 등기 잘하는 곳",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/부산지방법원상속등기",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /부산지방법원상속등기",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속 무료상담",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 5,
+      "webPage": "/부산법무사상담",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "블로그 kimys9999",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "부산 상속 법무사",
       "measuredAt": "2026-12-16T10:38:57.178Z",
       "aib": "none",
@@ -1877,6 +1996,23 @@
       "top1": "지식iN kin",
       "top1Own": false,
       "hasPrev": true,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속 법무사 비용",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/상속포기비용",
+      "blogRank": 6,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "지식iN kin",
+      "top1Own": false,
+      "hasPrev": false,
       "prevWebRank": null
     },
     {
@@ -1898,7 +2034,7 @@
     },
     {
       "keyword": "부산 상속 법무사 추천",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -1926,6 +2062,23 @@
       "owner": "/상속등기비용",
       "intentMatch": true,
       "top1": "지식iN kin",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속 사무소",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": null,
+      "webPage": null,
+      "blogRank": 13,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "sangsok-law.com /bbs/page.php",
       "top1Own": false,
       "hasPrev": false,
       "prevWebRank": null
@@ -1966,7 +2119,7 @@
     },
     {
       "keyword": "부산 상속 절차",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -1976,10 +2129,10 @@
       "blogRank": null,
       "owner": "/부산상속법무사",
       "intentMatch": false,
-      "top1": "블로그 rhagksmf",
+      "top1": "카페 ipfc",
       "top1Own": false,
-      "hasPrev": false,
-      "prevWebRank": null
+      "hasPrev": true,
+      "prevWebRank": 4
     },
     {
       "keyword": "부산 상속등기",
@@ -2017,16 +2170,16 @@
     },
     {
       "keyword": "부산 상속등기 비용",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
       "placeRank": null,
       "webRank": 3,
-      "webPage": "/부산상속등기",
-      "blogRank": 5,
+      "webPage": "/상속등기비용",
+      "blogRank": 4,
       "owner": "/상속등기비용",
-      "intentMatch": false,
+      "intentMatch": true,
       "top1": "블로그 hsy6207",
       "top1Own": false,
       "hasPrev": true,
@@ -2067,6 +2220,40 @@
       "prevWebRank": null
     },
     {
+      "keyword": "부산 상속법무사 추천",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/부산상속법무사추천",
+      "blogRank": null,
+      "owner": "/부산상속법무사추천",
+      "intentMatch": true,
+      "top1": "지식iN kin",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속인 조회",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/예금상속인출절차",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "b.nts.go.kr /busannts/main.do",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "부산 상속재산분할",
       "measuredAt": "2026-12-12T19:00:26.772Z",
       "aib": "none",
@@ -2096,6 +2283,23 @@
       "owner": "/부산상속재산분할법무사",
       "intentMatch": true,
       "top1": "yeinlaw.com /부산-상속재산분할-변호사",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "부산 상속재산분할협의",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 3,
+      "webPage": "/부산상속재산분할법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "카페 ipfc",
       "top1Own": false,
       "hasPrev": false,
       "prevWebRank": null
@@ -2234,7 +2438,7 @@
       "top1": "우리 사이트 /상속포기비용",
       "top1Own": true,
       "hasPrev": true,
-      "prevWebRank": 3
+      "prevWebRank": 1
     },
     {
       "keyword": "부산 상속포기 상담",
@@ -2524,6 +2728,23 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "부산 아파트 상속등기",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/업무사례/부산남부민동법무사",
+      "blogRank": 4,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /업무사례/부산남부민동법무사",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "부산 여성 법무사",
@@ -2986,7 +3207,7 @@
     },
     {
       "keyword": "부산 특별한정승인",
-      "measuredAt": "2026-12-12T19:00:26.772Z",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -2999,7 +3220,7 @@
       "top1": "우리 사이트 /특별한정승인",
       "top1Own": true,
       "hasPrev": true,
-      "prevWebRank": 3
+      "prevWebRank": 1
     },
     {
       "keyword": "부산 파산 법무사",
@@ -3086,7 +3307,7 @@
       "top1": "블로그 lawoondivorce-affair",
       "top1Own": false,
       "hasPrev": true,
-      "prevWebRank": null
+      "prevWebRank": 6
     },
     {
       "keyword": "부산 한정승인 법무사",
@@ -3263,6 +3484,23 @@
       "prevWebRank": null
     },
     {
+      "keyword": "부산상속등기",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 4,
+      "webPage": "/부산상속등기",
+      "blogRank": 3,
+      "owner": "/부산상속등기",
+      "intentMatch": true,
+      "top1": "블로그 whollygrace",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "부산상속법무사",
       "measuredAt": "2026-12-16T10:38:57.178Z",
       "aib": "none",
@@ -3333,6 +3571,23 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "부산진구 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 1,
+      "webPage": "/부산진구상속등기",
+      "blogRank": null,
+      "owner": "/부산진구상속등기",
+      "intentMatch": true,
+      "top1": "우리 사이트 /부산진구상속등기",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "부산진구 임원변경등기",
@@ -3454,6 +3709,23 @@
       "prevWebRank": 2
     },
     {
+      "keyword": "북구 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/업무사례/대구북구상속등기법무사",
+      "blogRank": 6,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "블로그 kmjyam",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "사상구 개인회생",
       "measuredAt": "2026-12-12T19:39:22.463Z",
       "aib": "none",
@@ -3522,6 +3794,23 @@
       "prevWebRank": 2
     },
     {
+      "keyword": "사하구 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/사하구상속등기",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "yeinlaw.com /사하구-상속-변호사",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "서구 법무사",
       "measuredAt": "2026-12-12T19:00:26.772Z",
       "aib": "none",
@@ -3556,6 +3845,23 @@
       "prevWebRank": 1
     },
     {
+      "keyword": "서면 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/부산진구법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "daehanlaw.com /location/서면/상속",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
       "keyword": "센텀 법무사",
       "measuredAt": "2026-12-13T01:56:25.034Z",
       "aib": "none",
@@ -3571,6 +3877,23 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "센텀 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 2,
+      "webRank": 1,
+      "webPage": "/해운대법무사",
+      "blogRank": 4,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /해운대법무사",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "소유권이전등기 기간",
@@ -3622,6 +3945,23 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "수영구 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 3,
+      "webRank": 1,
+      "webPage": "/수영구법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /수영구법무사",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "안윤정 법무사",
@@ -3694,6 +4034,23 @@
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": 2
+    },
+    {
+      "keyword": "연제구 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": null,
+      "webRank": 2,
+      "webPage": "/연제구법무사",
+      "blogRank": null,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "yeinlaw.com /연제구-상속-변호사",
+      "top1Own": false,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "영도구 법무사",
@@ -3832,6 +4189,40 @@
       "top1Own": true,
       "hasPrev": true,
       "prevWebRank": 1
+    },
+    {
+      "keyword": "해운대 상속 법무사",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 4,
+      "webRank": 1,
+      "webPage": "/해운대법무사",
+      "blogRank": 6,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /해운대법무사",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
+    },
+    {
+      "keyword": "해운대 상속등기",
+      "measuredAt": "2026-12-14T11:11:07.519Z",
+      "aib": "none",
+      "aibPages": [],
+      "aibBlog": false,
+      "placeRank": 2,
+      "webRank": 1,
+      "webPage": "/해운대구상속등기",
+      "blogRank": 5,
+      "owner": null,
+      "intentMatch": null,
+      "top1": "우리 사이트 /해운대구상속등기",
+      "top1Own": true,
+      "hasPrev": false,
+      "prevWebRank": null
     },
     {
       "keyword": "해운대구 법무사",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:19:39.589Z",
+  "generatedAt": "2026-12-16T11:26:35.478Z",
   "total": 1618,
   "paths": [
     "/",
@@ -2634,7 +2634,7 @@
       "path": "/한정승인자가진단",
       "slug": "한정승인자가진단",
       "category": "diagnosis",
-      "metaTitle": "한정승인 절차·상속채무 자가진단 | 부산 한정승인 법무사",
+      "metaTitle": "한정승인 절차·상속채무 자가진단 | 다옴법무사사무소",
       "metaDescription": "한정승인 절차와 상속채무 처리 방향을 자가진단으로 점검하세요. 상속포기와 한정승인 차이, 부산 가정법원 제출 서류·3개월 기한을 안내합니다.",
       "h1": "부산 한정승인 자가진단 — 상속채무·절차·상속포기와의 차이",
       "canonical": "https://xn--2j1br1na42lvxja38mk8r.kr/%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8",
@@ -4133,6 +4133,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/해운대법무사",
         "/센텀법무사",
@@ -4147,10 +4148,10 @@
         "/해운대구법인등기",
         "/해운대구부동산등기",
         "/센텀법인등기",
-        "/해운대재개발상속등기",
-        "/부산상속등기"
+        "/해운대재개발상속등기"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/해운대법무사",
         "/센텀법무사",
@@ -4166,7 +4167,6 @@
         "/해운대구부동산등기",
         "/센텀법인등기",
         "/해운대재개발상속등기",
-        "/부산상속등기",
         "tel:01042771279",
         "https://pf.kakao.com/_Bvhxnn/chat",
         "https://talk.naver.com/ct/w661kd4",
@@ -4189,6 +4189,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속포기",
         "/about",
         "/해운대법무사",
         "/좌동법무사",
@@ -4203,10 +4204,10 @@
         "/해운회사법인등기",
         "/물류회사법인등기",
         "/영도구선박등기",
-        "/부산법인등기",
-        "/명례산업단지법인등기"
+        "/부산법인등기"
       ],
       "relatedLinks": [
+        "/부산상속포기",
         "/about",
         "/해운대법무사",
         "/좌동법무사",
@@ -4222,7 +4223,6 @@
         "/물류회사법인등기",
         "/영도구선박등기",
         "/부산법인등기",
-        "/명례산업단지법인등기",
         "tel:01042771279",
         "https://pf.kakao.com/_Bvhxnn/chat",
         "https://talk.naver.com/ct/w661kd4",
@@ -4245,6 +4245,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산한정승인",
         "/about",
         "/해운대법무사",
         "/센텀법무사",
@@ -4259,10 +4260,10 @@
         "/해운회사법인등기",
         "/물류회사법인등기",
         "/영도구선박등기",
-        "/부산법인등기",
-        "/명례산업단지법인등기"
+        "/부산법인등기"
       ],
       "relatedLinks": [
+        "/부산한정승인",
         "/about",
         "/해운대법무사",
         "/센텀법무사",
@@ -4278,7 +4279,6 @@
         "/물류회사법인등기",
         "/영도구선박등기",
         "/부산법인등기",
-        "/명례산업단지법인등기",
         "tel:01042771279",
         "https://pf.kakao.com/_Bvhxnn/chat",
         "https://talk.naver.com/ct/w661kd4",
@@ -4413,6 +4413,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/연제구법무사",
         "/연산동법무사",
@@ -4422,7 +4423,6 @@
         "/blog/centum-lawyer-visit-day-flow",
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -4431,6 +4431,7 @@
         "/부산상속포기"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/연제구법무사",
         "/연산동법무사",
@@ -4440,7 +4441,6 @@
         "/blog/centum-lawyer-visit-day-flow",
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -4469,6 +4469,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속포기",
         "/about",
         "/연제구법무사",
         "/연산동법무사",
@@ -4478,7 +4479,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -4487,6 +4487,7 @@
         "/부산가정법원상속포기"
       ],
       "relatedLinks": [
+        "/부산상속포기",
         "/about",
         "/연제구법무사",
         "/연산동법무사",
@@ -4496,7 +4497,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -4637,6 +4637,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/수영구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -4644,7 +4645,6 @@
         "/blog/centum-lawyer-visit-day-flow",
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -4655,6 +4655,7 @@
         "/부산가정법원상속"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/수영구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -4662,7 +4663,6 @@
         "/blog/centum-lawyer-visit-day-flow",
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -4861,6 +4861,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/동래구법무사",
         "/사직동법무사",
@@ -4869,7 +4870,6 @@
         "/blog/centum-lawyer-visit-day-flow",
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -4879,6 +4879,7 @@
         "/부산한정승인"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/동래구법무사",
         "/사직동법무사",
@@ -4887,7 +4888,6 @@
         "/blog/centum-lawyer-visit-day-flow",
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -4973,6 +4973,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산한정승인",
         "/about",
         "/동래구법무사",
         "/사직동법무사",
@@ -4982,7 +4983,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -4991,6 +4991,7 @@
         "/부산상속등기"
       ],
       "relatedLinks": [
+        "/부산한정승인",
         "/about",
         "/동래구법무사",
         "/사직동법무사",
@@ -5000,7 +5001,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -5085,6 +5085,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/기장군법무사",
         "/기장읍법무사",
@@ -5094,7 +5095,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/gijang-land-inheritance-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5103,6 +5103,7 @@
         "/부산상속포기"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/기장군법무사",
         "/기장읍법무사",
@@ -5112,7 +5113,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/gijang-land-inheritance-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5141,6 +5141,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속포기",
         "/about",
         "/기장군법무사",
         "/기장읍법무사",
@@ -5151,7 +5152,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -5159,6 +5159,7 @@
         "/상속포기기간"
       ],
       "relatedLinks": [
+        "/부산상속포기",
         "/about",
         "/기장군법무사",
         "/기장읍법무사",
@@ -5169,7 +5170,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -5197,6 +5197,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산한정승인",
         "/about",
         "/기장군법무사",
         "/기장읍법무사",
@@ -5206,7 +5207,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -5215,6 +5215,7 @@
         "/부산상속등기"
       ],
       "relatedLinks": [
+        "/부산한정승인",
         "/about",
         "/기장군법무사",
         "/기장읍법무사",
@@ -5224,7 +5225,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -5365,6 +5365,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/북구법무사",
         "/덕천동법무사",
@@ -5375,7 +5376,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/haeundae-inheritance-registration-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5383,6 +5383,7 @@
         "/상속등기기간"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/북구법무사",
         "/덕천동법무사",
@@ -5393,7 +5394,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/haeundae-inheritance-registration-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5533,6 +5533,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속포기",
         "/about",
         "/북구법무사",
         "/구포동법무사",
@@ -5542,7 +5543,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -5551,6 +5551,7 @@
         "/부산가정법원상속포기"
       ],
       "relatedLinks": [
+        "/부산상속포기",
         "/about",
         "/북구법무사",
         "/구포동법무사",
@@ -5560,7 +5561,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -5589,6 +5589,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/사상구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -5597,7 +5598,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/haeundae-inheritance-registration-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5607,6 +5607,7 @@
         "/부산한정승인"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/사상구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -5615,7 +5616,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/haeundae-inheritance-registration-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5701,6 +5701,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속포기",
         "/about",
         "/사상구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -5709,7 +5710,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -5719,6 +5719,7 @@
         "/부산상속등기"
       ],
       "relatedLinks": [
+        "/부산상속포기",
         "/about",
         "/사상구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -5727,7 +5728,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -5813,6 +5813,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속등기",
         "/about",
         "/금정구법무사",
         "/부곡동법무사",
@@ -5822,7 +5823,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/haeundae-inheritance-registration-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5831,6 +5831,7 @@
         "/부산상속포기"
       ],
       "relatedLinks": [
+        "/부산상속등기",
         "/about",
         "/금정구법무사",
         "/부곡동법무사",
@@ -5840,7 +5841,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/haeundae-inheritance-registration-case",
-        "/부산상속등기",
         "/부산상속법무사",
         "/부산상속재산분할법무사",
         "/상속등기비용",
@@ -5869,6 +5869,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산한정승인",
         "/about",
         "/금정구법무사",
         "/부곡동법무사",
@@ -5878,7 +5879,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -5887,6 +5887,7 @@
         "/부산상속등기"
       ],
       "relatedLinks": [
+        "/부산한정승인",
         "/about",
         "/금정구법무사",
         "/부곡동법무사",
@@ -5896,7 +5897,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -6317,6 +6317,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산한정승인",
         "/about",
         "/연제구법무사",
         "/연산동법무사",
@@ -6326,7 +6327,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -6335,6 +6335,7 @@
         "/부산상속등기"
       ],
       "relatedLinks": [
+        "/부산한정승인",
         "/about",
         "/연제구법무사",
         "/연산동법무사",
@@ -6344,7 +6345,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/dongnae-qualified-acceptance-consultation",
-        "/부산한정승인",
         "/한정승인비용",
         "/한정승인기간",
         "/한정승인후절차",
@@ -6373,6 +6373,7 @@
       "faqCount": 3,
       "internalLinkCount": 16,
       "internalLinks": [
+        "/부산상속포기",
         "/about",
         "/수영구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -6381,7 +6382,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -6391,6 +6391,7 @@
         "/부산상속등기"
       ],
       "relatedLinks": [
+        "/부산상속포기",
         "/about",
         "/수영구법무사",
         "/blog/busan-lawyer-recommend-office-consult",
@@ -6399,7 +6400,6 @@
         "/blog/startup-corporate-registration-checklist",
         "/blog/when-to-consult-real-estate-registration-lawyer",
         "/services/cases/jaesong-inheritance-renunciation-consultation",
-        "/부산상속포기",
         "/상속포기비용",
         "/상속포기필요서류",
         "/부산한정승인",
@@ -9858,7 +9858,7 @@
       "category": "local",
       "metaTitle": "부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담",
       "metaDescription": "부산 상속 법무사 안윤정(다옴법무사사무소, 해운대 센텀)이 상속등기인지, 상속포기·한정승인인지부터 가려 드립니다. 사망일·상속인 구성·알고 있는 빚만 알려 주시면 3개월 기한과 필요한 서류, 비용을 나눠 안내합니다.",
-      "h1": "부산 상속 법무사, 등기·포기·한정승인 중 먼저 확인할 절차",
+      "h1": "부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접 가려 드립니다",
       "canonical": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EB%B2%95%EB%AC%B4%EC%82%AC",
       "ctaTitle": "등기·포기·한정승인 중 무엇이 필요한지 확인",
       "ctaText": "사망일·상속인 구성·부동산·채무 여부를 알려주시면 먼저 확인할 절차를 구분합니다.",
