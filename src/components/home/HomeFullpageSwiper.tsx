@@ -43,6 +43,7 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
   // 화면 조건이 맞을 때만 Swiper를 붙이고, 조건이 바뀌면(창 크기·동작 줄이기) 떼어 일반 스크롤로 돌린다.
   useEffect(() => {
     const media = window.matchMedia(HOME_FULLPAGE_MEDIA_QUERY);
+    const root = rootRef.current;
     let instance: SwiperInstance | null = null;
     let unbindNestedScroll: (() => void) | null = null;
     let generation = 0;
@@ -53,6 +54,8 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
       unbindNestedScroll = null;
       if (instance && !instance.destroyed) instance.destroy(true, true);
       instance = null;
+      // 창이 좁아지면 Swiper 흔적(클래스)을 모두 떼어 휴대폰과 같은 일반 스크롤로 돌린다
+      root?.classList.remove("swiper", "swiper-vertical", "swiper-initialized", "swiper-backface-hidden");
       setHomeSwiper(null);
       setSwiper(null);
       setActiveIndex(0);
@@ -67,7 +70,13 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
       ]);
       if (current !== generation || !media.matches || !rootRef.current) return;
 
+      // 데스크톱에서만 Swiper 기본 CSS의 .swiper 규칙을 받도록 여기서 붙인다(휴대폰 HTML에는 없다)
+      rootRef.current.classList.add("swiper");
+      // 좁은 창(일반 스크롤)에서 내려간 상태로 넓히면 문서 스크롤이 남아 헤더가 밀린다 — 풀페이지는 문서 맨 위에서 시작
+      window.scrollTo({ top: 0, behavior: "instant" });
       instance = new Swiper(rootRef.current, {
+        wrapperClass: "home-fullpage-wrapper",
+        slideClass: "home-fullpage-slide",
         direction: "vertical",
         slidesPerView: 1,
         speed: 750,
@@ -118,12 +127,18 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
   return (
     <>
       {swiper ? <HomeSwiperProgress swiper={swiper} sectionCount={slides.length} /> : null}
-      <div ref={rootRef} className="swiper swiper-vertical home-fullpage-swiper">
-        <div className="swiper-wrapper">
+      {/*
+        Swiper 기본 클래스(swiper·swiper-vertical·swiper-wrapper·swiper-slide)를 정적 HTML에 쓰지 않는다.
+        그 클래스에 걸린 Swiper CSS(overflow: hidden, height: 100%, transform, touch-action: pan-x)가 휴대폰에서도
+        적용돼 본문에서 손가락으로 스크롤이 안 됐다(2026-12-16). 데스크톱에서만 setup()이 swiper 클래스를 붙이고,
+        wrapperClass·slideClass 옵션으로 우리 클래스 이름을 쓰게 한다. 데스크톱 첫 화면 배치는 globals.css가 맡는다.
+      */}
+      <div ref={rootRef} className="home-fullpage-swiper">
+        <div className="home-fullpage-wrapper">
           {slides.map((slide, index) => {
             const id = HOME_SECTION_IDS[index] ?? `home-section-${index}`;
             return (
-              <div key={id} id={id} className="swiper-slide home-fullpage-slide home-section-anchor">
+              <div key={id} id={id} className="home-fullpage-slide home-section-anchor">
                 <div
                   className={`home-fullpage-slide__inner${
                     swiper && index === lastIndex ? " home-fullpage-slide__inner--with-footer" : ""
