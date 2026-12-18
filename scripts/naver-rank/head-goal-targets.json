@@ -1,0 +1,23 @@
+{
+  "note": "머리 검색어 1위 점검 대상(2026-12-19). target이 없으면 seo/keyword-map.json의 담당(owner)을 쓴다. accept는 의도에 맞다고 보는 다른 다옴 문서. 한 번에 24개 이하(네이버 차단 방지).",
+  "keywords": [
+    { "keyword": "부산 법무사", "target": "/", "accept": ["/부산법무사"], "userListed": true },
+    { "keyword": "부산법무사", "target": "/", "accept": ["/부산법무사"], "userListed": true },
+    { "keyword": "부산 상속 법무사", "target": "/부산상속법무사", "accept": ["/부산상속전문법무사", "/부산상속법무사추천"], "userListed": true },
+    { "keyword": "부산상속법무사", "target": "/부산상속법무사", "accept": ["/부산상속전문법무사", "/부산상속법무사추천"], "userListed": true },
+    { "keyword": "부산 법무사 상속", "target": "/부산상속법무사", "accept": ["/부산상속전문법무사", "/"], "userListed": true },
+    { "keyword": "부산 상속포기 법무사", "target": "/부산상속포기", "accept": ["/부산가정법원상속포기", "/상속포기비용"], "userListed": true },
+    { "keyword": "부산 상속전문 법무사", "target": "/부산상속전문법무사", "accept": ["/부산상속법무사"], "userListed": true },
+    { "keyword": "부산 상속법무사", "target": "/부산상속법무사", "accept": ["/부산상속전문법무사"] },
+    { "keyword": "부산 상속 전문 법무사", "target": "/부산상속전문법무사", "accept": ["/부산상속법무사"] },
+    { "keyword": "부산상속포기법무사", "target": "/부산상속포기", "accept": ["/부산가정법원상속포기", "/상속포기비용"] },
+    { "keyword": "부산 상속포기", "target": "/부산상속포기", "accept": ["/부산가정법원상속포기"] },
+    { "keyword": "부산 한정승인 법무사", "target": "/부산한정승인", "accept": ["/한정승인비용"] },
+    { "keyword": "부산 상속등기 법무사", "target": "/부산상속등기", "accept": ["/부산지방법원상속등기", "/상속등기비용"] },
+    { "keyword": "부산 상속 상담", "target": "/부산상속법무사", "accept": ["/부산상속전문법무사"] },
+    { "keyword": "부산 법무사 사무소", "target": "/", "accept": ["/부산법무사무소"] },
+    { "keyword": "부산 법무사 상담", "target": "/부산법무사상담", "accept": ["/"] },
+    { "keyword": "부산 법무사 추천", "target": "/부산법무사추천", "accept": ["/"] },
+    { "keyword": "부산 개인회생 법무사", "target": "/부산개인회생법무사", "accept": [] }
+  ]
+}

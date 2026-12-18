@@ -17,6 +17,7 @@
     "check:business-credentials": "node scripts/warn-business-credentials.mjs",
     "fetch:naver-blog": "node scripts/fetch-naver-blog.mjs",
     "fetch:naver-reviews": "node scripts/fetch-naver-place-reviews.mjs",
+    "naver:head-goal": "node scripts/naver-rank/head-goal.mjs",
     "build": "node scripts/build-static.mjs",
     "build:server": "node scripts/optimize-images.mjs && next build",
     "build:static": "npm run build",

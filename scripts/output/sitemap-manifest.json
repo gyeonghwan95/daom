@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:54:46.709Z",
+  "generatedAt": "2026-12-18T17:10:02.510Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1644,
   "format": "urlset",
@@ -1019,10 +1019,6 @@
       "reason": "noindex"
     },
     {
-      "path": "/blog/external/224497657748",
-      "reason": "redirect"
-    },
-    {
       "path": "/blog/external/224500645912",
       "reason": "redirect"
     },
@@ -1048,6 +1044,10 @@
     },
     {
       "path": "/blog/external/224516495744",
+      "reason": "redirect"
+    },
+    {
+      "path": "/blog/external/224521092633",
       "reason": "redirect"
     },
     {
@@ -1236,7 +1236,7 @@
   "subSitemaps": [
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-1-core.xml",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-19",
       "filename": "tier-1-core.xml",
       "count": 62
     },
@@ -1254,7 +1254,7 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-4-regions.xml",
-      "lastmod": "2026-12-16",
+      "lastmod": "2026-12-19",
       "filename": "tier-4-regions.xml",
       "count": 533
     },
@@ -1420,13 +1420,13 @@
       "path": "/부산상속등기",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0",
-      "lastmod": "2026-11-12"
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/부산상속법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-12-16"
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/부산상속전문법무사",
@@ -1438,7 +1438,7 @@
       "path": "/부산상속포기",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/부산성본변경",
@@ -1480,7 +1480,7 @@
       "path": "/부산한정승인",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-12-16"
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/부산한정후견",
@@ -3220,7 +3220,7 @@
       "path": "/부산개인회생법무사",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-10-15"
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/부산개인회생법무사추천",
@@ -3472,7 +3472,7 @@
       "path": "/부산등기법무사추천",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95%EB%AC%B4%EC%82%AC%EC%B6%94%EC%B2%9C",
-      "lastmod": null
+      "lastmod": "2026-12-19"
     },
     {
       "path": "/부산등기보정업무",

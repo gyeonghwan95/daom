@@ -15,6 +15,8 @@
  *
  *   node scripts/naver-rank/serp-check.mjs "부산 법무사" "부산 상속등기"
  *   SERP_KW_FILE=목록.txt SERP_OUT=reports/naver-rank/serp-이름.json node scripts/naver-rank/serp-check.mjs
+ *   SERP_DUMP_DIR=폴더 를 주면 검색 화면 원본 HTML을 키워드별로 저장한다(경쟁 결과 분석용).
+ *   SERP_FROM_DIR=폴더 를 주면 네이버에 요청하지 않고 저장해 둔 화면(NN-키워드.html)으로 다시 계산한다.
  *
  * 네이버는 짧은 시간에 요청이 많으면(약 110회) 막는다. 한 번에 75개 이하, 키워드당 6~10초 간격, 묶음 사이 20분 이상 쉰다.
  */
@@ -94,26 +96,32 @@ function analyze(html) {
     return cur;
   };
   const firstOrganic = marks.find((m) => !NON_ORGANIC.test(m.name))?.at ?? Infinity;
+  // 2026-12-19: AI 브리핑 상자(abL_ 등 새 칸 이름)가 firstOrganic으로 잡혀 그 안의 출처를 놓쳤다.
+  // 출처는 첫 웹 결과 칸(urB_)까지 읽는다(lib/serp-cards.mjs와 같은 기준).
+  const aibCut = marks.find((m) => /^urB_/.test(m.name))?.at ?? firstOrganic;
 
   // AI 브리핑 출처 — 첫 웹 결과 칸보다 앞에 있는 "sources" JSON
   const aibSources = [];
   for (const m of html.matchAll(/"sources":\[([\s\S]*?)\]\s*[,}]/g)) {
-    if (m.index > firstOrganic) break;
+    if (m.index > aibCut) break;
     for (const s of m[1].matchAll(/"sourceName":"([^"]*)"[\s\S]*?"url":"(https?:[^"]+)"/g)) {
       const e = entityOf(s[2]);
       if (e) aibSources.push({ name: s[1], ...e });
     }
   }
-  const aibShown = /fds-aib/.test(html.slice(0, firstOrganic === Infinity ? html.length : firstOrganic));
+  const aibShown = /fds-aib/.test(html.slice(0, aibCut === Infinity ? html.length : aibCut));
 
   // 플레이스·웹 결과 — 화면 순서대로
   const places = [];
   const organic = [];
   const seen = new Set();
-  for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"[^>]*>([^<]{0,120})/g)) {
+  for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"([^>]*)>([^<]{0,120})/g)) {
     const e = entityOf(m[1]);
     // 화면에 보이는 주소 표시(예: "다옴법무사사무소.kr›부산법인설립등기")가 붙은 링크가 실제로 노출된 문서다
-    const isDisplayUrl = /›|\.(kr|com|net|org|co\.kr|go\.kr|or\.kr)/.test(m[2] || "");
+    const isDisplayUrl = /›|\.(kr|com|net|org|co\.kr|go\.kr|or\.kr)/.test(m[3] || "");
+    // 2026-12-19: 결과 카드의 제목·주소 표시 링크(data-nlog-area="칸.w.link|bread")가 가리키는 문서가 노출 문서다.
+    // 홈 화면이 뜬 카드도 이것으로 알아본다(예전에는 홈을 건너뛰어 '부산 법무사'를 /about으로 잘못 적었다).
+    const isCardDoc = /data-nlog-area="urB_[A-Za-z0-9]+\.w\.(link|bread)"/.test(m[2] || "");
     if (!e) continue;
     const box = containerAt(m.index) || "";
     if (e.kind === "플레이스") {
@@ -125,19 +133,21 @@ function analyze(html) {
     if (prev) {
       if (e.page && !prev.pages.includes(e.page)) prev.pages.push(e.page);
       if (isDisplayUrl && !prev.main) prev.main = e.page;
+      if (isCardDoc && prev.cardDoc == null) prev.cardDoc = e.page;
       continue;
     }
     if (seen.has(e.group)) continue;
     seen.add(e.group);
     const near = html.slice(m.index, m.index + 1500);
     const title = decodeHtml((near.match(/>([^<>]{6,80})</) || [])[1] || "").trim();
-    organic.push({ rank: organic.length + 1, kind: e.kind, group: e.group, pages: e.page ? [e.page] : [], main: isDisplayUrl ? e.page : null, title, box });
+    organic.push({ rank: organic.length + 1, kind: e.kind, group: e.group, pages: e.page ? [e.page] : [], main: isDisplayUrl ? e.page : null, cardDoc: isCardDoc ? e.page : null, title, box });
   }
   return { aibShown, aibSources, places, organic };
 }
 
-/** 카드에서 실제로 노출된 문서 — 주소 표시 링크, 없으면 사이트 이름(홈) 링크 다음 첫 문서 */
-const mainOf = (o) => (o.main && o.main !== "/" ? o.main : o.pages.find((p) => p !== "/") ?? o.main ?? o.pages[0] ?? "");
+/** 카드에서 실제로 노출된 문서 — 카드 제목·주소 표시 링크(홈이어도 그대로), 없으면 예전 방식(주소 표시 → 사이트 이름 다음 첫 문서) */
+const mainOf = (o) =>
+  o.cardDoc ?? (o.main && o.main !== "/" ? o.main : o.pages.find((p) => p !== "/") ?? o.main ?? o.pages[0] ?? "");
 
 function ownerFor(q) {
   const norm = q.replace(/\s+/g, "");
@@ -147,13 +157,32 @@ function ownerFor(q) {
 
 const results = [];
 for (const [i, q] of keywords.entries()) {
-  const res = await fetch(`https://m.search.naver.com/search.naver?query=${encodeURIComponent(q)}`, {
-    headers: { "User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", Accept: "text/html" },
-  });
-  const html = await res.text();
-  if (res.status !== 200 || /이용이 제한|비정상적인 검색/.test(html.slice(0, 20000))) {
-    console.error(`[중단] ${q}: 상태 ${res.status} — 네이버가 요청을 제한했습니다. 20분 이상 쉰 뒤 남은 키워드로 다시 실행하세요.`);
+  const fromDir = process.env.SERP_FROM_DIR;
+  let html;
+  let status = 200;
+  if (fromDir) {
+    const want = `-${q.replace(/\s+/g, "_")}.html`;
+    const hit = fs.readdirSync(fromDir).find((f) => /^\d+-/.test(f) && f.slice(f.indexOf("-")) === want);
+    if (!hit) {
+      console.error(`[건너뜀] ${q}: 저장한 화면이 없습니다`);
+      continue;
+    }
+    html = fs.readFileSync(path.join(fromDir, hit), "utf8");
+  } else {
+    const res = await fetch(`https://m.search.naver.com/search.naver?query=${encodeURIComponent(q)}`, {
+      headers: { "User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9", Accept: "text/html" },
+    });
+    html = await res.text();
+    status = res.status;
+  }
+  if (status !== 200 || /이용이 제한|비정상적인 검색/.test(html.slice(0, 20000))) {
+    console.error(`[중단] ${q}: 상태 ${status} — 네이버가 요청을 제한했습니다. 20분 이상 쉰 뒤 남은 키워드로 다시 실행하세요.`);
     break;
+  }
+  if (process.env.SERP_DUMP_DIR && !fromDir) {
+    // 경쟁 결과를 나중에 자세히 보기 위해 검색 화면 원본을 남긴다(선택).
+    fs.mkdirSync(process.env.SERP_DUMP_DIR, { recursive: true });
+    fs.writeFileSync(path.join(process.env.SERP_DUMP_DIR, `${String(i + 1).padStart(2, "0")}-${q.replace(/\s+/g, "_")}.html`), html);
   }
   const a = analyze(html);
   const site = a.organic.find((o) => SITE.test(o.group));
@@ -189,7 +218,7 @@ for (const [i, q] of keywords.entries()) {
     .filter(Boolean)
     .join(" · ");
   console.log(`${String(i + 1).padStart(3)} ${q.padEnd(22)} ${best}  | 웹1위 ${row.top[0] ?? "-"}`);
-  await new Promise((r) => setTimeout(r, 6000 + Math.random() * 4000));
+  if (!process.env.SERP_FROM_DIR) await new Promise((r) => setTimeout(r, 6000 + Math.random() * 4000));
 }
 
 const outFile =

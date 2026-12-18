@@ -21,7 +21,8 @@ export const SERVICE_RELATED: Record<string, readonly (readonly [string, string]
     for (const link of [...(SERVICE_INTENT_LINKS[src] ?? []), ...(BASE_RELATED[src] ?? []), ...(SERVICE_RELATED_KEYWORDS[src] ?? [])]) {
       if (!merged.some(([href]) => href === link[0])) merged.push(link);
     }
-    out[src] = merged.slice(0, 3);
+    // 바로잡기 링크는 모두 남기고, 나머지는 합쳐서 3개까지
+    out[src] = merged.slice(0, Math.max(3, (SERVICE_INTENT_LINKS[src] ?? []).length));
   }
   return out;
 })();
