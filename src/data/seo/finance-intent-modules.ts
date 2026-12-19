@@ -26,7 +26,7 @@ export const FINANCE_SITUATION_CARDS: FinanceSituationCard[] = [
   },
   {
     situation: "대출을 모두 갚았는데 근저당이 남아 있음",
-    body: "대출 상환만으로 등기부上的 근저당은 자동 소멸하지 않습니다. 말소등기 접수가 필요합니다.",
+    body: "대출 상환만으로 등기부의 근저당은 자동 소멸하지 않습니다. 말소등기 접수가 필요합니다.",
     href: "/방문없이준비하는근저당말소",
     label: "근저당 말소 준비",
   },

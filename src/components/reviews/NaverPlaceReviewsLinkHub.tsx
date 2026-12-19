@@ -17,7 +17,7 @@ export function NaverPlaceReviewsLinkHub({ feed }: NaverPlaceReviewsLinkHubProps
         맡겨 본 분들이 남긴 말
       </h2>
       <p className="body-text mt-3 max-w-3xl text-navy/75">
-        후기 원문은 이 페이지에 싣지 않습니다. 앞부분만 미리 보여 드리니, 전체 글과 사진·답글은
+        맡겨 본 분들이 남긴 후기 앞부분을 미리 보여 드립니다. 전체 글과 사진·답글은
         네이버 플레이스에서 이어서 보세요.
       </p>
 

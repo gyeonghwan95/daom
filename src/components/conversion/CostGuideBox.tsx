@@ -19,7 +19,7 @@ export function CostGuideBox({
     <ContentSection id="conversion-cost" title={title}>
       <p className="body-text max-w-3xl font-medium text-navy/90">
         {/* 상담 상자에 이미 나온 '맡길지 정하는' 문장·보수 구분 문장과 겹치지 않는 안내 */}
-        확정 금액은 서류를 확인한 뒤 항목별로 말씀드립니다.
+        부동산 주소나 업무 내용만 남겨 주셔도 항목을 나눠 안내합니다. 평일 2시간 안에 회신합니다.
       </p>
       <p className="body-text mt-3 max-w-3xl text-navy/80">{guideText}</p>
       <div className="mt-4">

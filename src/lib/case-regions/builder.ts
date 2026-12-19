@@ -343,7 +343,7 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
   const isBusanCityCase = entry.slug === "부산법무사";
   const isSubArea = entry.kind === "dong" || entry.kind === "living";
   const intro = isBusanCityCase
-    ? "이 페이지는 부산 전역을 한 생활권으로 묶은 참고 안내입니다. 특정 사건 기록이나 처리 건수가 아니며, 사무소 소개는 홈페이지, 업무 총람은 부산 법무사 업무 안내에서 확인하시면 됩니다."
+    ? "부산 전역에서 자주 맡기시는 상속등기·부동산등기·법인등기·개인회생 상담 유형을 정리했습니다. 사무소 소개와 맡는 업무는 홈과 업무 안내에서 확인하실 수 있습니다."
     : isSubArea && districtName
       ? `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${josa(place, "은/는")} 부산 ${districtName}에 속하며, ${districtName} 전체에서 자주 맡기시는 업무는 ${districtName} 안내에 따로 정리했습니다.`
       : `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${entry.context}`;
@@ -464,7 +464,7 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
     introParagraphs: isBusanCityCase
       ? [
           intro,
-          "다옴법무사사무소 홈페이지는 부산 법무사 안윤정 법무사 소개와 상담 창구입니다. 의뢰인 보호를 위해 실제 수임 목록은 공개하지 않습니다.",
+          "다옴법무사사무소는 부산 해운대 센텀에서 안윤정 법무사가 직접 상담합니다. 의뢰인 보호를 위해 실제 수임 목록은 공개하지 않습니다.",
           p1,
         ]
       : [intro, `${p1}${aptSentence}`, p2],
@@ -493,8 +493,8 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
       ...(isBusanCityCase
         ? [
             {
-              title: "이 페이지와 홈페이지·업무 안내의 차이",
-              body: "부산 법무사 사무소를 찾는 검색은 홈페이지가 대표 안내이고, 맡는 업무 목록은 업무 안내에서 이어집니다. 아래는 생활권 특성을 반영한 참고 유형입니다.",
+              title: "상담 전에 보시면 좋은 안내",
+              body: "사무소와 담당 법무사 소개는 홈에서, 맡는 업무 목록은 업무 안내에서 확인하실 수 있습니다. 아래는 부산 생활권에서 자주 이어지는 상담 유형입니다.",
               links: [
                 { href: "/", label: "다옴법무사사무소 홈페이지" },
                 { href: "/부산법무사", label: "맡는 업무 총람" },
@@ -675,7 +675,7 @@ export function buildCaseRegionsByAreaPageData(): PageData {
     ),
     h1: "부산 지역별 법무사 업무 사례 찾기",
     intro:
-      "구·군을 고르거나 동·생활권 이름을 검색해 해당 지역 안내로 이동하세요. 상단 메뉴에는 지역명을 모두 나열하지 않습니다.",
+      "구·군을 고르거나 동·생활권 이름을 검색해 해당 지역 안내로 이동하시면 됩니다.",
     breadcrumbs: [
       { label: "홈", href: "/" },
       { label: "업무 사례", href: "/업무사례" },
@@ -734,7 +734,7 @@ export function buildCaseRegionsByServicePageData(): PageData {
     ),
     h1: "업무별로 사례와 안내를 찾아보세요",
     intro:
-      "관심 업무를 고르면 관련 사례 탐색기와 대표 업무 페이지로 이동합니다.",
+      "관심 업무를 고르시면 관련 사례와 해당 업무 안내를 이어서 보실 수 있습니다.",
     breadcrumbs: [
       { label: "홈", href: "/" },
       { label: "업무 사례", href: "/업무사례" },

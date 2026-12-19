@@ -65,7 +65,7 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
     : [
         { id: "article-body", label: "본문 안내" },
         { id: "selection-criteria", label: "선택 전 확인할 기준" },
-        { id: "service-checkpoints", label: "업무별 체크포인트" },
+        { id: "service-checkpoints", label: "업무별로 확인할 점" },
         ...(content.comparisonRows
           ? [{ id: "comparison", label: content.comparisonTitle ?? "비교" }]
           : []),
@@ -89,7 +89,7 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
     : [
         ...content.heroParagraphs.slice(1),
         content.searchIntents.length > 0
-          ? `이런 분들이 이 페이지를 찾습니다. ${content.searchIntents.slice(0, 3).join(" ")}`
+          ? `이런 경우에 많이 찾아오십니다. ${content.searchIntents.slice(0, 3).join(" ")}`
           : "",
         content.selectionCriteria.length > 0
           ? `추천·후기·비용만으로 결정하기 전, ${content.selectionCriteria.slice(0, 2).join(" ")} 같은 기준을 먼저 확인해 보시면 상담이 구체적입니다.`
@@ -239,7 +239,7 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
       {isConsultPrep ? null : (
         <ContentSection
           id="service-checkpoints"
-          title="업무별 체크포인트"
+          title="업무별로 확인할 점"
         >
           <div className="space-y-6">
             {content.serviceCheckpoints.map((block) => (

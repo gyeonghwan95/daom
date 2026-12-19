@@ -218,7 +218,7 @@ export const stationSectionContents: Record<string, StationSectionContent> = {
     intro:
       "2호선·동해선이 연결되는 벡스코역 인근에서 회사 등기나 상담 일정을 볼 때는 센텀 생활권 안내를 기준으로 준비하면 됩니다.",
     localContext:
-      "벡스코·센텀시티역은 같은 센텀 종합 안내에서 다룹니다. 전시장·오피스 일정과 등기 기한이 겹치면 우선순위를 표시해 드립니다.",
+      "벡스코·센텀시티역 안내는 센텀 법무사 안내에 함께 있습니다. 전시장·오피스 일정과 등기 기한이 겹치면 우선순위를 표시해 드립니다.",
     nextStep:
       "법인 변경 항목이나 상담 희망 시간을 남겨 주세요.",
     serviceLinks: [

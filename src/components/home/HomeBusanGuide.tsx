@@ -160,7 +160,7 @@ export function HomeBusanGuide() {
           </div>
           <p className="mt-2 text-xs leading-relaxed text-navy/70">
             출처: {CONSULT_PLACES.map((p) => p.linkLabel).join(", ")} · 부산가정법원·부산회생법원 법률상담안내(2026년 10월 18일 확인).
-            일정은 기관 사정으로 바뀔 수 있으니 방문 전 각 기관에 확인하세요. 공공기관 채용·입찰 공고는 사무소를 찾는 안내가 아닙니다.
+            일정은 기관 사정으로 바뀔 수 있으니 방문 전 각 기관에 확인하세요.
           </p>
         </div>
 
@@ -185,7 +185,7 @@ export function HomeBusanGuide() {
           </ul>
           <p className="mt-3 text-sm leading-relaxed text-navy/75">
             문의 뒤에는 상황을 확인하고, 업무 범위·준비서류·보수와 공과금을 나눈 뒤, 맡기시면 작성·접수·보정을 진행합니다.
-            확정 금액이나 결과를 미리 약속하지 않습니다.
+            비용과 순서를 알려 드린 뒤, 맡기실지만 정하시면 됩니다. 평일 2시간 안에 회신합니다.
           </p>
         </div>
 

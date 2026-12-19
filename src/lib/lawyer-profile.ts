@@ -60,7 +60,7 @@ export const lawyerExperience: LawyerExperience[] = [
     period: "2025 ~",
     title: "공공·청년 법률 지원",
     description:
-      "LH·부산창조경제혁신센터·해운대청년채움공간·부산청년 JOB카페 등과 협업해 청년·시민 대상 법률 상담·특강을 운영합니다. 부산지방법원 동부지원 무료법률상담(부산지방법무사협회)에도 참여합니다.",
+      "LH·부산창조경제혁신센터·해운대청년채움공간·부산청년 JOB카페 등과 협업해 청년·시민 대상 법률 상담·특강을 운영합니다. 부산지방법원 동부지원 무료법률상담(부산지방법무사회)에도 참여합니다.",
   },
   {
     period: "2025 ~",
@@ -169,7 +169,7 @@ export const lawyerActivities: LawyerActivity[] = [
   },
   {
     title: "부산지방법원 동부지원 무료법률상담",
-    organization: "부산지방법무사협회",
+    organization: "부산지방법무사회",
     category: "시민 참여",
     period: "2025.08 ~",
     summary: "동부지원 무료법률상담에 참여해 시민 법률 접근성을 높입니다.",

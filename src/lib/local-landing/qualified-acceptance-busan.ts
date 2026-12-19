@@ -149,7 +149,7 @@ export function buildBusanQualifiedAcceptancePage(
       "이 안내는 일반 법률정보이며 개별 사건의 법률 자문·결과 보장이 아닙니다.",
       "기한·처분 이력은 상담 시 사실관계에 따라 다시 확인합니다.",
       "존재하지 않는 성공 가능성·비용을 단정하지 않습니다.",
-      "검토·작성: 안윤정 법무사(다옴법무사사무소). 검토일 2026-07-30.",
+      "검토·작성: 안윤정 법무사(다옴법무사사무소). 검토일 2026-12-19.",
     ],
     procedures: [
       "사망일·인지일·상속인 구성 확인",
@@ -178,7 +178,7 @@ export function buildBusanQualifiedAcceptancePage(
       "보정·추가 소명 가능성",
     ],
     faqs,
-    lawyerOpinion: `${lawyerProfileMeta.fullTitle}는 부산에서 한정승인·상속포기·상속등기를 함께 보는 상담을 진행합니다. 채무가 불명확할수록 ‘무엇을 먼저 확인할지’를 짧게 정리하는 것이 중요합니다. 검토일 2026-07-30.`,
+    lawyerOpinion: `${lawyerProfileMeta.fullTitle}는 부산에서 한정승인·상속포기·상속등기를 함께 보는 상담을 진행합니다. 채무가 불명확할수록 ‘무엇을 먼저 확인할지’를 짧게 정리하는 것이 중요합니다. 검토일 2026-12-19.`,
     directionsNote: `사무소는 ${officeLocation.fullAddress}입니다. 방문은 예약 후 이용해 주세요.`,
     ctaDescription:
       "사망일, 상속인 구성, 확인된 재산과 채무를 남겨주시면 먼저 확인할 절차를 정리할 수 있습니다.",
@@ -215,13 +215,13 @@ export function buildBusanQualifiedAcceptancePage(
       },
     ],
     relatedServiceLinks: [
-      { href: "/부산상속법무사", label: "절차 선택 — 등기소·가정법원 입구" },
+      { href: "/부산상속법무사", label: "절차 선택 — 등기소·가정법원" },
       { href: "/부산상속포기", label: "재산까지 모두 포기하려는 경우에는 상속포기와 비교" },
       { href: "/부산상속등기", label: "부산 상속등기 서류·진행 순서" },
       { href: "/부모빚상속방법", label: "빚이 있을 때 상속방법" },
       { href: "/사망자재산채무조회", label: "사망자 재산·채무 조회" },
       { href: "/사망후3개월지난상속", label: "사망 후 3개월이 지난 경우" },
-      { href: "/상속", label: "상속 종합 안내" },
+      { href: "/상속", label: "상속 절차 안내" },
       { href: "/contact/inquiry?field=qualified-acceptance", label: "상속 절차 먼저 확인하기" },
     ],
     relatedRegionLinks: [

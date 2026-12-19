@@ -706,7 +706,7 @@ function enrichBusinessCrossLinks(page: LocalLandingPage): LocalLandingPage {
     ],
     부산부동산등기: [
       { href: "/부산부동산등기전문법무사", label: "부산 등기전문 법무사 — 원인별 부동산" },
-      { href: "/부산등기법무사", label: "부산 등기 법무사 — 부동산·상속·법인 입구" },
+      { href: "/부산등기법무사", label: "부산 등기 법무사 — 부동산·상속·법인 등기" },
       { href: "/부산법률상담", label: "부산법률상담 — 공공상담과 업무 구분" },
       { href: "/partners", label: "부산 현지 등기 협업" },
       { href: "/부산부동산협력법무사", label: "부동산 협력 법무사" },

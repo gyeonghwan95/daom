@@ -209,7 +209,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     id: "east-court-counseling",
     category: "공익 상담",
     title: "동부지원 무료법률상담",
-    subtitle: "부산지방법무사협회",
+    subtitle: "부산지방법무사회",
     period: "2025.08 ~",
     image: activityImage(
       imagePaths.thumbEastDistrictCourt,

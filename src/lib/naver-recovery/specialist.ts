@@ -80,7 +80,7 @@ export const specialistRecoverySpec: Omit<NaverRecoverySpec, "slug" | "path"> = 
             { href: "/부산상속포기", label: "부산 상속포기 법무사 안내 — 가정법원 신고" },
             "와 ",
             { href: "/부산한정승인", label: "부산 한정승인 안내" },
-            "를 비교해 보세요. 이 페이지는 각 업무의 진행 방법 대신 맡길 곳을 고르는 기준만 다룹니다.",
+            "를 비교해 보세요. 맡기기 전에 확인할 업무 범위와 선택 기준을 정리했습니다.",
           ],
         },
       ],

@@ -66,7 +66,7 @@ export const trackRecordActivities: TrackRecordActivity[] = [
   {
     date: "2025.08 ~",
     title: "부산지방법원 동부지원 무료법률상담",
-    organization: "부산지방법무사협회",
+    organization: "부산지방법무사회",
     kind: "상담",
   },
   {

@@ -41,7 +41,7 @@ export default function ReviewsPage() {
         >
           <h2 className="section-heading">후기 안내</h2>
           <p className="body-text mt-3 max-w-3xl text-navy/75">
-            이 페이지에는 후기 앞부분만 실립니다. 전체 글, 사진 후기, 사무소 답글은 네이버
+            맡겨 본 분들이 남긴 후기 앞부분을 미리 보여 드립니다. 전체 글, 사진 후기, 사무소 답글은 네이버
             플레이스에서 보실 수 있습니다. 새 후기가 올라오면 다음 갱신 때 미리보기에
             반영됩니다.
           </p>

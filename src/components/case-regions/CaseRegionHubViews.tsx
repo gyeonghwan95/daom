@@ -11,6 +11,7 @@ import { HubChildLinks } from "@/components/seo/HubChildLinks";
 import { getAllContent } from "@/lib/content/loader";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { cardSummary } from "@/lib/text/card-summary";
+import { consultationReplySla } from "@/lib/consultation-copy";
 
 /** 공개 사례: slug가 -case면 실제 처리 사례, -consultation이면 개인정보를 빼고 일반화한 상담 사례 */
 function getPublishedCases() {
@@ -37,6 +38,9 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
         </p>
         <h1 className="page-title">{page.h1}</h1>
         <p className="body-text max-w-3xl text-navy/80">{page.intro}</p>
+        <p className="text-sm leading-relaxed text-navy/75">
+          {consultationReplySla.line} 비슷한 상황이시면 한두 줄만 남겨 주세요.
+        </p>
       </header>
 
       <ul className="grid gap-4 md:grid-cols-3">
@@ -44,7 +48,7 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
           {
             href: "#case-list",
             title: "실제 업무 사례 바로 보기",
-            body: "사무소에서 처리한 사례와 상담 사례를 이 페이지 아래에서 바로 열어 볼 수 있습니다.",
+            body: "사무소에서 처리한 사례와 상담 사례를 아래에서 바로 열어 볼 수 있습니다.",
           },
           {
             href: "/업무사례/지역별",
@@ -135,6 +139,9 @@ export function CaseRegionsByAreaView({ page }: { page: PageData }) {
       <header className="space-y-3">
         <h1 className="page-title">{page.h1}</h1>
         <p className="body-text max-w-3xl text-navy/80">{page.intro}</p>
+        <p className="text-sm leading-relaxed text-navy/75">
+          {consultationReplySla.line} 지역과 업무만 알려 주셔도 됩니다.
+        </p>
       </header>
 
       <p className="body-text max-w-3xl text-navy/80">
@@ -171,6 +178,9 @@ export function CaseRegionsByServiceView({ page }: { page: PageData }) {
       <header className="space-y-3">
         <h1 className="page-title">{page.h1}</h1>
         <p className="body-text max-w-3xl text-navy/80">{page.intro}</p>
+        <p className="text-sm leading-relaxed text-navy/75">
+          {consultationReplySla.line} 업무명만 알려 주셔도 됩니다.
+        </p>
       </header>
 
       <section>

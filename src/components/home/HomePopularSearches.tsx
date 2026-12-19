@@ -82,7 +82,7 @@ const POPULAR_SEARCH_CARDS = [
   {
     href: "/부산등기법무사",
     label: "부산 등기 법무사",
-    hint: "부동산·상속·법인 등기 입구",
+    hint: "부동산·상속·법인 등기",
   },
   {
     href: "/부산상속전문법무사",

@@ -123,7 +123,7 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
 
       <ContentSection id="situations" title="어떤 등기가 필요하신가요?">
         <p className="body-text mb-5">
-          지금 상황에 가까운 항목을 고르시면 해당 등기 안내로 이어집니다.
+          지금 상황에 가까운 항목을 고르시면 필요한 등기 안내를 확인하실 수 있습니다.
         </p>
         <div className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {registryHubSituations.map((card) => (
@@ -284,7 +284,7 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
           alt="부산 등기업무 상담을 진행하는 안윤정 법무사"
           paragraphs={[
             "다옴법무사사무소 대표 법무사입니다. 부동산·상속·법인등기 상담과 진행을 직접 맡습니다.",
-            "등기 종류만 듣고 서류를 먼저 나열하기보다, 등기부와 현재 상황을 보고 지금 필요한 등기부터 구분합니다. 대한법무사협회장 표창 수상 이력과 공공·정책 활동은 소개 페이지에서 이어서 확인하실 수 있습니다.",
+            "등기 종류만 듣고 서류를 먼저 나열하기보다, 등기부와 현재 상황을 보고 지금 필요한 등기부터 구분합니다. 대한법무사협회장 표창 수상 이력과 공공·정책 활동은 소개에서 이어서 확인하실 수 있습니다.",
           ]}
         />
       </ContentSection>

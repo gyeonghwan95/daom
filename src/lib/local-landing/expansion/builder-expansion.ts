@@ -284,7 +284,7 @@ function buildRegionHubPage(config: LocalLandingConfig): LocalLandingPage | null
   const extraPageSections = [
     ...filingSection,
     {
-      title: `이 페이지에서 다루는 ${config.regionLabel} 업무`,
+      title: `${config.regionLabel}에서 자주 맡기시는 업무`,
       body: `${config.regionLabel}에서 자주 문의하시는 아래 업무를 중심으로 안내합니다.`,
       items: practiceFocus.map((item) => `${item.label}: ${item.note}`),
       links: practiceFocus.map((item) => ({ href: item.href, label: item.label })),
@@ -504,8 +504,8 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
       question: `${topic.title}${topicParticle(topic.title)} 얼마나 드나요?`,
       // 문장형 요인은 상담 포인트 목록에 이미 나오므로 FAQ는 직접 답만 둔다(같은 문장 3회 반복 방지).
       answer: factorsAreSentences
-        ? "보수와 세금·공과금을 합친 한 금액으로 미리 단정하기는 어렵습니다. 업무 종류와 부동산 가액·상속인 수·법인 변경사항 등을 확인한 뒤 보수·세금·공과금을 항목별로 나눠 안내합니다."
-        : `${topic.costFactors.join(", ")} 등에 따라 달라집니다. 확정 금액은 서류를 확인한 뒤 항목별로 안내합니다.`,
+        ? "업무 종류와 부동산 가액·상속인 수·법인 변경사항 등을 알려 주시면 평일 2시간 안에 보수·세금·공과금을 항목별 예상 금액으로 나눠 회신합니다."
+        : `${topic.costFactors.join(", ")} 등에 따라 달라집니다. 업무명과 핵심 정보만 남겨 주셔도 평일 2시간 안에 항목별 예상 금액을 나눠 회신합니다.`,
     },
     isRenunciationCost
       ? {
@@ -540,7 +540,7 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
 
   const isLawyerFeeBusan = topic.key === "lawyer-fee-busan";
   const feeProblemStatement = isLawyerFeeBusan
-    ? `부산 법무사 비용·수수료를 검색하시는 분들은 대개 ‘얼마가 드는지’보다 ‘무엇을 내는 돈인지’를 먼저 알고 싶어 하십니다. 법무사 보수와 취득세·등록면허세·국민주택채권·증명서·등기신청수수료는 성격이 다릅니다. 같은 업무라도 부동산 가액, 상속인 수, 법인 변경사항, 채권자 수, 말소·보정 병행 여부에 따라 달라지며, 전화로는 대략적인 구성만 안내하고 확정 금액은 서류 확인 후에 안내하는 경우가 많습니다. 다옴법무사사무소는 ${neighborhoodArea} 일대를 포함한 부산 전역 의뢰인에게 항목별 구성을 구분해 설명합니다. 근거 없는 고정 단가나 ‘최저’ 금액만으로 비교하도록 유도하지 않습니다.`
+    ? `부산 법무사 비용·수수료를 검색하시는 분들은 대개 ‘얼마가 드는지’보다 ‘무엇을 내는 돈인지’를 먼저 알고 싶어 하십니다. 법무사 보수와 취득세·등록면허세·국민주택채권·증명서·등기신청수수료는 성격이 다릅니다. 같은 업무라도 부동산 가액, 상속인 수, 법인 변경사항, 채권자 수, 말소·보정 병행 여부에 따라 달라지며, 업무명과 핵심 정보만 남겨 주셔도 평일 2시간 안에 항목별 예상 금액을 나눠 회신합니다. 다옴법무사사무소는 ${neighborhoodArea} 일대를 포함한 부산 전역 의뢰인에게 항목별 구성을 구분해 설명합니다. 견적에서는 포함 항목(말소·보정·출장·복대리)을 같이 적어 드립니다.`
     : problemStatement;
 
   return {
@@ -557,7 +557,7 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
       : (topic.h1 ?? topic.title),
     primaryKeywords: topic.focusKeywords,
     description: isLawyerFeeBusan
-      ? "부산 법무사 비용·수수료는 보수와 세금·공과금이 다릅니다. 같은 업무라도 달라지는 이유, 전화 안내와 서류 확인 후 확정의 차이, 견적 전 준비자료를 안내합니다."
+      ? "부산 법무사 비용·수수료는 보수와 세금·공과금이 다릅니다. 같은 업무라도 달라지는 이유와 견적 전 준비자료를 안내합니다. 업무명만 남겨 주셔도 평일 2시간 안에 항목별 예상 금액을 나눠 회신합니다."
       : (topic.description ??
         `${topic.title}${topicParticle(topic.title)} 법무사 보수와 세금·공과금을 나눠 봐야 전체 금액을 판단할 수 있습니다. ${topic.costFactors.slice(0, 3).join(", ")} 등 금액이 달라지는 요인을 정리했습니다.`),
     regionLabel: config.regionLabel,
@@ -574,7 +574,7 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
     precautions: [
       "지나치게 낮은 금액만으로 비교하기보다 포함 항목(말소·보정·출장·복대리)을 확인하세요.",
       "인터넷 평균 비용과 실제 사건 비용은 차이가 날 수 있습니다.",
-      "견적은 사건 내용 확인 후에만 유효하며, 확정되지 않은 금액은 사건별 확인이 필요합니다.",
+      "업무명과 핵심 정보만 남겨 주셔도 평일 2시간 안에 항목별 예상 금액을 나눠 회신합니다.",
     ],
     procedures: topic.procedures?.length
       ? topic.procedures
@@ -620,7 +620,7 @@ function buildCourtRegistryPage(config: LocalLandingConfig): LocalLandingPage | 
   const serviceLabel = serviceLabels[inst.primaryServiceSlug] ?? "등기·상속";
   const neighborhoods = config.neighborhoods.join(", ");
 
-  const problemStatement = `${inst.institutionName} 관련 절차를 앞두고 계신가요? ${inst.jurisdictionNote} 방문 전에 관할, 서류, 신청 순서를 미리 확인하는 것이 중요합니다. 다옴법무사사무소는 부산 해운대 센텀에 있으며, ${neighborhoods} 일대를 포함해 ${inst.institutionName} 접수 전 상담과 관련 신청서·첨부서류 작성 및 제출 대행을 지원합니다. 본 페이지는 공식 기관 사이트가 아니며, 실무상 접수 절차와 준비서류를 법무사 관점에서 안내합니다.`;
+  const problemStatement = `${inst.institutionName} 관련 절차를 앞두고 계신가요? ${inst.jurisdictionNote} 방문 전에 관할, 서류, 신청 순서를 미리 확인하는 것이 중요합니다. 다옴법무사사무소는 부산 해운대 센텀에 있으며, ${neighborhoods} 일대를 포함해 ${inst.institutionName} 접수 전 상담과 관련 신청서·첨부서류 작성 및 제출 대행을 지원합니다. 공식 기관 사이트는 아니며, 실무상 접수 절차와 준비서류를 법무사 관점에서 안내합니다.`;
 
   const whenNeeded = [
     `${inst.institutionName}에 ${serviceLabel} 관련 서류를 접수해야 할 때`,

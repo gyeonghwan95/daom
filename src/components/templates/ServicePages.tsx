@@ -187,7 +187,7 @@ export function ServicesIndexTemplate() {
             <li>
               <ServiceCard
                 title="부산 법무사 추천 기준"
-                description="상담 전 확인할 7가지 선택 기준·업무별 체크포인트"
+                description="상담 전 확인할 7가지 선택 기준·업무별로 확인할 점"
                 href="/부산법무사추천"
                 image={getServiceImage("inheritance-registration")}
               />
@@ -276,8 +276,8 @@ export function ServicesIndexTemplate() {
         >
           <h2 className="section-heading">업무 안내</h2>
           <p className="body-text mt-3 max-w-3xl">
-            상속·부동산·법인·개인회생 등 업무별 안내 페이지에서 비용·서류·기간·지역 안내로
-            연결됩니다.
+            상속·부동산·법인·개인회생 등 업무별로 비용·서류·기간·지역 안내를 확인하실 수
+            있습니다.
           </p>
           <div className="mt-6 space-y-8">
             {SERVICE_HUB_SECTIONS.map((section, index) => (
@@ -313,7 +313,7 @@ export function ServicesIndexTemplate() {
           id="topic-hubs"
           className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
         >
-          <h2 className="section-heading">업무별 종합 안내</h2>
+          <h2 className="section-heading">업무별 안내</h2>
           <p className="body-text mt-3 max-w-3xl">
             상속·법인등기·부동산등기·개인회생·민사소송·임대차·창업 등 업무별로
             관련 절차·서류·비용·지역 안내를 모았습니다.
