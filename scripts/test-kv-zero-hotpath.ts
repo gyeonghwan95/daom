@@ -112,7 +112,7 @@ async function main() {
   installMemoryCache();
 
   assert(
-    HOME_METADATA_TITLE === "부산 법무사 안윤정 | 다옴법무사사무소",
+    HOME_METADATA_TITLE === "부산 법무사 안윤정｜상속·등기 다옴법무사사무소",
     "HOME title fingerprint",
   );
   assert(HOME_H1 === "부산 법무사 안윤정", "HOME H1 fingerprint");

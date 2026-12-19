@@ -12,7 +12,7 @@
  * 네이버 순위는 누구도 약속할 수 없다. 이 도구는 1위까지 무엇이 가로막는지와,
  * 사이트 쪽에서 1위 자질을 갖췄는지를 같은 방법으로 반복해 재는 도구다.
  *
- *   node scripts/naver-rank/head-goal.mjs                        # 대상 목록 전체를 지금 잰다(18개)
+ *   node scripts/naver-rank/head-goal.mjs                        # 대상 목록 전체를 지금 잰다(22개)
  *   node scripts/naver-rank/head-goal.mjs --from <폴더>           # 저장해 둔 검색 화면(NN-검색어.html)으로 다시 계산(요청 없음)
  *   node scripts/naver-rank/head-goal.mjs --only "부산 법무사,부산 상속 법무사"
  *   node scripts/naver-rank/head-goal.mjs --save <폴더>           # 이번에 받은 검색 화면을 저장
@@ -234,5 +234,8 @@ fs.writeFileSync(`${base}.md`, md.join("\n"));
 const listed = rows.filter((r) => r.userListed);
 const won = listed.filter((r) => r.firstPos === 1).length;
 console.log(`\n사용자 지정 ${listed.length}개 중 1위 ${won}개 · 전체 ${rows.length}개 중 1위 ${rows.filter((r) => r.firstPos === 1).length}개`);
+// 홈 제목 변경(2026-12-19) 같은 수정 뒤 이미 1·2위이던 검색어가 떨어지지 않았는지 본다(대상 파일의 guard: true)
+const guards = targets.filter((t) => t.guard).map((t) => rows.find((r) => r.keyword === t.keyword)).filter(Boolean);
+if (guards.length) console.log(`감시 검색어: ${guards.map((r) => `${r.keyword} ${r.verdict}`).join(" · ")}`);
 console.log(`저장: ${path.relative(ROOT, base)}.json / .md`);
 if (strict && won < listed.length) process.exit(1);

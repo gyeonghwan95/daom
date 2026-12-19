@@ -34,8 +34,10 @@ const DEFAULT_OG_IMAGE = siteImages.seo.defaultOg.src;
  * 「부산 법무사」 PRIMARY = HOME `/`.
  * Exact-match를 앞자리에, H1(부산 법무사 안윤정)과 브랜드를 맞춰 고정한다.
  * (브랜드만 두면 exact query 신호가 약해짐 — 2026-08-20 복구)
+ * 2026-12-19: 상속 머리 검색어(부산 상속 법무사 등)의 웹 결과 자리는 제목에 업무 분야가 있는 사무소 홈이 가져간다
+ * (허성엽·오병욱 홈). 앞부분 「부산 법무사 안윤정」과 사무소명은 그대로 두고 「상속·등기」를 넣는다(대표 결정).
  */
-export const HOME_METADATA_TITLE = "부산 법무사 안윤정 | 다옴법무사사무소";
+export const HOME_METADATA_TITLE = "부산 법무사 안윤정｜상속·등기 다옴법무사사무소";
 
 export const HOME_H1 = "부산 법무사 안윤정";
 

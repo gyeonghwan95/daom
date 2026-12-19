@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-19",
   "note": "한 PRIMARY QUERY는 indexable URL 하나. supporting은 링크·문맥만. 2026-09-22: 등기전문·법인전문·법인등기·보상등기·울산 상속 ownership 정리. 2026-10-04: 서비스 유니버스 Wave 1 — 근저당 말소·공유물분할·개명·변제공탁·임차권등기·해산청산·집단·PF·가압류·집행문·불이행자명부·배당요구·등록부 정정·실종선고. 2026-10-24: 타지역+상속+법무사 city champions. 2026-12-06: 부산 의뢰 검색어 141개 실측(scripts/naver-rank/serp-check.mjs) — 담당 없던 53개 지정, 부산 매매등기 법무사 → /부산매매등기법무사.",
   "queries": {
     "부산 법무사": {
@@ -35,7 +35,7 @@
         "/office",
         "/location"
       ],
-      "note": "HOME title stays 부산 법무사 안윤정. NAP/visit is /부산법무사무소. Do not retitle HOME."
+      "note": "HOME title starts with 부산 법무사 안윤정 (keep that prefix and the brand). 2026-12-19 owner decision: add 상속·등기 → 「부산 법무사 안윤정｜상속·등기 다옴법무사사무소」, because office homes with the practice area in the title take the web slots for Busan inheritance head queries. NAP/visit is /부산법무사무소."
     },
     "부산법무사사무소": {
       "owner": "/",
