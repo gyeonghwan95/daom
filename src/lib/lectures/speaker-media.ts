@@ -30,6 +30,13 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     alt: "부산광역시 자립지원전담기관 전세사기 예방교육 현장",
   },
   {
+    id: "manduk-high",
+    src: imagePaths.lectureMandukHigh261218Lecture,
+    title: "부동산 기초역량 강화교육",
+    institution: "만덕고등학교",
+    alt: "만덕고등학교 3학년 대상 부동산 기초역량 강화교육 현장",
+  },
+  {
     id: "busan-central-high",
     src: imagePaths.lectureBusanCentralHigh261130Lecture,
     title: "부동산 기초역량 강화교육",

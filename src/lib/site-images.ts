@@ -172,6 +172,9 @@ export const imagePaths = {
   lectureBusanCentralHigh261130Lecture: "/image/강의-부산중앙고261130-1.jpg",
   lectureBusanCentralHigh261130Hall: "/image/강의-부산중앙고261130-2.jpg",
   lectureBusanCentralHigh261130Portrait: "/image/강의-부산중앙고261130-3.jpg",
+  lectureMandukHigh261218Lecture: "/image/강의-만덕고261218-1.jpg",
+  lectureMandukHigh261218Hall: "/image/강의-만덕고261218-2.jpg",
+  lectureMandukHigh261218Slide: "/image/강의-만덕고261218-3.jpg",
 } as const;
 
 const STOCK = imagePaths;

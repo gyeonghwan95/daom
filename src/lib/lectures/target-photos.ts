@@ -69,6 +69,20 @@ export const targetPhotos = {
     width: 966,
     height: 725,
   },
+  mandukHigh: {
+    src: imagePaths.lectureMandukHigh261218Lecture,
+    alt: "만덕고등학교 중강당에서 3학년 학생들에게 첫 집 계약을 강의하는 안윤정 법무사",
+    caption: "만덕고등학교 3학년 부동산 기초역량 강화교육 (2026.12.18) 실제 현장",
+    width: 1600,
+    height: 901,
+  },
+  mandukHall: {
+    src: imagePaths.lectureMandukHigh261218Hall,
+    alt: "만덕고등학교 중강당을 가득 채운 3학년 학생들이 부동산 기초역량 강화교육을 듣는 모습",
+    caption: "만덕고등학교 3학년 171명이 함께한 110분 교육 (2026.12.18)",
+    width: 1600,
+    height: 901,
+  },
   busanCentralHigh: {
     src: imagePaths.lectureBusanCentralHigh261130Lecture,
     alt: "부산중앙고등학교 시청각실에서 3학년 학생들에게 첫 집 계약을 강의하는 안윤정 법무사",

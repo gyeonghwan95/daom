@@ -76,6 +76,12 @@ export const trackRecordActivities: TrackRecordActivity[] = [
     kind: "자문",
   },
   {
+    date: "2026.12.18",
+    title: "3학년 부동산 기초역량 강화교육",
+    organization: "만덕고등학교",
+    kind: "강의",
+  },
+  {
     date: "2026.11.30",
     title: "3학년 부동산 기초역량 강화교육",
     organization: "부산중앙고등학교",

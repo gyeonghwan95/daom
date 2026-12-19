@@ -257,6 +257,42 @@
   "format": "jpeg",
   "bytes": 144842
  },
+ "/image/강의-만덕고261218-1.jpg": {
+  "width": 1600,
+  "height": 901,
+  "format": "jpeg",
+  "bytes": 144773,
+  "og": {
+   "src": "/_img/image/강의-만덕고261218-1.og.jpg",
+   "width": 1200,
+   "height": 676,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-만덕고261218-2.jpg": {
+  "width": 1600,
+  "height": 901,
+  "format": "jpeg",
+  "bytes": 186824,
+  "og": {
+   "src": "/_img/image/강의-만덕고261218-2.og.jpg",
+   "width": 1200,
+   "height": 676,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-만덕고261218-3.jpg": {
+  "width": 1600,
+  "height": 901,
+  "format": "jpeg",
+  "bytes": 147171,
+  "og": {
+   "src": "/_img/image/강의-만덕고261218-3.og.jpg",
+   "width": 1200,
+   "height": 676,
+   "format": "jpeg"
+  }
+ },
  "/image/강의-법없이도살수없어요.jpg": {
   "width": 966,
   "height": 724,

@@ -824,6 +824,7 @@ const topicRecommend: LecturePageContent = {
     { href: "/media#lectures", label: "강의 사진·활동" },
   ],
   historyIds: [
+    "manduk-high-school-real-estate-2026-12-18",
     "busan-central-high-school-real-estate-2026-11-30",
     "busan-self-support-jeonse-survival-2026-10-30",
     "citizen-library-life-law",
