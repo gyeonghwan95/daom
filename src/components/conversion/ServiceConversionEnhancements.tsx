@@ -20,12 +20,18 @@ type ServiceConversionEnhancementsProps = {
   pageSlug: string;
   serviceSlug?: string;
   placement: ServiceConversionPlacement;
+  /**
+   * 페이지 본문에 이미 "필요 서류"(내 서류 체크)가 있으면 true — 거의 같은 서류를 "상담 전 준비하면 좋은 것"으로
+   * 한 번 더 나열하지 않는다(2026-12-20, 115쪽에서 서류 목록이 두 번 보였다).
+   */
+  hasDocumentsSection?: boolean;
 };
 
 export function ServiceConversionEnhancements({
   conversionKey,
   pageSlug,
   placement,
+  hasDocumentsSection = false,
 }: ServiceConversionEnhancementsProps) {
   const config = getServiceConversionConfig(conversionKey);
   if (!config) return null;
@@ -39,10 +45,12 @@ export function ServiceConversionEnhancements({
     case "detail":
       return (
         <>
-          <DocumentPreparationBox
-            documents={config.preparationDocuments}
-            serviceName={config.serviceName}
-          />
+          {hasDocumentsSection ? null : (
+            <DocumentPreparationBox
+              documents={config.preparationDocuments}
+              serviceName={config.serviceName}
+            />
+          )}
           <CostGuideBox
             guideText={config.costGuideText}
             factors={config.costFactors}

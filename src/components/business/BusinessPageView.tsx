@@ -186,7 +186,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
 
       <ContentSection id="support" title="법무사가 지원할 수 있는 기업 업무">
         <SummaryBox items={content.supportItems} />
@@ -274,7 +274,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
 
       {content.procedures.length ? (
         <ContentSection id="process" title="진행 절차">
-          <StepTimeline steps={content.procedures} />
+          <StepTimeline steps={content.procedures} showOutcome />
         </ContentSection>
       ) : null}
 
@@ -306,7 +306,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} />
       <QueryAnswerSection path={page.path} />
 
       <ContentSection id="faq" title="자주 묻는 질문">

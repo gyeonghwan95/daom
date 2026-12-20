@@ -1,5 +1,5 @@
 import { NaverIcon } from "@/components/consultation/ConsultationIcons";
-import { reviewMonthLabel } from "@/lib/naver-place-reviews/topic-label";
+import { ReviewRing } from "@/components/reviews/ReviewRing";
 import type { NaverPlaceReviewsPreviewFeed } from "@/lib/naver-place-reviews/types";
 
 type NaverPlaceReviewsLinkHubProps = {
@@ -22,31 +22,9 @@ export function NaverPlaceReviewsLinkHub({ feed }: NaverPlaceReviewsLinkHubProps
       </p>
 
       {feed.items.length > 0 ? (
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {feed.items.map((review) => (
-            <li key={review.id}>
-              <a
-                href={feed.reviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="about-voices__card review-preview__card card-action card-action--cued"
-              >
-                <span className="about-voices__topic">{review.topic}</span>
-                <blockquote className="about-voices__quote">
-                  <p>{review.excerpt}</p>
-                </blockquote>
-                <p className="about-voices__meta">
-                  {review.nickname} · {reviewMonthLabel(review.createdSortKey)} · 네이버
-                  플레이스
-                </p>
-                <span className="review-preview__more">
-                  네이버 플레이스에서 이어서 보기
-                  <span className="sr-only"> (새 창)</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6">
+          <ReviewRing items={feed.items} reviewUrl={feed.reviewUrl} />
+        </div>
       ) : null}
 
       <a

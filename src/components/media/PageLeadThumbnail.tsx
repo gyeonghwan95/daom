@@ -34,14 +34,16 @@ export function PageLeadThumbnail({
     nationwide ?? shouldShowLeadNationwideNote(path, slug, serviceSlug);
   return (
     <div className="page-lead-thumbnail mb-7 w-full md:mb-9">
-      {/* 문구가 구워진 4:3 원본 — 어떤 화면에서도 자르지 않는다 */}
-      <MediaFrame
-        src={hero.src}
-        alt={hero.alt}
-        width={PAGE_THUMB_SIZE.width}
-        height={PAGE_THUMB_SIZE.height}
-        priority
-      />
+      {/* 문구가 구워진 4:3 원본 — 어떤 화면에서도 자르지 않는다. data-vt-lead: 앞 페이지 카드 사진이 이 자리로 이어지는 전환 짝 */}
+      <div data-vt-lead>
+        <MediaFrame
+          src={hero.src}
+          alt={hero.alt}
+          width={PAGE_THUMB_SIZE.width}
+          height={PAGE_THUMB_SIZE.height}
+          priority
+        />
+      </div>
       {showNote ? (
         <p className="mt-4 break-keep text-[0.95rem] leading-relaxed text-navy/80 md:text-base">
           <strong className="font-semibold text-navy">부산이 아니어도 괜찮습니다.</strong>{" "}

@@ -1,5 +1,6 @@
 "use client";
 
+import { SuccessBurst, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { useCallback, useId, useMemo, useState } from "react";
@@ -7,6 +8,7 @@ import Link from "next/link";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
 import { PostInquiryPhoneCta } from "@/components/consultation/PostInquiryPhoneCta";
 import { InquiryAltChannels } from "@/components/conversion/InquiryAltChannels";
+import { InquiryPreviewCard, maskContact } from "@/components/conversion/InquiryPreviewCard";
 import { ConsultationFeeNotice } from "@/components/consultation/ConsultationFeeNotice";
 import {
   isTurnstileConfigured,
@@ -372,18 +374,7 @@ export function ConsultationInquiryForm({
         role="status"
         aria-live="polite"
       >
-        <div className="inquiry-form__success-badge" aria-hidden>
-          <svg viewBox="0 0 24 24" fill="none" className="inquiry-form__success-check">
-            <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
-            <path
-              d="M7.5 12.5l3 3 6-6.5"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
+        <SuccessBurst className="inquiry-form__success-burst" />
         <h2 className="inquiry-form__success-title">
           남겨 주셨습니다
         </h2>
@@ -864,19 +855,36 @@ export function ConsultationInquiryForm({
         </div>
       ) : null}
 
+      <InquiryPreviewCard
+        rows={[
+          form.field ? { label: "상담 분야", value: getInquiryFieldLabel(form.field) } : null,
+          form.corporateTask ? { label: "법인 업무", value: getCorporateLegalTaskLabel(form.corporateTask) } : null,
+          form.keyDate.trim() ? { label: "기준일", value: form.keyDate.trim() } : null,
+          form.situation.trim()
+            ? {
+                label: "상황",
+                value: form.situation.trim().length > 90 ? `${form.situation.trim().slice(0, 90)}…` : form.situation.trim(),
+              }
+            : null,
+          form.hasDocuments ? { label: "서류", value: "일부 준비되어 있음" } : null,
+          form.name.trim() ? { label: "이름", value: form.name.trim() } : null,
+          form.phone.trim() ? { label: "연락처", value: maskContact(form.phone) } : null,
+          form.contactTime ? { label: "연락 희망", value: form.contactTime } : null,
+        ].filter((row): row is { label: string; value: string } => row !== null)}
+        contactReady={Boolean(clientParseContact(form.phone))}
+        agreed={form.agreed}
+      />
+
       <div className="inquiry-form__actions">
         <button
           type="submit"
           disabled={submitting}
           aria-busy={submitting}
-          className="btn-primary inquiry-form__submit"
+          className={`btn-primary inquiry-form__submit${clientParseContact(form.phone) && form.agreed ? " is-ready" : ""}`}
         >
           {submitting ? (
             <>
-              <span
-                className="inquiry-form__spinner inquiry-form__spinner--button"
-                aria-hidden
-              />
+              <SendPlane />
               보내는 중…
             </>
           ) : (

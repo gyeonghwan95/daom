@@ -39,6 +39,7 @@ import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { RegistryMap } from "@/components/trust/RegistryMap";
 
 type RegistryHubPageViewProps = {
   page: PageData;
@@ -296,6 +297,7 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
             "등기소 위치와 접수 창구가 궁금한 것과, 등기업무 자체를 맡길 곳을 고르는 것은 다른 문제입니다. 관할·방문 동선은 아래 안내에서, 업무 종류와 서류는 위의 업무 안내에서 확인하시면 됩니다.",
           ]}
         />
+        <RegistryMap />
         <ul className="mt-4 flex flex-wrap gap-3">
           <li>
             <Link

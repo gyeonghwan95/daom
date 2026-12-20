@@ -297,6 +297,7 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
 
       <ContentSection id="preparation" title="상담 전 준비서류">
         <ChecklistBox
+          documents
           items={content.preparationDocs}
           note={content.preparationNote}
         />

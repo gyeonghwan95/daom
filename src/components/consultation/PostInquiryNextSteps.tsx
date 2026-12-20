@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useConsultationAvailability } from "@/hooks/useConsultationAvailability";
 
 const STEPS = [
   "남겨 주셨습니다.",
@@ -32,15 +33,39 @@ export function PostInquiryNextSteps({
   }
   const deadlineTip = field === "inheritance-renunciation" || DEADLINE_PATH.test(decoded);
 
+  const { isOpen, isResolved, nextReplyAt } = useConsultationAvailability();
+  // 두 번째 단계 아래에 실제 회신 예정 시각을 붙인다(영업 중이면 평일 2시간 내)
+  const replyLine = !isResolved
+    ? null
+    : isOpen
+      ? "평일 2시간 안에 회신드립니다"
+      : nextReplyAt
+        ? `${nextReplyAt}에 먼저 연락드립니다`
+        : null;
+
   return (
     <>
-      <ol className={`mt-4 space-y-2 text-[0.95rem] leading-relaxed text-navy/85 ${className}`.trim()}>
+      <ol className={`next-steps ${className}`.trim()}>
         {STEPS.map((text, i) => (
-          <li key={text} className="flex gap-2.5">
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">
-              {i + 1}
+          <li
+            key={text}
+            className={`next-steps__item ${i === 0 ? "is-done" : i === 1 ? "is-active" : ""}`}
+            style={{ ["--i" as string]: i }}
+          >
+            <span className="next-steps__dot" aria-hidden="true">
+              {i === 0 ? (
+                <svg viewBox="0 0 16 16" focusable="false">
+                  <path d="M3.5 8.4 6.6 11.4 12.5 5" />
+                </svg>
+              ) : (
+                i + 1
+              )}
             </span>
-            <span>{text}</span>
+            <span className="next-steps__text">
+              {text}
+              {i === 0 ? <small className="next-steps__meta">방금 전</small> : null}
+              {i === 1 && replyLine ? <small className="next-steps__meta next-steps__meta--live">{replyLine}</small> : null}
+            </span>
           </li>
         ))}
       </ol>

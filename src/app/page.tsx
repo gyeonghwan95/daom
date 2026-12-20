@@ -6,6 +6,9 @@ import { HomePlaceGuide } from "@/components/home/HomePlaceGuide";
 import { HomeFaqTeaser } from "@/components/home/HomeFaqTeaser";
 import { HomeFullpageSwiper } from "@/components/home/HomeFullpageSwiper";
 import { HomeHero } from "@/components/home/HomeHero";
+import { SiteIntro } from "@/components/home/SiteIntro";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { HeroActivityPulse } from "@/components/home/HeroActivityPulse";
 import { HomeFeaturedCases } from "@/components/home/HomeFeaturedCases";
 import { HomePopularSearches } from "@/components/home/HomePopularSearches";
 import { HomeServices } from "@/components/home/HomeServices";
@@ -32,6 +35,7 @@ export const metadata: Metadata = homeMetadata;
 export default function Home() {
   return (
     <>
+      <PageTransition>
       <main id="main-content" className="home-page flex min-h-0 flex-1 flex-col overflow-x-hidden">
         <JsonLd data={buildFullServiceCatalogSchema()} />
         <JsonLd
@@ -49,9 +53,11 @@ export default function Home() {
             buildFaqPageSchema([...homeFaqs], "/"),
           ]}
         />
+        {/* 첫 방문 오프닝(html[data-intro]가 붙을 때만 보임) */}
+        <SiteIntro />
         {/* 순서는 src/lib/home-scroll.ts의 HOME_SECTIONS와 같아야 한다(12화면) */}
         <HomeFullpageSwiper>
-          <HomeHero />
+          <HomeHero activity={<HeroActivityPulse />} />
           <HomeTrust />
           <HomeServices />
           <HomeFeaturedCases />
@@ -68,6 +74,7 @@ export default function Home() {
         </HomeFullpageSwiper>
         <SpotlightTracker />
       </main>
+      </PageTransition>
       <SiteChromeAfterMain />
     </>
   );

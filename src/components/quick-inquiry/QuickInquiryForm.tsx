@@ -1,5 +1,6 @@
 "use client";
 
+import { SuccessBurst, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
@@ -152,22 +153,7 @@ export function QuickInquiryForm({
   if (done) {
     return (
       <div className="quick-inquiry__success" role="status" aria-live="polite">
-        <div className="quick-inquiry__success-badge" aria-hidden>
-          <svg
-            className="quick-inquiry__success-check"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
-            <path
-              d="M7.5 12.5l3 3 6-6.5"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
+        <SuccessBurst className="quick-inquiry__success-burst" />
         <h3 className="quick-inquiry__success-title">{copy.successTitle}</h3>
         {queued ? <InquiryQueuedNote className="quick-inquiry__success-text" /> : null}
         <PostInquiryNextSteps />
@@ -335,7 +321,14 @@ export function QuickInquiryForm({
           className="btn-primary quick-inquiry__submit"
           disabled={submitting}
         >
-          {submitting ? copy.submitting : copy.submit}
+          {submitting ? (
+            <>
+              <SendPlane />
+              {copy.submitting}
+            </>
+          ) : (
+            copy.submit
+          )}
         </button>
       </div>
     </form>

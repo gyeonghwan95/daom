@@ -7,6 +7,8 @@ import { GlobalJsonLd } from "@/components/seo/GlobalJsonLd";
 import { seoBrand } from "@/lib/seo/brand";
 import { getMetadataBaseUrl } from "@/lib/site-url";
 import { SharedArrivalNotice } from "@/components/share/SharedArrivalNotice";
+import { INTRO_HEAD_SCRIPT } from "@/lib/site-intro";
+import { PageMorphTracker } from "@/components/motion/PageMorphTracker";
 import "./globals.css";
 import "./noto-sans-kr-subset.css";
 
@@ -64,6 +66,10 @@ export default function RootLayout({
   for (const href of FONT_PRELOAD) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="ko" className="h-full">
+      <head>
+        {/* 홈 첫 방문 오프닝을 그리기 전에 켤지 정한다(홈이 아니면 바로 끝남). src/lib/site-intro.ts */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
+      </head>
       <body className="has-mobile-cta min-h-full flex flex-col font-sans antialiased">
         <AppClientShell>
           <PublicOnly>
@@ -77,6 +83,7 @@ export default function RootLayout({
             <Header />
             {/* 공유 링크로 들어온 사람에게만 보이는 떠 있는 안내(본문을 밀지 않음) */}
             <SharedArrivalNotice />
+            <PageMorphTracker />
           </PublicOnly>
           {/*
             Footer는 layout 형제가 아니라 page 트리(PageContainer / home)의

@@ -7,10 +7,13 @@ import { RelatedRecommendationsDisplay } from "@/components/internal-links/Relat
 import type { RecommendationGroups } from "@/lib/internal-links";
 import type { ToolCalculatorResult as Result, ToolDefinition } from "@/lib/tools";
 import { ToolDisclaimer } from "./ToolDisclaimer";
+import { DeadlineTimeline } from "./DeadlineTimeline";
 
 type ToolCalculatorResultProps = {
   tool: ToolDefinition;
   result: Result;
+  /** 입력한 날짜(YYYY-MM-DD) — 타임라인의 기간 막대 시작점 */
+  baseDates?: string[];
   onReset: () => void;
   recommendationGroups: RecommendationGroups;
 };
@@ -87,6 +90,7 @@ function LinkGrid({ links }: { links: { href: string; label: string }[] }) {
 export function ToolCalculatorResultView({
   tool,
   result,
+  baseDates,
   onReset,
   recommendationGroups,
 }: ToolCalculatorResultProps) {
@@ -128,26 +132,29 @@ export function ToolCalculatorResultView({
         ) : null}
       </div>
 
-      <ToolDisclaimer />
-
       {result.timeline && result.timeline.length > 0 ? (
-        <ResultSection id="tool-timeline" title="참고 일정">
-          <ol className="space-y-2.5">
-            {result.timeline.map((item) => (
-              <li
-                key={`${item.label}-${item.date ?? ""}`}
-                className="flex flex-col gap-1 rounded-xl border border-beige-dark bg-cream/60 px-4 py-3.5 text-sm text-navy/80 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <span className="font-medium text-navy">{item.label}</span>
-                <span className="text-navy/70">
-                  {item.date}
-                  {item.note ? ` — ${item.note}` : ""}
-                </span>
-              </li>
-            ))}
-          </ol>
+        <ResultSection id="tool-timeline" title="남은 기간 한눈에 보기">
+          <DeadlineTimeline items={result.timeline} toolTitle={tool.cardTitle} baseDates={baseDates} />
+          {/* 날짜가 없는 참고 줄(예: "확인 필요")은 타임라인에 못 올리므로 글로 남긴다 */}
+          {result.timeline.some((item) => !/\d{4}\s*년/.test(item.date ?? "")) ? (
+            <ol className="mt-3 space-y-2">
+              {result.timeline
+                .filter((item) => !/\d{4}\s*년/.test(item.date ?? ""))
+                .map((item) => (
+                  <li key={item.label} className="card-static rounded-lg px-3.5 py-2.5 text-sm text-navy/75">
+                    <span className="font-medium text-navy">{item.label}</span>
+                    {item.date ? ` — ${item.date}` : ""}
+                    {item.note ? ` (${item.note})` : ""}
+                  </li>
+                ))}
+            </ol>
+          ) : null}
         </ResultSection>
       ) : null}
+
+      <ToolDisclaimer />
+
+
 
       <ResultSection id="tool-actions" title="지금 필요한 조치">
         <Checklist items={actions} />

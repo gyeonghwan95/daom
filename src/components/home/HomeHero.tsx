@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { HeroStage } from "@/components/home/HeroStage";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
@@ -29,7 +30,7 @@ const item = {
  * 초기 HTML에서 문장·링크가 보이도록 등장 애니메이션은 숨김 상태에서 시작하지 않는다(JS 지연·영상 실패 대비).
  * 버튼 아래에는 전화번호만 글자로 남긴다(번호를 보고 직접 거는 분).
  */
-export function HomeHero() {
+export function HomeHero({ activity }: { activity?: ReactNode }) {
   const { phone } = getContactInfo();
   const reduced = useReducedMotion();
   const track = (kind: string, href?: string) => trackCTA(`home-hero-${kind}`, "/", href);
@@ -110,6 +111,8 @@ export function HomeHero() {
         <HeroStage />
         <div className="home-hero__fade" aria-hidden />
       </div>
+      {/* 활동 기록 패널: 데스크톱은 영상 위 오른쪽, 휴대폰은 영상 바로 아래(같은 order라 HTML 순서대로) */}
+      {activity}
     </section>
   );
 }

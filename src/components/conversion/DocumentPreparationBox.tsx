@@ -21,6 +21,7 @@ export function DocumentPreparationBox({
       </p>
       <div className="mt-4">
         <ChecklistBox
+          documents
           items={documents}
           note="사건마다 추가 서류가 필요할 수 있습니다. 상담 중에 부족한 항목을 안내드립니다."
         />

@@ -1,5 +1,6 @@
 "use client";
 
+import { SuccessBurst, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
@@ -82,6 +83,7 @@ export function ConsultWizardShell() {
     source,
     presetSituationIds,
     note: presetNote,
+    checklist: presetChecklist,
   } = useQuickInquiry();
   const reducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -102,7 +104,7 @@ export function ConsultWizardShell() {
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
   const resetKey = open
-    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}`
+    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}`
     : "";
   const [appliedResetKey, setAppliedResetKey] = useState("");
 
@@ -120,7 +122,8 @@ export function ConsultWizardShell() {
         // 버튼이 넘기는 note는 유입 위치 메타데이터 — 고객이 쓴 메모를 미리 채우거나 덮어쓰지 않는다
         situationNote: saved?.situationNote || "",
         entryNote: presetNote || "",
-        step: presetSituationIds.length || presetNote ? 1 : migrateWizardStep(saved?.step),
+        checklistNote: presetChecklist || "",
+        step: presetSituationIds.length || presetNote || presetChecklist ? 1 : migrateWizardStep(saved?.step),
       }),
     );
     setPhase("form");
@@ -460,22 +463,7 @@ export function ConsultWizardShell() {
         <div className="consult-wizard__body">
           {phase === "success" ? (
             <div className="consult-wizard__success" role="status">
-              <div className="consult-wizard__success-badge" aria-hidden>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="consult-wizard__success-check"
-                >
-                  <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
-                  <path
-                    d="M7.5 12.5l3 3 6-6.5"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
+              <SuccessBurst className="consult-wizard__success-burst" />
               {queued ? <InquiryQueuedNote className="consult-wizard__success-text" /> : null}
               <PostInquiryNextSteps />
               <p className="consult-wizard__success-text consult-wizard__success-hint">
@@ -588,6 +576,19 @@ export function ConsultWizardShell() {
                   {copy.step1NoteHint}
                 </span>
               </label>
+              {draft.checklistNote ? (
+                <div className="consult-wizard__checklist">
+                  <p className="consult-wizard__checklist-title">본문에서 표시한 서류가 함께 전달됩니다</p>
+                  <p className="consult-wizard__checklist-body">{draft.checklistNote}</p>
+                  <button
+                    type="button"
+                    className="consult-wizard__checklist-remove"
+                    onClick={() => update({ checklistNote: "" })}
+                  >
+                    빼고 보내기
+                  </button>
+                </div>
+              ) : null}
               <details className="consult-wizard__docs">
                 <summary>{copy.step1DocsSummary}</summary>
                 <div
@@ -752,6 +753,17 @@ export function ConsultWizardShell() {
                   {errors.consent}
                 </p>
               ) : null}
+              {/* 개인정보처리방침 5항과 같은 내용 — 보내기 직전에 "어디에 남는지"를 한 줄로 */}
+              <p className="consult-wizard__privacy-note">
+                <svg viewBox="0 0 16 16" aria-hidden>
+                  <rect x="3.5" y="7" width="9" height="7" rx="1.5" />
+                  <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" />
+                </svg>
+                <span>
+                  신청 내용은 사이트에 쌓아 두지 않고 사무소 메일·메신저로 바로 전달됩니다. 전달이 실패한 경우에만 암호화해 최대 30일 보관한 뒤
+                  자동 삭제합니다.
+                </span>
+              </p>
 
               <div className="quick-inquiry__hp" aria-hidden="true">
                 <label htmlFor={`${ids.messageId}-hp`}>회사 웹사이트</label>
@@ -851,7 +863,7 @@ export function ConsultWizardShell() {
                 >
                   {submitting ? (
                     <>
-                      <span className="consult-wizard__spinner consult-wizard__spinner--button" aria-hidden />
+                      <SendPlane />
                       {copy.submitting}
                     </>
                   ) : (

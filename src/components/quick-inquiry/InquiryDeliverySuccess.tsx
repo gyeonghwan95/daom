@@ -1,5 +1,6 @@
 "use client";
 
+import { SuccessBurst } from "@/components/consultation/InquiryMotion";
 import Link from "next/link";
 import { ConsultationFeeNotice } from "@/components/consultation/ConsultationFeeNotice";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
@@ -39,18 +40,7 @@ export function InquiryDeliverySuccess({
       role="status"
       aria-live="polite"
     >
-      <div className="inquiry-form__success-badge" aria-hidden>
-        <svg viewBox="0 0 24 24" fill="none" className="inquiry-form__success-check">
-          <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" />
-          <path
-            d="M7.5 12.5l3 3 6-6.5"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
+      <SuccessBurst className="inquiry-form__success-burst" />
       <h2 className="inquiry-form__success-title">{queued ? "문의가 접수되었습니다" : title}</h2>
       {queued ? <InquiryQueuedNote className="inquiry-form__success-text" /> : null}
       {!queued && (description || detail) ? (

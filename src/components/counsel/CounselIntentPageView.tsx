@@ -254,9 +254,9 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
         <IntentSelector variant="counsel" />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
       <ContentSection id="documents" title="준비자료">
-        <ChecklistBox items={content.documents} />
+        <ChecklistBox documents items={content.documents} />
       </ContentSection>
 
       <ArticleVisualSlot
@@ -268,10 +268,10 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
       />
 
       <ContentSection id="process" title="일반적인 진행절차">
-        <StepTimeline steps={content.procedures} />
+        <StepTimeline steps={content.procedures} showOutcome />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} />
       <ContentSection id="cost" title="비용이 달라지는 요소">
         <ChecklistBox items={content.costFactors} />
         {content.commonMistakes.length > 0 ? (

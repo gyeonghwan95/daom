@@ -22,6 +22,8 @@ export type ConsultWizardDraft = {
   pageUrl: string;
   /** 문의를 시작한 버튼·위치(사이트가 붙이는 비개인 정보) — 고객 메모와 분리 */
   entryNote?: string;
+  /** 본문 "내 서류 체크" 결과(있는 서류·아직 없는 서류) — 고객이 직접 표시한 내용 */
+  checklistNote?: string;
 };
 
 function labelDocs(ids: string[]): string {
@@ -57,6 +59,10 @@ export function buildConsultMessage(draft: ConsultWizardDraft): string {
     "답신 기준: 평일 09:00–18:00 / 그 밖의 시간 접수는 다음 영업일",
   );
 
+  if (draft.checklistNote?.trim()) {
+    lines.push(`페이지 서류 체크: ${draft.checklistNote.trim()}`);
+  }
+
   if (draft.entryNote?.trim()) {
     lines.push(`(문의 시작 위치: ${draft.entryNote.trim()})`);
   }
@@ -88,6 +94,7 @@ export function buildConsultSummaryLines(draft: ConsultWizardDraft): {
       label: "준비된 자료",
       value: labelDocs(draft.documentIds),
     },
+    ...(draft.checklistNote?.trim() ? [{ label: "서류 체크", value: draft.checklistNote.trim() }] : []),
     { label: "성함", value: draft.name.trim() || "-" },
     { label: "연락처", value: draft.contact.trim() || "-" },
     { label: "선호 연락", value: `${pref} · ${time}` },

@@ -114,6 +114,7 @@ export function ToolCalculatorView({
               <ToolCalculatorResultView
                 tool={tool}
                 result={result}
+                baseDates={Object.values(input).filter((v): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v))}
                 onReset={handleReset}
                 recommendationGroups={recommendationGroups}
               />

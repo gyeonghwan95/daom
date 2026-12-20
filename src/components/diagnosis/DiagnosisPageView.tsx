@@ -137,9 +137,10 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={diagnosis.processSteps} />
       <ContentSection id="documents" title="필요서류 체크리스트">
         <ChecklistBox
+          documents
           items={diagnosis.requiredDocuments}
           note="상담 전에 서류를 먼저 확인해 두시면 검토가 수월합니다."
         />
@@ -154,14 +155,14 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
       />
 
       <ContentSection id="procedures" title="절차 안내">
-        <StepTimeline steps={diagnosis.processSteps} />
+        <StepTimeline steps={diagnosis.processSteps} showOutcome />
       </ContentSection>
 
       <ContentSection id="cost-factors" title="비용이 달라지는 이유">
         <ChecklistBox items={diagnosis.costFactors} />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={diagnosis.processSteps} />
       <ContentSection id="deadlines" title="기간·기한·과태료 주의사항">
         <div className="space-y-3">
           {diagnosis.deadlineWarnings.map((item) => (

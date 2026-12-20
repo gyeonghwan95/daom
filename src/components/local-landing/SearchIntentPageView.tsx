@@ -398,6 +398,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
       {content.documents.length > 0 ? (
         <ContentSection id="documents" title={content.documentsTitle ?? heading("준비서류")}>
           <ChecklistBox
+            documents
             items={content.documents}
             note={content.documentsNote}
           />
@@ -417,13 +418,13 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
 
       {content.procedures.length > 0 ? (
         <ContentSection id="procedures" title={content.proceduresTitle ?? heading("절차")}>
-          <StepTimeline steps={content.procedures} />
+          <StepTimeline steps={content.procedures} showOutcome />
         </ContentSection>
       ) : null}
 
       {/* 업무 기록 사진은 다른 사진과 붙지 않게 절차 뒤·실수 모음 뒤에 둔다 */}
       {content.documents.length > 0 || content.procedures.length > 0 ? (
-        <WorkRecordInline path={page.path} slot={0} />
+        <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
       ) : null}
 
       {content.showRemoteInheritance ? (
@@ -465,7 +466,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         </ContentSection>
       ) : null}
 
-      {content.commonMistakes.length > 0 ? <WorkRecordInline path={page.path} slot={1} /> : null}
+      {content.commonMistakes.length > 0 ? <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} /> : null}
 
       <PageTextCardFigure path={page.path} />
       <PageGallery path={page.path} />

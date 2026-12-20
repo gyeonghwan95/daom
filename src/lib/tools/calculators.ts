@@ -430,7 +430,7 @@ function calcJeonseTimeline(input: ToolCalculatorInput): ToolCalculatorResult {
   return {
     summary:
       daysToEnd >= 0
-        ? `계약 만료일(${formatKr(leaseEnd)})을 기준으로 보증금 반환 독촴·증거 확보·임차권등기명령 검토 일정을 잡아 보았습니다.`
+        ? `계약 만료일(${formatKr(leaseEnd)})을 기준으로 보증금 반환 독촉·증거 확보·임차권등기명령 검토 일정을 잡아 보았습니다.`
         : `계약이 만료된 것으로 보입니다. 보증금 미반환 시 권리 확보·독촉 기록을 검토해야 할 수 있습니다.`,
     details: [
       `계약 만료일: ${formatKr(leaseEnd)}`,

@@ -10,6 +10,9 @@ import { LawyerTrackRecordTables } from "@/components/profile/LawyerTrackRecordT
 import { BusinessCredentialSlot } from "@/components/credentials/BusinessCredentialSlot";
 import { AboutHeroGallery } from "@/components/profile/AboutHeroGallery";
 import { AboutReviewVoices } from "@/components/profile/AboutReviewVoices";
+import { AboutJourney } from "@/components/profile/AboutJourney";
+import { getJourneyPhotos } from "@/lib/activity-orbit";
+import { getLawyerTimeline } from "@/lib/lawyer-timeline";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
@@ -102,6 +105,9 @@ export function AboutPageView() {
 
       {/* 실제 고객의 말 → 한눈에 보는 근거 순서로 먼저 보여 주고, 진행 방식은 상담 직전에 둔다 */}
       <AboutReviewVoices />
+
+      {/* 현장 사진이 스크롤에 맞춰 흐르는 무대(데스크톱) · 넘기는 사진 띠(휴대폰) */}
+      <AboutJourney photos={getJourneyPhotos(12)} total={getLawyerTimeline().length} />
 
       <LawyerAtAGlance />
       {/* 연도별 활동 → 분야별 상세 기록 → 날짜별 표 순서. 예전 '주요 경력 및 자격' 블록은 아래 자격사항과 내용이 같아 뺐다(#qualifications 위치는 자격사항으로 옮김) */}

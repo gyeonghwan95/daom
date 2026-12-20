@@ -41,6 +41,7 @@ import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/Page
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
 import { TextLink } from "@/components/ui/TextLink";
+import { RegistryMap } from "@/components/trust/RegistryMap";
 
 type BusanLawyerHubPageViewProps = {
   page: PageData;
@@ -339,6 +340,7 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
             "연제구·사직동처럼 구·동 이름으로 찾으셔도 사건은 해운대 센텀에서 상담합니다. 아래 구·군 안내에서 동 생활권과 관할을 이어서 확인하시면 됩니다.",
           ]}
         />
+        <RegistryMap />
         <RelatedContentGrid links={busanLawyerHubDistrictLinks} columns={2} />
       </ContentSection>
 

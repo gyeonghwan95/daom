@@ -220,9 +220,10 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
         </p>
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={situation.procedures} />
       <ContentSection id="documents" title="필요한 서류">
         <ChecklistBox
+          documents
           items={situation.documents}
           note="사안에 따라 추가 서류가 필요할 수 있습니다. 상담 전에 목록을 확인해 두시면 좋습니다."
         />
@@ -237,7 +238,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
       />
 
       <ContentSection id="procedures" title="예상 절차">
-        <StepTimeline steps={situation.procedures} />
+        <StepTimeline steps={situation.procedures} showOutcome />
         <WarningBox title="함께 확인해 주세요">
           <p>
             위 순서는 일반적인 흐름입니다. 관할·서류·당사자 관계·시점에 따라
@@ -246,7 +247,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
         </WarningBox>
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={situation.procedures} />
       <ContentSection id="cost-factors" title="절차·기간·비용에 영향을 주는 요소">
         <ChecklistBox items={situation.costFactors} />
         <WarningBox title="비용·기간 안내">
@@ -324,6 +325,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
             conversionKey={slug}
             pageSlug={slug}
             placement="detail"
+            hasDocumentsSection={situation.documents.length > 0}
           />
           <ServiceConversionEnhancements
             conversionKey={slug}

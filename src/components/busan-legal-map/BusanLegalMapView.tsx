@@ -15,6 +15,7 @@ import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { BusanDistrictCard } from "./BusanDistrictCard";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { RegistryMap } from "@/components/trust/RegistryMap";
 
 type BusanLegalMapViewProps = {
   page: PageData;
@@ -102,6 +103,8 @@ export function BusanLegalMapView({ page }: BusanLegalMapViewProps) {
             );
           })}
         </div>
+        <h2 className="section-heading mt-10">구·군별 관할 등기소</h2>
+        <RegistryMap />
         <h2 className="section-heading mt-10">부산 16개 구·군</h2>
         <p className="mt-2 text-sm text-navy/70">
           카드에서 지역 안내·업무 안내·상황별 문제로 이동할 수 있습니다.

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { RemoteFlow } from "@/components/nationwide/RemoteFlow";
+import { PrivacyPath } from "@/components/trust/PrivacyPath";
 
 /** public/image/비대면업무안내.png 원본(1448×1086)을 WebP로 변환한 파생본 */
 const REMOTE_GUIDE_IMAGE = {
@@ -31,6 +33,10 @@ type RemoteServicePanelProps = {
   ariaLabel?: string;
   /** 같은 페이지 위쪽에 이미 안내 그림이 있으면 false — 같은 그림을 두 번 두지 않는다 */
   showImage?: boolean;
+  /** 방문 없이 진행하는 길(상황 알리기 → 서류 보내기 → 확인 → 신청 → 완료·반환)을 움직이는 그림으로 — 기본 켬 */
+  showFlow?: boolean;
+  /** 보내 주신 서류·정보를 어떻게 다루는지(가리기 → 바로 전달 → 파기) 세 장면 — 흐름 그림과 함께 기본 켬 */
+  showPrivacy?: boolean;
   className?: string;
 };
 
@@ -49,6 +55,8 @@ export function RemoteServicePanel({
   details,
   ariaLabel = "전국 비대면 의뢰 안내",
   showImage = true,
+  showFlow = true,
+  showPrivacy = true,
   className = "",
 }: RemoteServicePanelProps) {
   const hasDetails = Boolean(
@@ -85,6 +93,9 @@ export function RemoteServicePanel({
               ))}
             </ul>
           ) : null}
+
+          {showFlow ? <RemoteFlow /> : null}
+          {showFlow && showPrivacy ? <PrivacyPath /> : null}
 
           {footnote ? (
             <p className="remote-panel__footnote">{footnote}</p>

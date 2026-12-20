@@ -315,3 +315,47 @@ export function getWorkRecords(path: string): WorkRecord[] {
 }
 
 export const workRecordSrc = (file: string) => `/image/cards/work/${file}.jpg`;
+
+/**
+ * 절차가 끝나면 손에 쥐는 결과 서류(등기완료통지서·심판문·결정문 등) — 절차 레일의 마지막 단계에 "끝나면 받는 서류"로 붙인다(2026-12-20).
+ * 페이지 주제와 정확히 맞을 때만 쓴다: 위 RULES의 첫 사진이 결과 서류이고, 아래 조건을 통과해야 한다.
+ * (일반 지역 페이지의 기본 사진, 한정승인 페이지의 상속포기 심판문, 유류분 글의 상속등기 완료통지서처럼 어긋나는 경우는 빼고 사진 없이 둔다)
+ */
+const OUTCOME_RULES: Partial<Record<WorkRecordKey, { only?: RegExp; not?: RegExp }>> = {
+  inheritanceDone: { not: /기여분|유류분|특별수익|재산채무|장례|상속포기|한정승인|단순승인/ },
+  saleDone: { only: /매매|소유권이전|ownership-transfer|real-estate-sale|잔금|매수인/ },
+  renunciation: { only: /상속포기|inheritance-renunciation|부모빚|숙려기간/, not: /한정승인|qualified|단순승인/ },
+  specialAgent: {},
+  seizure: { only: /압류|추심/ },
+  nameChange: {},
+};
+
+/** 마지막 단계가 '끝나는 순간'을 말하는지 — 견적·상담 안내 같은 목록에는 결과 서류를 붙이지 않는다 */
+const OUTCOME_STEP = /완료|마무리|마칩|효력|결정|심판|허가|교부|수령|반환/;
+
+/**
+ * 절차 레일(StepTimeline showOutcome)이 마지막 단계에 실제로 붙이는 결과 서류 — 레일과 본문 사진 카드가 같은 답을 쓰도록 한 곳에서 판단한다.
+ * 카드는 이 서류가 레일에 이미 나온 페이지에서 다른 사진을 골라 같은 사진이 두 번 보이지 않게 한다.
+ */
+export function getStepOutcomeRecord(path: string, steps: readonly string[]): WorkRecord | null {
+  const last = steps[steps.length - 1] ?? "";
+  return OUTCOME_STEP.test(last) ? getOutcomeRecord(path) : null;
+}
+
+export function getOutcomeRecord(path: string): WorkRecord | null {
+  let decoded = path;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    /* 그대로 */
+  }
+  if (!decoded || NOT_WORK_PAGE.test(decoded)) return null;
+  const rule = RULES.find(([re]) => re.test(decoded));
+  if (!rule) return null;
+  const key = rule[1][0];
+  const condition = OUTCOME_RULES[key];
+  if (!condition) return null;
+  if (condition.only && !condition.only.test(decoded)) return null;
+  if (condition.not && condition.not.test(decoded)) return null;
+  return WORK_RECORDS[key];
+}

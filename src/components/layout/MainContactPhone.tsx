@@ -7,6 +7,7 @@ import { PeerPageLinks } from "@/components/internal-links/PeerPageLinks";
 import { SpecialistGuideLinks } from "@/components/internal-links/SpecialistGuideLinks";
 import { getPeerPagePath, wasToolCalloutShown } from "@/lib/internal-links/peer-context";
 import { pageToolCallout } from "@/lib/tools/page-tool-callout";
+import { InlineDeadlineTool } from "@/components/tools/InlineDeadlineTool";
 import Link from "next/link";
 
 /** 모든 공개 일반 페이지의 본문 끝: 비용 문의 안내(말미) + 공식 상담 번호. 모바일은 하단 고정 바와 겹치는 번호 줄만 PC에서 두고, 네이버 예약·지도 버튼은 모든 화면에 둔다. */
@@ -23,7 +24,9 @@ export function MainContactPhone() {
       <PeerPageLinks path={getPeerPagePath()} />
       <PageTrustNote />
       <div className="mt-10 border-t border-beige-dark pt-6">
-        {tool ? (
+        {tool?.inline ? (
+          <InlineDeadlineTool lead={tool.lead} href={tool.href} cta={tool.cta} config={tool.inline} className="mb-6" />
+        ) : tool ? (
           <div className="article-summary__tool mb-6 mt-0">
             <p className="article-summary__tool-lead">{tool.lead}</p>
             <Link href={tool.href} className="article-summary__tool-link">

@@ -3,6 +3,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { LocationRegionHubLinks } from "@/components/location/LocationRegionHubLinks";
 import { LocationSection } from "@/components/sections/LocationSection";
 import { PageContentSection } from "@/components/page/PageContentSection";
+import { RegistryMap } from "@/components/trust/RegistryMap";
 import { createPageMetadata } from "@/lib/metadata";
 import { getMainLandingHubLinks } from "@/lib/seo/internal-links";
 import { getOfficeLocationWithAccess } from "@/lib/office-location";
@@ -35,6 +36,12 @@ export default function LocationPage() {
         consultationDescription="찾아오시기 어려우시면 전화·카카오톡·네이버 톡톡으로도 상담 가능합니다."
       >
         <LocationSection />
+        <section className="mt-10" aria-labelledby="registry-map-title">
+          <h2 id="registry-map-title" className="section-heading">
+            구·군별 관할 등기소
+          </h2>
+          <RegistryMap />
+        </section>
         <LocationRegionHubLinks />
       </PageContentSection>
     </PageContainer>

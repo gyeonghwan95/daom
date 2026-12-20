@@ -274,6 +274,7 @@ export function PageDataTemplate({
         pageSlug={page.slug}
         serviceSlug={page.category === "service" ? page.slug : undefined}
         placement={placement}
+        hasDocumentsSection={page.documents.length > 0}
       />
     ) : null;
 
@@ -410,7 +411,7 @@ export function PageDataTemplate({
 
       {page.procedures.length > 0 ? (
         <ContentSection id="procedures" title={page.proceduresTitle ?? "핵심 절차"}>
-          <StepTimeline steps={page.procedures} />
+          <StepTimeline steps={page.procedures} showOutcome />
           <WarningBox title="절차 안내">
             <p>
               {(page.proceduresTitle ?? "").includes("견적")
@@ -427,6 +428,7 @@ export function PageDataTemplate({
       {page.documents.length > 0 ? (
         <ContentSection id="documents" title={page.documentsTitle ?? "필요 서류"}>
           <ChecklistBox
+            documents={!(page.documentsTitle ?? "").includes("알려주")}
             items={page.documents}
             note={
               (page.documentsTitle ?? "").includes("알려주")
@@ -445,7 +447,7 @@ export function PageDataTemplate({
       ) : null}
 
       {/* 실제 업무 기록 ① — 절차·서류를 읽은 직후 */}
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={page.procedures} />
 
       {!isInheritanceSurgeryTarget && consultationPointItems.length > 0 ? (
         <ContentSection id="consultation-points" title="상담 포인트">
@@ -523,7 +525,7 @@ export function PageDataTemplate({
       <CoreLandingEvidence path={page.path} />
 
       {/* 실제 업무 기록 ② — 상세 안내를 다 읽고 FAQ로 넘어가기 전 */}
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={page.procedures} />
 
       <QueryAnswerSection path={page.path} />
 

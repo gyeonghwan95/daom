@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SummaryTriggerActions } from "@/components/readability/SummaryTriggerActions";
 import { getPeerPagePath, markToolCalloutShown } from "@/lib/internal-links/peer-context";
 import { pageToolCallout } from "@/lib/tools/page-tool-callout";
+import { InlineDeadlineTool } from "@/components/tools/InlineDeadlineTool";
 
 type ArticleSummaryProps = {
   /** 페이지 결론 2~3문장 */
@@ -65,7 +66,9 @@ export function ArticleSummary({
         </div>
       ) : null}
 
-      {tool ? (
+      {tool?.inline ? (
+        <InlineDeadlineTool lead={tool.lead} href={tool.href} cta={tool.cta} config={tool.inline} className="mt-5" />
+      ) : tool ? (
         <div className="article-summary__tool">
           <p className="article-summary__tool-lead">{tool.lead}</p>
           <Link href={tool.href} className="article-summary__tool-link">

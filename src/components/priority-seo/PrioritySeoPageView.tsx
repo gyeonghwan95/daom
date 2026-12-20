@@ -27,6 +27,10 @@ import { HeroTrustLine } from "@/components/readability/HeroTrustLine";
 import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
+import { RegistryMap } from "@/components/trust/RegistryMap";
+
+/** 관할 지도(구·군 → 등기소)를 붙이는 섹션 — "경로#섹션 id" */
+const REGISTRY_MAP_SECTIONS = new Set(["/부산법무사#where"]);
 type PrioritySeoPageViewProps = {
   spec: PrioritySeoSpec;
 };
@@ -119,6 +123,7 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
                   <BlockView key={`${section.id}-${index}`} block={block} />
                 ))}
               </div>
+              {REGISTRY_MAP_SECTIONS.has(`${spec.path}#${section.id}`) ? <RegistryMap /> : null}
             </ContentSection>
             {sectionIndex === 0 ? figure : null}
             {sectionIndex === 1 ? <PageTextCardFigure path={spec.path} className="my-0 md:my-0" /> : null}

@@ -297,9 +297,9 @@ export function CorporateIntentPageView({ page }: CorporateIntentPageViewProps) 
         <ChecklistBox items={content.decisionBodies} />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
       <ContentSection id="documents" title="준비서류">
-        <ChecklistBox items={content.documents} />
+        <ChecklistBox documents items={content.documents} />
       </ContentSection>
 
       <ArticleVisualSlot
@@ -311,10 +311,10 @@ export function CorporateIntentPageView({ page }: CorporateIntentPageViewProps) 
       />
 
       <ContentSection id="process" title="진행 절차">
-        <StepTimeline steps={content.procedures} />
+        <StepTimeline steps={content.procedures} showOutcome />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} />
       <ContentSection id="cost" title="기간·비용에 영향을 주는 요소">
         <ChecklistBox items={content.costFactors} />
       </ContentSection>

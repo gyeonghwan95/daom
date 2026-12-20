@@ -147,21 +147,21 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={sections.procedures} />
 
       {sections.documents.length > 0 ? (
         <ContentSection id="case-documents" title="준비서류">
-          <ChecklistBox items={sections.documents} />
+          <ChecklistBox documents items={sections.documents} />
         </ContentSection>
       ) : null}
 
       {sections.procedures.length > 0 ? (
         <ContentSection id="case-procedures" title="진행 절차">
-          <StepTimeline steps={sections.procedures} />
+          <StepTimeline steps={sections.procedures} showOutcome />
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={sections.procedures} />
 
       {sections.outcome ? (
         <ContentSection id="case-outcome" title="결과">

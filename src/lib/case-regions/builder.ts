@@ -1,3 +1,4 @@
+import { GU_OFFICE_PHOTOS, REGISTRY_PHOTOS } from "@/lib/geo/busan-office-photos";
 import {
   caseRegionPath,
   getChildrenOfDistrict,
@@ -298,30 +299,6 @@ function serviceLinksFor(traits: CaseRegionTrait[], seed: number) {
   const unique = [...new Map(preferred.map((l) => [l.href, l])).values()];
   return [0, 1, 2, 3, 4, 5].map((i) => pick(unique, seed, i));
 }
-
-/** 사무소가 직접 찍은 관할 등기소 사진(블로그 원본을 4:3로 재가공, 2026-11-28) */
-const REGISTRY_PHOTOS: Record<string, { src: string; label: string }> = {
-  deunggiguk: { src: "/image/관할-부산지방법원-등기국.jpg", label: "부산지방법원 등기국" },
-  dongbu: { src: "/image/관할-동부지원-등기과.jpg", label: "부산지방법원 동부지원 등기과" },
-  nambusan: { src: "/image/관할-남부산등기소.jpg", label: "남부산등기소" },
-  seobu: { src: "/image/관할-서부지원-등기과.jpg", label: "부산지방법원 서부지원 등기과" },
-  bukbusan: { src: "/image/관할-북부산등기소.jpg", label: "북부산등기소" },
-};
-/** 취득세를 신고하는 구청·군청 사진(사진이 없는 동구·서구·북구·사상구는 넣지 않는다) */
-const GU_OFFICE_PHOTOS: Record<string, { src: string; label: string }> = {
-  gangseo: { src: "/image/구청-강서구청.jpg", label: "강서구청" },
-  geumjeong: { src: "/image/구청-금정구청.jpg", label: "금정구청" },
-  gijang: { src: "/image/구청-기장군청.jpg", label: "기장군청" },
-  nam: { src: "/image/구청-남구청.jpg", label: "남구청" },
-  dongnae: { src: "/image/구청-동래구청.jpg", label: "동래구청" },
-  saha: { src: "/image/구청-사하구청.jpg", label: "사하구청" },
-  suyeong: { src: "/image/구청-수영구청.jpg", label: "수영구청" },
-  yeonje: { src: "/image/구청-연제구청.jpg", label: "연제구청" },
-  yeongdo: { src: "/image/구청-영도구청-세무과.jpg", label: "영도구청 세무과" },
-  jung: { src: "/image/구청-중구청.jpg", label: "중구청" },
-  busanjin: { src: "/image/구청-부산진구청.jpg", label: "부산진구청" },
-  haeundae: { src: "/image/구청-해운대구청.jpg", label: "해운대구청" },
-};
 
 export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
   const seed = hashSlug(entry.slug);

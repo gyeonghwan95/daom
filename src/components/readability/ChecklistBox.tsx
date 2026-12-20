@@ -1,10 +1,23 @@
+import { DocumentChecklist } from "@/components/readability/DocumentChecklist";
+import { getPeerPagePath } from "@/lib/internal-links/peer-context";
+
 type ChecklistBoxProps = {
   items: string[];
   note?: string;
+  /**
+   * 준비 서류 목록이면 true — 가진 서류를 눌러 표시하고 그 내용으로 상담을 남기는 '내 서류 체크'로 그린다(2026-12-20).
+   * 비용 요인·주의점 같은 다른 목록은 지금처럼 읽는 목록으로 둔다.
+   */
+  documents?: boolean;
 };
 
-export function ChecklistBox({ items, note }: ChecklistBoxProps) {
+export function ChecklistBox({ items, note, documents = false }: ChecklistBoxProps) {
   if (items.length === 0) return null;
+
+  if (documents) {
+    const path = getPeerPagePath();
+    return <DocumentChecklist items={items} note={note} storageKey={`${path}|${items[0]}`.slice(0, 160)} />;
+  }
 
   return (
     <div className="readability-checklist">

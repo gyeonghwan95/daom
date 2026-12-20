@@ -38,9 +38,13 @@ export type TimelineEntry = {
   /** 화면에 보이는 날짜·기간 (원문 그대로) */
   dateLabel: string;
   title: string;
+  /** 좁은 자리(말풍선·필름 띠)용 짧은 이름 — 없으면 title */
+  shortTitle?: string;
   detail?: string;
   kind: TimelineKind;
   href?: string;
+  /** 기록에 딸린 현장·기사 사진(있을 때만). 홈 활동 무대·필름 띠가 쓴다 */
+  image?: { src: string; alt: string };
 };
 
 export type TimelineYearGroup = {
@@ -105,6 +109,7 @@ export function getLawyerTimeline(): TimelineEntry[] {
       detail: item.subtitle,
       kind: ACTIVITY_KIND[item.category] ?? "community",
       href: item.href,
+      image: item.image.placeholder ? undefined : { src: item.image.src, alt: item.image.alt },
     });
   }
 
@@ -118,6 +123,7 @@ export function getLawyerTimeline(): TimelineEntry[] {
       detail: article.source,
       kind: "press",
       href: getPressArticleHref(article.slug),
+      image: article.image && !article.image.placeholder ? { src: article.image.src, alt: article.image.alt } : undefined,
     });
   }
 
@@ -132,9 +138,13 @@ export function getLawyerTimeline(): TimelineEntry[] {
       year: head.slice(0, 4),
       dateLabel: dottedDate(head),
       title: lecture.title,
+      shortTitle: lecture.shortTitle,
       detail: lecture.institution,
       kind: "lecture",
       href: `/강의이력/${lecture.slug}`,
+      image: lecture.imageSrc
+        ? { src: lecture.imageSrc, alt: lecture.images?.[0]?.alt ?? `${lecture.institution} 강의 현장` }
+        : undefined,
     });
   }
 

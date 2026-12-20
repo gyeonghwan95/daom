@@ -296,13 +296,13 @@ export function PublicAgencyRegistrationPageView({
         <ChecklistBox items={content.preChecklist} />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
       <ContentSection id="documents" title="준비서류">
         <p className="body-text mb-4 max-w-3xl">
           기관별·업무별로 필요서류가 달라질 수 있습니다. 아래는 공통적으로
           확인하는 항목입니다.
         </p>
-        <ChecklistBox items={content.documents} note={content.documentsNote} />
+        <ChecklistBox documents items={content.documents} note={content.documentsNote} />
       </ContentSection>
 
       <ArticleVisualSlot
@@ -314,7 +314,7 @@ export function PublicAgencyRegistrationPageView({
       />
 
       <ContentSection id="procedures" title="공공기관 등기 진행 절차">
-        <StepTimeline steps={content.procedures} />
+        <StepTimeline steps={content.procedures} showOutcome />
       </ContentSection>
 
       <ContentSection id="inquiry-flow" title="문의부터 결과 안내까지의 흐름">
@@ -322,7 +322,7 @@ export function PublicAgencyRegistrationPageView({
         <StepTimeline steps={content.inquiryProcessSteps} />
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} />
       <ContentSection id="problems" title="공공기관 등기에서 자주 생기는 문제">
         <div className="grid gap-3 sm:grid-cols-2">
           {content.commonProblems.map((problem) => (

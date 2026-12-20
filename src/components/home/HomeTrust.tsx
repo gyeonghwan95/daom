@@ -1,104 +1,119 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/Reveal";
-import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { ActivityFilm } from "@/components/home/ActivityFilm";
+import { ActivityOrbit } from "@/components/home/ActivityOrbit";
 import { TrustStatBand } from "@/components/trust/TrustStatBand";
 import { getHomeTrustStats } from "@/lib/about-appeal";
+import { getActivityPhotos, getActivityPulse } from "@/lib/activity-orbit";
+import { animateOrder } from "@/lib/animate-style";
 import { siteImages } from "@/lib/site-images";
 import { homeTrust } from "@/lib/home-content";
 import { siteConfig } from "@/lib/site";
 
 /**
- * 홈 두 번째 화면 — 누가 맡는지(사진·한마디)와 그 근거(자격·표창·강의·위촉·언론·후기 숫자)를 한 화면에 둔다.
- * 숫자는 기록에서 계산하고, 칸마다 근거 기록으로 이어진다. 공공 상담과 사무소 의뢰 비교는 아래 '부산 안내' 섹션에서 다룬다.
+ * 홈 두 번째 화면 — 누가 맡는지(사진·한마디)와 그 근거(활동 사진·숫자)를 한 화면에.
+ * 데스크톱: 왼쪽 '활동 무대'(three.js — 법무사 사진 둘레를 활동 사진이 돈다). 3D를 못 쓰면 사진만.
+ * 휴대폰: 사진 아래 '활동 필름'(CSS 스크롤 연동 3D 넘김). 숫자는 기록에서 계산하고 칸마다 근거로 이어진다.
  */
 export function HomeTrust() {
   const stats = getHomeTrustStats();
+  const photos = getActivityPhotos(36);
+  const pulse = getActivityPulse();
+  const trustImage = siteImages.home.trust;
 
   return (
-    <section className="home-trust w-full py-14 md:py-20 lg:py-10">
+    <section className="home-trust w-full py-14 md:py-20 lg:py-8">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12">
-          <Reveal variant="scaleIn">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-2xl lg:aspect-[4/3]">
-              <Image
-                src={siteImages.home.trust.src}
-                alt={siteImages.home.trust.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
-            </div>
-          </Reveal>
+        <div className="home-trust__grid">
+          <div className="home-trust__stage" data-animate style={animateOrder(0)}>
+            <ActivityOrbit
+              photos={photos}
+              portrait={{
+                src: trustImage.src,
+                width: trustImage.width,
+                height: trustImage.height,
+                label: `${siteConfig.representative} 소개`,
+                href: "/about",
+              }}
+            >
+              <div className="home-trust__photo">
+                <Image
+                  src={trustImage.src}
+                  alt={trustImage.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                />
+              </div>
+            </ActivityOrbit>
+          </div>
 
-          <div>
-            <Reveal>
-              <p className="home-section-label text-navy-light">
-                {siteConfig.representative}
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy md:text-3xl">
-                {homeTrust.title}
-              </h2>
-              <blockquote className="mt-5 border-l-2 border-navy/20 pl-5 text-base leading-relaxed text-navy/80 md:text-lg">
-                {homeTrust.quote}
-              </blockquote>
-              <p className="mt-5 text-sm leading-relaxed text-navy/70 md:text-base">
-                {homeTrust.identity}
-              </p>
-            </Reveal>
+          <ActivityFilm photos={photos.slice(0, 16)} total={pulse.yearCount} />
 
-            <Stagger className="mt-6 grid gap-3 sm:grid-cols-3 lg:mt-5" stagger={0.08}>
+          <div className="home-trust__copy">
+            <p className="home-section-label text-navy-light" data-animate style={animateOrder(1)}>
+              {siteConfig.representative}
+            </p>
+            <h2
+              className="mt-2 text-2xl font-bold tracking-tight text-navy md:text-3xl"
+              data-animate
+              style={animateOrder(2)}
+            >
+              {homeTrust.title}
+            </h2>
+            <blockquote
+              className="mt-4 border-l-2 border-navy/20 pl-5 text-base leading-relaxed text-navy/80 md:text-lg"
+              data-animate
+              style={animateOrder(3)}
+            >
+              {homeTrust.quote}
+            </blockquote>
+            <p className="mt-4 text-sm leading-relaxed text-navy/70 md:text-base" data-animate style={animateOrder(4)}>
+              {homeTrust.identity}
+            </p>
+
+            <ul className="home-trust__points" data-animate style={animateOrder(5)}>
               {homeTrust.points.map((point) => (
-                <StaggerItem key={point.title} as="div">
-                  <div className="card-static h-full px-4 py-3.5">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-navy md:text-base">
-                      <svg
-                        viewBox="0 0 20 20"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                        className="shrink-0 text-navy-light"
-                      >
-                        <path
-                          d="M4.5 10.5 8 14l7.5-8"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      {point.title}
-                    </h3>
-                    <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-navy/70">
-                      {point.body}
-                    </p>
-                  </div>
-                </StaggerItem>
+                <li key={point.title}>
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" className="home-trust__check">
+                    <path
+                      d="M4.5 10.5 8 14l7.5-8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span>
+                    <strong>{point.title}</strong>
+                    <span className="home-trust__point-body">{point.body}</span>
+                  </span>
+                </li>
               ))}
-            </Stagger>
+            </ul>
 
-            <Reveal delay={0.2} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3" data-animate style={animateOrder(6)}>
               <Link href="/about" className="btn-secondary">
                 법무사 소개
               </Link>
               <Link href="/about#timeline" className="text-link inline-flex min-h-11 items-center text-sm font-semibold">
                 연도별 활동 기록 보기
               </Link>
-            </Reveal>
+            </div>
           </div>
         </div>
 
-        <Reveal delay={0.1}>
+        <div data-animate style={animateOrder(7)}>
           <TrustStatBand
-            className="mt-10 md:mt-12 lg:mt-7"
+            className="mt-10 md:mt-12 lg:mt-6"
             title="기록으로 확인되는 이력"
             labelledBy="home-trust-stats-title"
             items={stats}
             note="숫자를 누르면 자격증·위촉 안내·강의 기록·기사 원문으로 이어집니다."
           />
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

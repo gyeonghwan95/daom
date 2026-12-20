@@ -17,18 +17,42 @@ export type PageToolCallout = {
   lead: string;
   /** 링크 글자 */
   cta: string;
+  /**
+   * 날짜 하나로 끝나는 기한 계산기 — 있으면 안내 줄 자리에서 날짜를 넣고 바로 남은 기간 타임라인을 펼친다(2026-12-20).
+   * 계산기 코드는 날짜를 넣을 때만 불러온다(페이지 첫 로딩에 들어가지 않음).
+   */
+  inline?: InlineDeadlineConfig;
+};
+
+export type InlineDeadlineCalculator =
+  | "inheritance-registration-deadline"
+  | "inheritance-renunciation-deadline"
+  | "director-change-penalty"
+  | "head-office-move-deadline"
+  | "jeonse-deposit-timeline";
+
+export type InlineDeadlineConfig = {
+  calculatorType: InlineDeadlineCalculator;
+  /** 계산기 입력 이름(계산기 페이지 폼과 같은 이름) */
+  field: "deathDate" | "knownDate" | "changeDate" | "moveDate" | "leaseEndDate";
+  /** 날짜 칸 이름 */
+  label: string;
+  /** 캘린더 일정 이름 앞에 붙는 계산기 이름(계산기 페이지 카드 제목과 같게) */
+  toolTitle: string;
 };
 
 const INHERITANCE_DEADLINE: PageToolCallout = {
   href: "/tools/inheritance-registration-deadline",
   lead: "사망일만 넣으면 상속포기·한정승인 3개월, 상속 취득세 6개월 마감일이 날짜로 나옵니다.",
   cta: "상속 기한 계산하기",
+  inline: { calculatorType: "inheritance-registration-deadline", field: "deathDate", label: "사망일(상속개시일)", toolTitle: "상속등기 기한 계산기" },
 };
 
 const RENUNCIATION_DEADLINE: PageToolCallout = {
   href: "/tools/inheritance-renunciation-deadline",
   lead: "상속이 시작된 것을 안 날을 넣으면 상속포기·한정승인 신고 마감일이 나옵니다.",
   cta: "3개월 기한 계산하기",
+  inline: { calculatorType: "inheritance-renunciation-deadline", field: "knownDate", label: "상속개시 있음을 안 날", toolTitle: "상속포기·한정승인 3개월 기한" },
 };
 
 const INHERITANCE_COST: PageToolCallout = {
@@ -41,18 +65,21 @@ const OFFICER_DEADLINE: PageToolCallout = {
   href: "/tools/director-change-penalty-deadline",
   lead: "임기 만료일이나 취임일을 넣으면 2주 등기 마감일과 과태료 위험일이 나옵니다.",
   cta: "임원변경 기한 계산하기",
+  inline: { calculatorType: "director-change-penalty", field: "changeDate", label: "임원 변경일(취임·사임·임기만료일)", toolTitle: "임원변경등기 과태료 위험일" },
 };
 
 const HEAD_OFFICE_DEADLINE: PageToolCallout = {
   href: "/tools/head-office-move-deadline",
   lead: "본점을 옮긴 날을 넣으면 2주 등기 마감일이 나옵니다.",
   cta: "본점이전 기한 계산하기",
+  inline: { calculatorType: "head-office-move-deadline", field: "moveDate", label: "본점 이전일(사업장 이전일)", toolTitle: "본점이전등기 기한" },
 };
 
 const JEONSE_TIMELINE: PageToolCallout = {
   href: "/tools/jeonse-deposit-timeline",
   lead: "계약 만료일을 넣으면 보증금을 돌려받기 위해 언제 무엇을 해야 하는지 일정이 나옵니다.",
   cta: "보증금 대응 일정 보기",
+  inline: { calculatorType: "jeonse-deposit-timeline", field: "leaseEndDate", label: "전세 계약 만료일", toolTitle: "전세보증금 반환 대응 일정" },
 };
 
 const REAL_ESTATE_DOCUMENTS: PageToolCallout = {

@@ -183,9 +183,9 @@ export function PreservationRegistrationPageView({
         </WarningBox>
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
       <ContentSection id="documents" title="건축주가 준비해야 할 서류">
-        <ChecklistBox items={content.documents} note={content.documentsNote} />
+        <ChecklistBox documents items={content.documents} note={content.documentsNote} />
       </ContentSection>
 
       <ArticleVisualSlot
@@ -197,7 +197,7 @@ export function PreservationRegistrationPageView({
       />
 
       <ContentSection id="procedures" title="보존등기 진행 절차">
-        <StepTimeline steps={content.procedures} />
+        <StepTimeline steps={content.procedures} showOutcome />
         <WarningBox title="절차 안내">
           <p>
             위 단계는 일반적인 흐름입니다. 건축 형태·건축주·관할 등기소를 확인해
@@ -206,7 +206,7 @@ export function PreservationRegistrationPageView({
         </WarningBox>
       </ContentSection>
 
-      <WorkRecordInline path={page.path} slot={1} />
+      <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} />
       <ContentSection id="problems" title="보존등기에서 자주 생기는 문제">
         <div className="grid gap-3 sm:grid-cols-2">
           {content.commonProblems.map((problem) => (
@@ -260,6 +260,7 @@ export function PreservationRegistrationPageView({
         conversionKey="부산신축건물보존등기"
         pageSlug={page.slug}
         placement="detail"
+        hasDocumentsSection={content.documents.length > 0}
       />
       <ServiceConversionEnhancements
         conversionKey="부산신축건물보존등기"

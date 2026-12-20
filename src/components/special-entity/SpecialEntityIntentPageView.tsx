@@ -347,10 +347,10 @@ export function SpecialEntityIntentPageView({
         </ContentSection>
       ) : null}
 
-      <WorkRecordInline path={page.path} slot={0} />
+      <WorkRecordInline path={page.path} slot={0} outcomeSteps={content.procedures} />
       {content.documents.length > 0 ? (
         <ContentSection id="documents" title="준비서류">
-          <ChecklistBox items={content.documents} />
+          <ChecklistBox documents items={content.documents} />
         </ContentSection>
       ) : null}
 
@@ -367,13 +367,13 @@ export function SpecialEntityIntentPageView({
 
       {content.procedures.length > 0 ? (
         <ContentSection id="process" title="진행 절차">
-          <StepTimeline steps={content.procedures} />
+          <StepTimeline steps={content.procedures} showOutcome />
         </ContentSection>
       ) : null}
 
       {/* 서류·절차 섹션이 모두 없으면 앞의 업무 기록 카드와 붙으므로 생략한다 */}
       {content.documents.length > 0 || content.procedures.length > 0 ? (
-        <WorkRecordInline path={page.path} slot={1} />
+        <WorkRecordInline path={page.path} slot={1} outcomeSteps={content.procedures} />
       ) : null}
       {content.costFactors.length > 0 ? (
         <ContentSection id="cost" title="기간·비용에 영향을 주는 요소">
