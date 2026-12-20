@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T07:32:17.203Z",
+  "generatedAt": "2026-12-20T15:28:17.059Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1645,
   "format": "urlset",
@@ -1236,13 +1236,13 @@
   "subSitemaps": [
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-1-core.xml",
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-21",
       "filename": "tier-1-core.xml",
       "count": 62
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-2-hubs.xml",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-21",
       "filename": "tier-2-hubs.xml",
       "count": 25
     },
@@ -1288,7 +1288,7 @@
       "path": "/",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr",
-      "lastmod": "2026-12-20"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/대습상속등기",
@@ -1348,7 +1348,7 @@
       "path": "/부산등기법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/부산명도소송",
@@ -1360,7 +1360,7 @@
       "path": "/부산법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/부산법무사무소",
@@ -1594,7 +1594,7 @@
       "path": "/about",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/about",
-      "lastmod": "2026-12-20"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/contact",
@@ -1612,7 +1612,7 @@
       "path": "/location",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/location",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/office",
@@ -1624,7 +1624,7 @@
       "path": "/reviews",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/reviews",
-      "lastmod": "2026-11-14"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/services",
@@ -1726,7 +1726,7 @@
       "path": "/busan-legal-map",
       "tier": 2,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/busan-legal-map",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-21"
     },
     {
       "path": "/faq",
