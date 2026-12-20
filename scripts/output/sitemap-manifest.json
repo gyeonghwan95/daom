@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:13:16.047Z",
+  "generatedAt": "2026-12-20T07:32:17.203Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1645,
   "format": "urlset",
@@ -1236,7 +1236,7 @@
   "subSitemaps": [
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-1-core.xml",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-20",
       "filename": "tier-1-core.xml",
       "count": 62
     },
@@ -1288,7 +1288,7 @@
       "path": "/",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-20"
     },
     {
       "path": "/대습상속등기",
@@ -1594,7 +1594,7 @@
       "path": "/about",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/about",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-20"
     },
     {
       "path": "/contact",
