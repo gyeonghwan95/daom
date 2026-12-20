@@ -49,7 +49,7 @@ export function ToolsHubView({ page }: ToolsHubViewProps) {
             <li key={tool.slug}>
               <Link
                 href={tool.path}
-                className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 hover:shadow-[0_8px_32px_rgba(26,39,68,0.08)] sm:p-6"
+                className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 hover:shadow-[0_8px_32px_rgba(26,39,68,0.08)] sm:p-6 card-action card-action--cued"
               >
                 <h3 className="text-lg font-semibold text-navy group-hover:text-navy-dark">
                   {tool.cardTitle}

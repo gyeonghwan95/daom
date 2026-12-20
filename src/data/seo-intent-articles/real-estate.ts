@@ -546,10 +546,6 @@ export const realEstateSeoIntentArticles: SeoIntentArticle[] = [
           question: "해운대·센텀 사무소에서 발급 대행이 되나요?",
           answer: "위임 시 일부 서류 발급·등기 신청을 대리할 수 있습니다.",
         },
-        {
-          question: "기존 안내 글과 차이는?",
-          answer: "이 글은 부산 지역 실무 기준 준비서류 체크리스트에 가깝습니다.",
-        },
       ],
     },
     cta: {

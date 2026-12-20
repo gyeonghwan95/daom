@@ -56,7 +56,7 @@ export function ContentThumbnailCard({
         data-related-content="card"
         data-target-page={item.href}
         data-category={item.category ?? ""}
-        className="group block h-full overflow-hidden rounded-[14px] border border-[var(--border,#e5e0d8)] bg-white shadow-[0_1px_2px_rgba(21,42,69,0.04)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_6px_18px_rgba(21,42,69,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy,#1e3a5f)] motion-safe:hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100"
+        className="group block h-full overflow-hidden rounded-[14px] border border-[var(--border,#e5e0d8)] bg-white shadow-[0_1px_2px_rgba(21,42,69,0.04)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_6px_18px_rgba(21,42,69,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy,#1e3a5f)] motion-safe:hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100 card-action card-action--media"
       >
         <article className="relative">
           <div className="relative aspect-square w-full overflow-hidden bg-[#f0ebe3]">
@@ -85,7 +85,7 @@ export function ContentThumbnailCard({
               </div>
             )}
           </div>
-          <div className="px-3 py-2.5">
+          <div className="py-2.5 pl-3 pr-8">
             {categoryKo ? (
               <p className="text-xs font-medium tracking-wide text-navy/70">
                 {categoryKo}

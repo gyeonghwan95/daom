@@ -11,6 +11,8 @@ const SERVICE_DOMAIN: Record<string, string> = {
   "director-change": "법인등기",
   "personal-rehabilitation": "회생파산",
   bankruptcy: "회생파산",
+  "payment-order": "민사·채권",
+  "certified-mail": "민사·채권",
 };
 
 const GLOSSARY_DOMAIN: Record<GlossaryCategory, string> = {

@@ -181,7 +181,7 @@ export function B2BPageView({ page }: B2BPageViewProps) {
           >
             <h2 className="section-heading">전체 협업업무 디렉터리</h2>
             <p className="body-text mt-2 max-w-3xl text-navy/75">
-              분야별로 대표 안내를 모았습니다. 제목과 한 줄 설명을 함께
+              분야별 협업 업무를 모았습니다. 제목과 한 줄 설명을 함께
               확인하세요.
             </p>
             <div className="mt-5">

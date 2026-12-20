@@ -7,10 +7,12 @@ import {
 } from "@/lib/cases/normalize";
 import { getAllContent } from "@/lib/content/loader";
 import { allDiagnoses } from "@/data/diagnosis-registry";
-import { getAllGlossaryTerms } from "@/lib/glossary";
+import { getAllGlossaryTerms, getGlossaryPolicy } from "@/lib/glossary";
 import { getAllSituationPages } from "@/lib/situations";
 import { getAllToolDefinitions } from "@/lib/tools";
 import { allServiceDetails } from "@/lib/services-data";
+import { RESOURCE_GUIDES, resourcePath } from "@/data/resources/guides";
+import type { ResourceCategory } from "@/data/resources/types";
 import type { PageRelatedLink } from "@/lib/pageData/types";
 import {
   collectServiceSlugs,
@@ -38,6 +40,8 @@ function slugFromHref(href: string, kind: LinkContentKind): string | null {
       return path.match(/^\/glossary\/([^/]+)$/)?.[1] ?? null;
     case "tool":
       return path.match(/^\/tools\/([^/]+)$/)?.[1] ?? null;
+    case "resource":
+      return path.match(/^\/resources\/([^/]+)$/)?.[1] ?? null;
     case "diagnosis":
       return path.replace(/^\//, "") || null;
     default:
@@ -173,13 +177,16 @@ function buildCatalog(): LinkCatalogItem[] {
   }
 
   for (const term of getAllGlossaryTerms()) {
+    const relatedServices = [
+      ...(term.relatedServices ?? []),
+      ...slugsFromLinks(term.serviceLinks, "service"),
+    ];
+    const inquiryField = getGlossaryPolicy(term.slug)?.inquiryField;
     catalog.push(
       item("glossary", term.slug, term.path, term.term, {
         category: getGlossaryDomain(term.category),
-        relatedServices: [
-          ...(term.relatedServices ?? []),
-          ...slugsFromLinks(term.serviceLinks, "service"),
-        ],
+        serviceSlug: relatedServices[0] ?? inquiryField,
+        relatedServices,
         relatedDiagnosis: [
           ...(term.relatedDiagnosis ?? []),
           ...slugsFromLinks(term.diagnosisLinks, "diagnosis"),
@@ -273,6 +280,32 @@ function buildCatalog(): LinkCatalogItem[] {
         relatedDiagnosis: meta.relatedDiagnosis,
         relatedBlogs: meta.relatedBlogs,
         tags: meta.tags,
+      }),
+    );
+  }
+
+  const RESOURCE_DOMAIN: Record<ResourceCategory, string> = {
+    inheritance: "상속",
+    corporate: "법인등기",
+    receivable: "민사·채권",
+    "real-estate": "부동산등기",
+  };
+  const RESOURCE_SERVICE: Record<string, string> = {
+    "inheritance-family": "inheritance-registration",
+    "inheritance-overseas": "inheritance-registration",
+    "company-change": "director-change",
+    "property-closing": "ownership-transfer",
+  };
+
+  for (const guide of RESOURCE_GUIDES) {
+    catalog.push(
+      item("resource", guide.slug, resourcePath(guide.slug), guide.shortTitle, {
+        category: RESOURCE_DOMAIN[guide.category],
+        serviceSlug: RESOURCE_SERVICE[guide.slug],
+        relatedServices: RESOURCE_SERVICE[guide.slug]
+          ? [RESOURCE_SERVICE[guide.slug]]
+          : [],
+        tags: [guide.shortTitle, guide.category],
       }),
     );
   }

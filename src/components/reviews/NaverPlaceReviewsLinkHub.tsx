@@ -29,7 +29,7 @@ export function NaverPlaceReviewsLinkHub({ feed }: NaverPlaceReviewsLinkHubProps
                 href={feed.reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="about-voices__card review-preview__card"
+                className="about-voices__card review-preview__card card-action card-action--cued"
               >
                 <span className="about-voices__topic">{review.topic}</span>
                 <blockquote className="about-voices__quote">

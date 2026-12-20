@@ -120,6 +120,8 @@ export const qualifiedAcceptanceDiagnosis: Diagnosis = {
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [
     { href: "/상속포기자가진단", label: "상속포기 자가진단" },
+    { href: "/부산한정승인", label: "부산 한정승인" },
+    { href: "/부산상속포기", label: "부산 상속포기" },
     { href: "/faq/qualified-acceptance-vs-simple-acceptance", label: "한정승인 vs 단순승인" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,

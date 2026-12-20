@@ -134,6 +134,8 @@ export const jeonseDepositDiagnosis: Diagnosis = {
   faqs: standardFaqs("전세보증금"),
   relatedLinks: standardRelatedLinks("전세보증금", [
     { href: "/임차권등기명령자가진단", label: "임차권등기명령 자가진단" },
+    { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+    { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
     { href: "/임대차전세", label: "임대차·전세 안내" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,
@@ -202,6 +204,8 @@ export const leaseRegistrationOrderDiagnosis: Diagnosis = {
   faqs: standardFaqs("임차권등기명령"),
   relatedLinks: standardRelatedLinks("임차권등기명령", [
     { href: "/전세보증금자가진단", label: "전세보증금 자가진단" },
+    { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+    { href: "/이사후임차권등기명령준비", label: "이사 후 임차권등기명령 준비" },
     { href: "/blog/jeonse-right-vs-lease-registration-order", label: "전세권 vs 임차권등기명령" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,

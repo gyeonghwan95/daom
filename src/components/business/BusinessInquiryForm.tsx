@@ -15,6 +15,16 @@ import {
 } from "@/lib/quick-inquiry/client";
 import { HONEYPOT_FIELD } from "@/lib/quick-inquiry/shared";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
+import { Button } from "@/components/ui/Button";
+import {
+  FormAlert,
+  FormCheck,
+  FormField,
+  SelectInput,
+  TextArea,
+  TextInput,
+  useFocusFirstInvalid,
+} from "@/components/ui/form";
 
 const COMPANY_TYPES = [
   "중소기업",
@@ -104,9 +114,6 @@ function buildBody(form: FormState): string {
   ].join("\n");
 }
 
-const INPUT_CLASS =
-  "w-full rounded-lg border border-beige-dark bg-white px-3 py-2.5 text-sm text-navy outline-none ring-navy/20 focus:ring-2 disabled:bg-beige/40 disabled:opacity-70";
-
 export function BusinessInquiryForm() {
   const formId = useId();
   const [form, setForm] = useState<FormState>(initialState);
@@ -117,6 +124,7 @@ export function BusinessInquiryForm() {
   const [token, setToken] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
+  const [formRef, focusFirstInvalid] = useFocusFirstInvalid<HTMLFormElement>();
 
   const pageMeta = useMemo(() => {
     if (typeof window === "undefined") {
@@ -176,6 +184,7 @@ export function BusinessInquiryForm() {
     const localErrors = validateLocal();
     if (Object.keys(localErrors).length > 0) {
       setErrors(localErrors);
+      focusFirstInvalid();
       return;
     }
 
@@ -213,12 +222,14 @@ export function BusinessInquiryForm() {
       else if (result.field === "message") fieldErrors.summary = result.message;
       else fieldErrors.form = result.message;
       setErrors(fieldErrors);
+      focusFirstInvalid();
       setToken("");
       setResetSignal((n) => n + 1);
     } catch {
       setErrors({
         form: "네트워크 연결을 확인해 주세요. 작성하신 내용은 그대로 유지됩니다.",
       });
+      focusFirstInvalid();
     } finally {
       setSubmitting(false);
     }
@@ -248,6 +259,7 @@ export function BusinessInquiryForm() {
 
   return (
     <form
+      ref={formRef}
       onSubmit={(e) => void handleSubmit(e)}
       className="space-y-4 rounded-2xl border border-beige-dark bg-white p-5 md:p-6"
       noValidate
@@ -264,71 +276,55 @@ export function BusinessInquiryForm() {
         </p>
       </header>
 
-      {errors.form ? (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
-        >
-          {errors.form}
-        </div>
-      ) : null}
+      {errors.form ? <FormAlert>{errors.form}</FormAlert> : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="회사명" required error={errors.companyName}>
-          <input
+        <FormField label="회사명" required error={errors.companyName}>
+          <TextInput
             required
             disabled={submitting}
             value={form.companyName}
             onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-            className={INPUT_CLASS}
-            aria-invalid={Boolean(errors.companyName)}
           />
-        </Field>
-        <Field label="담당자명" required error={errors.contactName}>
-          <input
+        </FormField>
+        <FormField label="담당자명" required error={errors.contactName}>
+          <TextInput
             required
             disabled={submitting}
             value={form.contactName}
             onChange={(e) => setForm({ ...form, contactName: e.target.value })}
-            className={INPUT_CLASS}
-            aria-invalid={Boolean(errors.contactName)}
           />
-        </Field>
-        <Field label="부서">
-          <input
+        </FormField>
+        <FormField label="부서" optional>
+          <TextInput
             disabled={submitting}
             value={form.department}
             onChange={(e) => setForm({ ...form, department: e.target.value })}
-            className={INPUT_CLASS}
             placeholder="경영지원·총무·재무 등"
           />
-        </Field>
-        <Field label="연락처" required error={errors.phone}>
-          <input
+        </FormField>
+        <FormField label="연락처" required error={errors.phone}>
+          <TextInput
             required
             disabled={submitting}
             type="tel"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className={INPUT_CLASS}
-            aria-invalid={Boolean(errors.phone)}
           />
-        </Field>
-        <Field label="이메일">
-          <input
+        </FormField>
+        <FormField label="이메일" optional>
+          <TextInput
             disabled={submitting}
             type="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className={INPUT_CLASS}
           />
-        </Field>
-        <Field label="기업 유형">
-          <select
+        </FormField>
+        <FormField label="기업 유형" optional>
+          <SelectInput
             disabled={submitting}
             value={form.companyType}
             onChange={(e) => setForm({ ...form, companyType: e.target.value })}
-            className={INPUT_CLASS}
           >
             <option value="">선택</option>
             {COMPANY_TYPES.map((item) => (
@@ -336,16 +332,14 @@ export function BusinessInquiryForm() {
                 {item}
               </option>
             ))}
-          </select>
-        </Field>
-        <Field label="문의 업무" required error={errors.workType}>
-          <select
+          </SelectInput>
+        </FormField>
+        <FormField label="문의 업무" required error={errors.workType}>
+          <SelectInput
             required
             disabled={submitting}
             value={form.workType}
             onChange={(e) => setForm({ ...form, workType: e.target.value })}
-            className={INPUT_CLASS}
-            aria-invalid={Boolean(errors.workType)}
           >
             <option value="">선택</option>
             {WORK_OPTIONS.map((item) => (
@@ -353,59 +347,47 @@ export function BusinessInquiryForm() {
                 {item}
               </option>
             ))}
-          </select>
-        </Field>
-        <Field label="관련 기한">
-          <input
+          </SelectInput>
+        </FormField>
+        <FormField label="관련 기한" optional>
+          <TextInput
             disabled={submitting}
             value={form.deadline}
             onChange={(e) => setForm({ ...form, deadline: e.target.value })}
-            className={INPUT_CLASS}
             placeholder="잔금일·임기만료·제출기한 등"
           />
-        </Field>
+        </FormField>
       </div>
-      <Field label="보유 서류">
-        <input
+      <FormField label="보유 서류" optional>
+        <TextInput
           disabled={submitting}
           value={form.documents}
           onChange={(e) => setForm({ ...form, documents: e.target.value })}
-          className={INPUT_CLASS}
           placeholder="등기부등본, 계약서, 세금계산서 등 (목록만)"
         />
-      </Field>
-      <Field label="문의 요약" required error={errors.summary}>
-        <textarea
+      </FormField>
+      <FormField label="문의 요약" required error={errors.summary}>
+        <TextArea
           required
           disabled={submitting}
           rows={5}
           value={form.summary}
           onChange={(e) => setForm({ ...form, summary: e.target.value })}
-          className={INPUT_CLASS}
           placeholder="상황과 확인하고 싶은 점을 간단히 적어 주세요."
-          aria-invalid={Boolean(errors.summary)}
         />
-      </Field>
-      <label className="flex items-start gap-2 text-sm text-navy/80">
-        <input
-          type="checkbox"
-          required
-          disabled={submitting}
-          checked={form.agreed}
-          onChange={(e) => setForm({ ...form, agreed: e.target.checked })}
-          className="mt-1"
-          aria-invalid={Boolean(errors.agreed)}
+      </FormField>
+      <FormCheck
+        required
+        disabled={submitting}
+        checked={form.agreed}
+        onChange={(e) => setForm({ ...form, agreed: e.target.checked })}
+        error={errors.agreed}
+      >
+        <PrivacyConsentLabel
+          lead="상담 연락을 위한"
+          suffix="민감정보는 제출하지 않습니다."
         />
-        <span>
-          <PrivacyConsentLabel
-            lead="상담 연락을 위한"
-            suffix="민감정보는 제출하지 않습니다."
-          />
-          {errors.agreed ? (
-            <span className="mt-1 block text-red-700">{errors.agreed}</span>
-          ) : null}
-        </span>
-      </label>
+      </FormCheck>
 
       <label className="inquiry-form__hp" htmlFor={`${formId}-hp`}>
         웹사이트
@@ -427,9 +409,9 @@ export function BusinessInquiryForm() {
           resetSignal={resetSignal}
         />
         {errors.turnstile ? (
-          <p className="mt-2 text-sm text-red-700" role="alert">
-            {errors.turnstile}
-          </p>
+          <div className="mt-2">
+            <FormAlert>{errors.turnstile}</FormAlert>
+          </div>
         ) : null}
       </div>
 
@@ -443,20 +425,9 @@ export function BusinessInquiryForm() {
       ) : null}
 
       <div className="flex flex-wrap gap-2">
-        <button
-          type="submit"
-          disabled={submitting}
-          className="btn-primary inline-flex min-h-12 items-center gap-2 disabled:opacity-60"
-        >
-          {submitting ? (
-            <>
-              <span className="inquiry-form__spinner inquiry-form__spinner--button" aria-hidden />
-              전송 중…
-            </>
-          ) : (
-            "바로 메일 보내기"
-          )}
-        </button>
+        <Button type="submit" loading={submitting}>
+          바로 메일 보내기
+        </Button>
         <NaverSmartPlaceCta
           variant="reservation"
           placement="page_conversion"
@@ -477,29 +448,3 @@ export function BusinessInquiryForm() {
   );
 }
 
-function Field({
-  label,
-  required,
-  error,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block text-sm">
-      <span className="mb-1.5 block font-medium text-navy">
-        {label}
-        {required ? <span className="text-red-700"> *</span> : null}
-      </span>
-      {children}
-      {error ? (
-        <span className="mt-1 block text-sm text-red-700" role="alert">
-          {error}
-        </span>
-      ) : null}
-    </label>
-  );
-}

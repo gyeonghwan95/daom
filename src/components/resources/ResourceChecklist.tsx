@@ -22,7 +22,12 @@ export function ResourceChecklist({ checks }: { checks: ResourceCheck[] }) {
           return (
             <li
               key={check.title}
-              className={`rounded-xl border bg-white p-4 transition-colors md:p-5 ${done[i] ? "border-navy/40 bg-cream/60" : "border-beige-dark"}`}
+              className={`card-control p-4 transition-colors md:p-5 ${done[i] ? "border-navy/40 bg-cream/60" : ""}`}
+              onClick={(event) => {
+                const target = event.target as HTMLElement;
+                if (target.closest("input, label, a, button")) return;
+                setDone((prev) => prev.map((v, k) => (k === i ? !v : v)));
+              }}
             >
               <div className="flex items-start gap-3">
                 <input

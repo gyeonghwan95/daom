@@ -487,7 +487,21 @@ export function PageDataTemplate({
         >
           {(page.consultationExamples ?? [page.consultationExample]).map(
             (example) => (
-              <InfoCard key={example.title} variant="plain">
+              <InfoCard
+                key={example.title}
+                variant="plain"
+                href={
+                  example.href && example.href !== page.path
+                    ? example.href
+                    : undefined
+                }
+                cue={
+                  example.href?.startsWith("/services/cases/") ||
+                  example.href?.startsWith("/업무사례/")
+                    ? "사례 자세히 보기"
+                    : "자세히 보기"
+                }
+              >
                 <h3 className="section-subheading">{example.title}</h3>
                 <p className="body-text mt-3">{example.body}</p>
               </InfoCard>

@@ -96,7 +96,7 @@ export function NationwideCasePageView({
                 <li key={slug}>
                   <Link
                     href={caseNationwidePath(slug)}
-                    className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40"
+                    className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40 card-action"
                   >
                     {slug.replace(/법무사$/, "").replace(/등기$/, "등기 ")}
                   </Link>
@@ -105,7 +105,7 @@ export function NationwideCasePageView({
               <li>
                 <Link
                   href={caseNationwidePath("지역별상속등기법무사")}
-                  className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40"
+                  className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40 card-action"
                 >
                   지역별 상속등기 안내
                 </Link>

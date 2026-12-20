@@ -10,7 +10,7 @@ export function CollaborationPrinciples({
       {items.map((item) => (
         <li
           key={item.title}
-          className="rounded-xl border border-beige-dark bg-white px-4 py-4"
+          className="card-static px-4 py-4"
         >
           <h3 className="text-sm font-semibold text-navy md:text-base">
             {item.title}

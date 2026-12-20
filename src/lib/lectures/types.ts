@@ -156,6 +156,7 @@ export type LectureTopicCard = {
 export type LectureAudienceCard = {
   title: string;
   description: string;
+  href?: string;
 };
 
 export type LectureInstitutionCard = {

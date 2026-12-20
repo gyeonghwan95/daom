@@ -30,7 +30,7 @@ export const COST_ESTIMATOR_SPECS: Record<CostEstimatorKind, CostEstimatorSpec> 
     kind: "real-estate-sale-cost",
     label: "매매 소유권이전",
     inquiryField: "real-estate-registration",
-    lead: "계약서의 매매가격과 주택 수만 넣으면 취득세·지방교육세·농어촌특별세와 등기신청수수료를 계산합니다.",
+    lead: "계약서의 매매가격과 부동산 종류(주택이면 주택 수까지)를 넣으면 취득세·지방교육세·농어촌특별세와 등기신청수수료를 계산합니다. 토지·상가·오피스텔과 농지도 따로 계산합니다.",
     feeBasis: "보수는 부동산 개수, 대출(근저당 설정) 여부, 매도인 서류 준비 상태에 따라 정해집니다.",
   },
   "inheritance-registration-cost": {

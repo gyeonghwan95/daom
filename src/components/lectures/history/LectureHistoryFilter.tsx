@@ -8,6 +8,8 @@ import {
   getLectureHistoryFilterOptions,
 } from "@/lib/lectures/history-helpers";
 import { LectureHistoryTimeline } from "./LectureHistoryTimeline";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/Button";
 
 type LectureHistoryFilterProps = {
   items: LectureHistoryEntry[];
@@ -42,7 +44,7 @@ export function LectureHistoryFilter({ items }: LectureHistoryFilterProps) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="기관명, 주제, 대상, 지역"
-            className="min-h-11 w-full rounded-lg border border-beige-dark bg-white px-3 py-2.5 text-sm text-navy focus:border-navy/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/25"
+            className="form-control"
             aria-label="강의 이력 검색"
           />
         </label>
@@ -109,7 +111,29 @@ export function LectureHistoryFilter({ items }: LectureHistoryFilterProps) {
         강의 이력 {filtered.length}건
       </p>
 
-      <LectureHistoryTimeline items={filtered} />
+      {filtered.length === 0 ? (
+        <EmptyState
+          title="조건에 맞는 강의 이력이 없습니다"
+          description="검색어를 줄이거나 연도·기관·대상 조건을 바꿔 보세요."
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+                setYear("all");
+                setInstitutionType("all");
+                setAudience("all");
+              }}
+            >
+              조건 초기화
+            </Button>
+          }
+        />
+      ) : (
+        <LectureHistoryTimeline items={filtered} />
+      )}
     </div>
   );
 }
@@ -131,7 +155,7 @@ function FilterSelect({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-lg border border-beige-dark bg-white px-3 py-2.5 text-sm text-navy"
+        className="form-control"
       >
         {options.map((option) => (
           <option key={option.id} value={option.id}>

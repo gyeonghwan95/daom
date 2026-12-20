@@ -41,6 +41,7 @@ export const homeActivityItems: HomeActivityItem[] = lawyerExternalActivities.ma
     subtitle: item.subtitle,
     period: item.period,
     image: toShowcase(item.image),
+    href: item.href,
   }),
 );
 

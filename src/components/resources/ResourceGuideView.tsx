@@ -13,6 +13,7 @@ import { getContentMeta } from "@/lib/content/loader";
 import { resourceAssetPaths } from "@/lib/resources/asset-paths";
 import { absoluteUrl, RESOURCE_BRAND, readableUrl } from "@/lib/resources/urls";
 import { buildBreadcrumbSchema } from "@/lib/seo/json-ld";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 /** 자료별 관련 실제 처리 사례(공개 사례 중 주제가 맞는 것만, 없으면 표시하지 않음) */
 const RELATED_CASES: Record<string, string[]> = {
@@ -103,7 +104,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
 
         {guide.chooser ? (
           <Section id="chooser" title={guide.chooser.caption}>
-            <div className="overflow-x-auto rounded-xl border border-beige-dark">
+            <ScrollTable className="rounded-xl border border-beige-dark">
               <table className="w-full min-w-[30rem] border-collapse text-left text-[0.95rem]">
                 <thead className="bg-cream text-navy">
                   <tr>
@@ -120,7 +121,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollTable>
           </Section>
         ) : null}
 
@@ -129,7 +130,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
             PDF로 받거나 인쇄해 빈칸을 채우세요. 화면에서는 옆으로 밀어 전체 칸을 볼 수 있습니다.
             {guide.sheet.example ? " 첫 행은 가상 작성 예시입니다." : ""}
           </p>
-          <div className="overflow-x-auto rounded-xl border border-beige-dark" tabIndex={0} aria-label={`${guide.sheet.caption} (가로 스크롤)`}>
+          <ScrollTable className="rounded-xl border border-beige-dark" label={`${guide.sheet.caption} (가로 스크롤)`}>
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
               <thead className="bg-cream text-navy">
                 <tr>
@@ -155,13 +156,13 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         </Section>
 
         <Section id="review" title="개별 검토가 필요한 조건">
           <ul className="space-y-3">
             {guide.reviewConditions.map((c) => (
-              <li key={c.condition} className="rounded-xl border-l-4 border-navy/60 bg-white py-1 pl-4">
+              <li key={c.condition} className="rounded-xl border-l-4 border-navy/60 bg-[var(--surface-muted)] py-1 pl-4">
                 <p className="font-semibold text-navy">{c.condition}</p>
                 <p className="mt-1 text-[0.95rem] leading-relaxed text-navy/80">{c.why}</p>
               </li>
@@ -192,7 +193,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
 
         <Section id="share" title="가족·담당자와 공유할 자료">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,13rem)_1fr] sm:items-start print:block">
-            <a href={assets.png} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-beige-dark print:hidden">
+            <a href={assets.png} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-beige-dark print:hidden card-action card-action--media">
               <Image src={assets.png} alt={`${guide.h1} 공유 이미지 미리보기`} width={1080} height={1440} className="h-auto w-full" sizes="(min-width: 640px) 13rem, 100vw" unoptimized />
             </a>
             <div className="text-[0.95rem] leading-relaxed text-navy/85">
@@ -225,7 +226,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
             <ul className="grid gap-2 sm:grid-cols-2">
               {relatedCases.map((c) => (
                 <li key={c.slug}>
-                  <Link href={c.href} className="flex h-full flex-col rounded-lg border border-beige-dark bg-white px-3 py-2.5 no-underline hover:border-navy/30" data-resource-case={c.slug}>
+                  <Link href={c.href} className="card-action card-action--cued flex h-full flex-col rounded-lg px-3 py-2.5 no-underline" data-resource-case={c.slug}>
                     <span className="text-xs font-semibold text-navy-light">실제 처리 사례 · {c.category}</span>
                     <span className="mt-0.5 text-[0.95rem] font-semibold text-navy">{c.title} →</span>
                   </Link>
@@ -239,7 +240,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
           <ul className="grid gap-2 sm:grid-cols-2">
             {guide.related.map((r) => (
               <li key={r.href}>
-                <Link href={r.href} className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 py-2 text-[0.95rem] font-semibold text-navy hover:border-navy/30">
+                <Link href={r.href} className="card-action card-action--cued flex min-h-11 items-center rounded-lg px-3 py-2 text-[0.95rem] font-semibold text-navy">
                   {r.label} →
                 </Link>
               </li>

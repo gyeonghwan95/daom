@@ -109,7 +109,7 @@ const realEstateLecture: LecturePageContent = {
     { title: "기관 담당자", description: "청년센터·도서관·복지기관 프로그램" },
   ],
   institutionCards: [
-    { title: "부동산 특강", topics: ["등기부 읽기", "전월세 대항력·확정일자", "잔금과 소유권이전", "취득세·상속·증여 기한"] },
+    { title: "부동산 특강", topics: ["등기부 읽기", "전월세 대항력·확정일자", "잔금과 소유권이전", "취득세·상속·증여 기한"], href: "/등기부등본보는법" },
   ],
   formats,
   durationOptions: durationOptionsDefault,
@@ -253,7 +253,7 @@ const nearbyRegionLecture: LecturePageContent = {
     { title: "학교 담당자", description: "진로·청소년 생활법률" },
   ],
   institutionCards: [
-    { title: "부산 밖 출강", topics: ["울산", "김해", "양산", "거제"] },
+    { title: "부산 밖 출강", topics: ["울산", "김해", "양산", "거제"], href: "/강의이력" },
   ],
   formats,
   durationOptions: durationOptionsDefault,

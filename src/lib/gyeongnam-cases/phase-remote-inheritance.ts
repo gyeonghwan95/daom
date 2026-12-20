@@ -235,11 +235,6 @@ export const phaseRemoteGyeongnamDefs: GyeongnamLandingDef[] = [
     ],
     uniqueFaqs: [
       {
-        question: "경남법무사업무 페이지와 이 페이지는 뭐가 다른가요?",
-        answer:
-          "경남법무사업무는 지역별 업무 목록 종합 안내이고, 이 페이지는 방문 없이 준비할 수 있는 단계와 원본이 필요한 단계를 비대면 진행 관점에서만 정리한 페이지입니다.",
-      },
-      {
         question: "김해·양산·창원과 통영·거제를 같이 상담할 수 있나요?",
         answer:
           "네. 여러 지역 부동산을 목록으로 받아 일괄 검토하며, 지역별 상세 안내는 각 지역 페이지로 이어드립니다.",

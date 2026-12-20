@@ -81,7 +81,7 @@ function TopicHubQuickLinks({ page }: { page: TopicHubPage }) {
         <Link
           key={link.href + link.label}
           href={link.href}
-          className="inline-flex min-h-10 items-center rounded-lg border border-navy/15 bg-white px-4 py-2 text-sm font-medium text-navy hover:border-navy/30"
+          className="btn-secondary btn--sm"
         >
           {link.label}
         </Link>

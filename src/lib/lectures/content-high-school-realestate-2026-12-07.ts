@@ -87,6 +87,7 @@ const highSchoolRealEstateLecture: LecturePageContent = {
     {
       title: "고등학교 부동산 특강",
       topics: ["미성년자 계약과 보호자 동의", "앱 매물·미끼매물 구별", "등기부등본 위험 신호 찾기", "전입신고·확정일자·보증금 반환"],
+      href: "/등기부등본보는법",
     },
   ],
   formats,

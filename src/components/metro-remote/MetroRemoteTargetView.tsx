@@ -173,7 +173,7 @@ export function MetroRemoteTargetView({ spec, breadcrumbs }: MetroRemoteTargetVi
 
         <aside
           aria-label="작성자"
-          className="rounded-xl border border-navy/10 bg-white/80 px-4 py-3 text-sm leading-relaxed text-navy/70"
+          className="card-static rounded-xl px-4 py-3 text-sm leading-relaxed text-navy/70"
         >
           <p>
             <span className="font-semibold text-navy/85">
@@ -182,7 +182,8 @@ export function MetroRemoteTargetView({ spec, breadcrumbs }: MetroRemoteTargetVi
             <span className="text-navy/70"> · {spec.author.officeNote}</span>
           </p>
           <p className="mt-1 text-xs text-navy/70">
-            근거 {spec.author.sources.join(", ")} · 최종 수정 {getEffectiveModified(spec.path, spec.dateModified)}
+            근거 {spec.author.sources.join(", ")} · 최종 수정 {getEffectiveModified(spec.path, spec.dateModified)}{" "}·{" "}
+            <Link href="/about">법무사 소개</Link>
           </p>
         </aside>
 

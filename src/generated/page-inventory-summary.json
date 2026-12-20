@@ -1,121 +1,121 @@
 {
-  "generatedAt": "2026-08-20T13:57:14.415Z",
-  "totalPages": 1794,
-  "indexablePages": 1661,
-  "menuLinkedPages": 84,
-  "publicImageCount": 95,
+  "generatedAt": "2026-12-20T02:41:35.362Z",
+  "totalPages": 1922,
+  "indexablePages": 1619,
+  "menuLinkedPages": 79,
+  "publicImageCount": 171,
   "ogImageMissing": 0,
   "byPriority": {
     "critical": 15,
-    "medium": 1528,
-    "high": 33,
-    "low": 218
+    "medium": 1517,
+    "high": 36,
+    "low": 354
   },
   "byAction": {
-    "create-image": 48,
-    "replace-image": 1448,
-    "reuse-existing": 248,
-    "keep-current": 50
+    "create-image": 51,
+    "reuse-existing": 1512,
+    "replace-image": 269,
+    "keep-current": 90
   },
   "topDuplicateImages": [
     {
-      "src": "/image/사무소-전경.jpg",
-      "count": 482
-    },
-    {
       "src": "/image/썸네일-사무실.jpg",
-      "count": 358
+      "count": 156
     },
     {
-      "src": "/image/썸네일-등기소.jpg",
-      "count": 277
+      "src": "/image/사무소-전경.jpg",
+      "count": 113
     },
     {
       "src": "/image/썸네일-등기필증_상속.jpg",
-      "count": 225
-    },
-    {
-      "src": "/image/썸네일-계약임원.jpg",
-      "count": 148
-    },
-    {
-      "src": "/image/썸네일-등기필증_매매증여.jpg",
-      "count": 64
-    },
-    {
-      "src": "/image/썸네일-법원절차.jpg",
-      "count": 41
-    },
-    {
-      "src": "/image/썸네일-컴퓨터.png",
-      "count": 36
-    },
-    {
-      "src": "/image/썸네일-동부지원.jpg",
-      "count": 25
+      "count": 28
     },
     {
       "src": "/image/썸네일-민사소송책.png",
-      "count": 23
-    },
-    {
-      "src": "/image/썸네일-서류확인.jpg",
-      "count": 22
-    },
-    {
-      "src": "/image/썸네일-작성중.png",
-      "count": 18
+      "count": 21
     },
     {
       "src": "/image/썸네일-재송동행정복지센터.jpg",
-      "count": 16
-    },
-    {
-      "src": "/image/썸네일-서부지원.jpg",
       "count": 13
     },
     {
-      "src": "/image/썸네일-등기필증_근저당.jpg",
-      "count": 11
+      "src": "/image/썸네일-등기소.jpg",
+      "count": 8
     },
     {
       "src": "/image/썸네일-동래구청.jpg",
-      "count": 6
+      "count": 4
     },
     {
-      "src": "/image/썸네일-기장군청.jpg",
-      "count": 6
-    },
-    {
-      "src": "/image/썸네일-동부지원2.jpg",
-      "count": 5
+      "src": "/image/썸네일-법원절차.jpg",
+      "count": 4
     },
     {
       "src": "/image/썸네일-수영구청.jpg",
-      "count": 5
+      "count": 3
     },
     {
       "src": "/image/썸네일-연제구청.jpg",
       "count": 3
     },
     {
-      "src": "/image/썸네일-등기운영과.jpg",
-      "count": 2
+      "src": "/image/썸네일-기장군청.jpg",
+      "count": 3
+    },
+    {
+      "src": "/image/썸네일-계약임원.jpg",
+      "count": 3
     },
     {
       "src": "/image/썸네일-금정구청.jpg",
       "count": 2
     },
     {
-      "src": "/image/언론-주간인물-260804.png",
+      "src": "/image/썸네일-서류확인.jpg",
+      "count": 2
+    },
+    {
+      "src": "/image/썸네일-동부지원.jpg",
+      "count": 2
+    },
+    {
+      "src": "/image/강의-비스퀘어260929.jpg",
+      "count": 2
+    },
+    {
+      "src": "/image/og-pages/home.jpg",
       "count": 1
     },
     {
-      "src": "/image/썸네일-MBC인터뷰.png",
+      "src": "/image/썸네일-정면.jpg",
       "count": 1
     },
     {
-      "src": "/image/언론-부산일보-260608.png",
+      "src": "/image/cards/office-visit.jpg",
+      "count": 1
+    },
+    {
+      "src": "/generated/serp/services/services-hub.jpg",
+      "count": 1
+    },
+    {
+      "src": "/image/og-pages/blog.jpg",
+      "count": 1
+    },
+    {
+      "src": "/image/og-pages/reviews.jpg",
+      "count": 1
+    },
+    {
+      "src": "/image/og-pages/faq.jpg",
+      "count": 1
+    },
+    {
+      "src": "/image/og-pages/media.jpg",
+      "count": 1
+    },
+    {
+      "src": "/image/og-pages/contact.jpg",
       "count": 1
     }
   ],
@@ -124,106 +124,106 @@
     {
       "url": "/",
       "title": "부산 법무사 안윤정",
-      "dup": 482,
-      "og": "/image/사무소-전경.jpg",
+      "dup": 1,
+      "og": "/image/og-pages/home.jpg",
       "action": "create-image"
     },
     {
       "url": "/services",
       "title": "부산 등기·상속·회생 업무안내",
-      "dup": 482,
-      "og": "/image/사무소-전경.jpg",
+      "dup": 1,
+      "og": "/generated/serp/services/services-hub.jpg",
       "action": "create-image"
     },
     {
       "url": "/contact",
       "title": "상담 문의",
-      "dup": 482,
-      "og": "/image/사무소-전경.jpg",
+      "dup": 1,
+      "og": "/image/og-pages/contact.jpg",
       "action": "create-image"
     },
     {
       "url": "/contact/inquiry",
-      "title": "상담 문의",
-      "dup": 482,
-      "og": "/image/사무소-전경.jpg",
+      "title": "상담 신청",
+      "dup": 1,
+      "og": "/image/og-pages/contact-inquiry.jpg",
       "action": "create-image"
     },
     {
       "url": "/부산상속등기",
       "title": "부산 상속등기 법무사, 명의이전 서류와 진행 순서",
-      "dup": 225,
-      "og": "/image/썸네일-등기필증_상속.jpg",
+      "dup": 1,
+      "og": "/generated/serp/inheritance/busan-inheritance-registration.jpg",
       "action": "create-image"
     },
     {
       "url": "/부산법무사",
       "title": "부산에서 법무사를 찾을 때 먼저 확인할 기준",
-      "dup": 225,
-      "og": "/image/썸네일-등기필증_상속.jpg",
+      "dup": 1,
+      "og": "/generated/serp/local/busan-attorney.jpg",
       "action": "create-image"
     },
     {
       "url": "/해운대법무사",
-      "title": "해운대 법무사 상담 — 다옴법무사사무소",
-      "dup": 225,
-      "og": "/image/썸네일-등기필증_상속.jpg",
+      "title": "해운대구 법무사, 센텀에서 방문·상담할 수 있는 업무",
+      "dup": 1,
+      "og": "/image/구청_해운대구청.jpg",
       "action": "create-image"
     },
     {
       "url": "/services/inheritance-registration",
       "title": "전국 상속등기 상담",
-      "dup": 225,
-      "og": "/image/썸네일-등기필증_상속.jpg",
+      "dup": 1,
+      "og": "/generated/serp/inheritance/inheritance-registration.jpg",
       "action": "create-image"
     },
     {
       "url": "/services/inheritance-renunciation",
-      "title": "상속포기 — 3개월 기한·채무 승계 차단",
-      "dup": 23,
-      "og": "/image/썸네일-민사소송책.png",
+      "title": "상속포기 업무 안내 — 신고 대행 범위",
+      "dup": 1,
+      "og": "/generated/serp/inheritance/inheritance-renunciation.jpg",
       "action": "create-image"
     },
     {
       "url": "/services/qualified-acceptance",
       "title": "한정승인 — 재산 범위 내 채무만 책임질 때",
-      "dup": 22,
-      "og": "/image/썸네일-서류확인.jpg",
+      "dup": 1,
+      "og": "/generated/serp/inheritance/qualified-acceptance.jpg",
       "action": "create-image"
     },
     {
       "url": "/services/real-estate-registration",
       "title": "부동산등기 — 소유권·담보·말소 상담",
-      "dup": 277,
-      "og": "/image/썸네일-등기소.jpg",
+      "dup": 1,
+      "og": "/generated/serp/realestate/real-estate-registration.jpg",
       "action": "create-image"
     },
     {
       "url": "/services/corporate-registration",
       "title": "법인등기 — 설립·임원·본점 변경 상담",
-      "dup": 148,
-      "og": "/image/썸네일-계약임원.jpg",
+      "dup": 1,
+      "og": "/generated/serp/corporate/corporate-registration.jpg",
       "action": "create-image"
     },
     {
       "url": "/업무사례",
-      "title": "부산 법무사 업무 사례를 지역과 업무로 찾아보세요",
-      "dup": 358,
-      "og": "/image/썸네일-사무실.jpg",
+      "title": "업무 사례를 지역과 업무로 찾아보세요",
+      "dup": 1,
+      "og": "/image/og-pages/업무사례.jpg",
       "action": "create-image"
     },
     {
       "url": "/전국업무",
       "title": "부산에 방문하지 않아도 맡길 수 있는 전국 법무사 업무",
-      "dup": 482,
-      "og": "/image/사무소-전경.jpg",
+      "dup": 1,
+      "og": "/image/og-pages/전국업무.jpg",
       "action": "create-image"
     },
     {
       "url": "/전국상속등기",
-      "title": "전국 어디서나 맡길 수 있는 상속등기",
-      "dup": 482,
-      "og": "/image/사무소-전경.jpg",
+      "title": "상속등기 법무사, 부동산 소재지가 달라도 절차부터 나눕니다",
+      "dup": 8,
+      "og": "/image/썸네일-등기소.jpg",
       "action": "create-image"
     }
   ]

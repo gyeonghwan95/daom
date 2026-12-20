@@ -27,6 +27,7 @@ import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 type PublicAgencyRegistrationPageViewProps = {
   page: PageData;
@@ -150,20 +151,17 @@ export function PublicAgencyRegistrationPageView({
         <p className="body-text mb-4 max-w-3xl">{content.roleIntentIntro}</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {content.roleIntentCards.map((card) => (
-            <InfoCard key={card.id} variant="highlight">
+            <InfoCard
+              key={card.id}
+              variant="highlight"
+              href={card.href}
+              cue={card.ctaLabel}
+            >
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {card.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-navy/85 md:text-base">
                 {card.description}
-              </p>
-              <p className="mt-3">
-                <Link
-                  href={card.href}
-                  className="text-sm font-medium text-navy-light underline hover:text-navy"
-                >
-                  {card.ctaLabel}
-                </Link>
               </p>
             </InfoCard>
           ))}
@@ -177,7 +175,12 @@ export function PublicAgencyRegistrationPageView({
       <ContentSection id="institutions" title="대상 기관">
         <div className="grid gap-3 sm:grid-cols-2">
           {content.institutionTypes.map((card) => (
-            <InfoCard key={card.title} variant="highlight">
+            <InfoCard
+              key={card.title}
+              variant="highlight"
+              href={card.href}
+              cue={`${card.title} 등기 안내`}
+            >
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {card.title}
               </h3>
@@ -220,7 +223,7 @@ export function PublicAgencyRegistrationPageView({
         id="comparison"
         title="촉탁등기와 일반 등기신청 차이"
       >
-        <div className="overflow-x-auto rounded-xl border border-beige-dark">
+        <ScrollTable className="rounded-xl border border-beige-dark">
           <table className="min-w-full text-left text-sm md:text-base">
             <thead className="bg-beige/60 text-navy">
               <tr>
@@ -245,7 +248,7 @@ export function PublicAgencyRegistrationPageView({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <WarningBox title="촉탁등기 안내">
           <p>{content.comparisonNote}</p>
         </WarningBox>
@@ -253,7 +256,7 @@ export function PublicAgencyRegistrationPageView({
 
       <ContentSection id="scope" title="법무사가 지원 가능한 범위">
         <p className="body-text mb-4 max-w-3xl">{content.scopeIntro}</p>
-        <div className="overflow-x-auto rounded-xl border border-beige-dark">
+        <ScrollTable className="rounded-xl border border-beige-dark">
           <table className="min-w-full text-left text-sm md:text-base">
             <thead className="bg-beige/60 text-navy">
               <tr>
@@ -278,7 +281,7 @@ export function PublicAgencyRegistrationPageView({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </ContentSection>
 
       <ContentSection
@@ -360,7 +363,7 @@ export function PublicAgencyRegistrationPageView({
         <FAQAccordion items={content.faqs} />
       </ContentSection>
 
-      <ContentSection id="related" title="관련 내부 링크">
+      <ContentSection id="related" title="함께 보면 좋은 안내">
         <RelatedContentGrid links={content.internalLinks} />
       </ContentSection>
 

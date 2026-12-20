@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { setPeerPagePath } from "@/lib/internal-links/peer-context";
 import { PressArticleLayout } from "@/components/press/PressArticleLayout";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageDataToMetadata } from "@/lib/pageData/metadata";
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MediaPressArticlePage({ params }: Props) {
   const { slug } = await params;
   const normalized = normalizeRouteSlug(slug);
+  setPeerPagePath(`/media/${normalized}`);
   const page = resolveMediaPageData(normalized);
   const article = getPressArticle(normalized);
   if (!page || !article) notFound();

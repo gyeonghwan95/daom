@@ -10,13 +10,15 @@ import { getContactInfo, getPhoneHref } from "@/lib/contact";
 import { officeHours, officeLocation } from "@/lib/office-location";
 import { PageTextCardFigure } from "@/components/media/PageTextCard";
 import { PageGallery } from "@/components/media/PageGallery";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { animateOrder } from "@/lib/animate-style";
 
 export function HomePlaceGuide() {
   const nap = getNapInfo();
   const { phone } = getContactInfo();
 
   return (
-    <section className="home-place-guide w-full py-8 md:py-10 lg:py-12">
+    <section className="home-place-guide w-full py-10 md:py-12 lg:py-7">
       <Container className="home-place__shell">
         <Reveal className="home-place__head">
           <p className="home-section-label text-navy-light">Visit</p>
@@ -26,10 +28,13 @@ export function HomePlaceGuide() {
           </p>
         </Reveal>
 
-        <PageTextCardFigure path="/" className="mt-6 mb-6 md:mt-8 md:mb-8" />
-        <PageGallery path="/" className="mt-0 mb-8 md:mt-0 md:mb-10" />
+        {/* 사진 카드는 왼쪽 좁은 칸, 지도·정보는 오른쪽 — 한 화면 안에 들어가게(예전 2,110px) */}
+        <div className="home-place__layout">
+        <div className="home-place__figure" data-animate style={animateOrder(1)}>
+          <PageTextCardFigure path="/" className="!my-0" />
+        </div>
 
-        <div className="home-place__panel">
+        <div className="home-place__panel" data-animate style={animateOrder(2)}>
           <div className="home-place__map" id="home-directions">
             <OfficeMap compact />
           </div>
@@ -111,6 +116,11 @@ export function HomePlaceGuide() {
             </div>
           </div>
         </div>
+        </div>
+
+        <Disclosure summary="사무소 사진 더 보기" className="mt-4">
+          <PageGallery path="/" className="!my-0" />
+        </Disclosure>
       </Container>
     </section>
   );

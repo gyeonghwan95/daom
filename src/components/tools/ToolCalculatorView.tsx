@@ -154,7 +154,7 @@ export function ToolCalculatorView({
             {section.items.map((item) => (
               <li
                 key={item}
-                className="rounded-xl border border-beige-dark bg-white px-4 py-3.5 text-sm leading-relaxed text-navy/80 md:text-base"
+                className="card-static px-4 py-3.5 text-sm leading-relaxed text-navy/80 md:text-base"
               >
                 {item}
               </li>
@@ -195,7 +195,7 @@ export function ToolCalculatorView({
           {summaryBullets.slice(1).map((item) => (
             <li
               key={item}
-              className="rounded-xl border border-beige-dark bg-white px-4 py-3.5 text-sm leading-relaxed text-navy/80 md:text-base"
+              className="card-static px-4 py-3.5 text-sm leading-relaxed text-navy/80 md:text-base"
             >
               {item}
             </li>

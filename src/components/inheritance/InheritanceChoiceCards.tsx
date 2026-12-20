@@ -81,7 +81,7 @@ export function InheritanceChoiceCards({
           <li key={item.href}>
             <Link
               href={item.href}
-              className="block rounded-lg border border-beige-dark bg-white px-3 py-3 text-navy no-underline transition-colors hover:border-navy/30"
+              className="block rounded-lg border border-beige-dark bg-white px-3 py-3 text-navy no-underline transition-colors hover:border-navy/30 card-action"
             >
               <span className="block text-sm font-semibold">{item.title}</span>
               <span className="mt-1 block text-xs text-navy/70">{item.hint}</span>

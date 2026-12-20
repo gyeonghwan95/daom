@@ -3,6 +3,8 @@
  * 기존 URL baseline 유지 검사.
  * scripts/output/existing-routes-baseline.json 의 publishedPaths가
  * 현재 getAllPublishedPaths()에 모두 포함되는지 확인한다.
+ * public/_redirects 의 301 규칙(:splat 포함)으로 옮겨 간 URL은 사라진 것이 아니므로 통과시킨다.
+ * (예: /cases/* → /services/cases/:splat, /blog/external/* → 네이버 블로그)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -33,6 +35,30 @@ const REQUIRED_NEW = [
   "/부산법인등기아웃소싱",
 ];
 
+const REDIRECTS_FILE = path.join(ROOT, "public/_redirects");
+
+/** _redirects 의 301·308 규칙 출발 경로. "/x/*" 는 접두어로 다룬다. */
+function loadPermanentRedirects() {
+  if (!fs.existsSync(REDIRECTS_FILE)) return { exact: new Set(), prefixes: [] };
+  const exact = new Set();
+  const prefixes = [];
+  for (const raw of fs.readFileSync(REDIRECTS_FILE, "utf8").split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const [from, , status] = line.split(/\s+/);
+    if (!from || !["301", "308"].includes(status)) continue;
+    let decoded = from;
+    try {
+      decoded = decodeURI(from);
+    } catch {
+      /* 그대로 둔다 */
+    }
+    if (decoded.endsWith("/*")) prefixes.push(decoded.slice(0, -1));
+    else exact.add(normalizeRouteSlug(decoded));
+  }
+  return { exact, prefixes };
+}
+
 function fail(message) {
   console.error(`[check-existing-routes] ERROR: ${message}`);
   process.exit(1);
@@ -53,7 +79,11 @@ function main() {
     getAllPublishedPaths().map((p) => normalizeRouteSlug(p)),
   );
 
-  const missing = baselinePaths.filter((p) => !current.has(p));
+  const redirects = loadPermanentRedirects();
+  const redirected = (p) =>
+    redirects.exact.has(p) || redirects.prefixes.some((prefix) => p.startsWith(prefix));
+  const moved = baselinePaths.filter((p) => !current.has(p) && redirected(p));
+  const missing = baselinePaths.filter((p) => !current.has(p) && !redirected(p));
   if (missing.length > 0) {
     fail(
       `기존 URL ${missing.length}개가 사라졌습니다.\n` +
@@ -68,7 +98,7 @@ function main() {
   }
 
   console.log(
-    `[check-existing-routes] OK — baseline ${baselinePaths.length}개 유지, 현재 ${current.size}개, 신규 B2B URL 확인`,
+    `[check-existing-routes] OK — baseline ${baselinePaths.length}개 유지(301로 옮긴 ${moved.length}개 포함), 현재 ${current.size}개, 신규 B2B URL 확인`,
   );
 }
 

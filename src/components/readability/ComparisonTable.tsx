@@ -1,3 +1,5 @@
+import { ScrollTable } from "@/components/ui/ScrollTable";
+
 type ComparisonTableColumn = {
   key: string;
   header: string;
@@ -18,7 +20,7 @@ export function ComparisonTable({
 
   return (
     <div>
-      <div className="comparison-table-wrap">
+      <ScrollTable className="comparison-table-wrap" label={caption}>
         <table>
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead className="bg-beige text-[var(--text-primary)]">
@@ -34,7 +36,7 @@ export function ComparisonTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-beige-dark bg-white">
+          <tbody className="divide-y divide-beige-dark">
             {rows.map((row, index) => (
               <tr key={`${row[primaryKey ?? "row"]}-${index}`}>
                 {columns.map((col) => (
@@ -53,7 +55,7 @@ export function ComparisonTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollTable>
     </div>
   );
 }

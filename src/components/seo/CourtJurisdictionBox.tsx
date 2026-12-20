@@ -34,7 +34,7 @@ export function CourtJurisdictionBox({ kind }: { kind: CourtKind }) {
     <aside
       aria-label={c.title}
       data-court-jurisdiction={kind}
-      className="rounded-2xl border border-beige-dark bg-white px-4 py-4 sm:px-5"
+      className="card-static rounded-2xl px-4 py-4 sm:px-5"
     >
       <p className="text-sm font-semibold text-navy">{c.title}</p>
       <p className="mt-1 text-sm leading-relaxed text-navy/75">{c.lead}</p>

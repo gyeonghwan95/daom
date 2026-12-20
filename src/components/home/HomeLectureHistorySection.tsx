@@ -31,13 +31,13 @@ export function HomeLectureHistorySection() {
           </Link>
           <Link
             href="/법률강의"
-            className="inline-flex min-h-11 items-center rounded-lg border border-beige-dark px-4 text-sm font-medium text-navy no-underline hover:bg-beige"
+            className="btn-secondary btn--sm"
           >
             강의 안내
           </Link>
           <Link
             href="/강의문의"
-            className="inline-flex min-h-11 items-center rounded-lg border border-beige-dark px-4 text-sm font-medium text-navy no-underline hover:bg-beige"
+            className="btn-secondary btn--sm"
           >
             강의 문의
           </Link>

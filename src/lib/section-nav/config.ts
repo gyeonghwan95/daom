@@ -10,8 +10,10 @@ export const sectionNavByPath: Record<string, SectionNavItem[]> = {
   "/about": [
     { id: "voices", label: "고객 후기" },
     { id: "at-a-glance", label: "한눈에 보기" },
-    { id: "track-record", label: "이력·위촉·강의" },
+    { id: "timeline", label: "연도별 활동" },
     { id: "qualifications", label: "자격·수상" },
+    { id: "appointments", label: "공공 위원 위촉" },
+    { id: "track-record", label: "위원회·강의 실적" },
     { id: "community", label: "기업·지역사회" },
     { id: "jobs", label: "부산시 일자리위원회" },
     { id: "policy", label: "지역 정책 자문" },

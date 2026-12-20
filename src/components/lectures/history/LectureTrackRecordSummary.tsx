@@ -48,7 +48,7 @@ export function LectureTrackRecordSummaryView({
         {items.map((item) => (
           <li
             key={item.label}
-            className="rounded-xl border border-beige-dark bg-white px-4 py-3"
+            className="card-static px-4 py-3"
           >
             <p className="text-xs text-navy/70">{item.label}</p>
             <p className="mt-1 text-lg font-semibold text-navy">{item.value}</p>

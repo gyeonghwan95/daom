@@ -4,6 +4,8 @@ export type BuildingTypeCard = {
   title: string;
   description: string;
   keywords: string[];
+  /** 이 건물 유형만 따로 다룬 안내 — 있으면 카드 전체가 링크가 된다 */
+  href?: string;
 };
 
 export type ComparisonRow = {
@@ -82,12 +84,14 @@ export const preservationRegistrationContent: PreservationRegistrationContent = 
     },
     {
       title: "상가건물 보존등기",
+      href: "/상가보존등기",
       description:
         "근린상가·상가동 신축 시 상가 보존등기와 임대·분양 예정 여부에 따른 후속 등기 계획을 함께 볼 수 있습니다.",
       keywords: ["상가 보존등기", "상가건물", "근린생활시설"],
     },
     {
       title: "오피스텔 보존등기",
+      href: "/오피스텔보존등기",
       description:
         "오피스텔은 집합건물 여부와 용도 표시에 따라 전유·공용·대지권 정리 방식이 달라질 수 있습니다.",
       keywords: ["오피스텔 보존등기", "집합건물 보존등기"],
@@ -100,6 +104,7 @@ export const preservationRegistrationContent: PreservationRegistrationContent = 
     },
     {
       title: "집합건물 보존등기",
+      href: "/집합건물보존등기",
       description:
         "전유부분·공용부분·대지권이 함께 표시되는 집합건물 보존등기는 일반건물과 절차·서류가 다릅니다.",
       keywords: ["집합건물 보존등기", "대지권", "전유부분"],

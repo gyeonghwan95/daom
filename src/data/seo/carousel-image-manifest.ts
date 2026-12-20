@@ -1217,7 +1217,8 @@ export const CAROUSEL_HUBS: {
       "svc-real-estate",
       "svc-corporate",
       "svc-rehabilitation",
-      "svc-inheritance-renunciation",
+      // /services/inheritance-renunciation 은 noindex(canonical → /부산상속포기)라 담당 페이지 카드를 쓴다.
+      "local-busan-inheritance-renunciation",
       "svc-ownership-transfer",
       "svc-bankruptcy",
     ],

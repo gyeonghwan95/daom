@@ -24,6 +24,7 @@ const KIND_TO_GROUP: Record<LinkContentKind, RecommendationGroupKey> = {
   blog: "blogs",
   situation: "situations",
   tool: "tools",
+  resource: "resources",
 };
 
 function toLink(item: { href: string; label: string }): PageRelatedLink {

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getAllSearchIntentContents } from "../src/lib/local-landing/search-intent";
 import { getRealEstateCreateNewIntents } from "../src/data/seo/real-estate-search-intents";
+import { getAllPublishedPaths, normalizeRouteSlug } from "./lib/published-paths.mjs";
 
 const seoPaths = JSON.parse(
   fs.readFileSync(
@@ -14,9 +15,17 @@ const seoPaths = JSON.parse(
   ),
 ) as { paths: string[] };
 
-const known = new Set(seoPaths.paths);
+const known = new Set<string>(seoPaths.paths.map((p) => normalizeRouteSlug(p)));
+// seo-paths.json 은 이전 빌드 기준이라 새 페이지가 빠질 수 있다 — 현재 공개 경로 전체를 더한다.
+for (const p of getAllPublishedPaths() as string[]) known.add(normalizeRouteSlug(p));
 for (const intent of getRealEstateCreateNewIntents()) {
-  known.add(intent.targetUrl);
+  known.add(normalizeRouteSlug(intent.targetUrl));
+}
+
+/** 문의 링크처럼 ?field=… 가 붙은 href 도 경로만으로 판단한다. */
+function pathOf(href: string): string {
+  const only = href.split("#")[0]?.split("?")[0] ?? href;
+  return normalizeRouteSlug(only || "/");
 }
 
 const externalOk = new Set([
@@ -34,10 +43,9 @@ for (const page of getAllSearchIntentContents()) {
   ];
   for (const link of links) {
     if (!link.href.startsWith("/")) continue;
-    if (externalOk.has(link.href)) continue;
-    if (known.has(link.href)) continue;
-    // allow nested service/blog/faq/tools/glossary/situations paths present in sitemap
-    if (known.has(link.href)) continue;
+    const target = pathOf(link.href);
+    if (externalOk.has(target)) continue;
+    if (known.has(target)) continue;
     console.error(`MISSING link from /${page.slug} → ${link.href}`);
     missing += 1;
   }

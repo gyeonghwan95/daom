@@ -106,6 +106,7 @@ export const contractDisputePages = [
       { href: "/faq/jeonse-registration-faq", label: "임대차 FAQ" },
     ],
     extraLinks: [
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
       { href: "/blog/certified-mail-before-sending", label: "내용증명" },
       { href: "/부산지방법원지급명령", label: "지급명령" },
       { href: "/situations/real-estate-sale-registration", label: "부동산 매매 등기" },
@@ -366,6 +367,8 @@ export const contractDisputePages = [
       { href: "/faq/ownership-transfer-documents", label: "계약 FAQ" },
     ],
     extraLinks: [
+      { href: "/부산답변서작성", label: "답변서 작성 안내" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
       { href: "/blog/certified-mail-before-sending", label: "내용증명 보내기 전" },
       { href: "/blog/jeonse-deposit-return-certified-mail", label: "전세 내용증명" },
       { href: "/부산지방법원지급명령", label: "지급명령" },

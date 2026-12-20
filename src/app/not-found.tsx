@@ -61,7 +61,7 @@ export default function NotFound() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-12 w-full items-center rounded-lg border border-beige-dark px-4 text-sm font-medium text-navy hover:bg-beige"
+                  className="card-action flex min-h-12 w-full items-center px-4 text-sm font-medium no-underline"
                 >
                   {item.label}
                 </Link>

@@ -42,7 +42,7 @@ export default function ContactPage() {
             />
             <Link
               href={CONTACT_INQUIRY_PATH}
-              className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-navy/15 bg-beige/40 px-4 text-sm font-semibold text-navy hover:bg-beige sm:mt-3"
+              className="btn-secondary btn--sm btn--block mt-2 sm:mt-3"
             >
               {consultationInquiryCopy.ctaPrimary}
             </Link>
@@ -77,7 +77,7 @@ export default function ContactPage() {
               ["맡기기로 하시면 진행", "안내를 들으신 뒤 위임에 동의하시면 그때부터 서류 작성·신청을 진행합니다. 문의만으로 진행되지는 않습니다."],
               ["접수·진행·완료 안내", "접수, 보정 등 진행 상황과 완료 결과를 알려 드립니다."],
             ].map(([title, body], i) => (
-              <li key={title} className="rounded-xl border border-beige-dark bg-white p-4">
+              <li key={title} className="card-static p-4">
                 <span className="text-xs font-bold text-navy-light">{i + 1}단계</span>
                 <p className="mt-1 font-semibold text-navy">{title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-navy/75">{body}</p>

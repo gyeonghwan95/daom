@@ -6,12 +6,15 @@ import {
   ChecklistBox,
   ContentSection,
   PageHero,
+  RelatedContentGrid,
   WarningBox,
 } from "@/components/readability";
 import {
+  getAllGlossaryTerms,
   getGlossaryGuide,
   getGlossaryPolicy,
   getGlossaryTermBySlug,
+  isGlossaryDiscoverable,
   josa,
 } from "@/lib/glossary";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
@@ -29,6 +32,31 @@ export function GlossaryTermView({ page, slug }: GlossaryTermViewProps) {
   const cover = getCoverImageForPageData(page);
 
   if (!term || !guide || !policy) return null;
+
+  const relatedHrefs = new Set(
+    [...term.serviceLinks, ...term.faqLinks, ...term.diagnosisLinks].map(
+      (link) => link.href,
+    ),
+  );
+  const relatedTerms = getAllGlossaryTerms()
+    .filter(
+      (item) =>
+        item.slug !== term.slug &&
+        item.category === term.category &&
+        isGlossaryDiscoverable(item.slug),
+    )
+    .map((item) => ({
+      item,
+      overlap: [...item.serviceLinks, ...item.faqLinks, ...item.diagnosisLinks].filter(
+        (link) => relatedHrefs.has(link.href),
+      ).length,
+    }))
+    .sort(
+      (a, b) =>
+        b.overlap - a.overlap || a.item.term.localeCompare(b.item.term, "ko"),
+    )
+    .slice(0, 6)
+    .map(({ item }) => ({ href: item.path, label: item.term }));
 
   return (
     <article className="content-stack">
@@ -56,16 +84,16 @@ export function GlossaryTermView({ page, slug }: GlossaryTermViewProps) {
       <ContentSection id="glossary-scope" title={`${term.term}에서 법무사가 맡는 범위`}>
         <p className="body-text">{guide.scrivenerScope}</p>
         {guide.outOfScope ? (
-          <WarningBox title="이 페이지에서 맡지 않는 업무">
+          <WarningBox title="법무사가 맡지 않는 업무">
             <p>{guide.outOfScope}</p>
           </WarningBox>
         ) : null}
       </ContentSection>
 
-      <ContentSection id="glossary-owner" title={`${term.term} 대표 업무 안내`}>
+      <ContentSection id="glossary-owner" title={`${term.term} 신청·등기 안내`}>
         <p className="body-text mb-4">
-          {josa(term.term, "을/를")} 신청·등기할 때의 기한·서류·비용은 이 용어 페이지가 아니라
-          아래 대표 안내가 기준입니다.
+          {josa(term.term, "을/를")} 신청·등기할 때의 기한·서류·비용은 아래 업무 안내에
+          자세히 정리했습니다.
         </p>
         <div className="flex flex-wrap gap-2">
           <Link
@@ -84,6 +112,30 @@ export function GlossaryTermView({ page, slug }: GlossaryTermViewProps) {
           ) : null}
         </div>
       </ContentSection>
+
+      {term.serviceLinks.length > 0 ? (
+        <ContentSection id="glossary-services" title="관련 업무 안내">
+          <RelatedContentGrid links={term.serviceLinks} />
+        </ContentSection>
+      ) : null}
+
+      {term.faqLinks.length > 0 ? (
+        <ContentSection id="glossary-faqs" title="관련 질문">
+          <RelatedContentGrid links={term.faqLinks} />
+        </ContentSection>
+      ) : null}
+
+      {term.caseLinks.length > 0 ? (
+        <ContentSection id="glossary-cases" title="관련 업무 사례">
+          <RelatedContentGrid links={term.caseLinks} />
+        </ContentSection>
+      ) : null}
+
+      {relatedTerms.length > 0 ? (
+        <ContentSection id="glossary-related-terms" title="함께 보면 좋은 용어">
+          <RelatedContentGrid links={relatedTerms} />
+        </ContentSection>
+      ) : null}
 
       <div className="flex flex-wrap gap-2">
         <Link

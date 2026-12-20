@@ -31,6 +31,16 @@ import {
 } from "@/lib/quick-inquiry/client";
 import { HONEYPOT_FIELD } from "@/lib/quick-inquiry/shared";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
+import { Button } from "@/components/ui/Button";
+import {
+  FormAlert,
+  FormCheck,
+  FormField,
+  SelectInput,
+  TextArea,
+  TextInput,
+  useFocusFirstInvalid,
+} from "@/components/ui/form";
 
 type FormState = {
   partner: PartnerType | "";
@@ -101,9 +111,6 @@ const initial: FormState = {
   bidRelated: "",
   quoteDeadline: "",
 };
-
-const INPUT =
-  "mt-1.5 w-full rounded-lg border border-beige-dark bg-white px-3 py-2.5 text-sm text-navy outline-none ring-navy/20 focus:ring-2 disabled:bg-beige/40 disabled:opacity-70";
 
 function buildBody(form: FormState): string {
   return [
@@ -206,6 +213,8 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
   const startedRef = useRef(false);
+  const [showErrors, setShowErrors] = useState(false);
+  const [formRef, focusFirstInvalid] = useFocusFirstInvalid<HTMLFormElement>();
 
   useEffect(() => {
     if (startedRef.current) return;
@@ -230,13 +239,30 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
     };
   }, [sourcePage]);
 
-  const step1Valid =
-    form.partner !== "" &&
-    form.service !== "" &&
-    form.name.trim().length > 0 &&
-    Boolean(resolveContact(form.phone, form.email)) &&
-    form.summary.trim().length >= 5 &&
-    form.agreed;
+  const step1Errors = {
+    partner: form.partner === "" ? "문의자 유형을 골라 주세요." : undefined,
+    service: form.service === "" ? "업무 유형을 골라 주세요." : undefined,
+    name: form.name.trim() ? undefined : "성명 또는 담당자명을 적어 주세요.",
+    contact: resolveContact(form.phone, form.email)
+      ? undefined
+      : "회신받을 전화번호 또는 이메일을 확인해 주세요.",
+    summary:
+      form.summary.trim().length >= 5
+        ? undefined
+        : "문의 내용을 다섯 글자 이상 적어 주세요.",
+    agreed: form.agreed ? undefined : "개인정보 수집·이용에 동의해 주세요.",
+  };
+  const step1ErrorCount = Object.values(step1Errors).filter(Boolean).length;
+  const step1Valid = step1ErrorCount === 0;
+  /** 한 번 막힌 뒤부터 칸마다 오류를 보인다(처음부터 빨간 칸으로 맞이하지 않는다) */
+  const fieldErrors: Partial<typeof step1Errors> = showErrors ? step1Errors : {};
+
+  function blockStep1() {
+    setStep(1);
+    setShowErrors(true);
+    setErrorSummary(null);
+    focusFirstInvalid();
+  }
 
   const handleTurnstileToken = useCallback((nextToken: string) => {
     setToken(nextToken);
@@ -253,9 +279,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
 
   function goStep2() {
     if (!step1Valid) {
-      setErrorSummary(
-        "문의자 유형, 업무 유형, 담당자명, 전화 또는 이메일, 문의 내용(5자 이상), 개인정보 동의를 확인해 주세요.",
-      );
+      blockStep1();
       return;
     }
     setErrorSummary(null);
@@ -272,20 +296,14 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
     event.preventDefault();
     if (submitting) return;
 
-    if (!step1Valid) {
-      setStep(1);
-      setErrorSummary("필수 항목을 확인해 주세요.");
+    const contact = resolveContact(form.phone, form.email);
+    if (!step1Valid || !contact) {
+      blockStep1();
       return;
     }
     if (isTurnstileConfigured() && !token) {
       setErrorSummary("보안 확인을 완료해 주세요.");
-      return;
-    }
-
-    const contact = resolveContact(form.phone, form.email);
-    if (!contact) {
-      setStep(1);
-      setErrorSummary("전화번호 또는 이메일 형식을 확인해 주세요.");
+      focusFirstInvalid();
       return;
     }
 
@@ -326,6 +344,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
       }
 
       setErrorSummary(result.message);
+      focusFirstInvalid();
       // 연락처·필수 항목처럼 고칠 수 있는 오류가 아니면(보안 확인·전달 실패 등) 대체 채널을 보여 준다
       setDeliveryFailed(result.field !== "contact" && result.field !== "consent" && result.field !== "message");
       setToken("");
@@ -335,6 +354,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
         "네트워크 연결을 확인해 주세요. 작성하신 내용은 그대로 유지됩니다.",
       );
       setDeliveryFailed(true);
+      focusFirstInvalid();
     } finally {
       setSubmitting(false);
     }
@@ -360,6 +380,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
             setStep(1);
             setForm({ ...initial, ...mapFromSearchParams(searchParams) });
             setErrorSummary(null);
+            setShowErrors(false);
             setHoneypot("");
             setToken("");
             setResetSignal((n) => n + 1);
@@ -377,6 +398,7 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
 
   return (
     <form
+      ref={formRef}
       id="project-brief"
       onSubmit={(e) => void handleSubmit(e)}
       className="card-surface space-y-5 p-5 md:p-8"
@@ -401,23 +423,20 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
         </p>
       </div>
 
-      {errorSummary ? (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
-        >
-          {errorSummary}
-        </div>
+      {showErrors && !step1Valid ? (
+        <FormAlert>
+          확인이 필요한 칸이 {step1ErrorCount}곳 있습니다. 표시된 칸을 고쳐 주세요.
+        </FormAlert>
+      ) : errorSummary ? (
+        <FormAlert>{errorSummary}</FormAlert>
       ) : null}
       {deliveryFailed ? <InquiryFailureFallback /> : null}
 
       {step === 1 ? (
         <fieldset className="space-y-4" disabled={submitting}>
           <legend className="sr-only">기본 정보</legend>
-          <label className="block text-sm font-medium text-navy">
-            문의자 유형
-            <select
-              className={INPUT}
+          <FormField label="문의자 유형" required error={fieldErrors.partner}>
+            <SelectInput
               value={form.partner}
               onChange={(e) => update("partner", e.target.value as PartnerType)}
               required
@@ -428,12 +447,10 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
                   {o.label}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="block text-sm font-medium text-navy">
-            업무 유형
-            <select
-              className={INPUT}
+            </SelectInput>
+          </FormField>
+          <FormField label="업무 유형" required error={fieldErrors.service}>
+            <SelectInput
               value={form.service}
               onChange={(e) => update("service", e.target.value as ServiceType)}
               required
@@ -444,65 +461,53 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
                   {o.label}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="block text-sm font-medium text-navy">
-            성명 또는 담당자명
-            <input
-              className={INPUT}
+            </SelectInput>
+          </FormField>
+          <FormField label="성명 또는 담당자명" required error={fieldErrors.name}>
+            <TextInput
               value={form.name}
               onChange={(e) => update("name", e.target.value)}
               autoComplete="name"
               required
             />
-          </label>
+          </FormField>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm font-medium text-navy">
-              전화번호
-              <input
-                className={INPUT}
+            <FormField label="전화번호" error={fieldErrors.contact} hint="전화 또는 이메일 중 하나는 꼭 적어 주세요.">
+              <TextInput
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value)}
                 autoComplete="tel"
                 inputMode="tel"
               />
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              이메일
-              <input
-                className={INPUT}
+            </FormField>
+            <FormField label="이메일">
+              <TextInput
                 type="email"
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
                 autoComplete="email"
+                aria-invalid={fieldErrors.contact ? true : undefined}
               />
-            </label>
+            </FormField>
           </div>
-          <p className="text-xs text-navy/70">전화 또는 이메일 중 하나는 필수입니다.</p>
-          <label className="block text-sm font-medium text-navy">
-            간단한 문의 내용
-            <textarea
-              className={`${INPUT} min-h-28`}
+          <FormField label="간단한 문의 내용" required error={fieldErrors.summary}>
+            <TextArea
               value={form.summary}
               onChange={(e) => update("summary", e.target.value)}
               required
             />
-          </label>
-          <label className="flex items-start gap-2 text-sm text-navy/85">
-            <input
-              type="checkbox"
-              className="mt-1"
-              checked={form.agreed}
-              onChange={(e) => update("agreed", e.target.checked)}
-              required
+          </FormField>
+          <FormCheck
+            checked={form.agreed}
+            onChange={(e) => update("agreed", e.target.checked)}
+            required
+            error={fieldErrors.agreed}
+          >
+            <PrivacyConsentLabel
+              lead="문의 처리를 위한"
+              suffix="민감 원본서류는 초기 문의에 첨부하지 않습니다."
             />
-            <span>
-              <PrivacyConsentLabel
-                lead="문의 처리를 위한"
-                suffix="민감 원본서류는 초기 문의에 첨부하지 않습니다."
-              />
-            </span>
-          </label>
+          </FormCheck>
         </fieldset>
       ) : (
         <fieldset className="space-y-4" disabled={submitting}>
@@ -511,34 +516,26 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
             아래는 선택 입력입니다. 해당되는 항목만 적어 주세요.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm font-medium text-navy">
-              회사·기관·사무소명
-              <input
-                className={INPUT}
+            <FormField label="회사·기관·사무소명">
+              <TextInput
                 value={form.orgName}
                 onChange={(e) => update("orgName", e.target.value)}
               />
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              직책
-              <input
-                className={INPUT}
+            </FormField>
+            <FormField label="직책">
+              <TextInput
                 value={form.role}
                 onChange={(e) => update("role", e.target.value)}
               />
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              부동산 소재지
-              <input
-                className={INPUT}
+            </FormField>
+            <FormField label="부동산 소재지">
+              <TextInput
                 value={form.location}
                 onChange={(e) => update("location", e.target.value)}
               />
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              예상 건수
-              <select
-                className={INPUT}
+            </FormField>
+            <FormField label="예상 건수">
+              <SelectInput
                 value={form.sizeBand}
                 onChange={(e) =>
                   update("sizeBand", e.target.value as ProjectSizeBand)
@@ -550,28 +547,22 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
                     {o.label}
                   </option>
                 ))}
-              </select>
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              희망 일정
-              <input
-                className={INPUT}
+              </SelectInput>
+            </FormField>
+            <FormField label="희망 일정">
+              <TextInput
                 value={form.desiredDate}
                 onChange={(e) => update("desiredDate", e.target.value)}
               />
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              잔금일·사용승인일·마감일
-              <input
-                className={INPUT}
+            </FormField>
+            <FormField label="잔금일·사용승인일·마감일">
+              <TextInput
                 value={form.deadline}
                 onChange={(e) => update("deadline", e.target.value)}
               />
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              현재 준비 단계
-              <select
-                className={INPUT}
+            </FormField>
+            <FormField label="현재 준비 단계">
+              <SelectInput
                 value={form.prepStage}
                 onChange={(e) => update("prepStage", e.target.value as PrepStage)}
               >
@@ -581,17 +572,15 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
                     {o.label}
                   </option>
                 ))}
-              </select>
-            </label>
-            <label className="block text-sm font-medium text-navy">
-              선호 연락 방법
-              <input
-                className={INPUT}
+              </SelectInput>
+            </FormField>
+            <FormField label="선호 연락 방법">
+              <TextInput
                 value={form.preferredContact}
                 onChange={(e) => update("preferredContact", e.target.value)}
                 placeholder="전화 / 카카오톡 / 이메일"
               />
-            </label>
+            </FormField>
           </div>
 
           {showDelegation ? (
@@ -599,38 +588,30 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
               <p className="sm:col-span-2 text-sm font-semibold text-navy">
                 복대리·접수 관련
               </p>
-              <label className="block text-sm font-medium text-navy">
-                관할 등기소
-                <input
-                  className={INPUT}
+              <FormField label="관할 등기소">
+                <TextInput
                   value={form.registryOffice}
                   onChange={(e) => update("registryOffice", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                접수 희망일
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="접수 희망일">
+                <TextInput
                   value={form.receiptDate}
                   onChange={(e) => update("receiptDate", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                보정 여부
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="보정 여부">
+                <TextInput
                   value={form.correctionStatus}
                   onChange={(e) => update("correctionStatus", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                원본서류 전달 방식
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="원본서류 전달 방식">
+                <TextInput
                   value={form.deliveryMethod}
                   onChange={(e) => update("deliveryMethod", e.target.value)}
                 />
-              </label>
+              </FormField>
             </div>
           ) : null}
 
@@ -639,38 +620,30 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
               <p className="sm:col-span-2 text-sm font-semibold text-navy">
                 보존등기 관련
               </p>
-              <label className="block text-sm font-medium text-navy">
-                건물 유형
-                <input
-                  className={INPUT}
+              <FormField label="건물 유형">
+                <TextInput
                   value={form.buildingType}
                   onChange={(e) => update("buildingType", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                동 수
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="동 수">
+                <TextInput
                   value={form.dongCount}
                   onChange={(e) => update("dongCount", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                호실 수
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="호실 수">
+                <TextInput
                   value={form.unitCount}
                   onChange={(e) => update("unitCount", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                신탁 여부
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="신탁 여부">
+                <TextInput
                   value={form.trustRelated}
                   onChange={(e) => update("trustRelated", e.target.value)}
                 />
-              </label>
+              </FormField>
             </div>
           ) : null}
 
@@ -679,30 +652,24 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
               <p className="sm:col-span-2 text-sm font-semibold text-navy">
                 집단·대량등기 관련
               </p>
-              <label className="block text-sm font-medium text-navy">
-                목록 파일 보유 여부
-                <input
-                  className={INPUT}
+              <FormField label="목록 파일 보유 여부">
+                <TextInput
                   value={form.listingFile}
                   onChange={(e) => update("listingFile", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                후속 이전·설정·말소 여부
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="후속 이전·설정·말소 여부">
+                <TextInput
                   value={form.followOnRegs}
                   onChange={(e) => update("followOnRegs", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                담보대출 여부
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="담보대출 여부">
+                <TextInput
                   value={form.loanRelated}
                   onChange={(e) => update("loanRelated", e.target.value)}
                 />
-              </label>
+              </FormField>
             </div>
           ) : null}
 
@@ -711,41 +678,33 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
               <p className="sm:col-span-2 text-sm font-semibold text-navy">
                 공공기관 관련
               </p>
-              <label className="block text-sm font-medium text-navy">
-                기관 유형
-                <input
-                  className={INPUT}
+              <FormField label="기관 유형">
+                <TextInput
                   value={form.agencyType}
                   onChange={(e) => update("agencyType", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                계약·입찰 여부
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="계약·입찰 여부">
+                <TextInput
                   value={form.bidRelated}
                   onChange={(e) => update("bidRelated", e.target.value)}
                 />
-              </label>
-              <label className="block text-sm font-medium text-navy">
-                견적 제출 기한
-                <input
-                  className={INPUT}
+              </FormField>
+              <FormField label="견적 제출 기한">
+                <TextInput
                   value={form.quoteDeadline}
                   onChange={(e) => update("quoteDeadline", e.target.value)}
                 />
-              </label>
+              </FormField>
             </div>
           ) : null}
 
-          <label className="block text-sm font-medium text-navy">
-            추가 설명
-            <textarea
-              className={`${INPUT} min-h-24`}
+          <FormField label="추가 설명">
+            <TextArea
               value={form.extra}
               onChange={(e) => update("extra", e.target.value)}
             />
-          </label>
+          </FormField>
         </fieldset>
       )}
 
@@ -779,20 +738,9 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
 
         {step === 1 ? (
           <div className="flex flex-wrap gap-3">
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn-primary inline-flex min-h-12 items-center gap-2 px-6 disabled:opacity-60"
-            >
-              {submitting ? (
-                <>
-                  <span className="inquiry-form__spinner inquiry-form__spinner--button" aria-hidden />
-                  전송 중…
-                </>
-              ) : (
-                "바로 메일 보내기"
-              )}
-            </button>
+            <Button type="submit" loading={submitting}>
+              바로 메일 보내기
+            </Button>
             <NaverSmartPlaceCta
               variant="reservation"
               placement="page_conversion"
@@ -801,39 +749,18 @@ export function ProjectBriefForm({ sourcePage = "협업문의" }: { sourcePage?:
               label="네이버 예약하기"
               className="!rounded-lg px-6"
             />
-            <button
-              type="button"
-              onClick={goStep2}
-              disabled={submitting}
-              className="btn-secondary inline-flex min-h-12 items-center px-6 disabled:opacity-60"
-            >
+            <Button variant="secondary" onClick={goStep2} disabled={submitting}>
               상세정보 더 적기(선택)
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              disabled={submitting}
-              className="btn-secondary inline-flex min-h-12 items-center px-6 disabled:opacity-60"
-            >
+            <Button variant="secondary" onClick={() => setStep(1)} disabled={submitting}>
               이전
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn-primary inline-flex min-h-12 items-center gap-2 px-6 disabled:opacity-60"
-            >
-              {submitting ? (
-                <>
-                  <span className="inquiry-form__spinner inquiry-form__spinner--button" aria-hidden />
-                  전송 중…
-                </>
-              ) : (
-                "메일 보내기"
-              )}
-            </button>
+            </Button>
+            <Button type="submit" loading={submitting}>
+              메일 보내기
+            </Button>
             <NaverSmartPlaceCta
               variant="reservation"
               placement="page_conversion"

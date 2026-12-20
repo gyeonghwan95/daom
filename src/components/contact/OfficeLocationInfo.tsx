@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { CopyAddressButton } from "@/components/contact/CopyAddressButton";
@@ -13,6 +12,7 @@ import {
 import { getDirectConsultationChannels, getPhoneHref } from "@/lib/contact";
 import { officeHours, officeLocation } from "@/lib/office-location";
 import type { SiteImageAsset } from "@/lib/site-images";
+import { TextLink } from "@/components/ui/TextLink";
 
 type OfficeLocationInfoProps = {
   showQuickContact?: boolean;
@@ -74,7 +74,7 @@ export function OfficeLocationInfo({
 
         {/* 약도 아래 전폭 정보 */}
         <div className="mt-6 w-full space-y-4">
-          <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
+          <div className="card-static rounded-2xl p-5 sm:p-6">
             <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
               사무소 정보
             </p>
@@ -127,7 +127,7 @@ export function OfficeLocationInfo({
           </div>
 
           <div className="grid w-full gap-4 lg:grid-cols-[1.4fr_1fr]">
-            <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
+            <div className="card-static rounded-2xl p-5 sm:p-6">
               <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
                 운영시간
               </p>
@@ -158,7 +158,7 @@ export function OfficeLocationInfo({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
+              <div className="card-static rounded-2xl p-5 sm:p-6">
                 <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
                   교통
                 </p>
@@ -166,7 +166,7 @@ export function OfficeLocationInfo({
                   {officeLocation.subway}
                 </p>
               </div>
-              <div className="rounded-2xl border border-beige-dark bg-white p-5 sm:p-6">
+              <div className="card-static rounded-2xl p-5 sm:p-6">
                 <p className="text-xs font-semibold tracking-[0.12em] text-navy/70 uppercase">
                   주차
                 </p>
@@ -202,12 +202,9 @@ export function OfficeLocationInfo({
             />
           </div>
           <p className="mt-4 text-sm text-navy/70">
-            <Link
-              href="/contact"
-              className="font-medium text-navy-light underline-offset-2 hover:underline"
-            >
+            <TextLink href="/contact">
               상담 문의 페이지
-            </Link>
+            </TextLink>
             에서도 같은 방법으로 연락하실 수 있습니다.
           </p>
         </section>

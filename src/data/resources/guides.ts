@@ -6,7 +6,7 @@
  */
 import type { ResourceCategory, ResourceGuide } from "./types";
 
-export const RESOURCE_VERSION = "2026.10.11-1";
+export const RESOURCE_VERSION = "2026.12.19-1";
 /** 근거를 실제로 확인한 날(KST) */
 export const RESOURCE_VERIFIED_ON = "2026-10-11";
 
@@ -138,6 +138,15 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       { href: "/부산상속포기", label: "부산 상속포기 3개월 기한" },
       { href: "/부산한정승인", label: "한정승인 판단 기준" },
       { href: "/부산상속법무사", label: "부산 상속 법무사 — 절차 선택" },
+      { href: "/situations/parent-passed-away", label: "부모님이 돌아가셨을 때" },
+      { href: "/faq/when-to-file-inheritance-registration", label: "상속등기 신청 시기" },
+      { href: "/tools/inheritance-registration-deadline", label: "상속등기 기한 계산기" },
+      { href: "/glossary/inheritance-registration", label: "상속등기 용어" },
+      { href: "/services/inheritance-registration", label: "상속등기 업무안내" },
+      { href: "/상속", label: "상속 종합 안내" },
+      { href: "/상속등기자가진단", label: "상속등기 자가진단" },
+      { href: "/상속순위", label: "상속순위 확인" },
+      { href: "/glossary/legal-inheritance-order", label: "법정상속순위 용어" },
     ],
     shareItems: [
       "사망일·마지막 주소·가족관계",
@@ -234,7 +243,16 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령 절차" },
       { href: "/지급명령이의신청준비", label: "지급명령 이의신청이 들어오면" },
       { href: "/situations/공사대금-못-받음", label: "공사대금을 받지 못했을 때" },
+      { href: "/situations/대여금-못-받음", label: "대여금을 받지 못했을 때" },
       { href: "/부산기업채권관리", label: "기업 채권관리 안내" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+      { href: "/부산가압류신청", label: "부산 가압류 신청" },
+      { href: "/tools/payment-order-fee-check", label: "지급명령 준비금액 체크" },
+      { href: "/glossary/payment-order", label: "지급명령 용어" },
+      { href: "/glossary/certified-mail", label: "내용증명 용어" },
+      { href: "/glossary/provisional-attachment", label: "가압류 용어" },
+      { href: "/지급명령자가진단", label: "지급명령 자가진단" },
+      { href: "/공탁채권회수", label: "공탁·채권회수 안내" },
     ],
     shareItems: [
       "약속: 계약·견적·발주(계약서 없어도 정리)",
@@ -344,6 +362,13 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       { href: "/부산본점이전등기", label: "본점이전등기 관할 내·외 차이" },
       { href: "/부산사업목적변경등기", label: "사업목적 변경등기" },
       { href: "/부산상호변경등기", label: "상호 변경등기" },
+      { href: "/situations/임원-임기-만료", label: "법인 임원 임기 만료" },
+      { href: "/faq/director-change-deadline-faq", label: "임원변경 기한 FAQ" },
+      { href: "/tools/director-change-penalty-deadline", label: "임원변경 과태료 기한" },
+      { href: "/glossary/director-change-registration", label: "임원변경등기 용어" },
+      { href: "/법인등기", label: "법인등기 종합 안내" },
+      { href: "/임원변경등기자가진단", label: "임원변경등기 자가진단" },
+      { href: "/창업법무", label: "창업법무 안내" },
     ],
     shareItems: [
       "최근 법인등기사항증명서(말소사항 포함)",
@@ -439,6 +464,7 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       { href: "/부산외국인상속등기", label: "외국 국적 상속인 상속등기" },
       { href: "/situations/해외-거주-상속인", label: "상황별 안내 — 해외 거주 상속인" },
       { href: "/resources/inheritance-family", label: "상속등기 전 가족 확인 6가지" },
+      { href: "/특수등기", label: "특수등기 안내" },
     ],
     shareItems: [
       "현재 국적·변경 이력(해외 거주 ≠ 외국 국적)",
@@ -536,6 +562,13 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       { href: "/부산근저당말소등기", label: "근저당말소 — 대출상환·매매 전" },
       { href: "/situations/잔금일-소유권이전", label: "상황별 안내 — 잔금일 소유권이전" },
       { href: "/부산매매등기법무사", label: "부산 매매등기 안내" },
+      { href: "/faq/ownership-transfer-documents", label: "소유권이전 서류 FAQ" },
+      { href: "/tools/real-estate-documents-check", label: "부동산등기 준비서류 체크" },
+      { href: "/glossary/ownership-transfer-registration", label: "소유권이전등기 용어" },
+      { href: "/부동산등기", label: "부동산등기 종합 안내" },
+      { href: "/등기부등본보는법", label: "등기부등본 보는 법" },
+      { href: "/소유권이전등기자가진단", label: "소유권이전등기 자가진단" },
+      { href: "/부산잔금등기협업", label: "잔금일 등기 협업" },
     ],
     shareItems: [
       "매도인: 등기필정보 유무(없으면 다른 본인 확인)",

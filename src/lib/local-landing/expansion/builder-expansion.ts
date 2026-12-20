@@ -114,7 +114,7 @@ function buildDirectionsNote(config: LocalLandingConfig): string {
   const district = districtProfiles[config.regionKey];
   const custom = district?.directionsFromOffice;
   if (custom) return custom;
-  return `다옴법무사사무소는 ${officeLocation.fullAddress}에 있습니다. ${config.regionLabel} 사건도 센텀시티역·벡스코 인근에서 방문 상담할 수 있으며, 전화·카카오톡·네이버 예약이 가능합니다.`;
+  return `다옴법무사사무소는 ${officeLocation.fullAddress}에 있습니다. ${config.regionLabel} 사건도 센텀 사무소(동해선 재송역·센텀역 도보 5분)에서 방문 상담할 수 있으며, 전화·카카오톡·네이버 예약이 가능합니다.`;
 }
 
 /** 보조 키워드만. 동 전용 페이지가 가져갈 `{동} 법무사` exact는 넣지 않는다. */
@@ -540,7 +540,7 @@ function buildConversionPage(config: LocalLandingConfig): LocalLandingPage | nul
 
   const isLawyerFeeBusan = topic.key === "lawyer-fee-busan";
   const feeProblemStatement = isLawyerFeeBusan
-    ? `부산 법무사 비용·수수료를 검색하시는 분들은 대개 ‘얼마가 드는지’보다 ‘무엇을 내는 돈인지’를 먼저 알고 싶어 하십니다. 법무사 보수와 취득세·등록면허세·국민주택채권·증명서·등기신청수수료는 성격이 다릅니다. 같은 업무라도 부동산 가액, 상속인 수, 법인 변경사항, 채권자 수, 말소·보정 병행 여부에 따라 달라지며, 업무명과 핵심 정보만 남겨 주셔도 평일 2시간 안에 항목별 예상 금액을 나눠 회신합니다. 다옴법무사사무소는 ${neighborhoodArea} 일대를 포함한 부산 전역 의뢰인에게 항목별 구성을 구분해 설명합니다. 견적에서는 포함 항목(말소·보정·출장·복대리)을 같이 적어 드립니다.`
+    ? `부산 법무사 비용·수수료를 검색하시는 분들은 대개 ‘얼마가 드는지’보다 ‘무엇을 내는 돈인지’를 먼저 알고 싶어 하십니다. 법무사 보수와 취득세·등록면허세·국민주택채권·증명서·등기신청수수료는 성격이 다릅니다. 같은 업무라도 부동산 가액, 상속인 수, 법인 변경사항, 채권자 수, 말소·보정 병행 여부에 따라 달라집니다. 업무명과 핵심 정보만 남겨 주셔도 평일 2시간 안에 항목별 예상 금액을 나눠 회신합니다. 다옴법무사사무소는 ${neighborhoodArea} 일대를 포함한 부산 전역 의뢰인에게 항목별 구성을 구분해 설명합니다. 견적에서는 포함 항목(말소·보정·출장·복대리)을 같이 적어 드립니다.`
     : problemStatement;
 
   return {
@@ -836,6 +836,9 @@ function buildRealEstateDevPage(config: LocalLandingConfig): LocalLandingPage | 
     {
       title: `${topic.title} 상담 사례`,
       summary: `${config.regionLabel}에서 ${josa(topic.title, "을/를")} 검토할 때는 ${config.caseAngle ?? "관련 자료와 당사자 구성을 확인한 뒤"} 법무사 보수와 사건별 실비를 항목별로 구분해 안내하는 흐름이 일반적입니다.`,
+      href: config.relatedCaseSlug
+        ? `/services/cases/${config.relatedCaseSlug}`
+        : undefined,
     },
     {
       title: `상속·매매 병행 사례`,

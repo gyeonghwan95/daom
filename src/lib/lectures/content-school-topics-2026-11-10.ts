@@ -97,7 +97,7 @@ const middleSchoolLecture: LecturePageContent = {
     { title: "학교 행사 담당자", description: "강당 특강·순회형 구성" },
   ],
   institutionCards: [
-    { title: "중학교", topics: ["약속과 계약", "중고거래", "온라인 책임", "직업 이야기"] },
+    { title: "중학교", topics: ["약속과 계약", "중고거래", "온라인 책임", "직업 이야기"], href: "/부산청소년법률교육" },
   ],
   formats,
   durationOptions: durationOptionsDefault,
@@ -253,7 +253,7 @@ const teenLawLecture: LecturePageContent = {
     { title: "청소년기관 담당자", description: "방과후·센터 프로그램" },
   ],
   institutionCards: [
-    { title: "청소년 교육", topics: ["미성년자 계약", "중고거래", "통장 대여", "아르바이트"] },
+    { title: "청소년 교육", topics: ["미성년자 계약", "중고거래", "통장 대여", "아르바이트"], href: "/디지털법률교육" },
   ],
   formats,
   durationOptions: durationOptionsDefault,

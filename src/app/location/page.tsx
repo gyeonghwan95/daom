@@ -24,7 +24,7 @@ export default function LocationPage() {
         // 방문 예약 안내는 바로 아래 노란 배너가 보여 주므로 소개 문장에서는 뺀다(같은 문장이 연달아 나왔다, 2026-11-15)
         intro={`${siteConfig.name}는 ${getOfficeLocationWithAccess()}에 있습니다.`}
         relatedLinks={[
-          ...getMainLandingHubLinks().slice(0, 8),
+          ...getMainLandingHubLinks().slice(0, 10),
           { href: "/등기관할과사무소위치", label: "등기 관할과 사무소 위치" },
           { href: "/contact", label: "상담 신청" },
           { href: "/office", label: "사무소 소개" },

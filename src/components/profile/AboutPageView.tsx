@@ -5,7 +5,7 @@ import { ActivitySectionBlock } from "@/components/profile/ActivitySectionBlock"
 import { LawyerAtAGlance } from "@/components/profile/LawyerAtAGlance";
 import { LawyerEeatProfile } from "@/components/profile/LawyerEeatProfile";
 import { LawyerProfileNav } from "@/components/profile/LawyerProfileNav";
-import { LawyerQualificationsSection } from "@/components/profile/LawyerQualificationsSection";
+import { LawyerTimeline } from "@/components/profile/LawyerTimeline";
 import { LawyerTrackRecordTables } from "@/components/profile/LawyerTrackRecordTables";
 import { BusinessCredentialSlot } from "@/components/credentials/BusinessCredentialSlot";
 import { AboutHeroGallery } from "@/components/profile/AboutHeroGallery";
@@ -79,12 +79,18 @@ export function AboutPageView() {
           representative={heroSlides.representative}
           appeal={heroSlides.appeal}
         />
+        {/* 숫자마다 근거 기록(자격·표창·강의 표·위촉·언론)으로 바로 내려간다 */}
         <ul className="about-proof" aria-label="검증된 이력 요약">
           {appeal.proof.map((item) => (
             <li key={item.label} className="about-proof__item">
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-              <small>{item.hint}</small>
+              <Link href={item.aboutHref} className="about-proof__link">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+                <small>{item.hint}</small>
+                <i className="about-proof__chevron" aria-hidden="true">
+                  ›
+                </i>
+              </Link>
             </li>
           ))}
         </ul>
@@ -98,9 +104,10 @@ export function AboutPageView() {
       <AboutReviewVoices />
 
       <LawyerAtAGlance />
+      {/* 연도별 활동 → 분야별 상세 기록 → 날짜별 표 순서. 예전 '주요 경력 및 자격' 블록은 아래 자격사항과 내용이 같아 뺐다(#qualifications 위치는 자격사항으로 옮김) */}
+      <LawyerTimeline />
       <LawyerEeatProfile />
       <LawyerTrackRecordTables />
-      <LawyerQualificationsSection showPortrait={false} />
 
       <BusinessCredentialSlot path="/about" slug="about" />
 

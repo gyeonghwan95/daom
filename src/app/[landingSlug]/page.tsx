@@ -29,6 +29,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { ConsultLandingPageView } from "@/components/lazy/landing-islands";
 import { setPeerPagePath } from "@/lib/internal-links/peer-context";
 import { PageDataTemplate } from "@/components/page-data/PageDataTemplate";
+import { recommendationFromPageData } from "@/lib/internal-links/input-builders";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import { getConsultLanding } from "@/lib/consult-wizard/landings";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
@@ -433,7 +434,10 @@ export default async function LocalLandingPage({ params }: PageProps) {
 
   return (
     <PageContainer>
-      <PageDataTemplate page={page} />
+      <PageDataTemplate
+        page={page}
+        recommendationSource={recommendationFromPageData(page)}
+      />
       <LawyerTrustShowcase />
     </PageContainer>
   );

@@ -1,23 +1,25 @@
 import type { Swiper as SwiperInstance } from "swiper";
 
-export const HOME_SECTION_IDS = [
-  "home-hero",
-  "home-trust",
-  "home-cases",
-  "home-services",
-  "home-busan-guide",
-  "home-resources",
-  "home-press",
-  "home-activities",
-  "home-lawyer-eeat",
-  "home-popular-searches",
-  "home-youtube",
-  "home-insights",
-  "home-faq",
-  "home-place-guide",
-  "home-contact",
-  "home-b2b",
+/**
+ * 홈 화면 순서. page.tsx의 HomeFullpageSwiper 자식 순서와 반드시 같아야 한다.
+ * 2026-12-20: 16화면 → 12화면으로 압축(언론+대외활동, 사례+칼럼, 자주 묻는 질문+준비자료, 상담+협업을 한 화면씩).
+ */
+export const HOME_SECTIONS = [
+  { id: "home-hero", label: "처음" },
+  { id: "home-trust", label: "안윤정 법무사" },
+  { id: "home-services", label: "업무별 안내" },
+  { id: "home-cases", label: "사례·칼럼" },
+  { id: "home-busan-guide", label: "부산 상담 안내" },
+  { id: "home-media", label: "언론·대외활동" },
+  { id: "home-lawyer-eeat", label: "자격·위촉" },
+  { id: "home-youtube", label: "영상" },
+  { id: "home-popular-searches", label: "바로 찾는 안내" },
+  { id: "home-faq", label: "자주 묻는 질문" },
+  { id: "home-place-guide", label: "오시는 길" },
+  { id: "home-contact", label: "상담 문의" },
 ] as const;
+
+export const HOME_SECTION_IDS = HOME_SECTIONS.map((section) => section.id) as unknown as readonly (typeof HOME_SECTIONS)[number]["id"][];
 
 export type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 

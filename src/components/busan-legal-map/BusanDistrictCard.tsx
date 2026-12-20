@@ -10,7 +10,7 @@ export function BusanDistrictCard({ district }: BusanDistrictCardProps) {
   const registry = getRegistryOfficeForRegionKey(district.regionKey);
 
   return (
-    <article className="interactive-surface flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/25 to-beige/35 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] sm:p-6">
+    <article className="card-static flex h-full flex-col rounded-2xl p-5 sm:p-6">
       <header>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h2 className="text-lg font-semibold text-navy sm:text-xl">{district.label}</h2>
@@ -38,13 +38,13 @@ export function BusanDistrictCard({ district }: BusanDistrictCardProps) {
 
       <div className="mt-4">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy-light">
-          이 페이지에서 다루는 업무
+          자주 맡기는 업무
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {district.commonServices.map((service) => (
             <span
               key={service}
-              className="rounded-md border border-navy/10 bg-white px-2.5 py-1 text-xs font-medium text-navy/75"
+              className="rounded-md border border-beige-dark bg-beige/45 px-2.5 py-1 text-xs font-medium text-navy/75"
             >
               {service}
             </span>
@@ -69,7 +69,7 @@ export function BusanDistrictCard({ district }: BusanDistrictCardProps) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block rounded-lg border border-beige-dark bg-white/80 px-3 py-2 text-sm font-medium text-navy hover:bg-beige/40"
+                  className="card-action card-action--cued block rounded-lg border border-beige-dark bg-white/80 px-3 py-2 text-sm font-medium text-navy hover:bg-beige/40"
                 >
                   {link.label} →
                 </Link>
@@ -85,7 +85,7 @@ export function BusanDistrictCard({ district }: BusanDistrictCardProps) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block rounded-lg border border-beige-dark bg-cream/50 px-3 py-2 text-sm text-navy/80 hover:bg-beige/40"
+                  className="card-action card-action--cued block rounded-lg border border-beige-dark bg-cream/50 px-3 py-2 text-sm text-navy/80 hover:bg-beige/40"
                 >
                   {link.label} →
                 </Link>

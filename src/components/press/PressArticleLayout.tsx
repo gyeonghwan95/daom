@@ -11,6 +11,7 @@ import {
   getPressOriginalLinkLabel,
   type PressArticle,
 } from "@/lib/press-articles";
+import { TextLink } from "@/components/ui/TextLink";
 
 type PressArticleLayoutProps = {
   article: PressArticle;
@@ -148,14 +149,9 @@ export function PressArticleLayout({ article }: PressArticleLayoutProps) {
           {article.originalUrl && originalInline ? (
             <p className="mt-8 rounded-lg border border-beige-dark bg-beige/40 px-4 py-3 text-sm text-navy/80 md:text-base">
               이 페이지는 보도·출연 내용을 요약한 안내입니다.{" "}
-              <a
-                href={article.originalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-navy-light underline-offset-4 hover:underline"
-              >
+              <TextLink href={article.originalUrl}>
                 {originalInline}
-              </a>
+              </TextLink>
               에서 더 자세히 확인하실 수 있습니다.
             </p>
           ) : null}

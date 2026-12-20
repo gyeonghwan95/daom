@@ -26,6 +26,7 @@ import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/Page
 import { dropParagraphsCoveredBy } from "@/lib/pageData/template-helpers";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 type SpecialEntityIntentPageViewProps = {
   page: PageData;
@@ -286,7 +287,7 @@ export function SpecialEntityIntentPageView({
           {content.comparisonSummary ? (
             <ChecklistBox items={content.comparisonSummary} />
           ) : null}
-          <div className="mt-4 overflow-x-auto">
+          <ScrollTable className="mt-4">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-beige-dark bg-cream/40">
@@ -313,7 +314,7 @@ export function SpecialEntityIntentPageView({
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         </ContentSection>
       ) : null}
 
@@ -323,7 +324,7 @@ export function SpecialEntityIntentPageView({
             {content.topicClusters.map((cluster) => (
               <div
                 key={cluster.title}
-                className="rounded-2xl border border-beige-dark bg-white p-5"
+                className="card-static rounded-2xl p-5"
               >
                 <h3 className="text-lg font-semibold text-navy">{cluster.title}</h3>
                 <p className="mt-1 text-sm text-navy/70">{cluster.intro}</p>
@@ -332,7 +333,7 @@ export function SpecialEntityIntentPageView({
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="block rounded-xl border border-beige-dark/80 bg-cream/30 p-3 no-underline hover:bg-cream/60"
+                        className="block rounded-xl border border-beige-dark/80 bg-cream/30 p-3 no-underline hover:bg-cream/60 card-action"
                       >
                         <span className="font-medium text-navy">{link.label}</span>
                         <p className="mt-1 text-xs text-navy/70">{link.description}</p>

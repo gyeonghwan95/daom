@@ -9,6 +9,7 @@ import {
   LECTURE_INSTITUTION_TYPE_LABELS,
   type LectureHistoryEntry,
 } from "@/lib/lectures/types";
+import { TextLink } from "@/components/ui/TextLink";
 
 type VerifiedLectureHistoryProps = {
   title?: string;
@@ -38,7 +39,10 @@ function HistoryCard({
   const href = `/강의이력/${entry.slug}`;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-beige-dark bg-white">
+    <Link
+      href={href}
+      className="card-action card-action--media card-action--cued flex h-full flex-col overflow-hidden rounded-2xl no-underline"
+    >
       {showImages && image ? (
         <div className="relative aspect-[16/10] w-full bg-beige/40">
           <Image
@@ -59,9 +63,7 @@ function HistoryCard({
             entry.institutionType}
         </p>
         <h3 className="mt-1 text-base font-semibold leading-snug text-navy">
-          <Link href={href} className="underline-offset-2 hover:underline">
-            {entry.shortTitle ?? entry.title}
-          </Link>
+          {entry.shortTitle ?? entry.title}
         </h3>
         <p className="mt-1 text-sm text-navy/70">{entry.institution}</p>
         {entry.audience ? (
@@ -84,14 +86,11 @@ function HistoryCard({
             주제: {entry.topics.slice(0, 3).join(" · ")}
           </p>
         ) : null}
-        <Link
-          href={href}
-          className="mt-3 text-sm font-medium text-navy underline-offset-2 hover:underline"
-        >
-          출강 사례 자세히 보기
-        </Link>
+        <span className="mt-3 text-sm font-medium text-navy">
+          출강 사례 자세히 보기 →
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }
 
@@ -141,12 +140,9 @@ export function VerifiedLectureHistory({
       </div>
       <p className="text-sm text-navy/70">
         전체 목록은{" "}
-        <Link
-          href="/강의이력"
-          className="font-medium text-navy underline-offset-2 hover:underline"
-        >
+        <TextLink href="/강의이력">
           강의 이력
-        </Link>
+        </TextLink>
         에서 확인할 수 있습니다.
       </p>
     </section>

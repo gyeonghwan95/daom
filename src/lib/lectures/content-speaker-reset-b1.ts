@@ -29,6 +29,7 @@ export const busanHubSpec: LectureTargetSpec = {
       title: "부산에서 실제로 출강한 강사인지 확인하고 싶다",
       description:
         "부산광역시립시민도서관 연속 특강, 부산광역시 자립지원전담기관 특강, 해운대청년채움공간 특강처럼 기관명과 날짜가 확인되는 기록만 공개합니다.",
+      href: "/강의이력",
     },
     {
       title: "세미나·워크숍으로 공고해야 한다",
@@ -39,11 +40,13 @@ export const busanHubSpec: LectureTargetSpec = {
       title: "결재 서류가 먼저 필요하다",
       description:
         "강사 프로필, 강의계획서(목차·시간 배분·준비물), 강사료 산정에 필요한 정보를 먼저 보내 드릴 수 있습니다.",
+      href: "/강사소개",
     },
     {
       title: "법무사 강사 섭외와 강의 의뢰를 구분해 달라는 요청이다",
       description:
         "강사 초빙·외부강사 결재는 이 페이지에서, 출강 주제·초청 강연 구성은 부산 법무사 강의 페이지에서 보시면 됩니다.",
+      href: "/법률강의",
     },
   ],
   selectorTitle: "대상별로 이어지는 강의 안내",
@@ -272,11 +275,13 @@ export const enterpriseSpec: LectureTargetSpec = {
       title: "거래처 미수금이 쌓이는데 자료가 흩어져 있다",
       description:
         "계약서·세금계산서·납품 기록·메신저 대화를 시간 순으로 모으는 법과 내용증명·지급명령 절차 개요를 다룹니다. 개별 채권 회수 결과는 약속하지 않습니다.",
+      href: "/부산기업채권관리",
     },
     {
       title: "임원 변경·본점 이전 등기 기한을 놓친다",
       description:
         "결의일로부터 기한이 있는 등기를 총무 일정표에 올리는 방법을 실제 서류 흐름으로 설명합니다.",
+      href: "/부산임원변경등기",
     },
     {
       title: "회사 직원 복지 교육으로 부동산 강의를 넣고 싶다",
@@ -293,6 +298,7 @@ export const enterpriseSpec: LectureTargetSpec = {
       title: "법인등기 교육·지급명령·공탁 실무 강의를 요청받았다",
       description:
         "기한·첨부·증거 보관·공탁 종류 개념을 교육으로 설명합니다. 등기 신청·공탁 사건 진행은 강의와 별개로, 해당 업무 안내에서 따로 확인하실 수 있습니다.",
+      href: "/부산법인등기",
     },
   ],
   selectorTitle: "직무별로 고르는 기업 강의 주제",
@@ -303,21 +309,25 @@ export const enterpriseSpec: LectureTargetSpec = {
       title: "영업·구매팀",
       description: "계약 체결 전 확인과 미수금 대응",
       bullets: ["견적·발주서와 계약서의 관계", "납품 기록·세금계산서 보관", "내용증명 전 정리할 자료"],
+      href: "/부산기업채권관리",
     },
     {
       title: "총무·경영지원",
       description: "법인 운영 서류와 기한 관리",
       bullets: ["임원 임기·변경등기 일정", "본점 이전·목적 변경 절차 개요", "법인인감·사용인감 관리"],
+      href: "/부산법인등기",
     },
     {
       title: "대표·임원",
       description: "의사결정 전에 확인할 서류",
       bullets: ["주주총회·이사회 결의 서류", "대표이사 변경 시 확인 사항", "동업·지분 약정 기초"],
+      href: "/부산임원변경등기",
     },
     {
       title: "신입·전 직원",
       description: "회사 생활의 기본 법률 상식",
       bullets: ["근로계약서 받을 때 볼 항목", "SNS·메신저 게시와 명예훼손", "첫 전·월세 계약(사내 복지 연계)"],
+      href: "/디지털법률교육",
     },
   ],
   curriculumIntro:
@@ -549,6 +559,7 @@ export const universitySpec: LectureTargetSpec = {
       title: "생활법률 특강",
       description: "전공과 관계없는 교양·비교과",
       bullets: ["아르바이트·근로계약서 기초", "중고거래·온라인 게시 분쟁", "돈을 빌려줄 때 남길 기록"],
+      href: "/법률강의",
     },
     {
       title: "주거·부동산 계약 특강",
@@ -703,9 +714,9 @@ export const universityContent = buildTargetContent({
         "예. 학습 목표·회차별 내용·참여 활동을 센터 양식에 채워 드립니다.",
     },
     {
-      question: "창업지원단 특강도 이 페이지에서 맡나요?",
+      question: "창업지원단 창업 특강도 요청할 수 있나요?",
       answer:
-        "대학 창업지원단·사업자 계약·법인설립 강의는 창업 법률교육 안내로 구성합니다. 이 페이지는 비교과·취업법률·첫 직장 계약입니다.",
+        "네. 대학 창업지원단에는 사업자 계약·법인설립 내용을 담은 창업 법률교육을 따로 구성해 드립니다. 취업진로지원센터 비교과와 함께 요청하셔도 됩니다.",
     },
   ],
   primaryKeywords: [

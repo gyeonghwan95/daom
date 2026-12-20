@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { HomeActivitiesMarquee } from "@/components/home/HomeActivitiesMarquee";
+import { HomeMediaShowcase } from "@/components/home/HomeMediaShowcase";
+import { SpotlightTracker } from "@/components/motion/SpotlightTracker";
 import { HomeContactClosing } from "@/components/home/HomeContactClosing";
 import { HomePlaceGuide } from "@/components/home/HomePlaceGuide";
 import { HomeFaqTeaser } from "@/components/home/HomeFaqTeaser";
 import { HomeFullpageSwiper } from "@/components/home/HomeFullpageSwiper";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeFeaturedCases } from "@/components/home/HomeFeaturedCases";
-import { HomeResources } from "@/components/home/HomeResources";
 import { HomePopularSearches } from "@/components/home/HomePopularSearches";
-import { HomeInsights } from "@/components/home/HomeInsights";
-import { HomePressMarquee } from "@/components/home/HomePressMarquee";
 import { HomeServices } from "@/components/home/HomeServices";
 import { HomeBusanGuide } from "@/components/home/HomeBusanGuide";
 import { HomeB2BSection } from "@/components/home/HomeB2BSection";
@@ -51,24 +49,24 @@ export default function Home() {
             buildFaqPageSchema([...homeFaqs], "/"),
           ]}
         />
+        {/* 순서는 src/lib/home-scroll.ts의 HOME_SECTIONS와 같아야 한다(12화면) */}
         <HomeFullpageSwiper>
           <HomeHero />
           <HomeTrust />
-          <HomeFeaturedCases />
           <HomeServices />
+          <HomeFeaturedCases />
           <HomeBusanGuide />
-          <HomeResources />
-          <HomePressMarquee />
-          <HomeActivitiesMarquee />
+          <HomeMediaShowcase />
           <HomeLawyerEeat />
-          <HomePopularSearches />
           <HomeYoutube />
-          <HomeInsights />
+          <HomePopularSearches />
           <HomeFaqTeaser />
           <HomePlaceGuide />
-          <HomeContactClosing />
-          <HomeB2BSection />
+          <HomeContactClosing>
+            <HomeB2BSection />
+          </HomeContactClosing>
         </HomeFullpageSwiper>
+        <SpotlightTracker />
       </main>
       <SiteChromeAfterMain />
     </>

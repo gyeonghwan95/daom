@@ -103,7 +103,7 @@ export function CaseRegionPageView({
               <li key={child.slug}>
                 <Link
                   href={caseRegionPath(child.slug)}
-                  className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40"
+                  className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40 card-action"
                 >
                   {child.displayName}
                 </Link>

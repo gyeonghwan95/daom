@@ -20,6 +20,7 @@ import type {
   LectureTargetSpec,
 } from "@/lib/lectures/target-types";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
+import { TextLink } from "@/components/ui/TextLink";
 
 type LectureTargetLayoutProps = {
   content: LecturePageContent;
@@ -127,7 +128,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
           {spec.curricula.map((item) => (
             <div
               key={item.length}
-              className="rounded-xl border border-navy/10 bg-white/80 p-4"
+              className="card-static p-4"
             >
               <p className="text-xs font-semibold tracking-wide text-navy/70">
                 {item.length}
@@ -182,17 +183,20 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
                 </span>
               </>
             );
+            const evidenceHref = history
+              ? `/강의이력/${history.slug}`
+              : item.href;
             return (
               <li key={item.id}>
-                {history ? (
+                {evidenceHref ? (
                   <Link
-                    href={`/강의이력/${history.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/90 no-underline transition hover:border-navy/25 hover:shadow-md"
+                    href={evidenceHref}
+                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/90 no-underline transition hover:border-navy/25 hover:shadow-md card-action card-action--media"
                   >
                     {body}
                   </Link>
                 ) : (
-                  <div className="flex h-full flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/90">
+                  <div className="card-static flex h-full flex-col overflow-hidden">
                     {body}
                   </div>
                 )}
@@ -201,7 +205,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
           })}
         </ul>
         {spec.evidenceGap ? (
-          <p className="mt-3 rounded-lg border border-beige-dark bg-white px-4 py-3 text-sm leading-relaxed text-navy/75">
+          <p className="card-static mt-3 rounded-lg px-4 py-3 text-sm leading-relaxed text-navy/75">
             {spec.evidenceGap}
           </p>
         ) : null}
@@ -228,7 +232,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
 
       <ContentSection id="approach" title={spec.approachTitle}>
         <ProseParagraphs paragraphs={spec.approach} />
-        <div className="mt-4 rounded-xl border border-navy/10 bg-white/80 p-4">
+        <div className="card-static mt-4 p-4">
           <p className="text-sm font-semibold text-navy">다루지 않는 범위</p>
           <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-navy/75">
             {spec.scopeExclusions.map((line) => (
@@ -263,19 +267,13 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
         </ul>
         <p className="mt-3 text-sm text-navy/70">
           자격·경력 전체는{" "}
-          <Link
-            href="/강사소개"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강사소개">
             강사 프로필
-          </Link>
+          </TextLink>
           , 기관별 출강 기록은{" "}
-          <Link
-            href="/강의이력"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강의이력">
             강의 이력
-          </Link>
+          </TextLink>
           에서 볼 수 있습니다.
         </p>
       </ContentSection>
@@ -373,43 +371,64 @@ function CardGrid({ cards }: { cards: LectureTargetCard[] }) {
   const withMedia = cards.some((card) => card.image);
   return (
     <div className="profile-card-grid">
-      {cards.map((card) => (
-        <div
-          key={card.title}
-          className={
-            withMedia
-              ? "group flex flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/80"
-              : "rounded-xl border border-navy/10 bg-white/80 p-4"
-          }
-        >
-          {withMedia ? (
-            <CardMedia src={card.image?.src} alt={card.image?.alt ?? ""} sizes="(max-width: 640px) 100vw, 26rem" />
-          ) : null}
-          <div className={withMedia ? "p-4" : undefined}>
-          {card.href ? (
-            <Link
-              href={card.href}
-              className="font-semibold text-navy underline-offset-2 hover:underline"
-            >
-              {card.title}
-            </Link>
-          ) : (
-            <p className="font-semibold text-navy">{card.title}</p>
-          )}
-          <p className="mt-1 text-sm leading-relaxed text-navy/75">{card.description}</p>
-          {card.bullets?.length ? (
-            <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-navy/70">
-              {card.bullets.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          ) : null}
-          {withMedia && card.image ? (
-            <p className="mt-2 text-xs leading-relaxed text-navy/70">{card.image.caption}</p>
-          ) : null}
+      {cards.map((card) => {
+        const body = (
+          <>
+            {withMedia ? (
+              <CardMedia
+                src={card.image?.src}
+                alt={card.image?.alt ?? ""}
+                sizes="(max-width: 640px) 100vw, 26rem"
+              />
+            ) : null}
+            <div className={withMedia ? "p-4" : undefined}>
+              <p className="font-semibold text-navy">{card.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-navy/75">
+                {card.description}
+              </p>
+              {card.bullets?.length ? (
+                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-navy/70">
+                  {card.bullets.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {withMedia && card.image ? (
+                <p className="mt-2 text-xs leading-relaxed text-navy/70">
+                  {card.image.caption}
+                </p>
+              ) : null}
+            </div>
+          </>
+        );
+
+        return (
+          <div key={card.title}>
+            {card.href ? (
+              <Link
+                href={card.href}
+                className={
+                  withMedia
+                    ? "card-action card-action--media group flex h-full flex-col overflow-hidden no-underline"
+                    : "card-action block h-full p-4 no-underline"
+                }
+              >
+                {body}
+              </Link>
+            ) : (
+              <div
+                className={
+                  withMedia
+                    ? "card-static group flex h-full flex-col overflow-hidden"
+                    : "card-static h-full p-4"
+                }
+              >
+                {body}
+              </div>
+            )}
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

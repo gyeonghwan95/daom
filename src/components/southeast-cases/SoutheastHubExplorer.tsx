@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CASE_BASE } from "@/lib/southeast-cases/types";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/Button";
 
 export type SoutheastExplorerItem = {
   slug: string;
@@ -116,7 +118,7 @@ export function SoutheastHubExplorer({
             setQuery(e.target.value);
             sync(filterId, e.target.value);
           }}
-          className="mt-3 w-full min-h-12 rounded-xl border border-beige-dark bg-cream/40 px-4 text-base text-navy outline-none ring-navy/20 focus:ring-2"
+          className="form-control mt-3"
           placeholder="구·군·생활권·업무 검색"
         />
       </div>
@@ -150,7 +152,7 @@ export function SoutheastHubExplorer({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40"
+                className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40 card-action"
               >
                 {link.label}
               </Link>
@@ -166,7 +168,7 @@ export function SoutheastHubExplorer({
             <li key={item.slug}>
               <Link
                 href={pathFor(item.slug)}
-                className="flex h-full flex-col rounded-xl border border-beige-dark bg-white p-4 no-underline hover:bg-beige/30"
+                className="flex h-full flex-col rounded-xl border border-beige-dark bg-white p-4 no-underline hover:bg-beige/30 card-action"
               >
                 <span className="font-semibold text-navy">
                   {item.primaryKeyword}
@@ -177,7 +179,22 @@ export function SoutheastHubExplorer({
           ))}
         </ul>
         {results.length === 0 ? (
-          <p className="text-sm text-navy/70">검색 결과가 없습니다.</p>
+          <EmptyState
+            title="검색 결과가 없습니다"
+            description="시·군 이름이나 업무 이름으로 다시 찾아보세요."
+            action={
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setQuery("");
+                  sync(filterId, "");
+                }}
+              >
+                검색 지우기
+              </Button>
+            }
+          />
         ) : null}
       </section>
     </div>

@@ -110,6 +110,7 @@ export const corporateGapPages: CorporatePageContent[] = [
     ],
     relatedLinks: [
       { href: "/부산사업목적변경등기", label: "부산 사업목적 변경등기" },
+      { href: "/blog/corporate-name-change-registration", label: "법인 상호변경등기 안내" },
       ...baseRelated,
     ],
     ctaTitle: "상호변경등기 상담",
@@ -697,9 +698,9 @@ export const corporateGapPages: CorporatePageContent[] = [
           "변경된 대표·대표권 구조가 등기부에 반영되어야 하므로, 일부 변경도 등기가 필요한 경우가 많습니다.",
       },
       {
-        question: "대표이사 변경등기 페이지와 차이는?",
+        question: "공동대표 변경은 대표이사 변경등기와 무엇이 다른가요?",
         answer:
-          "대표이사 변경등기는 대표 교체 전반을, 이 페이지는 공동대표 구조·일부 변경·단독 전환에 초점을 둡니다.",
+          "대표이사 변경등기는 대표 교체 전반입니다. 공동대표는 공동대표 구조를 새로 두거나, 일부만 바꾸거나, 단독대표로 돌리는 경우를 따로 확인합니다.",
       },
       {
         question: "사임·해임과도 겹치나요?",
@@ -1003,9 +1004,9 @@ export const corporateGapPages: CorporatePageContent[] = [
     ],
     faqs: [
       {
-        question: "해산등기 절차는 어디서 보나요?",
+        question: "해산등기 뒤에는 어떤 절차가 남나요?",
         answer:
-          "전체 해산·청산·종결 흐름은 해산·청산등기를 참고하세요. 이 페이지는 그 전 확인 단계입니다.",
+          "해산등기는 해산한 날부터 2주 안에 본점 소재지에서 해야 합니다(상법 제521조의2·제228조). 그 뒤 청산인이 채권자에게 2개월 이상의 기간을 정해 채권을 신고하라고 두 번 이상 공고하고(상법 제535조), 재산을 정리한 뒤 청산종결등기를 합니다.",
       },
       {
         question: "해산 대신 계속할 수도 있나요?",

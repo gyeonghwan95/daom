@@ -35,11 +35,10 @@ import {
   WarningBox,
 } from "@/components/readability";
 import { SectionTable } from "@/components/readability/SectionTable";
-import { recommendationFromService } from "@/lib/internal-links";
+import { getServiceDomain } from "@/lib/internal-links/domains";
 import { getSearchIntentContent } from "@/lib/local-landing/search-intent";
 import { subproxyJurisdictionData } from "@/lib/local-landing/search-intent";
 import { MassRegistryB2BAddon } from "@/components/b2b/MassRegistryB2BAddon";
-import { allServiceDetails } from "@/lib/services-data";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import { NationwideServiceCard } from "@/components/nationwide/NationwideServiceCard";
 import {
@@ -47,6 +46,8 @@ import {
   shouldShowNationwideRegionChip,
 } from "@/lib/nationwide/show-region-chip";
 import Link from "next/link";
+import { ActionCard } from "@/components/ui/ActionCard";
+import { CardCue } from "@/components/ui/CardCue";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { dropParagraphsCoveredBy } from "@/lib/pageData/template-helpers";
@@ -69,7 +70,17 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
 
   const cover = getCoverImageForPageData(page);
   const conversionKey = resolveConversionKey(page);
-  const service = allServiceDetails.find((s) => s.slug === content.serviceSlug);
+  const recommendationSource = content.serviceSlug
+    ? {
+        kind: "service" as const,
+        slug: page.slug,
+        path: page.path,
+        serviceSlug: content.serviceSlug,
+        category: getServiceDomain(content.serviceSlug) ?? page.category,
+        relatedServices: [content.serviceSlug],
+        tags: content.primaryKeywords,
+      }
+    : undefined;
 
   const costFaqs = getCostFaqsForSlug(page.slug).filter(
     (faq) => !content.faqs.some((row) => row.question === faq.question),
@@ -217,7 +228,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
           <div className="grid gap-3 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
             {content.situationNav.map((item) => {
               const className =
-                "block rounded-xl border border-beige-dark bg-white px-4 py-4 no-underline transition hover:border-navy/30";
+                "block rounded-xl border border-beige-dark bg-white px-4 py-4 no-underline transition hover:border-navy/30 card-action";
               const inner = (
                 <>
                   <strong className="block text-navy">{item.title}</strong>
@@ -348,11 +359,10 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
             가능하다고 표시하지 않습니다.
           </p>
           <div className="space-y-4">
-            {subproxyJurisdictionData.map((row) => (
-              <div
-                key={row.officeName}
-                className="rounded-xl border border-beige-dark bg-white px-4 py-4"
-              >
+            {subproxyJurisdictionData.map((row) => {
+              const officeHref = "officeHref" in row ? row.officeHref : undefined;
+              const body = (
+                <>
                 <h3 className="font-semibold text-navy">{row.officeName}</h3>
                 <p className="mt-1 text-sm text-navy/75">{row.jurisdiction}</p>
                 <p className="mt-2 text-sm">
@@ -364,8 +374,23 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
                   {row.excludedWork.join(", ")}
                 </p>
                 <p className="mt-1 text-sm text-navy/70">{row.contactNotice}</p>
-              </div>
-            ))}
+                </>
+              );
+              return officeHref ? (
+                <ActionCard
+                  key={row.officeName}
+                  href={officeHref}
+                  className="card-action--cued block px-4 py-4"
+                >
+                  {body}
+                  <CardCue>{`${row.officeName} 접수 안내`}</CardCue>
+                </ActionCard>
+              ) : (
+                <div key={row.officeName} className="card-static px-4 py-4">
+                  {body}
+                </div>
+              );
+            })}
           </div>
         </ContentSection>
       ) : null}
@@ -476,9 +501,9 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
         </div>
       </ContentSection>
 
-      {service ? (
+      {recommendationSource ? (
         <RelatedRecommendations
-          source={recommendationFromService(service)}
+          source={recommendationSource}
           title="함께 보면 좋은 안내"
         />
       ) : null}

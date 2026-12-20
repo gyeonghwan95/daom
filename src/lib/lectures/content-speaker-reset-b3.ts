@@ -44,6 +44,7 @@ export const jeonseSpec: LectureTargetSpec = {
       title: "등기부 보는 법·부동산등기 강의를 요청받았다",
       description:
         "갑구·을구 읽기 실습은 이 교육에서 합니다. 부동산등기 신청·임차권등기명령 대행은 강의가 아니라 별도 업무 안내로 연결합니다.",
+      href: "/등기부등본보는법",
     },
   ],
   selectorTitle: "대상별 전세사기 예방교육 구성",
@@ -60,6 +61,7 @@ export const jeonseSpec: LectureTargetSpec = {
       title: "자립준비청년",
       description: "보호 종료 뒤 첫 주거",
       bullets: ["주거지원 제도와 계약의 관계", "계약 당일 체크리스트", "도움받을 기관 목록"],
+      href: "/강의이력/busan-self-support-jeonse-prevention",
     },
     {
       title: "대학생",
@@ -71,6 +73,7 @@ export const jeonseSpec: LectureTargetSpec = {
       title: "신혼·가족",
       description: "보증금이 큰 계약",
       bullets: ["선순위 권리 계산", "전세가율 확인", "잔금일 재확인"],
+      href: "/임대차전세",
     },
   ],
   curriculumIntro:
@@ -474,6 +477,7 @@ export const speakerSpec: LectureTargetSpec = {
       title: "실제로 출강한 기관",
       description:
         "부산광역시립시민도서관, 부산광역시 자립지원전담기관, 해운대청년채움공간, 창원청년비전센터, 만덕고등학교, 부산중앙고등학교, 양산제일고등학교 등 여러 기관에서 시민·청년·학생들과 만나 왔습니다.",
+      href: "/강의이력",
     },
     {
       title: "강의할 수 있는 주제의 경계",
@@ -500,16 +504,19 @@ export const speakerSpec: LectureTargetSpec = {
       title: "경남 인근",
       description: "양산·김해·창원 등 대면 협의",
       bullets: ["이동 시간을 포함한 일정 조율", "양산제일고·창원청년비전센터 출강 기록"],
+      href: "/경남특강강사",
     },
     {
       title: "그 밖의 지역",
       description: "온라인 강의 우선 제안",
       bullets: ["기관 화상 플랫폼 사용", "사후 자료 PDF 배포"],
+      href: "/강의문의",
     },
     {
       title: "기관 내부 연수",
       description: "직원·종사자 대상",
       bullets: ["대면·온라인 모두 협의", "법정 지정교육은 제외"],
+      href: "/공공기관법률교육",
     },
   ],
   curriculumIntro:
@@ -615,8 +622,9 @@ export const speakerContent = buildTargetContent({
       answer: "강의 이력 페이지에 다녀온 기관·날짜·주제를 함께 정리해 두었습니다.",
     },
     {
-      question: "이 페이지에서 사건 상담도 받나요?",
-      answer: "아니요. 이 페이지는 강사 섭외용이며 강의 문의만 받습니다.",
+      question: "강의와 별개로 사건 상담도 받을 수 있나요?",
+      answer:
+        "네. 강의 문의와는 따로 상담 신청에 지금 상황을 남겨 주시면 안윤정 법무사가 확인한 뒤 연락드립니다.",
     },
   ],
   primaryKeywords: ["특강 강사 프로필", "법률 특강 강사", "진로특강 강사"],

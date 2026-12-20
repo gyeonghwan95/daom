@@ -10,6 +10,7 @@ export type ActivityRole = {
   period: string;
   subtitle?: string;
   image?: SiteImageAsset;
+  href?: string;
 };
 
 export type ExternalActivityItem = {
@@ -19,6 +20,8 @@ export type ExternalActivityItem = {
   subtitle: string;
   period: string;
   image: SiteImageAsset;
+  /** 확인된 상세 페이지. 전용 기록이 있으면 그쪽으로, 없으면 소개·언론의 해당 안내로 잇는다. */
+  href: string;
 };
 
 export type LawyerActivitySection = {
@@ -82,6 +85,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "명례일반산업단지 MOU",
     subtitle: "법률지원 협약 체결",
     period: "2025.06.26",
+    href: "/명례산업단지법인등기",
     image: activityImage(
       imagePaths.activityMou,
       "명례일반산업단지 MOU 법률지원 협약",
@@ -93,6 +97,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "LH · 부산창경 협업",
     subtitle: "청년·시민 법률 지원 프로그램",
     period: "2025.07 ~ 09",
+    href: "/강의이력/lh-busan-ccei-life-law",
     image: activityImage(
       imagePaths.activityLhCollab,
       "LH 부산창조경제혁신센터 협업",
@@ -104,6 +109,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "해운대청년채움공간",
     subtitle: "청년 주거·디지털·창업·생활법률 특강",
     period: "2025 ~ 2026",
+    href: "/강의이력/haeundae-youth-space-jeonse-2026-10-02",
     image: activityImage(
       imagePaths.activityYouthSpace,
       "해운대청년채움공간 법률 강의",
@@ -115,6 +121,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "나가사키 사법서사회",
     subtitle: "부산지방법무사회 협약 행사 사회·통역",
     period: "2025.07.02",
+    href: "/media#community",
     image: activityImage(
       imagePaths.activityNagasaki,
       "나가사키 사법서사회 국제 교류",
@@ -126,6 +133,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "대한법무사협회장 표창",
     subtitle: "법무 업무 성실 수행·지역 기여",
     period: "2026.05.28",
+    href: "/about#awards",
     image: siteImages.about.policy.barAssociationAward,
   },
   {
@@ -134,6 +142,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "서울경제TV ‘조영구의 트렌드 핫이슈’",
     subtitle: "상속·법인·부동산 실무와 상담 원칙 소개",
     period: "2026.09",
+    href: "/media/sentv-trend-hot-issue-ahn-yoonjung",
     image: activityImage(
       imagePaths.activityTrendHotIssue,
       "서울경제TV 조영구의 트렌드 핫이슈 출연 — 다옴법무사사무소 안윤정 법무사",
@@ -147,6 +156,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "2026년 부산광역시 일자리위원회",
     subtitle: "위촉장 수여·민선9기 일자리대책 종합계획(안) 심의",
     period: "2026.12.11",
+    href: "/media#jobs",
     image: siteImages.about.policy.busanJobsBanner,
   },
   {
@@ -155,6 +165,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "부산광역시 일자리위원회",
     subtitle: "위원(민간위원 · 청년 분야)",
     period: "2026.12 ~ 2028.11",
+    href: "/about#appointments",
     image: siteImages.about.policy.busanJobsCertificate,
   },
   {
@@ -163,6 +174,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "청년예산 언박싱 2027",
     subtitle: "청년자문단 참가 및 질의",
     period: "2026.08.28",
+    href: "/media/kukinews-youth-budget-unboxing-2027",
     image: siteImages.about.policy.youthBudgetUnboxing,
   },
   {
@@ -171,6 +183,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "기획예산처 1기 청년자문단",
     subtitle: "장관 임명 자문위원",
     period: "2026.06 ~ 2027.06",
+    href: "/about#appointments",
     image: siteImages.about.policy.youthBudgetAdvisory,
   },
   {
@@ -179,6 +192,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "부산광역시 청년정책조정위원회",
     subtitle: "전문가 자문위원",
     period: "2026.04 ~ 2028.04",
+    href: "/about#appointments",
     image: siteImages.about.policy.busanYouthPolicy,
   },
   {
@@ -187,6 +201,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "해운대구 구정정책자문위원회 회의",
     subtitle: "2027년 업무계획·'해운대다움' 구상사업 검토",
     period: "2026.11.16",
+    href: "/about#appointments",
     image: siteImages.about.policy.haeundaePlan2027,
   },
   {
@@ -195,6 +210,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "해운대구구정 정책자문위원회",
     subtitle: "자문위원",
     period: "2025.10 ~ 2027.10",
+    href: "/about#appointments",
     image: siteImages.about.policy.haewoondaePolicy,
   },
   {
@@ -203,6 +219,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "민주평화통일자문회의",
     subtitle: "자문위원",
     period: "2025.11 ~ 2027.11",
+    href: "/about#appointments",
     image: siteImages.about.policy.peaceUnification,
   },
   {
@@ -211,6 +228,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "동부지원 무료법률상담",
     subtitle: "부산지방법무사회",
     period: "2025.08 ~",
+    href: "/media#community",
     image: activityImage(
       imagePaths.thumbEastDistrictCourt,
       "부산지방법원 동부지원 무료법률상담",
@@ -222,6 +240,7 @@ const externalActivityEntries: ExternalActivityItem[] = [
     title: "부산시민배심원단",
     subtitle: "시민배심원 활동",
     period: "2025.10",
+    href: "/media#policy",
     image: siteImages.about.policy.citizenJury,
   },
 ];
@@ -235,6 +254,7 @@ function externalActivitiesToRoles(): ActivityRole[] {
     period: item.period,
     subtitle: item.subtitle,
     image: item.image,
+    href: item.href,
   }));
 }
 
@@ -338,24 +358,28 @@ export const lawyerActivitySections: LawyerActivitySection[] = [
         subtitle: "다옴법무사사무소 법무사 안윤정",
         period: "위촉기간 2026.12.1 ~ 2028.11.30",
         image: siteImages.about.policy.busanJobsCertificate,
+        href: "/about#appointments",
       },
       {
         title: "신규 위원 위촉 기념사진",
         subtitle: "부산시청 12층 소회의실2",
         period: "2026.12.11",
         image: siteImages.about.policy.busanJobsGroupPhoto,
+        href: "/media#jobs",
       },
       {
         title: "일자리대책 종합계획(안) 심의",
         subtitle: "질의응답·자유토론",
         period: "2026.12.11",
         image: siteImages.about.policy.busanJobsMeeting,
+        href: "/media#jobs",
       },
       {
         title: "위원회 심의자료",
         subtitle: "민선9기 부산광역시 일자리대책 종합계획(안)",
         period: "2026.12.11",
         image: siteImages.about.policy.busanJobsMaterials,
+        href: "/media#jobs",
       },
     ],
   },

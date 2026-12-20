@@ -25,6 +25,7 @@ import { siteImages } from "@/lib/site-images";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const SCOPE_LABELS: Record<BusinessScopeLevel, string> = {
   "direct-support": "직접 지원",
@@ -149,27 +150,28 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       {content.stageCards.length ? (
         <ContentSection id="stages" title="기업 운영 단계별 법률실무">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {content.stageCards.map((card) => (
-              <li
-                key={card.title}
-                className="rounded-2xl border border-beige-dark bg-white p-4"
-              >
-                {card.href ? (
-                  <Link
-                    href={card.href}
-                    className="block no-underline hover:opacity-90"
-                  >
-                    <h3 className="font-semibold text-navy">{card.title}</h3>
-                    <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-                  </Link>
-                ) : (
-                  <>
-                    <h3 className="font-semibold text-navy">{card.title}</h3>
-                    <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-                  </>
-                )}
-              </li>
-            ))}
+            {content.stageCards.map((card) => {
+              const body = (
+                <>
+                  <h3 className="font-semibold text-navy">{card.title}</h3>
+                  <p className="mt-1 text-sm text-navy/70">{card.description}</p>
+                </>
+              );
+              return (
+                <li key={card.title} className="h-full">
+                  {card.href ? (
+                    <Link
+                      href={card.href}
+                      className="card-action flex h-full flex-col rounded-2xl p-4 no-underline"
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="card-static h-full rounded-2xl p-4">{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </ContentSection>
       ) : null}
@@ -200,7 +202,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       />
 
       <ContentSection id="scope" title="업무범위 구분 안내">
-        <div className="overflow-x-auto">
+        <ScrollTable>
           <table className="min-w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-beige-dark bg-cream/50">
@@ -221,7 +223,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </ContentSection>
 
       {content.recurringChecks?.length ? (
@@ -238,23 +240,28 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       {content.companyTypeCards?.length ? (
         <ContentSection id="company-types" title="기업 유형별 안내">
           <ul className="grid gap-3 sm:grid-cols-2">
-            {content.companyTypeCards.map((card) => (
-              <li
-                key={card.title}
-                className="rounded-2xl border border-beige-dark p-4"
-              >
-                <h3 className="font-semibold text-navy">{card.title}</h3>
-                <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-                {card.href ? (
-                  <Link
-                    href={card.href}
-                    className="mt-2 inline-flex text-sm font-medium text-navy underline-offset-2 hover:underline"
-                  >
-                    관련 안내 보기
-                  </Link>
-                ) : null}
-              </li>
-            ))}
+            {content.companyTypeCards.map((card) => {
+              const body = (
+                <>
+                  <h3 className="font-semibold text-navy">{card.title}</h3>
+                  <p className="mt-1 text-sm text-navy/70">{card.description}</p>
+                </>
+              );
+              return (
+                <li key={card.title} className="h-full">
+                  {card.href ? (
+                    <Link
+                      href={card.href}
+                      className="card-action flex h-full flex-col rounded-2xl p-4 no-underline"
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="card-static h-full rounded-2xl p-4">{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </ContentSection>
       ) : null}

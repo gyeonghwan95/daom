@@ -90,7 +90,7 @@ const inheritanceLecture: LecturePageContent = {
     { title: "금융기관·협회 담당자", description: "고객·회원 세미나" },
   ],
   institutionCards: [
-    { title: "상속 특강", topics: ["사망 뒤 3개월·6개월", "상속인과 상속분", "유언 다섯 방식", "생전 증여와 상속"] },
+    { title: "상속 특강", topics: ["사망 뒤 3개월·6개월", "상속인과 상속분", "유언 다섯 방식", "생전 증여와 상속"], href: "/situations/parent-passed-away" },
   ],
   formats,
   durationOptions: durationOptionsDefault,
@@ -145,6 +145,7 @@ const inheritanceLecture: LecturePageContent = {
     { href: "/부산상속등기", label: "부산 상속등기" },
     { href: "/부산상속포기", label: "부산 상속포기" },
     { href: "/상속", label: "상속 업무 안내" },
+    { href: "/situations/parent-passed-away", label: "부모님이 돌아가셨을 때" },
   ],
   historyIds: ["citizen-library-life-law", "self-support-housing-disputes-2026-09-30", "self-support-daily-dispute-survival"],
   ctaTitle: "상속 특강 일정을 문의하세요",

@@ -11,6 +11,7 @@ export type HomeActivityItem = {
   subtitle: string;
   period: string;
   image: ShowcaseImage;
+  href?: string;
 };
 
 export type HomePressItem = {

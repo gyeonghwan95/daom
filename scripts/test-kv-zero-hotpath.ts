@@ -126,12 +126,25 @@ async function main() {
     headers.includes("Cache-Control: public, max-age=0, must-revalidate"),
     "HTML stays short-cache",
   );
-  assert(
-    !/\/image\/\*[\s\S]*max-age=86400/.test(headers) &&
-      !headers.includes("/image/*"),
-    "unfingerprinted /image must not get a long TTL (OG·본문 사진 파일명 고정)",
-  );
-  assert(!headers.includes("/video/*"), "unfingerprinted /video must not get a long TTL");
+  // 파일명에 해시가 없는 사진·영상은 같은 이름으로 바뀔 수 있다. 2026-11-13부터 성능을 위해 1주일 캐시를 두되
+  // (public/_headers), 영구 캐시(1년·immutable)는 금지한다 — 바꾼 사진이 최대 1주일 안에는 반영되어야 한다.
+  const headersLf = headers.replace(/\r\n/g, "\n");
+  const headerBlock = (prefix: string) => {
+    const at = headersLf.indexOf(`\n${prefix}\n`);
+    if (at < 0) return "";
+    const rest = headersLf.slice(at + prefix.length + 2);
+    const next = rest.search(/\n\S/);
+    return next < 0 ? rest : rest.slice(0, next);
+  };
+  const maxAge = (block: string) => Number(block.match(/max-age=(\d+)/)?.[1] ?? 0);
+  for (const prefix of ["/image/*", "/video/*"]) {
+    const block = headerBlock(prefix);
+    assert(block.includes("Cache-Control"), `${prefix} 캐시 규칙을 public/_headers 에서 찾지 못함`);
+    assert(
+      !block.includes("immutable") && maxAge(block) <= 604800,
+      `unfingerprinted ${prefix} must not get more than a 1-week TTL (파일명 고정)`,
+    );
+  }
   assert(
     headers.includes("/_next/static/*") &&
       headers.includes("max-age=31536000, immutable"),

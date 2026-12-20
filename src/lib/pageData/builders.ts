@@ -10,6 +10,11 @@ import { getPressOriginalLinkLabel } from "@/lib/press-articles";
 import type { TopicHubPage } from "@/lib/topic-hubs/types";
 import type { NaverBlogPost } from "@/lib/naver-blog/types";
 import { getServiceLabel } from "@/lib/content/loader";
+import {
+  getBlogLandingLinks,
+  getCaseLandingLinks,
+  getFaqLandingLinks,
+} from "@/lib/internal-links/content-landings";
 import { faqs as faqEntries } from "@/lib/faq-data";
 import {
   HOME_H1,
@@ -738,12 +743,14 @@ export function buildPageDataFromLocalLanding(
     consultationExample: {
       title: page.consultationCase.title,
       body: page.consultationCase.summary,
+      href: page.consultationCase.href,
     },
     consultationExamples:
       page.slug === "부산상속법무사" || page.slug === "부산상속포기"
         ? page.consultationCases.map((caseItem) => ({
             title: caseItem.title,
             body: caseItem.summary,
+            href: caseItem.href,
           }))
         : undefined,
     internalLinks: [
@@ -955,6 +962,7 @@ export function buildPageDataFromService(service: ServiceDetail): PageData {
       ? {
           title: service.relatedCase.label,
           body: `${service.title} 사건과 유사한 상담이 있었습니다. 의뢰인 상황에 맞춰 절차·서류·비용을 단계별로 안내한 뒤 진행했습니다. 자세한 경과는 사례 페이지에서 확인하실 수 있습니다.`,
+          href: service.relatedCase.href,
         }
       : undefined,
     internalLinks: [
@@ -1006,6 +1014,7 @@ export function buildPageDataFromBlogMeta(meta: ContentMeta): PageData {
     ],
     consultationPoints: meta.tags.slice(0, 5),
     internalLinks: [
+      ...getBlogLandingLinks(meta.slug),
       ...(meta.relatedServices ?? []).map((slug) => ({
         href: serviceLinkPath(slug),
         label: getServiceLabel(slug),
@@ -1053,6 +1062,7 @@ export function buildPageDataFromCaseMeta(meta: ContentMeta): PageData {
       body: meta.description,
     },
     internalLinks: [
+      ...getCaseLandingLinks(meta.slug),
       ...(meta.relatedServices ?? []).map((slug) => ({
         href: serviceLinkPath(slug),
         label: getServiceLabel(slug),
@@ -1098,6 +1108,7 @@ export function buildPageDataFromFaqMeta(meta: ContentMeta): PageData {
       ? [{ question: faqEntry.question, answer: faqEntry.answer }]
       : [{ question: meta.title, answer: meta.description }],
     internalLinks: [
+      ...getFaqLandingLinks(meta.slug),
       ...(meta.relatedServices ?? []).map((slug) => ({
         href: serviceLinkPath(slug),
         label: getServiceLabel(slug),

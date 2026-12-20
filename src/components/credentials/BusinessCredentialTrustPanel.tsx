@@ -94,7 +94,7 @@ export function BusinessCredentialTrustPanel({
           return (
             <li
               key={item.id}
-              className="flex min-h-[7.5rem] gap-3 rounded-xl border border-beige-dark/80 bg-white p-4"
+              className="card-static flex min-h-[7.5rem] gap-3 rounded-xl p-4"
             >
               <DocIcon />
               <div className="min-w-0">

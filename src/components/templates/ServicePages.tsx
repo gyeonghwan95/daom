@@ -24,6 +24,7 @@ import {
   resolveCarouselOgImage,
 } from "@/lib/seo/carousel-images";
 import { getRelatedContentCarousel } from "@/lib/seo/page-visuals";
+import { isNoIndexPath } from "@/lib/seo/index-policy";
 import { serviceLinkPath } from "@/lib/seo/service-path";
 import { cardSummary } from "@/lib/text/card-summary";
 
@@ -41,8 +42,14 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
 
 export function ServicesIndexTemplate() {
   const cases = getAllContent("cases");
+  // 화면 카드와 ItemList(JSON-LD)는 색인되는 주소만 싣는다.
+  // 예: /services/inheritance-renunciation 은 noindex(canonical → /부산상속포기)라 목록에서 뺀다.
+  const related = getRelatedContentCarousel("/services", 8);
+  const indexable = related
+    ? { ...related, items: related.items.filter((item) => !isNoIndexPath(item.href)).slice(0, 7) }
+    : null;
   const seoCarousel =
-    getRelatedContentCarousel("/services", 7) ??
+    (indexable && indexable.items.length >= 4 ? indexable : null) ??
     getApprovedCarouselHubData("/services");
 
   return (
@@ -61,7 +68,7 @@ export function ServicesIndexTemplate() {
         currentPath="/services"
         relatedLinks={[
           ...getFeaturedDiagnosisLinks(),
-          ...getMainLandingHubLinks().slice(0, 6),
+          ...getMainLandingHubLinks().slice(0, 10),
           { href: "/about", label: "법무사 소개" },
           { href: "/location", label: "오시는 길" },
           { href: "/faq", label: "자주 묻는 질문" },

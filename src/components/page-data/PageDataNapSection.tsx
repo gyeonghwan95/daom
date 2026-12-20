@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { ConsultationButtons } from "@/components/consultation/ConsultationButtons";
 import { NapInfoBlock } from "@/components/layout/NapInfoBlock";
 import { getDirectConsultationChannels } from "@/lib/contact";
 import type { PageRelatedLink } from "@/lib/pageData/types";
+import { TextLink } from "@/components/ui/TextLink";
 
 function isExternalHref(href: string): boolean {
   return href.startsWith("http://") || href.startsWith("https://");
@@ -43,21 +43,13 @@ export function PageDataNapSection({ contactLinks }: PageDataNapSectionProps) {
           {contactLinks.map((link) => (
             <li key={link.href}>
               {isExternalHref(link.href) ? (
-                <a
-                  href={link.href}
-                  className="font-semibold text-navy underline-offset-2 hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <TextLink href={link.href}>
                   {link.label}
-                </a>
+                </TextLink>
               ) : (
-                <Link
-                  href={link.href}
-                  className="font-semibold text-navy underline-offset-2 hover:underline"
-                >
+                <TextLink href={link.href}>
                   {link.label}
-                </Link>
+                </TextLink>
               )}
             </li>
           ))}

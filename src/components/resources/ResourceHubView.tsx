@@ -17,7 +17,7 @@ export function ResourceCard({ guide, compact = false }: { guide: ResourceGuide;
   return (
     <Link
       href={resourcePath(guide.slug)}
-      className="group flex h-full flex-col rounded-2xl border border-beige-dark bg-white p-4 no-underline transition hover:border-navy/30 hover:shadow-sm md:p-5"
+      className="group flex h-full flex-col rounded-2xl border border-beige-dark bg-white p-4 no-underline transition hover:border-navy/30 hover:shadow-sm md:p-5 card-action"
       data-resource-card={guide.slug}
     >
       <span className="text-xs font-bold text-navy-light">{RESOURCE_CATEGORY_LABEL[guide.category]}</span>

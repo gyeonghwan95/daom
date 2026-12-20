@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { VisitNoticeBanner } from "@/components/contact/VisitNoticeBanner";
@@ -17,7 +18,8 @@ import { getNapInfo } from "@/lib/business-info";
 import { homeClosing } from "@/lib/home-content";
 import { easeOutSoft } from "@/lib/motion";
 
-export function HomeContactClosing() {
+/** children: 상담 패널 아래 붙일 서버 컴포넌트(홈에서는 협업 문의 띠) */
+export function HomeContactClosing({ children }: { children?: ReactNode }) {
   const channels = getDirectConsultationChannels();
   const { phone } = getContactInfo();
   const nap = getNapInfo();
@@ -25,7 +27,7 @@ export function HomeContactClosing() {
   const titleLines = homeClosing.title.split("\n");
 
   return (
-    <section className="home-closing relative w-full overflow-hidden py-8 md:py-14 lg:py-16">
+    <section className="home-closing relative w-full overflow-hidden py-8 md:py-12 lg:py-6">
       <Container>
         <Reveal variant="scaleIn">
           <div className="home-closing__panel">
@@ -113,13 +115,17 @@ export function HomeContactClosing() {
                 <span>{nap.address}</span>
               </p>
             </motion.div>
+
+            {/* 협업 안내 띠: 넓은 화면에서는 왼쪽 문구 아래 빈칸에, 휴대폰에서는 연락 버튼 다음에 온다 */}
+            {children ? <div className="home-closing__extra">{children}</div> : null}
           </div>
         </Reveal>
 
-        <p className="mt-6 text-center text-xs text-navy/70">
+        <p className="mt-3 text-center text-xs text-navy/70">
           {consultationCopy.inquiryNotice}
         </p>
-        <ConsultationFeeNotice className="mt-2 text-center" />
+        <ConsultationFeeNotice className="mt-1 text-center" />
+
       </Container>
     </section>
   );

@@ -25,6 +25,8 @@ export type LectureEvidenceRecord = {
   id: string;
   /** history.ts 항목 id — 없으면 강의 외 활동 */
   historyId?: string;
+  /** 강의 이력이 없을 때 연결할 기존 안내 */
+  href?: string;
   label: string;
   institution: string;
   date?: string;
@@ -221,6 +223,7 @@ export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
     id: "ev-myeongrye-mou",
     label: "명례일반산업단지 기업 법률지원 MOU",
     institution: "명례일반산업단지",
+    href: "/명례산업단지법인등기",
     status: "PARTIAL",
     groups: { enterprise: "RELATED" },
     publicNote: "입주기업에 법률 지원을 함께하는 협약입니다.",

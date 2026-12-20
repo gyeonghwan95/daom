@@ -15,6 +15,8 @@ import { PageShareButton } from "@/components/share/PageShareButton";
 type TrustHighlight = {
   label: string;
   value: string;
+  /** 근거를 확인할 수 있는 페이지 — 소개·언론 페이지의 해당 기록으로 바로 이동 */
+  href: string;
   icon: ReactNode;
 };
 
@@ -79,21 +81,25 @@ const highlights: TrustHighlight[] = [
   {
     label: "보유 자격",
     value: "법무사 · 공인중개사 · 신용관리사",
+    href: "/about#qualifications",
     icon: <CertificateIcon />,
   },
   {
     label: "수상",
     value: "대한법무사협회장 표창",
+    href: "/about#awards",
     icon: <AwardIcon />,
   },
   {
     label: "언론·방송",
     value: "서울경제TV · 부산일보 · 부산 MBC 외",
+    href: "/media",
     icon: <BroadcastIcon />,
   },
   {
     label: "강의·공공 위촉",
     value: "공공기관 법률 강의 · 부산시 청년정책 자문위원",
+    href: "/about#appointments",
     icon: <LectureIcon />,
   },
 ];
@@ -208,21 +214,24 @@ export function LawyerTrustShowcase() {
           {/* 2행: 자격·수상·언론·강의 — 넓으면 한 줄에 2개 */}
           <ul className="mt-5 grid gap-2.5 @lg:grid-cols-2 @3xl:gap-3">
             {highlights.map((item) => (
-              <li
-                key={item.label}
-                className="flex items-start gap-3 rounded-xl border border-navy/10 bg-white/90 px-3.5 py-3"
-              >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
-                  {item.icon}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-navy-light">
-                    {item.label}
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className="card-action flex h-full items-start gap-3 px-3.5 py-3 no-underline"
+                  data-cta={`trust-highlight-${item.label}`}
+                >
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
+                    {item.icon}
                   </span>
-                  <span className="mt-0.5 block text-sm font-semibold leading-snug text-navy">
-                    {item.value}
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-navy-light">
+                      {item.label}
+                    </span>
+                    <span className="mt-0.5 block text-sm font-semibold leading-snug text-navy">
+                      {item.value}
+                    </span>
                   </span>
-                </span>
+                </Link>
               </li>
             ))}
           </ul>

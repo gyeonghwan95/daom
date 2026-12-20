@@ -22,7 +22,7 @@ export function PartnerTypeGrid({ cards, sourcePage }: PartnerTypeGridProps) {
               partner_type: card.id,
             })
           }
-          className="group rounded-xl border border-beige-dark bg-white p-4 transition-colors hover:border-navy/30 hover:bg-beige/20 md:p-5"
+          className="card-action group rounded-xl border border-beige-dark bg-white p-4 transition-colors hover:border-navy/30 hover:bg-beige/20 md:p-5"
         >
           <h3 className="text-base font-semibold text-navy group-hover:underline md:text-lg">
             {card.title}
@@ -57,7 +57,7 @@ export function EngagementTypeSelector({
               service_type: card.id,
             })
           }
-          className="rounded-xl border border-beige-dark bg-beige/25 p-4 transition-colors hover:bg-beige/50 md:p-5"
+          className="card-action rounded-xl border border-beige-dark bg-beige/25 p-4 transition-colors hover:bg-beige/50 md:p-5"
         >
           <h3 className="text-sm font-semibold text-navy md:text-base">
             {card.title}

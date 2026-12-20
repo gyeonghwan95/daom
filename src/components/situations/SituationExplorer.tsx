@@ -7,6 +7,8 @@ import {
   SITUATION_CATEGORY_ORDER,
   type SituationCategoryId,
 } from "@/lib/situations";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/Button";
 
 export type SituationSearchItem = {
   slug: string;
@@ -121,7 +123,7 @@ export function SituationExplorer({
               <li key={item.slug}>
                 <Link
                   href={item.path}
-                  className="interactive-surface flex h-full flex-col rounded-2xl border border-red-200/80 bg-gradient-to-br from-white via-red-50/30 to-beige/30 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-red-300/80 sm:p-6"
+                  className="interactive-surface flex h-full flex-col rounded-2xl border border-red-200/80 bg-gradient-to-br from-white via-red-50/30 to-beige/30 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-red-300/80 sm:p-6 card-action card-action--urgent"
                 >
                   <span className="text-xs font-semibold uppercase tracking-wide text-red-700/80">
                     긴급
@@ -270,7 +272,7 @@ export function SituationExplorer({
               <li key={item.slug}>
                 <Link
                   href={item.path}
-                  className="interactive-surface flex h-full flex-col rounded-xl border border-navy/10 bg-white p-4 hover:border-navy/20 sm:p-5"
+                  className="interactive-surface flex h-full flex-col rounded-xl border border-navy/10 bg-white p-4 hover:border-navy/20 sm:p-5 card-action"
                 >
                   <span className="text-xs font-semibold text-navy-light">NEW</span>
                   <h3 className="mt-1 font-semibold text-navy">{item.cardTitle}</h3>
@@ -285,19 +287,15 @@ export function SituationExplorer({
       ) : null}
 
       {filteredGroups.length === 0 ? (
-        <div className="glossary-search__empty" role="status">
-          <p className="text-base font-semibold text-navy">검색 결과가 없습니다</p>
-          <p className="mt-2 text-sm leading-relaxed text-navy/70">
-            다른 키워드로 검색하거나 분류 필터를 바꿔 보세요.
-          </p>
-          <button
-            type="button"
-            onClick={clearSearch}
-            className="mt-4 text-sm font-semibold text-navy-light underline"
-          >
-            검색 초기화
-          </button>
-        </div>
+        <EmptyState
+          title="검색 결과가 없습니다"
+          description="다른 키워드로 검색하거나 분류 필터를 바꿔 보세요."
+          action={
+            <Button variant="secondary" size="sm" onClick={clearSearch}>
+              검색 초기화
+            </Button>
+          }
+        />
       ) : (
         filteredGroups.map((group) => (
           <section key={group.category} aria-labelledby={`situation-cat-${group.category}`}>
@@ -307,7 +305,7 @@ export function SituationExplorer({
               </h2>
               <Link
                 href={group.categoryPath}
-                className="text-sm font-semibold text-navy-light hover:text-navy"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-navy-light hover:text-navy"
               >
                 {group.label} 안내 →
               </Link>
@@ -317,7 +315,7 @@ export function SituationExplorer({
                 <li key={item.slug}>
                   <Link
                     href={item.path}
-                    className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 sm:p-6"
+                    className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 sm:p-6 card-action card-action--cued"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       {item.urgent ? (

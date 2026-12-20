@@ -18,7 +18,7 @@ export function SearchLoadingShortcut({ query, onNavigate }: SearchLoadingShortc
         <Link
           href={champion.href}
           onClick={onNavigate}
-          className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-beige-dark bg-white px-4 py-3 text-navy no-underline hover:bg-beige/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-beige-dark bg-white px-4 py-3 text-navy no-underline hover:bg-beige/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy card-action card-action--cued"
         >
           <span className="text-[0.9375rem] font-semibold">{champion.label} 안내</span>
           <span className="shrink-0 text-xs text-navy/70">바로가기</span>

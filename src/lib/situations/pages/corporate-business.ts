@@ -106,10 +106,12 @@ export const corporateBusinessPages = [
       { href: "/faq/company-establishment-documents-faq", label: "법인설립 서류" },
     ],
     extraLinks: [
+      { href: "/부산임원변경등기", label: "부산 임원변경등기 — 임기·과태료" },
+      { href: "/부산임원임기만료등기", label: "부산 임원 임기만료 등기" },
       { href: "/blog/director-change-registration-deadline-penalty", label: "임원변경 과태료" },
       { href: "/services/cases/yeonje-director-change-case", label: "임원변경 사례" },
-      { href: "/부산임원변경등기", label: "부산 임원변경등기 — 임기·과태료" },
       { href: "/부산법인등기", label: "부산 법인등기 안내" },
+      { href: "/resources/company-change", label: "법인 변경등기 전 준비자료" },
       { href: "/contact/inquiry", label: "간편 문의" },
     ],
     faqs: [
@@ -241,6 +243,7 @@ export const corporateBusinessPages = [
     extraLinks: [
       { href: "/services/cases/suyeong-company-establishment-case", label: "법인설립 사례" },
       { href: "/부산법인설립등기", label: "부산 법인설립등기 — 정관·자본금" },
+      { href: "/창업법무", label: "창업법무 안내" },
       { href: "/부산법인등기", label: "부산 법인등기 — 변경 안내" },
       { href: "/contact/inquiry", label: "간편 문의" },
     ],
@@ -370,6 +373,8 @@ export const corporateBusinessPages = [
       { href: "/faq/company-establishment-documents-faq", label: "법인 서류" },
     ],
     extraLinks: [
+      { href: "/부산임원변경등기", label: "부산 임원변경등기" },
+      { href: "/부산대표이사변경등기", label: "부산 대표이사변경등기" },
       { href: "/services/cases/yeonje-director-change-case", label: "임원변경 사례" },
       { href: "/부산법인등기", label: "부산 법인등기" },
       { href: "/부산상속등기", label: "부산 상속등기" },
@@ -502,6 +507,7 @@ export const corporateBusinessPages = [
     ],
     extraLinks: [
       { href: "/blog/director-change-registration-deadline-penalty", label: "법인등기 기한" },
+      { href: "/부산본점이전등기", label: "부산 본점이전등기" },
       { href: "/센텀법인등기", label: "센텀 법인등기" },
       { href: "/부산법인등기", label: "부산 법인등기" },
       { href: "/contact", label: "상담 문의" },
@@ -633,6 +639,8 @@ export const corporateBusinessPages = [
       { href: "/faq/how-to-book-consultation-faq", label: "상담 예약" },
     ],
     extraLinks: [
+      { href: "/부산임원변경등기", label: "부산 임원변경등기" },
+      { href: "/부산임원임기만료등기", label: "부산 임원 임기만료 등기" },
       { href: "/부산법무사", label: "부산 법무사 종합 안내" },
       { href: "/부산법무사비대면상담", label: "비대면상담 안내" },
       { href: "/blog/director-change-registration-deadline-penalty", label: "임원변경 과태료" },

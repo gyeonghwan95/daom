@@ -192,6 +192,8 @@ export function buildBusanCorporateRegistrationPage(
       { href: "/부산본점이전등기", label: "부산 본점이전등기" },
       { href: "/부산사업목적변경등기", label: "부산 사업목적 변경등기" },
       { href: "/부산유상증자등기", label: "부산 유상증자등기" },
+      { href: "/부산상호변경등기", label: "부산 상호변경등기" },
+      { href: "/부산지점설치등기", label: "부산 지점설치등기" },
       { href: "/부산감자등기", label: "부산 감자등기" },
       { href: "/해외대표이사주주법인등기", label: "외국인·해외 주주·임원이 있는 법인등기" },
       { href: "/부산법인법무사", label: "부산 법인 법무사 — 설립·변경·해산" },

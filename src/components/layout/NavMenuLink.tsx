@@ -116,7 +116,7 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
             </div>
             <Link
               href="/contact"
-              className="mt-4 inline-flex min-h-10 items-center justify-center rounded-lg border border-navy/15 bg-white px-3 text-sm font-medium text-navy no-underline hover:border-navy/30"
+              className="btn-secondary btn--sm mt-4"
               onClick={closeMenu}
             >
               상황만 남기고 상담 받기

@@ -9,6 +9,8 @@ import {
   corporateScopeRows,
   corporateSixAreaNav,
 } from "@/lib/local-landing/corporate-legal-operations-modules";
+import { TextLink } from "@/components/ui/TextLink";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 function CardGrid({
   id,
@@ -34,7 +36,7 @@ function CardGrid({
           <Link
             key={item.title}
             href={item.href}
-            className="block rounded-xl border border-navy/10 bg-white p-4 transition hover:border-navy/25 hover:bg-cream/40"
+            className="block rounded-xl border border-navy/10 bg-white p-4 transition hover:border-navy/25 hover:bg-cream/40 card-action"
           >
             <p className="font-semibold text-navy">{item.title}</p>
             <p className="mt-1 text-sm leading-relaxed text-navy/75">
@@ -87,7 +89,7 @@ export function CorporateLegalOperationsModules() {
           {corporateGrowthStageMap.map((column) => (
             <div
               key={column.stage}
-              className="rounded-xl border border-navy/10 bg-white p-4"
+              className="card-static p-4"
             >
               <p className="font-semibold text-navy">{column.stage}</p>
               <ul className="mt-3 space-y-2">
@@ -122,7 +124,7 @@ export function CorporateLegalOperationsModules() {
             <li key={row.item}>
               <Link
                 href={row.href}
-                className="block rounded-lg border border-navy/10 bg-white px-4 py-3 text-sm text-navy hover:border-navy/25"
+                className="block rounded-lg border border-navy/10 bg-white px-4 py-3 text-sm text-navy hover:border-navy/25 card-action"
               >
                 {row.item}
               </Link>
@@ -142,7 +144,7 @@ export function CorporateLegalOperationsModules() {
             중심으로 합니다.
           </p>
         </div>
-        <div className="overflow-x-auto">
+        <ScrollTable>
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-navy/15">
@@ -156,9 +158,9 @@ export function CorporateLegalOperationsModules() {
                 <tr key={row.area} className="border-b border-navy/10">
                   <td className="py-2 pr-3 align-top text-navy">
                     {row.href ? (
-                      <Link href={row.href} className="underline-offset-2 hover:underline">
+                      <TextLink href={row.href}>
                         {row.area}
-                      </Link>
+                      </TextLink>
                     ) : (
                       row.area
                     )}
@@ -169,20 +171,14 @@ export function CorporateLegalOperationsModules() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <p className="flex flex-wrap gap-3 text-sm">
-          <Link
-            href={corporateLegalInquiryHref}
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href={corporateLegalInquiryHref}>
             {corporateLegalHeroCta}
-          </Link>
-          <Link
-            href={`${corporateLegalInquiryHref}&docs=1`}
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          </TextLink>
+          <TextLink href={`${corporateLegalInquiryHref}&docs=1`}>
             {corporateLegalDocsCta}
-          </Link>
+          </TextLink>
         </p>
       </section>
     </div>

@@ -122,6 +122,7 @@ const youth: LecturePageContent = {
     {
       title: "청년·자립기관",
       topics: ["생활법률", "전세사기", "온라인 예방"],
+      href: "/전세사기예방교육",
     },
   ],
   formats: lectureFormatsDefault,
@@ -192,6 +193,7 @@ const youth: LecturePageContent = {
     { href: "/부산부동산특강", label: "부산 청년 부동산 특강" },
     { href: "/부산임대차교육", label: "부산 임대차 교육" },
     { href: "/부산청소년법률교육", label: "청소년 법률 교육" },
+    { href: "/부산대학교특강", label: "부산 대학교 특강" },
     { href: "/전세사기예방교육", label: "전세사기 예방교육" },
     { href: "/디지털법률교육", label: "디지털 법률교육" },
     { href: "/법률강의", label: "강의 안내" },
@@ -244,9 +246,9 @@ const startup: LecturePageContent = {
     { label: "범위", value: "사업자/법인, 동업·지분, 계약, 등기기한, 채권 기초" },
   ],
   topicCards: [
-    { title: "법인설립 기초", description: "개인 vs 법인" },
-    { title: "동업·지분", description: "역할과 문서" },
-    { title: "계약·미수금", description: "조항·내용증명 기초" },
+    { title: "법인설립 기초", description: "개인 vs 법인", href: "/부산법인설립등기" },
+    { title: "동업·지분", description: "역할과 문서", href: "/situations/법인-설립-처음" },
+    { title: "계약·미수금", description: "조항·내용증명 기초", href: "/부산기업채권관리" },
   ],
   audienceCards: [
     { title: "창업지원기관", description: "패키지·보육 프로그램" },
@@ -256,6 +258,7 @@ const startup: LecturePageContent = {
     {
       title: "창업보육·창경·센터",
       topics: ["법인설립", "계약", "등기기한"],
+      href: "/부산법인설립등기",
     },
   ],
   formats: lectureFormatsDefault,
@@ -330,6 +333,7 @@ const startup: LecturePageContent = {
     { href: "/강의문의", label: "문의" },
   ],
   relatedServiceLinks: [
+    { href: "/창업법무", label: "창업법무 안내" },
     { href: "/부산기업법률자문", label: "기업 법률실무 지원" },
     { href: "/부산법인설립등기", label: "법인설립등기" },
     { href: "/부산임원변경등기", label: "임원변경등기" },
@@ -498,16 +502,16 @@ const digital: LecturePageContent = {
     { label: "제외", value: "전문 수사·법정 지정교육 대체" },
   ],
   topicCards: [
-    { title: "SNS·게시글", description: "표현과 책임" },
-    { title: "개인정보", description: "수집·공유 주의" },
-    { title: "온라인 사기", description: "중고·피싱 예방" },
+    { title: "SNS·게시글", description: "표현과 책임", href: "/부산청소년법률교육" },
+    { title: "개인정보", description: "수집·공유 주의", href: "/부산청소년법률교육" },
+    { title: "온라인 사기", description: "중고·피싱 예방", href: "/situations/중고거래-분쟁" },
   ],
   audienceCards: [
     { title: "청년·학생", description: "디지털 시민 기초" },
     { title: "직장인·교직원", description: "SNS·메신저" },
   ],
   institutionCards: [
-    { title: "학교·기업·청년", topics: ["온라인 예방", "개인정보"] },
+    { title: "학교·기업·청년", topics: ["온라인 예방", "개인정보"], href: "/부산청소년법률교육" },
   ],
   formats: lectureFormatsDefault,
   durationOptions: durationOptionsDefault,
@@ -569,7 +573,10 @@ const digital: LecturePageContent = {
     { href: "/부산법률강사", label: "강사 섭외 기준" },
     { href: "/강의문의", label: "강의 문의" },
   ],
-  relatedServiceLinks: [],
+  relatedServiceLinks: [
+    { href: "/situations/중고거래-분쟁", label: "중고거래 분쟁 상황 안내" },
+    { href: "/부산청소년법률교육", label: "청소년 법률 교육" },
+  ],
   historyIds: ["youth-digital-law-guide"],
   ctaTitle: "디지털 법률교육을 문의하세요",
   ctaText: "연락처와 원하시는 내용만 적어도 됩니다. 대상 연령과 강조하고 싶은 주제가 있으면 함께 적어 주세요.",
@@ -598,8 +605,8 @@ const publicEdu: LecturePageContent = {
     { label: "불가 안내", value: "청렴·성희롱예방 등 자격 지정교육" },
   ],
   topicCards: [
-    { title: "생활법률", description: "직원 대상" },
-    { title: "계약·채권", description: "실무 기초" },
+    { title: "생활법률", description: "직원 대상", href: "/부산도서관법률특강" },
+    { title: "계약·채권", description: "실무 기초", href: "/부산기업채권관리" },
     { title: "디지털", description: "온라인 예방", href: "/디지털법률교육" },
   ],
   audienceCards: [
@@ -610,6 +617,7 @@ const publicEdu: LecturePageContent = {
     {
       title: "공사·공단·지자체",
       topics: ["생활법률", "계약", "디지털"],
+      href: "/기업법률교육",
     },
   ],
   formats: lectureFormatsDefault,

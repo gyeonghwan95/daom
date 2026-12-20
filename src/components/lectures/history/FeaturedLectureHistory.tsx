@@ -3,6 +3,7 @@ import type { LectureHistoryEntry } from "@/lib/lectures/types";
 import type { LectureTrackRecordSummary } from "@/lib/lectures/history-helpers";
 import { LectureHistoryGrid } from "./LectureHistoryGrid";
 import { LectureTrackRecordSummaryView } from "./LectureTrackRecordSummary";
+import { TextLink } from "@/components/ui/TextLink";
 
 type FeaturedLectureHistoryProps = {
   summary: LectureTrackRecordSummary;
@@ -40,12 +41,9 @@ export function FeaturedLectureHistory({
       {recent.length ? (
         <p className="text-sm text-navy/70">
           최근 확인된 강의는{" "}
-          <Link
-            href="/강의이력"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강의이력">
             강의 이력
-          </Link>
+          </TextLink>
           에서 더 볼 수 있습니다.
         </p>
       ) : null}

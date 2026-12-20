@@ -80,7 +80,7 @@ export function RemoteCostChecklist({
   return (
     <section
       id="remote-cost-checklist"
-      className={`rounded-xl border border-beige-dark bg-white p-5 sm:p-6 ${className}`}
+      className={`card-static rounded-xl p-5 sm:p-6 ${className}`}
       aria-labelledby="remote-cost-checklist-title"
     >
       <p className="text-xs font-semibold tracking-wide text-navy/70">

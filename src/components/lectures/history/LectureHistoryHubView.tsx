@@ -62,13 +62,13 @@ export function LectureHistoryHubView() {
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/강사소개"
-            className="inline-flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-4 text-sm font-medium text-navy no-underline hover:bg-beige"
+            className="btn-secondary btn--sm"
           >
             강사 소개
           </Link>
           <Link
             href="/법률강의"
-            className="inline-flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-4 text-sm font-medium text-navy no-underline hover:bg-beige"
+            className="btn-secondary btn--sm"
           >
             주요 강의 주제
           </Link>

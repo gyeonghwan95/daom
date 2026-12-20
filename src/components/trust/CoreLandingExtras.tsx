@@ -50,7 +50,7 @@ export function CoreLandingCases({
     <section
       id="core-cases"
       aria-labelledby="core-cases-title"
-      className="section-anchor h-full rounded-2xl border border-navy/10 bg-white/80 p-5 md:p-6"
+      className="card-static section-anchor h-full rounded-2xl p-5 md:p-6"
     >
       <h2 id="core-cases-title" className="section-heading">
         비슷한 상황의 상담 사례
@@ -60,17 +60,16 @@ export function CoreLandingCases({
       </p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {cases.map((item) => (
-          <li key={item.slug} className="rounded-xl border border-beige-dark bg-cream/50 p-4">
-            <p className="text-xs font-medium text-navy/70">
-              {item.category} · {item.region}
-            </p>
-            <Link
-              href={item.href}
-              className="mt-1 block text-[0.97rem] font-semibold leading-snug text-navy underline-offset-2 hover:underline"
-            >
-              {item.title}
+          <li key={item.slug}>
+            <Link href={item.href} className="card-action flex h-full flex-col p-4 no-underline">
+              <p className="text-xs font-medium text-navy/70">
+                {item.category} · {item.region}
+              </p>
+              <p className="mt-1 text-[0.97rem] font-semibold leading-snug text-navy">
+                {item.title}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-navy/70">{cardSummary(item.description, 80)}</p>
             </Link>
-            <p className="mt-2 text-sm leading-relaxed text-navy/70">{cardSummary(item.description, 80)}</p>
           </li>
         ))}
       </ul>
@@ -122,7 +121,7 @@ export function CoreLandingProcess({ path }: { path: string }) {
       </h2>
       <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         {steps.map((step, index) => (
-          <li key={step.title} className="rounded-xl bg-white/80 p-4">
+          <li key={step.title} className="card-static p-4">
             <p className="text-xs font-semibold text-navy/70">{index + 1}단계</p>
             <p className="mt-1 text-[0.97rem] font-semibold text-navy">{step.title}</p>
             <p className="mt-2 text-sm leading-relaxed text-navy/75">{step.body}</p>

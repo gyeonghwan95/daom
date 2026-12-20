@@ -90,7 +90,7 @@ export function AboutReviewVoices() {
           <li key={v.id}>
             <NaverPlaceReviewLink
               placement="profile_page"
-              className="about-voices__card review-preview__card"
+              className="about-voices__card review-preview__card card-action card-action--cued"
             >
               <span className="about-voices__topic">{v.topic}</span>
               <blockquote className="about-voices__quote">

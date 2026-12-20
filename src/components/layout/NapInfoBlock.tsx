@@ -113,6 +113,13 @@ export function NapInfoBlock({
           <dd className={valueClass}>{nap.businessRegistrationNumber}</dd>
         </div>
       ) : null}
+      {showBusinessRegistration ? (
+        // 법무사는 사무소가 있는 지역의 지방법무사회에 가입해야 한다 — JSON-LD memberOf 와 같은 내용을 화면에도 보인다.
+        <div className={isFooter ? "sm:col-span-2 lg:col-span-3" : "col-span-2"}>
+          <dt className={labelClass}>소속</dt>
+          <dd className={valueClass}>대한법무사협회 · 부산지방법무사회</dd>
+        </div>
+      ) : null}
     </dl>
   );
 }

@@ -30,7 +30,7 @@ export function LectureHistoryCard({
   const tags = entry.lectureCategory.slice(0, 3);
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-beige-dark bg-white transition hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-md focus-within:ring-2 focus-within:ring-navy/40">
+    <article className="card-action card-action--media group relative flex h-full flex-col overflow-hidden rounded-2xl border border-beige-dark bg-white transition hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-md focus-within:ring-2 focus-within:ring-navy/40">
       {image ? (
         <div className="relative aspect-[4/3] bg-beige">
           <Image
@@ -94,7 +94,7 @@ export function LectureHistoryCard({
               href={entry.blogUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center rounded-lg border border-beige-dark px-3 text-xs font-medium text-navy no-underline hover:bg-beige"
+              className="btn-secondary btn--sm"
             >
               네이버 블로그 원문
               <span className="sr-only"> (새 창)</span>

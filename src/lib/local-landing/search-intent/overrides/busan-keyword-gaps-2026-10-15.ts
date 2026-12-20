@@ -595,6 +595,9 @@ const 부산답변서작성: SearchIntentContent = {
   relatedServiceLinks: [
     civilHub,
     { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
+    { href: "/지급명령이의신청준비", label: "지급명령 이의신청 준비" },
+    { href: "/glossary/answer-brief", label: "답변서 용어" },
+    { href: "/blog/complaint-filing-required-materials", label: "소장 관련 준비 자료" },
     { href: "/부산소액소송", label: "부산 소액소송" },
     { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
   ],

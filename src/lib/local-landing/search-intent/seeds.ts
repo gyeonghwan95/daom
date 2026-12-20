@@ -1838,7 +1838,7 @@ export const searchIntentSeeds: SearchIntentSeed[] = [
     slug: "가압류신청서류준비",
     label: "가압류 신청 서류 준비",
     category: "concern",
-    serviceSlug: "real-estate-registration",
+    serviceSlug: "payment-order",
     keywords: [
       "가압류 신청 서류",
       "가압류 신청 준비",
@@ -1850,7 +1850,7 @@ export const searchIntentSeeds: SearchIntentSeed[] = [
     slug: "내용증명작성준비",
     label: "내용증명 작성 준비",
     category: "concern",
-    serviceSlug: "real-estate-registration",
+    serviceSlug: "certified-mail",
     keywords: [
       "내용증명 작성 준비",
       "내용증명 보내기 전",

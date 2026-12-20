@@ -32,6 +32,7 @@ import {
 } from "@/lib/quick-inquiry/client";
 import { HONEYPOT_FIELD } from "@/lib/quick-inquiry/shared";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
+import { useFocusFirstInvalid } from "@/components/ui/form/useFocusFirstInvalid";
 
 export type ConsultationInquiryFormProps = {
   defaultField?: string;
@@ -207,6 +208,7 @@ export function ConsultationInquiryForm({
     situation: intentPrefix ? `${intentPrefix}\n\n` : "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formRef, focusFirstInvalid] = useFocusFirstInvalid<HTMLFormElement>();
   const [token, setToken] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
@@ -276,6 +278,7 @@ export function ConsultationInquiryForm({
     const localErrors = validateLocal();
     if (Object.keys(localErrors).length > 0) {
       setErrors(localErrors);
+      focusFirstInvalid();
       return;
     }
 
@@ -347,12 +350,14 @@ export function ConsultationInquiryForm({
       else fieldErrors.form = result.message;
 
       setErrors(fieldErrors);
+      focusFirstInvalid();
       setResetSignal((n) => n + 1);
       setToken("");
     } catch {
       setErrors({
         form: "네트워크 연결을 확인해 주세요. 작성하신 내용은 그대로 유지됩니다.",
       });
+      focusFirstInvalid();
     } finally {
       setSubmitting(false);
     }
@@ -437,6 +442,7 @@ export function ConsultationInquiryForm({
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       className="inquiry-form card-surface"
       noValidate
@@ -838,7 +844,7 @@ export function ConsultationInquiryForm({
       ) : null}
 
       {errors.form ? (
-        <div className="inquiry-form__alert" role="alert">
+        <div className="inquiry-form__alert" role="alert" data-form-alert tabIndex={-1}>
           <span className="inquiry-form__alert-icon" aria-hidden>
             !
           </span>

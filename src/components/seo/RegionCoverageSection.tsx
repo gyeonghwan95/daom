@@ -3,6 +3,7 @@ import { REGION_COVERAGE } from "@/data/seo/region-coverage";
 import { AREA_LIFE_NOTES, getRegistryOffice } from "@/data/seo/registry-jurisdiction";
 import { getNeighborhoodTable } from "@/data/seo/neighborhood-jurisdiction";
 import { getInheritanceCourt } from "@/data/seo/inheritance-court-jurisdiction";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 /**
  * 시·도 상속 페이지 하단: 그 시·도의 시·군·구 전체를 안내한다.
@@ -42,7 +43,7 @@ function RegionCoverageCore({ path }: { path: string }) {
           아닌 등기소에서도 처리할 수 있습니다(부동산등기법 제7조의3). 상속포기·한정승인은 고인의 마지막
           주소지를 관할하는 가정법원에 신고합니다(가사소송법 제44조 제1항 제6호).
         </p>
-        <div className="overflow-x-auto rounded-xl border border-beige-dark">
+        <ScrollTable className="rounded-xl border border-beige-dark">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{`${sido} ${kind}별 원래 관할 등기소`}</caption>
             <thead className="bg-[var(--surface-muted)] text-navy/70">
@@ -75,7 +76,7 @@ function RegionCoverageCore({ path }: { path: string }) {
               })}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         {coverage.notes?.map((note) => (
           <p key={note} className="text-sm text-navy/80">
             {note}
@@ -102,7 +103,7 @@ export function NeighborhoodJurisdiction({ path }: { path: string }) {
     <section id="neighborhood-jurisdiction" className="readability-section section-anchor">
       <h2 className="section-heading">{table.title}</h2>
       <div className="readability-section__body mt-5 space-y-3 md:mt-6">
-        <div className="overflow-x-auto rounded-xl border border-beige-dark">
+        <ScrollTable className="rounded-xl border border-beige-dark">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{table.title}</caption>
             <thead className="bg-[var(--surface-muted)] text-navy/70">
@@ -130,7 +131,7 @@ export function NeighborhoodJurisdiction({ path }: { path: string }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         {table.note ? <p className="text-sm text-navy/80">{table.note}</p> : null}
         <p className="text-xs leading-relaxed text-navy/70">
           상속·유증 등기는 관할 특례(부동산등기법 제7조의3)로 다른 등기소에서도 신청할 수 있어, 위 등기소에 직접 가지 않고
@@ -163,7 +164,7 @@ function InheritanceCourtSection({ path }: { path: string }) {
               : `고인의 마지막 주소가 ${region}이면 그 주소를 관할하는 가정법원(가정법원이 없는 곳은 지방법원·지원)에 신고하며, 정확한 접수 법원은 주소로 확인해 드립니다.`}
         </p>
         {rows.length > 1 ? (
-          <div className="overflow-x-auto rounded-xl border border-beige-dark">
+          <ScrollTable className="rounded-xl border border-beige-dark">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">{`${region} 상속포기·한정승인 신고 법원`}</caption>
               <thead className="bg-[var(--surface-muted)] text-navy/70">
@@ -187,7 +188,7 @@ function InheritanceCourtSection({ path }: { path: string }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         ) : null}
         <p>
           기한은 상속개시가 있음을 안 날부터 3개월입니다(민법 제1019조 제1항). 빚이 더 많다는 사실을 중대한 과실 없이 늦게

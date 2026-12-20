@@ -129,6 +129,46 @@ function relatedLinksFor(spec: SeoLandingSpec): PageRelatedLink[] {
     }
   }
 
+  if (spec.slug === "수영구법인설립등기") {
+    links.unshift({
+      href: "/services/cases/suyeong-company-establishment-case",
+      label: "수영구 법인설립등기 사례",
+    });
+  }
+
+  if (
+    spec.serviceId === "payment-order" ||
+    spec.slug.includes("지급명령")
+  ) {
+    const paymentLinks: PageRelatedLink[] = [
+      { href: "/situations/payment-order-certified-mail", label: "지급명령·내용증명·소장 선택" },
+      { href: "/blog/payment-order-application-pre-check", label: "지급명령 신청 전 확인" },
+      { href: "/glossary/payment-order", label: "지급명령 용어" },
+      { href: "/지급명령자가진단", label: "지급명령 자가진단" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+      { href: "/지급명령이의신청준비", label: "지급명령 이의신청 준비" },
+      { href: "/부산가압류신청", label: "부산 가압류 신청" },
+      { href: "/tools/payment-order-fee-check", label: "지급명령 준비금액 체크" },
+      { href: "/민사소송", label: "민사·채권 안내" },
+    ];
+    if (spec.slug === "부산지방법원지급명령") {
+      paymentLinks.push({
+        href: "/부산지방법원동부지원지급명령",
+        label: "동부지원 지급명령",
+      });
+    } else if (spec.slug === "부산지방법원동부지원지급명령") {
+      paymentLinks.push({
+        href: "/부산지방법원지급명령",
+        label: "부산지방법원 지급명령",
+      });
+    }
+    for (const link of paymentLinks.reverse()) {
+      if (!links.some((item) => item.href === link.href)) {
+        links.unshift(link);
+      }
+    }
+  }
+
   links.push(
     { href: "/services", label: "업무안내" },
     { href: "/faq", label: "FAQ" },
@@ -238,7 +278,7 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
     sections,
     primaryKeywords,
     ogImage: getServiceImage(siteSlug ?? "inheritance-registration").src,
-    serviceSlug: siteSlug,
+    serviceSlug: siteSlug ?? spec.serviceId,
     landingPageType: mapLandingPageType(spec),
     regionKey: spec.regionKey,
     seoLandingType: spec.type,

@@ -20,7 +20,7 @@ export function BlogCard({
   external = false,
 }: BlogCardProps) {
   const className =
-    "interactive-surface card-surface group block overflow-hidden p-0 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/5";
+    "interactive-surface card-surface group block overflow-hidden p-0 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/5 card-action card-action--media card-action--cued";
 
   const content = (
     <>

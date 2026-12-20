@@ -126,7 +126,7 @@ export const districtProfiles: Record<string, DistrictProfile> = {
       "센텀 오피스 매매 소유권이전등기",
     ],
     directionsFromOffice:
-      "다옴법무사사무소는 센텀시티역·벡스코 인근에 있어 센텀·재송 의뢰인은 지하철·버스로 방문하기 편합니다.",
+      "다옴법무사사무소는 동해선 재송역·센텀역에서 걸어서 5분 거리라 센텀·재송 의뢰인은 지하철·버스로 방문하기 편합니다.",
   },
   ...extraDistrictProfiles,
 };

@@ -34,7 +34,7 @@ export function NationwidePageView({
               <li key={card.id}>
                 <Link
                   href={card.href}
-                  className="flex h-full flex-col rounded-xl border border-beige-dark bg-white p-4 no-underline shadow-sm transition-colors hover:bg-beige/30"
+                  className="flex h-full flex-col rounded-xl border border-beige-dark bg-white p-4 no-underline shadow-sm transition-colors hover:bg-beige/30 card-action"
                 >
                   <span className="text-base font-semibold text-navy">
                     {card.name}

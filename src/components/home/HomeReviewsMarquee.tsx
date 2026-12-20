@@ -10,11 +10,14 @@ type HomeReviewsMarqueeProps = {
   reviews: NaverPlaceReview[];
   /** 네이버 플레이스 방문자 후기 건수(평점 스키마 없이 건수만 표시) */
   reviewCount?: number;
+  /** 부모 높이를 가득 채운다(홈 업무 화면에서 카드 높이와 맞춤) */
+  fill?: boolean;
 };
 
 export function HomeReviewsMarquee({
   reviews,
   reviewCount,
+  fill = false,
 }: HomeReviewsMarqueeProps) {
   const countLabel =
     typeof reviewCount === "number" && reviewCount > 0
@@ -48,7 +51,7 @@ export function HomeReviewsMarquee({
   }
 
   return (
-    <div className="flex h-[14rem] flex-col md:h-[15.5rem]">
+    <div className={fill ? "flex h-full min-h-[18rem] flex-col" : "flex h-[14rem] flex-col md:h-[15.5rem]"}>
       <div className="mb-3 flex shrink-0 items-end justify-between gap-3">
         <div>
           <p className="home-section-label text-navy-light">Reviews</p>

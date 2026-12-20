@@ -73,7 +73,7 @@ const RESOURCES = [
   ["company-change", "썸네일-사무실_겨울 (4).jpg", "임원·본점 변경 전\n정리할 자료"],
 ].map(([slug, photo, title]) => ({
   set: "resource",
-  out: `/resources/og/${slug}-v2026.10.11-1.png`,
+  out: `/resources/og/${slug}-v2026.12.19-1.png`,
   photo: P + photo,
   title,
 }));

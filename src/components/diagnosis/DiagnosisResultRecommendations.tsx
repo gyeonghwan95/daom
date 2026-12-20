@@ -22,7 +22,7 @@ function LinkGroup({
           <li key={`${link.href}-${link.label}`}>
             <Link
               href={link.href}
-              className="interactive-surface card-surface flex min-h-11 items-center px-4 py-3 text-sm font-medium text-navy hover:bg-beige/40"
+              className="interactive-surface card-surface flex min-h-11 items-center px-4 py-3 text-sm font-medium text-navy hover:bg-beige/40 card-action card-action--cued"
             >
               {link.label} →
             </Link>

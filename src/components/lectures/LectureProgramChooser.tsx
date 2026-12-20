@@ -115,7 +115,7 @@ function CardGrid({
           <Link
             key={item.title}
             href={item.href}
-            className="block rounded-xl border border-navy/10 bg-white p-4 transition hover:border-navy/25 hover:bg-cream/40"
+            className="block rounded-xl border border-navy/10 bg-white p-4 transition hover:border-navy/25 hover:bg-cream/40 card-action"
           >
             <p className="font-semibold text-navy">{item.title}</p>
             <p className="mt-1 text-sm leading-relaxed text-navy/75">

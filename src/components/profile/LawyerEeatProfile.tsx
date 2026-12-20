@@ -22,6 +22,8 @@ import {
 } from "@/lib/lawyer-eeat-images";
 import { homeReviewedOn } from "@/lib/home-content";
 import { EeatFactThumb } from "@/components/profile/EeatFactThumb";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { animateOrder } from "@/lib/animate-style";
 import { resolveEeatThumb } from "@/lib/lawyer-eeat-images-server";
 
 type EeatFact = {
@@ -53,18 +55,20 @@ function EeatFactCard({
   stacked: boolean;
 }) {
   const clickable = Boolean(item.href);
+  const hasTextCue = clickable && item.ctaLabel !== "";
   const thumb = resolveEeatThumb(item.image);
+  const actionClass = hasTextCue ? "card-action card-action--cued" : "card-action";
   // 사진이 있는 카드는 사진을 카드 위쪽에 넓게(16:10) 보여 준다 — 작은 정사각 썸네일로는 위촉장·MOU·강의 장면을 알아보기 어렵다
   const shellClass = thumb
     ? `eeat-fact eeat-fact--media group flex h-full flex-col overflow-hidden rounded-xl border border-beige-dark bg-white ${
-        clickable ? EEAT_CARD_HOVER : ""
+        clickable ? `${EEAT_CARD_HOVER} ${actionClass} card-action--media` : "card-static"
       }`
     : stacked
       ? `eeat-stacked-fact group flex h-full flex-col rounded-xl border border-beige-dark bg-white px-3.5 py-3.5 md:px-5 md:py-4 ${
-          clickable ? EEAT_CARD_HOVER : ""
+          clickable ? `${EEAT_CARD_HOVER} ${actionClass}` : "card-static"
         }`
       : `eeat-fact group flex h-full items-start gap-3 rounded-xl border border-beige-dark bg-white px-3.5 py-3.5 md:gap-4 md:px-5 md:py-4 ${
-          clickable ? EEAT_CARD_HOVER : ""
+          clickable ? `${EEAT_CARD_HOVER} ${actionClass}` : "card-static"
         }`;
 
   const titleClass = clickable
@@ -160,13 +164,7 @@ function EeatFactCard({
   return <div className={shellClass}>{inner}</div>;
 }
 
-function EeatProfileFactList({
-  items,
-  stacked,
-}: {
-  items: EeatFact[];
-  stacked: boolean;
-}) {
+function EeatFactGrid({ items, stacked }: { items: EeatFact[]; stacked: boolean }) {
   return (
     <ul
       className={
@@ -181,6 +179,35 @@ function EeatProfileFactList({
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * 카드 목록. limit을 넘는 카드는 "더 보기"에 접어 둔다 — 소개 페이지가 한 분야만으로 화면 여러 장을 차지하지 않게.
+ * 접힌 카드도 HTML에 그대로 있다.
+ */
+function EeatProfileFactList({
+  items,
+  stacked,
+  limit,
+  moreLabel,
+}: {
+  items: EeatFact[];
+  stacked: boolean;
+  limit?: number;
+  moreLabel?: string;
+}) {
+  if (!limit || items.length <= limit) {
+    return <EeatFactGrid items={items} stacked={stacked} />;
+  }
+  const rest = items.slice(limit);
+  return (
+    <>
+      <EeatFactGrid items={items.slice(0, limit)} stacked={stacked} />
+      <Disclosure summary={moreLabel ?? "나머지 기록 보기"} count={rest.length} className="mt-4">
+        <EeatFactGrid items={rest} stacked={stacked} />
+      </Disclosure>
+    </>
   );
 }
 
@@ -237,7 +264,8 @@ function hasMoreItems(total: number, compact: boolean, limit = 2): boolean {
 }
 
 export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) {
-  const compact = variant === "compact";
+  if (variant === "compact") return <LawyerEeatCompact />;
+  const compact = false as boolean;
   const pressArticles = getAllPressArticles();
   const naverBlog = getNaverBlogUrl();
 
@@ -318,7 +346,23 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
               <p className="mt-2 text-xs font-medium text-navy/70">
                 프로필·안내 최종 확인: {homeReviewedOn}
               </p>
-            ) : null}
+            ) : (
+              <nav aria-label="기록 분야 바로가기" className="eeat-jumps">
+                {[
+                  { id: "experience", label: "실무경력", count: lawyerExperience.length },
+                  { id: "qualifications", label: "자격", count: getLawyerQualifications().length },
+                  { id: "awards", label: "수상", count: getLawyerAwards().length },
+                  { id: "appointments", label: "위원 위촉", count: getLawyerAppointments().length },
+                  { id: "lectures", label: "강의", count: lawyerLectures.length },
+                  { id: "press", label: "언론·기고", count: pressItems.length },
+                ].map((jump) => (
+                  <a key={jump.id} href={`#${jump.id}`} className="eeat-jump">
+                    {jump.label}
+                    <span className="eeat-jump__count">{jump.count}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
           </div>
           {compact ? (
             <Link href="/about" className="btn-secondary shrink-0">
@@ -345,6 +389,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
                         .filter(Boolean)
                         .join(" · "),
                       description: item.detail ?? item.name,
+                      href: "/about#credentials",
+                      ctaLabel: "",
                     }),
                   )}
                 />
@@ -362,6 +408,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
                     meta: [item.year, item.category].filter(Boolean).join(" · "),
                     description: item.detail ?? "",
                     image: eeatAwardThumbs[item.name],
+                    href: "/about#awards",
+                    ctaLabel: "",
                   }))}
                 />
               </EeatSection>
@@ -381,6 +429,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
                         .join(" · "),
                       description: item.summary,
                       image: eeatAppointmentThumbs[item.title],
+                      href: "/about#appointments",
+                      ctaLabel: "",
                     }),
                   )}
                 />
@@ -411,6 +461,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
           >
             <EeatProfileFactList
               stacked={!compact}
+              limit={3}
+              moreLabel="실무경력 더 보기"
               items={sliceItems(lawyerExperience, compact).map((item) => ({
                 term: item.title,
                 meta: item.period,
@@ -420,6 +472,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
             />
           </EeatSection>
 
+          {/* 다른 페이지의 /about#qualifications 링크가 이 자리로 온다 */}
+          <div id="qualifications" className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]">
           <EeatSection
             id="credentials"
             title="자격사항"
@@ -437,6 +491,7 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
               )}
             />
           </EeatSection>
+          </div>
 
           <EeatSection
             id="awards"
@@ -463,6 +518,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
           >
             <EeatProfileFactList
               stacked={!compact}
+              limit={3}
+              moreLabel="위원 위촉 기록 더 보기"
               items={sliceItems(getLawyerAppointments(), compact).map((item) => ({
                 term: item.title,
                 meta: [item.organization, item.period].filter(Boolean).join(" · "),
@@ -480,6 +537,8 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
           >
             <EeatProfileFactList
               stacked={!compact}
+              limit={3}
+              moreLabel="강의 기관 더 보기"
               items={sliceItems(lawyerLectures, compact).map((item) => ({
                 term: item.venue,
                 meta: [item.topic, item.period, item.audience && `대상: ${item.audience}`]
@@ -501,7 +560,12 @@ export function LawyerEeatProfile({ variant = "full" }: LawyerEeatProfileProps) 
             moreHref="/media#press"
             showMore={false}
           >
-            <EeatProfileFactList stacked={!compact} items={pressItems} />
+            <EeatProfileFactList
+              stacked={!compact}
+              limit={3}
+              moreLabel="언론·기고 더 보기"
+              items={pressItems}
+            />
           </EeatSection>
 
             </>
@@ -521,4 +585,139 @@ function ProfileFrame({
 }) {
   if (compact) return <Container>{children}</Container>;
   return <div>{children}</div>;
+}
+
+/**
+ * 홈 '대표 안윤정 법무사' — 자격·수상·위원 위촉을 한 화면 3열로 압축(2026-12-20, 예전 1,666px → 한 화면).
+ * 목록은 설명용 베이지 상자, 누르는 곳은 머리의 '더보기'와 표창 카드뿐이다(card-click-distinction).
+ */
+function LawyerEeatCompact() {
+  const qualifications = getLawyerQualifications().filter((item) => item.category !== "학력·교육");
+  const awards = getLawyerAwards();
+  const appointments = getLawyerAppointments();
+
+  return (
+    <section
+      id="lawyer-eeat"
+      className="home-eeat section-anchor scroll-mt-[calc(var(--header-height)+1rem)] w-full border-t border-beige-dark bg-cream/40 py-12 md:py-16 lg:py-8"
+      aria-labelledby="lawyer-eeat-heading"
+      itemScope
+      itemType="https://schema.org/Person"
+    >
+      <meta itemProp="name" content={lawyerProfileMeta.name} />
+      <meta itemProp="jobTitle" content={lawyerProfileMeta.jobTitle} />
+      <meta itemProp="worksFor" content={lawyerProfileMeta.organization} />
+      <link itemProp="url" href={lawyerProfileMeta.canonicalUrl} />
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-3xl" data-animate>
+            <p className="home-head__label">Expert Profile</p>
+            <h2 id="lawyer-eeat-heading" className="home-head__title">
+              대표 {lawyerProfileMeta.fullTitle}
+            </h2>
+            <p className="home-head__desc">
+              {lawyerProfileMeta.organization} 대표로 {lawyerProfileMeta.officeArea}에서 법무사 업무를 수행합니다. 어떤 사람이 내
+              일을 맡는지 궁금하실 분들을 위해 자격·수상·위촉 이력을 모았습니다.
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-navy/70">프로필·안내 최종 확인: {homeReviewedOn}</p>
+          </div>
+          <Link href="/about" className="btn-secondary shrink-0" data-animate>
+            전체 프로필 보기
+          </Link>
+        </div>
+
+        <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:gap-5">
+          <section
+            id="credentials"
+            aria-labelledby="credentials-heading"
+            className="home-eeat__panel lg:col-span-4"
+            data-animate
+            style={animateOrder(1)}
+          >
+            <div className="home-eeat__head">
+              <h3 id="credentials-heading">자격사항</h3>
+              <Link href="/about#credentials" aria-label="자격사항 더보기">
+                더보기 ›
+              </Link>
+            </div>
+            <ul className="home-eeat__rows">
+              {qualifications.map((item) => (
+                <li key={item.name}>
+                  <span className="home-eeat__row-title">{item.name}</span>
+                  <span className="home-eeat__row-meta">{[item.year, item.category].filter(Boolean).join(" · ")}</span>
+                  {item.detail ? <span className="home-eeat__row-detail">{item.detail}</span> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            id="awards"
+            aria-labelledby="awards-heading"
+            className="lg:col-span-3"
+            data-animate
+            style={animateOrder(2)}
+          >
+            <h3 id="awards-heading" className="sr-only">
+              수상
+            </h3>
+            {awards.slice(0, 1).map((item) => (
+              <Link
+                key={item.name}
+                href="/about#awards"
+                className="home-eeat__award spotlight group card-action card-action--media flex h-full flex-col overflow-hidden no-underline"
+              >
+                <EeatFactThumb image={resolveEeatThumb(eeatAwardThumbs[item.name])} layout="banner" />
+                <div className="flex flex-1 flex-col px-4 py-3.5">
+                  <span className="text-xs font-bold text-navy-light">수상 · {item.year}</span>
+                  <span className="mt-1 text-base font-bold leading-snug text-navy">{item.name}</span>
+                  <span className="mt-1 text-sm leading-relaxed text-navy/70">{item.detail}</span>
+                </div>
+              </Link>
+            ))}
+          </section>
+
+          <section
+            id="appointments"
+            aria-labelledby="appointments-heading"
+            className="home-eeat__panel lg:col-span-5"
+            data-animate
+            style={animateOrder(3)}
+          >
+            <div className="home-eeat__head">
+              <h3 id="appointments-heading">위원 위촉 {appointments.length}건</h3>
+              <Link href="/about#appointments" aria-label="위원 위촉 더보기">
+                더보기 ›
+              </Link>
+            </div>
+            <ul className="home-eeat__rows">
+              {appointments.map((item) => (
+                <li key={item.title}>
+                  <span className="home-eeat__row-title">{item.title}</span>
+                  <span className="home-eeat__row-meta">{[item.organization, item.period].filter(Boolean).join(" · ")}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section
+          id="practice-areas"
+          aria-labelledby="practice-areas-heading"
+          className="mt-5 flex flex-wrap items-center gap-2"
+          data-animate
+          style={animateOrder(4)}
+        >
+          <h3 id="practice-areas-heading" className="mr-1 text-sm font-bold text-navy">
+            주요 업무
+          </h3>
+          {lawyerProfileMeta.practiceAreas.map((area) => (
+            <span key={area} className="rounded-full bg-beige px-3 py-1.5 text-sm font-medium text-navy">
+              {area}
+            </span>
+          ))}
+        </section>
+      </Container>
+    </section>
+  );
 }

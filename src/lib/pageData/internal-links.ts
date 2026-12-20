@@ -208,6 +208,7 @@ export function getMainLandingHubLinks(): RelatedLink[] {
     { href: "/부산상속법무사", label: "부산 상속 법무사" },
     { href: "/부산법인법무사", label: "부산 법인 법무사" },
     { href: "/부산상속포기", label: "부산 상속포기" },
+    { href: "/부산한정승인", label: "부산 한정승인" },
     { href: "/해운대법무사", label: "해운대 법무사" },
     { href: "/센텀법무사", label: "센텀 법무사" },
     { href: "/부산여성법무사", label: "부산 여성 법무사" },

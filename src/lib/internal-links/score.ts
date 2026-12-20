@@ -78,16 +78,25 @@ function hasReverseRelation(
   return includesSlug(list, source.slug);
 }
 
+const GENERIC_TAGS = new Set(
+  ["부산 법무사", "다옴법무사사무소", "faq", "전국", "비대면", "해운대 법무사"].map(
+    normalizeTag,
+  ),
+);
+
 function countTagOverlap(
   sourceTags: string[] | undefined,
   targetTags: string[] | undefined,
 ): number {
   if (!sourceTags?.length || !targetTags?.length) return 0;
-  const normalized = new Set(sourceTags.map(normalizeTag));
-  return targetTags.reduce(
-    (count, tag) => (normalized.has(normalizeTag(tag)) ? count + 1 : count),
-    0,
+  const normalized = new Set(
+    sourceTags.map(normalizeTag).filter((tag) => !GENERIC_TAGS.has(tag)),
   );
+  return targetTags.reduce((count, tag) => {
+    const key = normalizeTag(tag);
+    if (GENERIC_TAGS.has(key)) return count;
+    return normalized.has(key) ? count + 1 : count;
+  }, 0);
 }
 
 function sharesServiceDomain(
@@ -117,6 +126,19 @@ export function scoreCatalogItem(
 
   const tagOverlap = countTagOverlap(source.tags, target.tags);
   score += tagOverlap * TAG_SCORE;
+
+  const sourceSlugs = collectSourceServiceSlugs(source);
+  const targetSlugs = collectSourceServiceSlugs(target);
+  if (sourceSlugs.some((slug) => targetSlugs.includes(slug))) {
+    score += SERVICE_SCORE + 10;
+  }
+  if (
+    target.kind === "glossary" &&
+    source.serviceSlug &&
+    target.slug.normalize("NFC") === source.serviceSlug.normalize("NFC")
+  ) {
+    score += 24;
+  }
 
   if (categoriesMatch(source.category, target.category)) {
     score += CATEGORY_SCORE;

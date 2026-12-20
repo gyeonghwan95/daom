@@ -63,7 +63,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
                 카드 안에 링크가 여러 개라 카드 전체를 링크로 만들 수 없다. 카드 자체의 hover 효과(눌릴 것처럼 보임)는 빼고,
                 진단 링크 한 줄 한 줄을 44px 높이의 누르기 쉬운 행으로 만든다(예전엔 글자 높이 20px만 눌렸다, 2026-11-15).
               */}
-              <article className="card-surface flex h-full flex-col px-4 py-5 md:px-5">
+              <article className="card-static flex h-full flex-col px-4 py-5 md:px-5">
                 <h3 className="text-lg font-semibold text-navy">{category.title}</h3>
                 <p className="mt-1 text-sm text-navy/70">{category.description}</p>
                 <ul className="mt-3 flex flex-1 flex-col gap-0.5">
@@ -105,7 +105,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
             <li key={item.slug}>
               <Link
                 href={`/${item.slug}`}
-                className="interactive-surface card-surface flex min-h-[4.5rem] flex-col justify-center px-4 py-4 hover:bg-beige/40 md:px-5"
+                className="card-action card-surface flex min-h-[4.5rem] flex-col justify-center px-4 py-4 md:px-5"
               >
                 <span className="font-semibold text-navy">{item.label}</span>
                 <span className="mt-1 text-sm text-navy/70">

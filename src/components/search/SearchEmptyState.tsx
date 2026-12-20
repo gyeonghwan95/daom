@@ -22,14 +22,14 @@ export function SearchEmptyState({ query, onNavigate }: SearchEmptyStateProps) {
         <Link
           href="/services"
           onClick={onNavigate}
-          className="rounded-lg border border-beige-dark bg-white px-3 py-2 text-xs font-medium text-navy no-underline hover:bg-beige"
+          className="btn-secondary btn--sm"
         >
           전체 업무 보기
         </Link>
         <Link
           href="/자가진단"
           onClick={onNavigate}
-          className="rounded-lg border border-beige-dark bg-white px-3 py-2 text-xs font-medium text-navy no-underline hover:bg-beige"
+          className="btn-secondary btn--sm"
         >
           자가진단 보기
         </Link>

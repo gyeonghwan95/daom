@@ -28,7 +28,7 @@ export default function BlogPage() {
         currentPath="/blog"
         intro="다옴법무사사무소의 최신 법률정보와 실제 상담 사례, 강의 소식은 네이버 블로그에서 확인하실 수 있습니다. 아래 버튼을 눌러 공식 블로그로 이동해 주세요."
         relatedLinks={[
-          ...getMainLandingHubLinks().slice(0, 8),
+          ...getMainLandingHubLinks().slice(0, 10),
           { href: "/faq", label: "자주 묻는 질문" },
           { href: "/services", label: "업무안내" },
           { href: "/업무사례", label: "업무 사례" },

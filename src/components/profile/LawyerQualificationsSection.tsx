@@ -34,7 +34,7 @@ function QualificationBadge({
           ? "relative overflow-hidden rounded-xl border border-amber-200/90 bg-gradient-to-br from-amber-50 via-white to-beige/60 p-4 shadow-sm shadow-amber-900/5 md:p-5"
           : category === "education"
             ? "rounded-xl border border-navy/10 bg-gradient-to-br from-white to-beige/40 p-4 md:p-5"
-            : "rounded-xl border border-beige-dark bg-white p-4 text-center shadow-sm shadow-navy/5 transition-shadow hover:shadow-md hover:shadow-navy/8 md:p-5"
+            : "card-static p-4 text-center md:p-5"
       }
     >
       {isAward ? (

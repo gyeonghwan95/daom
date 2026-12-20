@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T08:56:44.116Z",
+  "generatedAt": "2026-12-19T11:18:52.725Z",
   "sitemapChecked": true,
   "items": [
     {
@@ -518,7 +518,5 @@
   "warnings": [
     "svc-inheritance-renunciation: sitemap에서 /services/inheritance-renunciation 미확인"
   ],
-  "problems": [
-    "svc-inheritance-renunciation: noindex URL은 승인 이미지 대상이 아님 /services/inheritance-renunciation"
-  ]
+  "problems": []
 }

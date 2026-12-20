@@ -44,6 +44,7 @@ export function AboutExternalActivitiesMarquee() {
               title={item.title}
               subtitle={item.subtitle}
               meta={item.period}
+              href={item.href}
             />
           ))}
         </InfiniteMarquee>

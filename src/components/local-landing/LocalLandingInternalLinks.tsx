@@ -143,7 +143,7 @@ export function LocalLandingInternalLinks({
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-beige/30 px-3 text-sm font-medium text-navy no-underline hover:bg-beige/50"
+                  className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-beige/30 px-3 text-sm font-medium text-navy no-underline hover:bg-beige/50 card-action"
                 >
                   {link.label}
                 </Link>

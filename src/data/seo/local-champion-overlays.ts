@@ -65,9 +65,9 @@ export const LOCAL_CHAMPION_OVERLAYS: Record<string, LocalChampionOverlay> = {
     ],
     faqs: [
       {
-        question: "민락역과 민락동 법무사 안내는 다른 페이지인가요?",
+        question: "민락역 주변 부동산도 상담하나요?",
         answer:
-          "같은 생활권을 봅니다. 역 주변 부동산도 이 안내에서 함께 보시면 됩니다.",
+          "네. 민락역 주변 아파트·상가도 민락동과 같은 수영구 생활권으로 함께 상담합니다.",
       },
       {
         question: "민락 오피스텔·상가 매매도 상담할 수 있나요?",
@@ -114,7 +114,7 @@ export const LOCAL_CHAMPION_OVERLAYS: Record<string, LocalChampionOverlay> = {
       },
       {
         title: "잔금·대출이 있는 매매의 경우",
-        body: "잔금대출이 포함된 매매는 매도인 근저당 말소, 소유권이전, 매수인 신규 근저당 설정 순서를 은행과 맞춰야 합니다. ‘부산 은행 등기’ 검색과 같은 실무 흐름입니다.",
+        body: "잔금대출이 포함된 매매는 매도인 근저당 말소, 소유권이전, 매수인 신규 근저당 설정 순서를 은행과 맞춰야 합니다.",
         links: [
           { href: "/부산잔금대출근저당", label: "잔금대출·근저당 연동" },
           { href: "/부산근저당말소등기", label: "근저당 말소" },
@@ -123,9 +123,9 @@ export const LOCAL_CHAMPION_OVERLAYS: Record<string, LocalChampionOverlay> = {
     ],
     faqs: [
       {
-        question: "양정역 법무사는 어디서 보나요?",
+        question: "양정역 주변 사건도 상담하나요?",
         answer:
-          "양정역 주변도 양정동과 같은 생활권으로 안내합니다. 소재지와 업무 종류를 알려주시면 됩니다.",
+          "네. 양정역 주변도 양정동과 같은 부산진구 생활권으로 상담합니다. 소재지와 업무 종류를 알려주시면 됩니다.",
       },
     ],
     serviceLinks: [
@@ -163,11 +163,6 @@ export const LOCAL_CHAMPION_OVERLAYS: Record<string, LocalChampionOverlay> = {
       },
     ],
     faqs: [
-      {
-        question: "복산동 법무사는 어디서 보나요?",
-        answer:
-          "공식 행정동과 검색어가 다를 수 있어, 동래구 Host에서 소재지를 확인한 뒤 온천·사직·동래역 등 인접 안내로 연결합니다. 지역명만 바꾼 별도 페이지는 만들지 않습니다.",
-      },
     ],
     serviceLinks: [
       { href: "/부산법무사", label: "부산 전역 업무 선택 안내" },

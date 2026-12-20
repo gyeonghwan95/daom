@@ -13,7 +13,7 @@ export function CaseExplorerCard({ record }: CaseExplorerCardProps) {
   return (
     <Link
       href={record.href}
-      className="interactive-surface card-surface group block overflow-hidden p-0 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/5"
+      className="interactive-surface card-surface group block overflow-hidden p-0 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/5 card-action card-action--media card-action--cued"
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-beige-dark">
         <SiteImage

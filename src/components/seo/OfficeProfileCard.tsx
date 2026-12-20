@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { officeHours, officeLocation } from "@/lib/office-location";
 import { REVIEW_AVG_RATING, REVIEW_TOTAL } from "@/lib/naver-place-reviews/static-quotes";
 import { defaultContact } from "@/lib/contact";
@@ -53,7 +54,7 @@ export function OfficeProfileCard({ path }: { path?: string }) {
     <section
       aria-labelledby="office-profile-heading"
       data-office-profile
-      className="mt-4 rounded-2xl border border-beige-dark bg-white px-4 py-4 sm:px-5 md:mt-5"
+      className="card-static mt-4 rounded-2xl px-4 py-4 sm:px-5 md:mt-5"
     >
       <h2 id="office-profile-heading" className="text-base font-semibold text-navy">
         다옴법무사사무소 한눈에 보기
@@ -66,6 +67,11 @@ export function OfficeProfileCard({ path }: { path?: string }) {
           </div>
         ))}
       </dl>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border-t border-beige-dark/70 pt-2 text-sm font-medium text-navy">
+        <Link href="/about">법무사 소개</Link>
+        <Link href="/location">오시는 길</Link>
+        <Link href="/reviews">고객후기</Link>
+      </p>
     </section>
   );
 }

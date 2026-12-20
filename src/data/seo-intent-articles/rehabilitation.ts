@@ -51,10 +51,6 @@ export const rehabilitationSeoIntentArticles: SeoIntentArticle[] = [
       ],
       faq: [
         {
-          question: "기존 블로그 글과 다른가요?",
-          answer: "신청 전 일반 안내 글이 있다면, 이 글은 상담 시 가져올 서류 체크리스트에 가깝습니다.",
-        },
-        {
           question: "부산회생법원 사건인가요?",
           answer: "주소지 관할 법원이 정해집니다. 부산 거주자는 부산회생법원 관할일 수 있습니다.",
         },

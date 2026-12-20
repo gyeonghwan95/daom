@@ -15,6 +15,7 @@ import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { TextLink } from "@/components/ui/TextLink";
 
 type SituationCategoryHubViewProps = {
   page: PageData;
@@ -66,7 +67,7 @@ export function SituationCategoryHubView({
             <li key={situation.slug}>
               <Link
                 href={situation.path}
-                className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 sm:p-6"
+                className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 sm:p-6 card-action card-action--cued"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {situation.urgent ? (
@@ -98,9 +99,9 @@ export function SituationCategoryHubView({
       <section className="rounded-2xl border border-beige-dark bg-beige/25 p-5 sm:p-6">
         <h2 className="text-base font-semibold text-navy sm:text-lg">다른 분류 보기</h2>
         <p className="mt-2 text-sm text-navy/70">
-          <Link href="/situations" className="font-semibold text-navy-light hover:text-navy">
+          <TextLink href="/situations">
             상황별 법률문제 전체 안내
-          </Link>
+          </TextLink>
           에서 다른 분류와 검색도 이용할 수 있습니다.
         </p>
       </section>

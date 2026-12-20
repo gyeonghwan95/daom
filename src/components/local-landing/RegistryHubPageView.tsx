@@ -127,22 +127,30 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
         </p>
         <div className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {registryHubSituations.map((card) => (
-            <InfoCard key={card.title} variant="highlight">
+            <InfoCard
+              key={card.title}
+              variant="highlight"
+              // 갈 곳이 하나면 카드 전체가 그 안내로 이동한다
+              href={card.links.length === 1 ? card.links[0].href : undefined}
+              cue={card.links[0]?.label}
+            >
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {card.title}
               </h3>
-              <ul className="mt-3 space-y-2">
-                {card.links.map((link) => (
-                  <li key={link.href + link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm font-medium text-navy underline-offset-2 hover:underline md:text-base"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {card.links.length === 1 ? null : (
+                <ul className="mt-3 space-y-2">
+                  {card.links.map((link) => (
+                    <li key={link.href + link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-sm font-medium text-navy underline-offset-2 hover:underline md:text-base"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </InfoCard>
           ))}
         </div>
@@ -246,7 +254,7 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
         </p>
         <div className="grid items-stretch gap-4 md:grid-cols-3">
           {registryHubCases.map((item) => (
-            <InfoCard key={item.href}>
+            <InfoCard key={item.href} href={item.href} cue="사례 자세히 보기">
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {item.title}
               </h3>
@@ -265,14 +273,6 @@ export function RegistryHubPageView({ page }: RegistryHubPageViewProps) {
               <p className="mt-2 text-sm leading-relaxed text-navy/85">
                 <span className="font-medium text-navy">서류. </span>
                 {item.documents}
-              </p>
-              <p className="mt-auto pt-3">
-                <Link
-                  href={item.href}
-                  className="text-sm font-medium text-navy underline-offset-2 hover:underline"
-                >
-                  사례 자세히 보기
-                </Link>
               </p>
             </InfoCard>
           ))}

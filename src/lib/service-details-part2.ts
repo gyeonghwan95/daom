@@ -194,6 +194,10 @@ export const serviceDetailsPart2: ServiceDetail[] = [
       label: "연제구 임원변경등기 사례",
     },
     relatedLinks: [
+      { href: "/부산법인등기", label: "부산 법인등기" },
+      { href: "/부산유상증자등기", label: "부산 유상증자등기" },
+      { href: "/부산사업목적변경등기", label: "부산 사업목적변경등기" },
+      { href: "/부산법인해산청산등기", label: "부산 법인 해산청산등기" },
       { href: "/services/company-establishment", label: "법인설립등기" },
       { href: "/services/director-change", label: "임원변경등기" },
       { href: "/services/real-estate-registration", label: "부동산등기" },
@@ -327,6 +331,9 @@ export const serviceDetailsPart2: ServiceDetail[] = [
       label: "연제구 임원변경등기 사례",
     },
     relatedLinks: [
+      { href: "/부산임원변경등기", label: "부산 임원변경등기" },
+      { href: "/부산대표이사변경등기", label: "부산 대표이사변경등기" },
+      { href: "/부산임원임기만료등기", label: "부산 임원 임기만료 등기" },
       { href: "/services/corporate-registration", label: "법인등기" },
       { href: "/services/company-establishment", label: "법인설립등기" },
       { href: "/office", label: "사무소 소개" },

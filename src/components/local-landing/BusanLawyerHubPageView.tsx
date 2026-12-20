@@ -40,6 +40,7 @@ import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { TextLink } from "@/components/ui/TextLink";
 
 type BusanLawyerHubPageViewProps = {
   page: PageData;
@@ -128,25 +129,32 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
         </p>
         <div className="grid items-stretch gap-3 sm:grid-cols-2">
           {busanLawyerHubSituations.map((card) => (
-            <InfoCard key={card.title} variant="highlight">
+            <InfoCard
+              key={card.title}
+              variant="highlight"
+              href={card.links.length === 1 ? card.links[0].href : undefined}
+              cue={card.links[0]?.label}
+            >
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {card.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-navy/80">
                 {card.body}
               </p>
-              <ul className="mt-3 space-y-2">
-                {card.links.map((link) => (
-                  <li key={link.href + link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm font-medium text-navy underline-offset-2 hover:underline md:text-base"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {card.links.length === 1 ? null : (
+                <ul className="mt-3 space-y-2">
+                  {card.links.map((link) => (
+                    <li key={link.href + link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-sm font-medium text-navy underline-offset-2 hover:underline md:text-base"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </InfoCard>
           ))}
         </div>
@@ -258,12 +266,9 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
           <InfoCard title="방문">
             <p className="text-sm leading-relaxed text-navy/80">
               {busanLawyerHubNap.visit}{" "}
-              <Link
-                href="/location"
-                className="font-medium text-navy underline-offset-2 hover:underline"
-              >
+              <TextLink href="/location">
                 오시는 길
-              </Link>
+              </TextLink>
             </p>
           </InfoCard>
         </div>
@@ -276,7 +281,7 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
         </p>
         <div className="grid items-stretch gap-4 md:grid-cols-3">
           {busanLawyerHubCases.map((item) => (
-            <InfoCard key={item.href}>
+            <InfoCard key={item.href} href={item.href} cue="사례 자세히 보기">
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {item.title}
               </h3>
@@ -291,14 +296,6 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
               <p className="mt-2 text-sm leading-relaxed text-navy/85">
                 <span className="font-medium text-navy">진행. </span>
                 {item.next}
-              </p>
-              <p className="mt-auto pt-3">
-                <Link
-                  href={item.href}
-                  className="text-sm font-medium text-navy underline-offset-2 hover:underline"
-                >
-                  사례 자세히 보기
-                </Link>
               </p>
             </InfoCard>
           ))}

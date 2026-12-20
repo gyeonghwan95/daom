@@ -63,7 +63,7 @@ const REAL_ESTATE_DOCUMENTS: PageToolCallout = {
 
 const SALE_COST: PageToolCallout = {
   href: "/소유권이전등기비용#cost-estimator",
-  lead: "매매가격과 주택 수만 넣으면 취득세·지방교육세·농어촌특별세와 등기신청수수료가 계산됩니다.",
+  lead: "매매가격과 부동산 종류(주택이면 주택 수까지)를 넣으면 취득세·지방교육세·농어촌특별세와 등기신청수수료가 계산됩니다.",
   cta: "매매등기 비용 계산하기",
 };
 

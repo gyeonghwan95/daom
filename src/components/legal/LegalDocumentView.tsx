@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -6,6 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedLinks } from "@/components/page/RelatedLinks";
 import type { LegalDocument } from "@/lib/legal";
 import { getSiteUrl } from "@/lib/site-url";
+import { TextLink } from "@/components/ui/TextLink";
 
 type LegalDocumentViewProps = {
   document: LegalDocument;
@@ -78,12 +78,9 @@ export function LegalDocumentView({
           <ol className="mt-3 grid gap-2 text-sm text-navy/85 sm:grid-cols-2">
             {document.sections.map((section) => (
               <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="underline-offset-2 hover:underline"
-                >
+                <TextLink href={`#${section.id}`}>
                   {section.title}
-                </a>
+                </TextLink>
               </li>
             ))}
           </ol>
@@ -120,12 +117,9 @@ export function LegalDocumentView({
 
         <p className="text-sm text-navy/70">
           관련 문서:{" "}
-          <Link
-            href={counterpart.href}
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href={counterpart.href}>
             {counterpart.label}
-          </Link>
+          </TextLink>
         </p>
 
         <RelatedLinks

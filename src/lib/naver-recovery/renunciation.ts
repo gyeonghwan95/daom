@@ -324,6 +324,47 @@ export const renunciationRecoverySpec: Omit<NaverRecoverySpec, "slug" | "path"> 
         },
       ],
     },
+    {
+      id: "related-guides",
+      title: "이어서 확인할 상속포기 안내",
+      blocks: [
+        {
+          kind: "cards",
+          items: [
+            {
+              title: "상속포기 기한 FAQ",
+              body: "상속개시를 안 날부터 3개월을 어떻게 세는지 짧게 확인합니다.",
+              link: { href: "/faq/inheritance-renunciation-deadline", label: "상속포기 기한 FAQ" },
+            },
+            {
+              title: "상속포기 용어",
+              body: "포기 신고의 뜻과 단순승인과의 차이를 용어 안내에서 봅니다.",
+              link: { href: "/glossary/inheritance-renunciation", label: "상속포기 용어" },
+            },
+            {
+              title: "상속포기·한정승인 선택",
+              body: "재산과 빚 규모에 따라 포기와 한정승인 중 무엇을 볼지 가릅니다.",
+              link: { href: "/situations/상속포기-한정승인-선택", label: "상속포기·한정승인 선택" },
+            },
+            {
+              title: "상속포기 vs 한정승인",
+              body: "두 절차의 차이를 비교한 안내 글입니다.",
+              link: { href: "/blog/inheritance-renunciation-vs-qualified-acceptance", label: "상속포기 vs 한정승인" },
+            },
+            {
+              title: "상속포기 자가진단",
+              body: "기한·가족·처분 이력을 기준으로 해당 여부를 먼저 점검합니다.",
+              link: { href: "/상속포기자가진단", label: "상속포기 자가진단" },
+            },
+            {
+              title: "부모 빚이 있을 때 상속방법",
+              body: "빚이 있는 상속에서 포기·한정승인·등기 순서를 함께 봅니다.",
+              link: { href: "/부모빚상속방법", label: "부모 빚 상속방법" },
+            },
+          ],
+        },
+      ],
+    },
   ],
   faqs: [
     {

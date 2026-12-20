@@ -1,10 +1,10 @@
-import Link from "next/link";
 import {
   getLawyerAppointments,
   getLawyerQualifications,
   lawyerProfileMeta,
 } from "@/lib/lawyer-profile";
 import { PrintProfileButton } from "@/components/lectures/PrintProfileButton";
+import { TextLink } from "@/components/ui/TextLink";
 
 type SpeakerProfileProps = {
   showPrint?: boolean;
@@ -54,7 +54,7 @@ export function SpeakerProfile({
       </div>
 
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
+        <div className="card-static px-4 py-3">
           <dt className="text-xs font-semibold tracking-wide text-navy/70">
             출강지역
           </dt>
@@ -62,7 +62,7 @@ export function SpeakerProfile({
             부산 중심 · 인근·온라인 협의
           </dd>
         </div>
-        <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
+        <div className="card-static px-4 py-3">
           <dt className="text-xs font-semibold tracking-wide text-navy/70">
             주요 대상
           </dt>
@@ -70,7 +70,7 @@ export function SpeakerProfile({
             청년 · 시민 · 창업자 · 종사자 · 임직원
           </dd>
         </div>
-        <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
+        <div className="card-static px-4 py-3">
           <dt className="text-xs font-semibold tracking-wide text-navy/70">
             기본 강의시간
           </dt>
@@ -78,29 +78,26 @@ export function SpeakerProfile({
             60분 · 90~120분 · 3~4시간(협의)
           </dd>
         </div>
-        <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
+        <div className="card-static px-4 py-3">
           <dt className="text-xs font-semibold tracking-wide text-navy/70">
             온라인
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">협의 가능</dd>
         </div>
-        <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
+        <div className="card-static px-4 py-3">
           <dt className="text-xs font-semibold tracking-wide text-navy/70">
             프로필·계획서
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">요청 시 제공</dd>
         </div>
-        <div className="rounded-xl border border-beige-dark bg-white px-4 py-3">
+        <div className="card-static px-4 py-3">
           <dt className="text-xs font-semibold tracking-wide text-navy/70">
             일정 문의
           </dt>
           <dd className="mt-1 text-sm font-medium text-navy">
-            <Link
-              href="/강의문의"
-              className="underline-offset-2 hover:underline"
-            >
+            <TextLink href="/강의문의">
               강의문의로 희망일 확인
-            </Link>
+            </TextLink>
           </dd>
         </div>
       </dl>
@@ -127,19 +124,13 @@ export function SpeakerProfile({
             </ul>
             <p className="mt-3 text-sm text-navy/70">
               상세 이력은{" "}
-              <Link
-                href="/강의이력"
-                className="font-medium text-navy underline-offset-2 hover:underline"
-              >
+              <TextLink href="/강의이력">
                 강의 이력
-              </Link>
+              </TextLink>
               ·{" "}
-              <Link
-                href="/강사소개"
-                className="font-medium text-navy underline-offset-2 hover:underline"
-              >
+              <TextLink href="/강사소개">
                 강사 소개
-              </Link>
+              </TextLink>
               에서 확인하세요.
             </p>
           </div>

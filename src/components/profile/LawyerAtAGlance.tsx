@@ -54,7 +54,7 @@ function Tile({
   external?: boolean;
   more?: string;
 }) {
-  const classNameFull = `group flex flex-col rounded-2xl border border-beige-dark bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-md ${className}`;
+  const classNameFull = `card-action card-action--cued group flex flex-col rounded-2xl border border-beige-dark bg-white p-4 no-underline transition hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-md ${className}`;
   const body = (
     <>
       <span className="text-xs font-bold tracking-wide text-navy-light">{label}</span>

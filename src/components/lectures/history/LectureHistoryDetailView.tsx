@@ -22,6 +22,7 @@ import {
   lawyerProfileMeta,
 } from "@/lib/lawyer-profile";
 import { getLecturePageLabel } from "@/lib/lectures/shared";
+import { lectureTopicHref } from "@/lib/lectures/topic-links";
 
 type LectureHistoryDetailViewProps = {
   entry: LectureHistoryEntry;
@@ -123,14 +124,25 @@ export function LectureHistoryDetailView({
       <section className="space-y-3">
         <h2 className="section-heading">주요 주제</h2>
         <ul className="flex flex-wrap gap-2">
-          {entry.topics.map((topic) => (
-            <li
-              key={topic}
-              className="rounded-lg border border-beige-dark bg-cream px-3 py-1.5 text-sm text-navy"
-            >
-              {topic}
-            </li>
-          ))}
+          {entry.topics.map((topic) => {
+            const href = lectureTopicHref(topic);
+            return (
+              <li key={topic}>
+                {href ? (
+                  <Link
+                    href={href}
+                    className="card-action inline-flex rounded-lg px-3 py-1.5 text-sm text-navy no-underline"
+                  >
+                    {topic}
+                  </Link>
+                ) : (
+                  <span className="inline-flex rounded-lg border border-beige-dark bg-cream px-3 py-1.5 text-sm text-navy">
+                    {topic}
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -162,7 +174,7 @@ export function LectureHistoryDetailView({
           {faqs.map((faq) => (
             <div
               key={faq.question}
-              className="rounded-xl border border-beige-dark bg-white/80 p-4"
+              className="card-static p-4"
             >
               <h3 className="text-base font-semibold text-navy">{faq.question}</h3>
               <p className="mt-2 text-sm leading-relaxed text-navy/75 md:text-base">
@@ -233,7 +245,7 @@ export function LectureHistoryDetailView({
         </ul>
         <Link
           href="/강사소개"
-          className="inline-flex text-sm font-medium text-navy underline-offset-2 hover:underline"
+          className="text-link inline-flex min-h-11 items-center text-sm"
         >
           강사 소개 자세히 보기
         </Link>
@@ -249,7 +261,7 @@ export function LectureHistoryDetailView({
             href={entry.blogUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-lg border border-beige-dark px-4 text-sm font-medium text-navy no-underline hover:bg-beige"
+            className="btn-secondary btn--sm"
           >
             네이버 블로그 원문 보기
             <span className="sr-only"> (새 창)</span>

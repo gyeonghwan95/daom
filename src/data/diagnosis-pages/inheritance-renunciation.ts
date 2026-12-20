@@ -134,6 +134,8 @@ export const inheritanceRenunciationDiagnosis: Diagnosis = {
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [
     { href: "/한정승인자가진단", label: "한정승인 자가진단" },
+    { href: "/부산상속포기", label: "부산 상속포기" },
+    { href: "/부산한정승인", label: "부산 한정승인" },
     { href: "/부산가정법원상속", label: "부산가정법원 상속 안내" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,

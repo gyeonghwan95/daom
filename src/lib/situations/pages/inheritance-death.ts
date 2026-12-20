@@ -109,6 +109,7 @@ export const inheritanceDeathPages = [
     ],
     extraLinks: [
       { href: "/부모님사망후해야할일", label: "부모님 사망 후 해야 할 일" },
+      { href: "/상속순위", label: "상속순위·상속인 확인" },
       { href: "/사망자재산채무조회", label: "사망자 재산·채무 조회" },
       { href: "/안심상속원스톱서비스이후", label: "안심상속 신청 후 할 일" },
       { href: "/부모빚상속방법", label: "빚이 있을 때 상속방법" },
@@ -242,7 +243,7 @@ export const inheritanceDeathPages = [
       { href: "/faq/what-is-qualified-acceptance", label: "한정승인이란" },
       { href: "/faq/when-to-choose-qualified-acceptance", label: "한정승인 선택 시기" },
       { href: "/faq/what-is-inheritance-renunciation", label: "상속포기란" },
-      { href: "/faq/inheritance-renunciation-deadline", label: "상속포기 기한" },
+      { href: "/faq/inheritance-renunciation-deadline", label: "상속포기 기한 FAQ" },
     ],
     extraLinks: [
       { href: "/부모빚상속방법", label: "빚이 있을 때 상속방법" },
@@ -388,6 +389,7 @@ export const inheritanceDeathPages = [
       { href: "/연락두절상속인", label: "연락두절 상속인" },
       { href: "/blog/busan-inheritance-registration-procedure-documents", label: "부산 상속등기 절차" },
       { href: "/부산상속등기", label: "부산 상속등기" },
+      { href: "/상속등기기간", label: "상속등기 기간" },
       { href: "/contact", label: "상담 문의" },
     ],
     faqs: [
@@ -524,6 +526,8 @@ export const inheritanceDeathPages = [
     ],
     extraLinks: [
       { href: "/해외거주상속인", label: "해외 거주 상속인 — 서명·위임 순서" },
+      { href: "/부산외국인상속등기", label: "외국 국적 상속인 상속등기" },
+      { href: "/resources/inheritance-overseas", label: "해외 가족 상속등기 준비자료" },
       { href: "/방문없이준비하는상속등기", label: "방문 없이 준비하는 상속등기" },
       { href: "/blog/busan-inheritance-registration-procedure-documents", label: "상속등기 절차·서류" },
       { href: "/부산상속등기", label: "부산 상속등기 — 서류와 진행 순서" },
@@ -656,10 +660,11 @@ export const inheritanceDeathPages = [
     ],
     extraLinks: [
       { href: "/부모님사망후해야할일", label: "부모님 사망 후 해야 할 일" },
+      { href: "/부산상속등기", label: "부산 상속등기" },
+      { href: "/부산한정승인", label: "부산 한정승인" },
       { href: "/장례후재산채무정리", label: "장례 후 재산·채무 정리" },
       { href: "/사망자재산채무조회", label: "사망자 재산·채무 조회" },
       { href: "/부모빚상속방법", label: "빚이 있을 때 상속방법" },
-      { href: "/부산법무사", label: "부산 법무사 종합 안내" },
       { href: "/blog/three-months-after-death-inheritance", label: "사망 후 3개월" },
       { href: "/contact", label: "상담 문의" },
     ],

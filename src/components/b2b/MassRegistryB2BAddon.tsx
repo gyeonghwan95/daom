@@ -47,7 +47,7 @@ export function MassRegistryB2BAddon() {
           ].map((title) => (
             <div
               key={title}
-              className="rounded-xl border border-beige-dark bg-white p-4 text-sm text-navy/80"
+              className="card-static p-4 text-sm text-navy/80"
             >
               {title}
             </div>

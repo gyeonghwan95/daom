@@ -18,7 +18,7 @@ export function ServiceCard({
   return (
     <Link
       href={href}
-      className="interactive-surface card-surface group flex h-full min-h-[7rem] flex-col overflow-hidden p-0 hover:border-navy/25"
+      className="interactive-surface card-surface group flex h-full min-h-[7rem] flex-col overflow-hidden p-0 hover:border-navy/25 card-action card-action--media card-action--cued"
     >
       {image && (
         <div className="relative aspect-[16/9] overflow-hidden border-b border-beige-dark">

@@ -146,6 +146,7 @@ export const realEstateRegistrationDiagnosis: Diagnosis = {
   ]),
   relatedLinks: standardRelatedLinks("부동산등기", [
     { href: "/소유권이전등기자가진단", label: "소유권이전등기 자가진단" },
+    { href: "/등기부등본보는법", label: "등기부등본 보는 법" },
     { href: "/부동산등기", label: "부동산등기 안내" },
   ]),
 };
@@ -166,6 +167,8 @@ export const ownershipTransferDiagnosis: Diagnosis = {
   ]),
   relatedLinks: standardRelatedLinks("소유권이전등기", [
     { href: "/부동산등기자가진단", label: "부동산등기 자가진단" },
+    { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
+    { href: "/등기부등본보는법", label: "등기부등본 보는 법" },
     { href: "/faq/ownership-transfer-documents", label: "소유권이전 서류 FAQ" },
   ]),
 };

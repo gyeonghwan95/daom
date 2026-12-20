@@ -99,7 +99,7 @@ export function LocalLandingContent({ page }: LocalLandingContentProps) {
           {page.whenNeeded.map((item) => (
             <li
               key={item}
-              className="card-surface px-4 py-3 text-base leading-relaxed text-navy/80 md:px-5 md:py-4"
+              className="card-static px-4 py-3 text-base leading-relaxed text-navy/80 md:px-5 md:py-4"
             >
               {item}
             </li>
@@ -156,7 +156,7 @@ export function LocalLandingContent({ page }: LocalLandingContentProps) {
           {page.legalIssues.map((issue) => (
             <li
               key={issue}
-              className="card-surface px-4 py-3 text-base leading-relaxed text-navy/80 md:px-5 md:py-4"
+              className="card-static px-4 py-3 text-base leading-relaxed text-navy/80 md:px-5 md:py-4"
             >
               {issue}
             </li>

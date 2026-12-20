@@ -4,6 +4,25 @@ export type LawyerLecture = {
   date: string;
   title: string;
   image: SiteImageAsset;
+  href: string;
+};
+
+/** 언론·활동 강의 후기 카드 → 확인된 강의이력 상세. 일자만으로 특정하기 어려운 글은 이력 목록으로 연결합니다. */
+const lectureHistoryHrefByDate: Record<string, string> = {
+  "2026-06-20": "/강의이력/busan-self-support-jeonse-prevention",
+  "2026-06-07": "/강의이력/busan-citizen-library-week-1",
+  "2026-05-24": "/강의이력/yangsan-jeil-high-career-talk",
+  "2026-04-12": "/강의이력/busan-citizen-library-week-4",
+  "2026-01-30": "/강의이력/youth-money-property-dispute",
+  "2026-01-25": "/강의이력",
+  "2026-01-15": "/강의이력/youth-jeonse-legal-education",
+  "2025-09-26": "/강의이력/youth-jeonse-most-sought",
+  "2025-09-01": "/강의이력/youth-jeonse-offline-session",
+  "2025-08-31": "/강의이력/youth-digital-law-guide",
+  "2025-08-20": "/강의이력/youth-jeonse-vaccination",
+  "2025-08-01": "/강의이력/youth-mistake-crime-lecture",
+  "2025-07-26": "/강의이력/youth-life-law-basics",
+  "2025-07-02": "/강의이력/youth-housing-contract-guide",
 };
 
 export const lawyerLecturesIntro = {
@@ -110,6 +129,7 @@ export const lawyerLectures: LawyerLecture[] = lectureEntries
     date: entry.date,
     title: entry.title,
     image: lectureAsset(entry.imagePath, entry.title),
+    href: lectureHistoryHrefByDate[entry.date] ?? "/강의이력",
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
 

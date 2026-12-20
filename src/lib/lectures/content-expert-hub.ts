@@ -108,6 +108,7 @@ export const expertHubPage: LecturePageContent = {
         "도서관·청년공간·학교 출강",
         "청년·구정·통일 자문 활동",
       ],
+      href: "/강의이력",
     },
   ],
   formats: [],
@@ -163,11 +164,6 @@ export const expertHubPage: LecturePageContent = {
       question: "모든 법률 자문이 가능한 전문가인가요?",
       answer:
         "아닙니다. 법무사 실무와 교육·공공·언론 활동 범위 안에서 안내합니다. ‘종합 법률자문’이나 변호사 업무를 대신하지 않습니다.",
-    },
-    {
-      question: "법률 강의 페이지와 무엇이 다른가요?",
-      answer:
-        "이 페이지는 사람을 찾는 담당자용 안내부입니다. 어떤 강의를 할지는 법률 강의 종합 안내와 주제별 페이지에서 보시면 됩니다.",
     },
   ],
   relatedLectureLinks: [

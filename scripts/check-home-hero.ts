@@ -131,10 +131,9 @@ function main() {
   const expectedOrder = [
     "HomeHero",
     "HomeTrust",
-    "HomePressMarquee",
-    "HomeActivitiesMarquee",
-    "HomeLawyerEeat",
     "HomeServices",
+    "HomeMediaShowcase",
+    "HomeLawyerEeat",
   ];
   let last = -1;
   for (const name of expectedOrder) {

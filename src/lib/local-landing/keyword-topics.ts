@@ -139,11 +139,6 @@ export const keywordTopics: Record<string, KeywordTopic> = {
         answer:
           "계약 특약에 따릅니다. 보통 매도인이 대출 상환·말소를 하고 깨끗한 상태로 인도하는 것이 일반적입니다.",
       },
-      {
-        question: "부산 부동산등기 페이지와 이 페이지 차이는?",
-        answer:
-          "부산 부동산등기는 매매·증여·보존·말소 등기 실무의 대표 안내입니다. 이 페이지는 부동산등기 법무사를 검색할 때 상담·선택 기준을 정리한 연결 안내입니다.",
-      },
     ],
     relatedServiceLinks: [
       { href: "/부산부동산등기", label: "부산 부동산등기 — 매매·증여·보존·말소" },
@@ -439,11 +434,6 @@ export const keywordTopics: Record<string, KeywordTopic> = {
         question: "기업 담당자가 먼저 준비할 자료는 무엇인가요?",
         answer:
           "최신 등기사항전부증명서, 정관, 변경 사유·일자, 임원 인적사항입니다. 정기점검이 필요하면 부산 법인등기 정기점검 안내를 활용하세요.",
-      },
-      {
-        question: "법인 정관·공증 준비는 어디서 보나요?",
-        answer:
-          "정관 작성·변경은 법인 정관 업무 안내·정관 변경 안내, 공증 준비·정관 인증·의사록 인증은 법인 공증 준비 안내·정관 인증 확인 안내·의사록 공증 준비 안내에서 확인하세요. 공증 자체는 공증인이 수행합니다.",
       },
     ],
     relatedServiceLinks: [
@@ -794,6 +784,7 @@ export const keywordTopics: Record<string, KeywordTopic> = {
       { href: "/faq/inheritance-registration-with-mortgage", label: "근저당 있는 상속" },
     ],
     relatedCaseLinks: [
+      { href: "/services/cases/suyeong-mortgage-cancellation-case", label: "수영구 근저당 말소 사례" },
       { href: "/services/cases/centum-ownership-transfer-case", label: "말소 후 매매 등기" },
     ],
     relatedKeywordLinks: [
@@ -898,6 +889,9 @@ export const keywordTopics: Record<string, KeywordTopic> = {
     relatedServiceLinks: [
       { href: "/services/real-estate-registration", label: "부동산등기" },
       { href: "/부산전세권말소등기", label: "부산 전세권말소등기" },
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+      { href: "/glossary/jeonse-right", label: "전세권 용어" },
+      { href: "/blog/jeonse-right-vs-lease-registration-order", label: "전세권 vs 임차권등기명령" },
       { href: "/situations/jeonse-deposit-unpaid", label: "전세보증금 미반환 상황" },
     ],
     relatedFaqLinks: [
@@ -1101,11 +1095,6 @@ export const keywordTopics: Record<string, KeywordTopic> = {
         question: "주소만 바뀌어도 등기가 필요한가요?",
         answer:
           "임원 주소 변경도 등기사항입니다. 주민등록상 주소와 등기부 주소가 다르면 금융·계약에서 문제가 될 수 있습니다.",
-      },
-      {
-        question: "부산 법인등기 페이지와 차이는?",
-        answer:
-          "법인등기 종합 안내는 설립·본점·목적·자본 등 변경 전반을 다루고, 이 페이지는 임원·대표이사 기한과 과태료에 집중합니다.",
       },
       {
         question: "상담 전 준비물은?",

@@ -165,13 +165,15 @@ export function ShipSeoPageView({ spec }: ShipSeoPageViewProps) {
           </div>
         </section>
 
-        <aside className="rounded-xl border border-navy/10 bg-white/80 px-4 py-3 text-sm leading-relaxed text-navy/70">
+        <aside className="card-static rounded-xl px-4 py-3 text-sm leading-relaxed text-navy/70">
           <p>
             <span className="font-semibold text-navy/80">사무소 위치 · </span>
-            {spec.officeNote}
+            {spec.officeNote}{" "}
+            <Link href="/location">오시는 길</Link>
           </p>
           <p className="mt-2 text-xs text-navy/70">
-            {spec.reviewNote} 최종 수정 {getEffectiveModified(spec.path, spec.dateModified)}.
+            {spec.reviewNote} 최종 수정 {getEffectiveModified(spec.path, spec.dateModified)}.{" "}
+            <Link href="/about">법무사 소개</Link>
           </p>
         </aside>
       </article>

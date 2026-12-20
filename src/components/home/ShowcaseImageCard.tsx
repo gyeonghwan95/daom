@@ -13,6 +13,8 @@ type ShowcaseImageCardProps = {
   meta?: string;
   href?: string;
   variant?: "activity" | "press";
+  /** compact: 홈 언론·대외활동 두 줄 흐름용(폭 260px, 설명 한 줄) */
+  size?: "default" | "compact";
 };
 
 export function ShowcaseImageCard({
@@ -23,20 +25,31 @@ export function ShowcaseImageCard({
   meta,
   href,
   variant = "activity",
+  size = "default",
 }: ShowcaseImageCardProps) {
+  const compact = size === "compact";
   const width = variant === "press" ? 340 : 300;
+  const clickable = Boolean(href && href !== "#");
 
   const inner = (
     <motion.article
-      className={`showcase-card group relative w-[min(280px,calc(100vw-2.5rem))] shrink-0 overflow-hidden rounded-2xl border border-beige-dark/80 bg-white sm:w-[300px] md:w-[320px] ${href && href !== "#" ? "" : "cursor-default"}`}
-      whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
+      className={`showcase-card group relative shrink-0 overflow-hidden rounded-2xl border ${compact ? "w-[min(240px,calc(100vw-3rem))] sm:w-[260px]" : "w-[min(280px,calc(100vw-2.5rem))] sm:w-[300px] md:w-[320px]"} ${
+        clickable
+          ? "card-action card-action--media border-beige-dark/80 bg-white"
+          : "card-static cursor-default border-beige-dark"
+      }`}
+      whileHover={
+        clickable
+          ? { y: -6, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }
+          : undefined
+      }
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-beige">
+      <div className={`relative overflow-hidden bg-beige ${compact ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
         <Image
           src={image.src}
           alt={image.alt}
           fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className={`object-cover transition-transform duration-700 ease-out ${clickable ? "group-hover:scale-105" : ""}`}
           sizes={`${width}px`}
         />
         <div className="showcase-card__shine pointer-events-none absolute inset-0" aria-hidden />
@@ -44,15 +57,17 @@ export function ShowcaseImageCard({
           {category}
         </span>
       </div>
-      <div className="p-5">
-        <h3 className="line-clamp-2 text-base font-semibold leading-snug text-navy group-hover:text-navy-light">
+      <div className={compact ? "px-4 pb-4 pt-3" : "p-5"}>
+        <h3 className={`line-clamp-2 text-base font-semibold leading-snug text-navy ${clickable ? "group-hover:text-navy-light" : ""}`}>
           {title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-navy/70">
-          {subtitle}
-        </p>
+        {compact && subtitle === category ? null : (
+          <p className={`mt-1.5 text-sm leading-relaxed text-navy/70 ${compact ? "line-clamp-1" : "line-clamp-2"}`}>
+            {subtitle}
+          </p>
+        )}
         {meta && (
-          <p className="mt-3 text-xs font-medium text-navy/70">{meta}</p>
+          <p className={`text-xs font-medium text-navy/70 ${compact ? "mt-1.5" : "mt-3"}`}>{meta}</p>
         )}
       </div>
     </motion.article>

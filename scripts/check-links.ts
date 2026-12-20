@@ -3,17 +3,20 @@
  * Usage: npx --yes tsx scripts/check-links.ts
  */
 import { getAllPageData } from "../src/lib/pageData/registry";
+import { getAllPublishedPaths, normalizeRouteSlug } from "./lib/published-paths.mjs";
 
 const known = new Set<string>(["/", "/contact", "/contact/inquiry", "/search"]);
 
 for (const page of getAllPageData()) {
-  known.add(page.path);
+  known.add(normalizeRouteSlug(page.path));
 }
+// pageData 에 없는 정적 라우트(priority-seo 신규 페이지 등)도 실제 공개 경로다.
+for (const p of getAllPublishedPaths() as string[]) known.add(normalizeRouteSlug(p));
 
 function normalizeHref(href: string): string {
   const pathOnly = href.split("#")[0]?.split("?")[0] ?? href;
   if (!pathOnly || pathOnly === "/") return "/";
-  return pathOnly.startsWith("/") ? pathOnly : `/${pathOnly}`;
+  return normalizeRouteSlug(pathOnly.startsWith("/") ? pathOnly : `/${pathOnly}`);
 }
 
 function main() {

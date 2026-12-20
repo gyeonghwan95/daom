@@ -99,14 +99,17 @@ export const brokerCollabPageContent: B2BPageContent = {
         {
           title: "당사자 준비서류",
           body: "매도인·매수인 각각 준비할 서류를 구분해 안내합니다.",
+          href: "/faq/ownership-transfer-documents",
         },
         {
           title: "담보권 동시 진행",
           body: "근저당 설정·말소가 필요한지, 금융 일정과 맞는지 확인합니다.",
+          href: "/부산잔금대출근저당",
         },
         {
           title: "진행상황 공유",
           body: "접수·보정·완료 단계를 중개사무소와 합의된 방식으로 공유합니다.",
+          href: "/부산등기접수협업",
         },
       ],
     },

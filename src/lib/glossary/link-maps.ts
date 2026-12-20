@@ -29,10 +29,23 @@ export const S = {
   rehab: { href: "/services/personal-rehabilitation", label: "개인회생 안내" },
   bankruptcy: { href: "/services/bankruptcy", label: "개인파산 안내" },
   inheritanceHub: { href: "/상속", label: "상속 안내" },
+  inheritanceOrder: { href: "/상속순위", label: "상속순위 안내" },
+  busanInheritance: { href: "/부산상속등기", label: "부산 상속등기" },
+  busanQualified: { href: "/부산한정승인", label: "부산 한정승인" },
   civilHub: { href: "/민사소송", label: "민사·채권 안내" },
+  paymentOrder: { href: "/부산지방법원지급명령", label: "지급명령 안내" },
+  certifiedMail: { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+  answerBrief: { href: "/부산답변서작성", label: "답변서 작성 안내" },
+  attachmentApply: { href: "/부산가압류신청", label: "부산 가압류 신청" },
+  attachmentCancel: { href: "/부산가압류말소등기", label: "부산 가압류말소등기" },
   leaseHub: { href: "/임대차전세", label: "임대차·전세 안내" },
+  leaseOrder: { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+  jeonseRight: { href: "/부산전세권설정등기", label: "부산 전세권설정등기" },
   rehabHub: { href: "/개인회생파산", label: "개인회생·파산 안내" },
   corpHub: { href: "/법인등기", label: "법인등기 안내" },
+  busanDirector: { href: "/부산임원변경등기", label: "부산 임원변경등기" },
+  busanHeadOffice: { href: "/부산본점이전등기", label: "부산 본점이전등기" },
+  busanCompany: { href: "/부산법인설립등기", label: "부산 법인설립등기" },
 } as const satisfies Record<string, PageRelatedLink>;
 
 export const F = {
@@ -50,6 +63,8 @@ export const F = {
   bankruptcyVs: { href: "/faq/bankruptcy-vs-rehabilitation-faq", label: "파산 vs 회생 FAQ" },
   companyDocs: { href: "/faq/company-establishment-documents-faq", label: "법인설립 서류 FAQ" },
   corpAddress: { href: "/faq/corporate-address-change-faq", label: "법인 주소 변경 FAQ" },
+  consultFee: { href: "/faq/lawyer-fee-and-remote-faq", label: "수임료·원격 상담 FAQ" },
+  bookConsult: { href: "/faq/how-to-book-consultation-faq", label: "상담 예약 방법 FAQ" },
 } as const satisfies Record<string, PageRelatedLink>;
 
 export const C = {

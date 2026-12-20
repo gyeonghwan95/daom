@@ -127,9 +127,9 @@ export const COST_LANDING_OVERLAYS: Record<string, SeoLandingSlugOverlay> = {
           "다릅니다. 인지·송달료 등 납부 항목과 신청 준비 보수를 구분해 안내합니다.",
       },
       {
-        question: "개인회생 보수표 페이지와 차이는?",
+        question: "개인회생 보수표와 실제로 드는 비용은 무엇이 다른가요?",
         answer:
-          "보수표 안내는 협회 기본보수 참고용입니다. 이 페이지는 회생 사건의 실비·보수 구조를 설명합니다.",
+          "보수표는 협회가 정한 기본보수를 참고하는 기준입니다. 실제로 드는 돈은 법무사 보수와 법원에 내는 인지대·송달료 같은 실비를 나눠서 봐야 합니다.",
       },
     ],
     consultationExample: {

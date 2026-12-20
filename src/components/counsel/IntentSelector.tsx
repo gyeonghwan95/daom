@@ -113,29 +113,24 @@ export function IntentSelector({
           </p>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((item) => (
-              <li
-                key={item.href}
-                className="rounded-xl border border-beige-dark bg-white p-4"
-              >
-                <h3 className="font-semibold text-navy">
-                  <Link
-                    href={item.href}
-                    className="underline-offset-2 hover:underline"
-                  >
-                    {item.title}
-                  </Link>
-                </h3>
-                <p className="mt-1 text-sm text-navy/70">{item.note}</p>
-                {item.documents?.length ? (
-                  <p className="mt-2 text-xs text-navy/70">
-                    준비자료: {item.documents.join(", ")}
-                  </p>
-                ) : null}
-                {item.deadlineHint ? (
-                  <p className="mt-2 text-xs font-medium text-navy/75">
-                    확인할 기한: {item.deadlineHint}
-                  </p>
-                ) : null}
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="card-action flex h-full flex-col p-4 no-underline"
+                >
+                  <h3 className="font-semibold text-navy">{item.title}</h3>
+                  <p className="mt-1 text-sm text-navy/70">{item.note}</p>
+                  {item.documents?.length ? (
+                    <p className="mt-2 text-xs text-navy/70">
+                      준비자료: {item.documents.join(", ")}
+                    </p>
+                  ) : null}
+                  {item.deadlineHint ? (
+                    <p className="mt-2 text-xs font-medium text-navy/75">
+                      확인할 기한: {item.deadlineHint}
+                    </p>
+                  ) : null}
+                </Link>
               </li>
             ))}
           </ul>

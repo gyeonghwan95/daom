@@ -1,7 +1,31 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { animateOrder } from "@/lib/animate-style";
+
+/** 처음부터 보여 줄 카드 수(상담·추천·사무소·상속·등기·법인 중심). 나머지는 접어 두되 HTML에는 남긴다 */
+const VISIBLE_CARD_COUNT = 12;
+
+type PopularSearchCard = (typeof POPULAR_SEARCH_CARDS)[number];
+
+function PopularSearchList({ cards }: { cards: readonly PopularSearchCard[] }) {
+  return (
+    <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      {cards.map((card, index) => (
+        <li key={card.href} data-animate style={animateOrder(Math.min(index, 8))}>
+          <Link
+            href={card.href}
+            className="spotlight card-action flex h-full min-h-[4rem] flex-col justify-center px-4 py-2.5 no-underline"
+          >
+            <span className="text-[0.95rem] font-semibold text-navy">{card.label}</span>
+            <span className="mt-0.5 text-[0.8125rem] text-navy/70">{card.hint}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const POPULAR_SEARCH_CARDS = [
   {
@@ -198,33 +222,27 @@ const POPULAR_SEARCH_CARDS = [
 
 export function HomePopularSearches() {
   return (
-    <section
-      className="relative w-full border-t border-beige-dark bg-white py-14 md:py-20"
-    >
+    <section className="home-popular relative w-full border-t border-beige-dark bg-white py-12 md:py-16 lg:py-7">
       <Container>
-        <div className="mb-12">
+        <div data-animate>
           <PageSerpCarousel path="/" className="mt-0" />
         </div>
-        <HomeSectionHeader
-          label="Quick links"
-          title="바로 찾는 안내"
-          description="상담·선택 기준·상속·공탁·등기·법인·회생 안내로 바로 이동합니다. 구·군·동은 부산 법률지도에서 고르시면 됩니다."
-        />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {POPULAR_SEARCH_CARDS.map((card) => (
-            <li key={card.href}>
-              <Link
-                href={card.href}
-                className="interactive-surface flex min-h-[5.5rem] flex-col justify-center rounded-2xl border border-beige-dark bg-cream/30 px-5 py-4 no-underline hover:border-navy/20 hover:bg-beige/40"
-              >
-                <span className="text-base font-semibold text-navy md:text-lg">
-                  {card.label}
-                </span>
-                <span className="mt-1 text-sm text-navy/70">{card.hint}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1" data-animate>
+          <h2 className="text-xl font-bold text-navy md:text-2xl">바로 찾는 안내</h2>
+          <p className="text-sm text-navy/70">
+            상담·선택 기준·상속·공탁·등기·법인·회생 안내로 바로 이동합니다. 구·군·동은 부산 법률지도에서 고르시면 됩니다.
+          </p>
+        </div>
+        <div className="mt-4">
+          <PopularSearchList cards={POPULAR_SEARCH_CARDS.slice(0, VISIBLE_CARD_COUNT)} />
+          <Disclosure
+            summary="지역·업무별 안내 모두 보기"
+            count={POPULAR_SEARCH_CARDS.length - VISIBLE_CARD_COUNT}
+            className="mt-3"
+          >
+            <PopularSearchList cards={POPULAR_SEARCH_CARDS.slice(VISIBLE_CARD_COUNT)} />
+          </Disclosure>
+        </div>
       </Container>
     </section>
   );

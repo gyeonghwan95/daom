@@ -20,6 +20,7 @@ import {
 } from "@/components/readability";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { recommendationFromCaseRecord } from "@/lib/internal-links";
+import { getCaseLandingLinks } from "@/lib/internal-links/content-landings";
 import { formatContentDate, getServiceLabel } from "@/lib/content/loader";
 import { CASE_DISCLAIMER } from "@/lib/cases/types";
 import type { CaseRecord } from "@/lib/cases/types";
@@ -44,6 +45,7 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
     href: serviceLinkPath(slug),
     label: getServiceLabel(slug),
   }));
+  const landingLinks = getCaseLandingLinks(record.slug);
 
   const summaryBullets = [
     page.intro,
@@ -75,6 +77,7 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
     ...(sections.cautions.length > 0
       ? [{ id: "case-cautions", label: "비슷한 상황에서 주의할 점" }]
       : []),
+    ...(landingLinks.length > 0 ? [{ id: "case-landings", label: "관련 안내" }] : []),
     ...(serviceLinks.length > 0 ? [{ id: "case-services", label: "관련 서비스" }] : []),
     ...(faqLinks.length > 0 ? [{ id: "case-faqs", label: "관련 FAQ" }] : []),
     { id: "consultation", label: "상담 문의" },
@@ -192,6 +195,12 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
         page.serviceSlug,
       ) ? (
         <NationwideRemoteBanner />
+      ) : null}
+
+      {landingLinks.length > 0 ? (
+        <ContentSection id="case-landings" title="관련 안내">
+          <RelatedContentGrid links={landingLinks} />
+        </ContentSection>
       ) : null}
 
       {serviceLinks.length > 0 ? (

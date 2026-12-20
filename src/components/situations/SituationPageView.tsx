@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ServiceConversionEnhancements } from "@/components/conversion";
 import { DiagnosisFAQ } from "@/components/diagnosis/DiagnosisFAQ";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
@@ -33,6 +32,7 @@ import { getConversionFaqsForPage } from "@/lib/service-conversion";
 import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { TextLink } from "@/components/ui/TextLink";
 
 type SituationPageViewProps = {
   page: PageData;
@@ -213,12 +213,9 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
           ))}
         </div>
         <p className="mt-6 text-sm leading-relaxed text-navy/70">
-          <Link
-            href={category.path}
-            className="font-semibold text-navy-light hover:text-navy"
-          >
+          <TextLink href={category.path}>
             {category.label} 안내
-          </Link>
+          </TextLink>
           에서 비슷한 상황도 함께 확인할 수 있습니다.
         </p>
       </ContentSection>
@@ -277,7 +274,7 @@ export function SituationPageView({ page, slug }: SituationPageViewProps) {
       ) : null}
 
       <ContentSection id="case-example" title="상담 상황 예시">
-        <div className="rounded-xl border border-beige-dark/80 bg-white p-4 sm:p-5">
+        <div className="card-static p-4 sm:p-5">
           <h3 className="font-semibold text-navy">{situation.caseExample.title}</h3>
           <p className="mt-2 text-[1.015rem] leading-[1.85] text-navy/80 md:text-[1.0625rem]">
             {situation.caseExample.body}

@@ -3415,9 +3415,9 @@
  },
  "/image/og/metro-daejeon.jpg": {
   "width": 1200,
-  "height": 630,
+  "height": 1200,
   "format": "jpeg",
-  "bytes": 75026
+  "bytes": 161741
  },
  "/image/og/metro-seoul-4x3.jpg": {
   "width": 1200,
@@ -3851,11 +3851,23 @@
   "format": "png",
   "bytes": 157379
  },
+ "/resources/files/company-change-v2026.12.19-1.png": {
+  "width": 1080,
+  "height": 1440,
+  "format": "png",
+  "bytes": 158209
+ },
  "/resources/files/inheritance-family-v2026.10.11-1.png": {
   "width": 1080,
   "height": 1440,
   "format": "png",
   "bytes": 157174
+ },
+ "/resources/files/inheritance-family-v2026.12.19-1.png": {
+  "width": 1080,
+  "height": 1440,
+  "format": "png",
+  "bytes": 158050
  },
  "/resources/files/inheritance-overseas-v2026.10.11-1.png": {
   "width": 1080,
@@ -3863,11 +3875,23 @@
   "format": "png",
   "bytes": 159017
  },
+ "/resources/files/inheritance-overseas-v2026.12.19-1.png": {
+  "width": 1080,
+  "height": 1440,
+  "format": "png",
+  "bytes": 159820
+ },
  "/resources/files/property-closing-v2026.10.11-1.png": {
   "width": 1080,
   "height": 1440,
   "format": "png",
   "bytes": 154404
+ },
+ "/resources/files/property-closing-v2026.12.19-1.png": {
+  "width": 1080,
+  "height": 1440,
+  "format": "png",
+  "bytes": 155290
  },
  "/resources/files/unpaid-evidence-v2026.10.11-1.png": {
   "width": 1080,
@@ -3875,13 +3899,25 @@
   "format": "png",
   "bytes": 149343
  },
+ "/resources/files/unpaid-evidence-v2026.12.19-1.png": {
+  "width": 1080,
+  "height": 1440,
+  "format": "png",
+  "bytes": 150186
+ },
  "/resources/og/company-change-v2026.10.11-1.png": {
+  "width": 1200,
+  "height": 1200,
+  "format": "png",
+  "bytes": 2218451
+ },
+ "/resources/og/company-change-v2026.12.19-1.png": {
   "width": 1200,
   "height": 1200,
   "format": "png",
   "bytes": 2218451,
   "og": {
-   "src": "/_img/resources/og/company-change-v2026.10.11-1.og.jpg",
+   "src": "/_img/resources/og/company-change-v2026.12.19-1.og.jpg",
    "width": 1200,
    "height": 1200,
    "format": "jpeg"
@@ -3891,9 +3927,15 @@
   "width": 1200,
   "height": 1200,
   "format": "png",
+  "bytes": 2150197
+ },
+ "/resources/og/inheritance-family-v2026.12.19-1.png": {
+  "width": 1200,
+  "height": 1200,
+  "format": "png",
   "bytes": 2150197,
   "og": {
-   "src": "/_img/resources/og/inheritance-family-v2026.10.11-1.og.jpg",
+   "src": "/_img/resources/og/inheritance-family-v2026.12.19-1.og.jpg",
    "width": 1200,
    "height": 1200,
    "format": "jpeg"
@@ -3903,9 +3945,15 @@
   "width": 1200,
   "height": 1200,
   "format": "png",
+  "bytes": 1518568
+ },
+ "/resources/og/inheritance-overseas-v2026.12.19-1.png": {
+  "width": 1200,
+  "height": 1200,
+  "format": "png",
   "bytes": 1518568,
   "og": {
-   "src": "/_img/resources/og/inheritance-overseas-v2026.10.11-1.og.jpg",
+   "src": "/_img/resources/og/inheritance-overseas-v2026.12.19-1.og.jpg",
    "width": 1200,
    "height": 1200,
    "format": "jpeg"
@@ -3915,9 +3963,15 @@
   "width": 1200,
   "height": 1200,
   "format": "png",
+  "bytes": 2034789
+ },
+ "/resources/og/property-closing-v2026.12.19-1.png": {
+  "width": 1200,
+  "height": 1200,
+  "format": "png",
   "bytes": 2034789,
   "og": {
-   "src": "/_img/resources/og/property-closing-v2026.10.11-1.og.jpg",
+   "src": "/_img/resources/og/property-closing-v2026.12.19-1.og.jpg",
    "width": 1200,
    "height": 1200,
    "format": "jpeg"
@@ -3927,9 +3981,15 @@
   "width": 1200,
   "height": 1200,
   "format": "png",
+  "bytes": 1769090
+ },
+ "/resources/og/unpaid-evidence-v2026.12.19-1.png": {
+  "width": 1200,
+  "height": 1200,
+  "format": "png",
   "bytes": 1769090,
   "og": {
-   "src": "/_img/resources/og/unpaid-evidence-v2026.10.11-1.og.jpg",
+   "src": "/_img/resources/og/unpaid-evidence-v2026.12.19-1.og.jpg",
    "width": 1200,
    "height": 1200,
    "format": "jpeg"

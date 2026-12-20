@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
 
+import { TextLink } from "@/components/ui/TextLink";
 import { extractTextContent, slugifySectionId } from "@/lib/section-nav/slugify";
 
 export const mdxComponents: MDXComponents = {
@@ -53,31 +53,12 @@ export const mdxComponents: MDXComponents = {
       {children}
     </strong>
   ),
-  a: ({ href, children, ...props }) => {
-    const isExternal = href?.startsWith("http");
-    if (isExternal) {
-      return (
-        <a
-          href={href}
-          className="font-medium text-navy-light underline-offset-2 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-          {...props}
-        >
-          {children}
-        </a>
-      );
-    }
-    return (
-      <Link
-        href={href ?? "#"}
-        className="font-medium text-navy-light underline-offset-2 hover:underline"
-        {...props}
-      >
-        {children}
-      </Link>
-    );
-  },
+  // 본문 링크는 밑줄이 늘 보이게(휴대폰에는 마우스 올림이 없다). 바깥 사이트는 새 창 표시를 붙인다.
+  a: ({ href, children, ...props }) => (
+    <TextLink {...props} href={href ?? "#"}>
+      {children}
+    </TextLink>
+  ),
   blockquote: ({ children, ...props }) => (
     <blockquote
       className="mt-4 border-l-4 border-navy/30 bg-beige px-4 py-3 text-base text-navy/80"

@@ -7,6 +7,7 @@ export type SpeakerGalleryItem = {
   title: string;
   institution: string;
   alt: string;
+  href: string;
 };
 
 export type SpeakerHistoryLine = {
@@ -28,6 +29,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "전세사기 예방 특강",
     institution: "부산광역시 자립지원전담기관",
     alt: "부산광역시 자립지원전담기관 전세사기 예방교육 현장",
+    href: "/강의이력/busan-self-support-jeonse-prevention",
   },
   {
     id: "manduk-high",
@@ -35,6 +37,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "부동산 기초역량 강화교육",
     institution: "만덕고등학교",
     alt: "만덕고등학교 3학년 대상 부동산 기초역량 강화교육 현장",
+    href: "/강의이력/manduk-high-school-real-estate-2026-12-18",
   },
   {
     id: "busan-central-high",
@@ -42,6 +45,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "부동산 기초역량 강화교육",
     institution: "부산중앙고등학교",
     alt: "부산중앙고등학교 3학년 대상 부동산 기초역량 강화교육 현장",
+    href: "/강의이력/busan-central-high-school-real-estate-2026-11-30",
   },
   {
     id: "self-support-261030",
@@ -49,6 +53,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "전세사기 예방 청년 필수 생존법",
     institution: "부산광역시 자립지원전담기관",
     alt: "부산광역시 자립지원전담기관 전세사기 예방 교육 현장",
+    href: "/강의이력/busan-self-support-jeonse-survival-2026-10-30",
   },
   {
     id: "yangsan",
@@ -56,6 +61,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "법무사 진로특강",
     institution: "양산제일고",
     alt: "양산제일고등학교 법무사 진로특강 현장",
+    href: "/강의이력/yangsan-jeil-high-career-talk",
   },
   {
     id: "citizen-w1",
@@ -63,6 +69,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "생활법률 1회차 · 전·월세계약",
     institution: "부산광역시립시민도서관",
     alt: "부산광역시립시민도서관 생활법률 특강 1회차 현장",
+    href: "/강의이력/busan-citizen-library-week-1",
   },
   {
     id: "changwon",
@@ -70,6 +77,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "청년 생활법률 특강",
     institution: "창원청년비전센터",
     alt: "창원청년비전센터 청년 생활법률 교육 현장",
+    href: "/강의이력/changwon-youth-vision-center",
   },
   {
     id: "haeundae",
@@ -77,6 +85,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "전세계약·등기부 확인",
     institution: "해운대 청년 JOB성장카페",
     alt: "해운대 청년 대상 전세사기 예방 강의 현장",
+    href: "/강의이력/haeundae-youth-job-growth-cafe",
   },
   {
     id: "online",
@@ -84,6 +93,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "디지털 법률 가이드",
     institution: "청년·기관 출강",
     alt: "청년 대상 디지털·온라인 법률 가이드 강의 현장",
+    href: "/강의이력/youth-digital-law-guide",
   },
   {
     id: "citizen-w2",
@@ -91,6 +101,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "생활법률 2회차 · 분쟁 예방",
     institution: "부산광역시립시민도서관",
     alt: "부산광역시립시민도서관 생활법률 특강 2회차 현장",
+    href: "/강의이력/busan-citizen-library-week-2",
   },
   {
     id: "youth-space",
@@ -98,6 +109,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "청년채움공간 연계 강의",
     institution: "해운대 청년채움공간",
     alt: "해운대 청년채움공간 연계 법률 강의 현장",
+    href: "/강의이력/haeundae-youth-space-jeonse-2026-10-02",
   },
   {
     id: "mistake",
@@ -105,6 +117,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "실수로 범죄가 되는 순간들",
     institution: "청년·기관 출강",
     alt: "청년 대상 생활 속 형사 리스크 예방 강의 현장",
+    href: "/강의이력/youth-mistake-crime-lecture",
   },
   {
     id: "four-week",
@@ -112,6 +125,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "전세사기·생활분쟁 4주 과정",
     institution: "부산광역시립시민도서관",
     alt: "생활법률 4주 특강 현장",
+    href: "/강의이력/busan-citizen-library-life-law",
   },
   {
     id: "money-dispute",
@@ -119,6 +133,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "돈·부동산·관계 분쟁 예방",
     institution: "해운대·수영·동래 청년",
     alt: "청년 대상 돈·부동산·관계 분쟁 예방 강의 현장",
+    href: "/강의이력/youth-money-property-dispute",
   },
   {
     id: "lh-collab",
@@ -126,6 +141,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "LH·창경 협업 프로그램",
     institution: "LH · 부산창조경제혁신센터",
     alt: "LH·부산창조경제혁신센터 협업 생활법률 프로그램",
+    href: "/강의이력/lh-busan-ccei-life-law",
   },
   {
     id: "citizen-w3",
@@ -133,6 +149,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "생활법률 3회차 · 디지털 예방",
     institution: "부산광역시립시민도서관",
     alt: "부산광역시립시민도서관 생활법률 특강 3회차 현장",
+    href: "/강의이력/busan-citizen-library-week-3",
   },
   {
     id: "jeonse-legal",
@@ -140,6 +157,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "전세사기 예방 법률교육",
     institution: "청년·기관 출강",
     alt: "전세사기 예방 법률 교육 특강 현장",
+    href: "/강의이력/youth-jeonse-legal-education",
   },
   {
     id: "law-essential",
@@ -147,6 +165,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "법 없이도 살 수 없어요",
     institution: "청년·기관 출강",
     alt: "청년 대상 생활법률 기초 강의 현장",
+    href: "/강의이력/youth-life-law-basics",
   },
   {
     id: "youth-sought",
@@ -154,6 +173,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "청년 전세사기 예방 강의",
     institution: "청년·기관 출강",
     alt: "청년 전세사기 예방 강의 현장",
+    href: "/강의이력/youth-jeonse-most-sought",
   },
   {
     id: "citizen-w4",
@@ -161,6 +181,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "생활법률 4회차 · 종합 정리",
     institution: "부산광역시립시민도서관",
     alt: "부산광역시립시민도서관 생활법률 특강 4회차 현장",
+    href: "/강의이력/busan-citizen-library-week-4",
   },
   {
     id: "vaccine",
@@ -168,6 +189,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "전세사기 예방접종 특강",
     institution: "청년·기관 출강",
     alt: "청년 전세사기 예방 오프라인 강의 현장",
+    href: "/강의이력/youth-jeonse-vaccination",
   },
   {
     id: "youth-jeonse",
@@ -175,6 +197,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "청년 전세사기 예방특강",
     institution: "청년·기관 출강",
     alt: "부산 청년 전세사기 예방특강 현장",
+    href: "/강의이력/youth-jeonse-offline-session",
   },
   {
     id: "housing",
@@ -182,6 +205,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     title: "주거계약 실전 가이드",
     institution: "청년·기관 출강",
     alt: "청년 주거계약 실전 가이드 강의 현장",
+    href: "/강의이력/youth-housing-contract-guide",
   },
 ];
 

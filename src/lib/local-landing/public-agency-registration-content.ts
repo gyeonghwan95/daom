@@ -4,6 +4,8 @@ export type AgencyInstitutionCard = {
   title: string;
   description: string;
   examples: string[];
+  /** 이 기관 유형만 따로 다룬 안내 — 있으면 카드 전체가 링크가 된다 */
+  href?: string;
 };
 
 export type AgencyTaskCard = {
@@ -109,6 +111,7 @@ export const publicAgencyRegistrationContent: PublicAgencyRegistrationContent = 
   institutionTypes: [
     {
       title: "공기업",
+      href: "/공기업등기",
       description: "정부 출자 기관으로 법인 변경·부동산 거래 등기가 빈번합니다.",
       examples: ["임원변경등기", "본점이전등기", "공유재산 취득등기"],
     },
@@ -124,6 +127,7 @@ export const publicAgencyRegistrationContent: PublicAgencyRegistrationContent = 
     },
     {
       title: "지방공기업",
+      href: "/지방공기업등기",
       description: "지자체 출자 기업으로 지방자치단체 연계 서류가 필요할 수 있습니다.",
       examples: ["법인설립등기", "임원변경등기", "공공사업 보상 등기"],
     },
@@ -139,11 +143,13 @@ export const publicAgencyRegistrationContent: PublicAgencyRegistrationContent = 
     },
     {
       title: "비영리법인",
+      href: "/부산비영리법인설립등기",
       description: "설립·변경·해산 시 법인등기와 내부 규정 확인이 필요합니다.",
       examples: ["설립등기", "이사 변경", "해산·청산등기"],
     },
     {
       title: "협동조합",
+      href: "/부산조합협동조합등기",
       description: "조합원 구조와 정관에 따른 변경등기가 필요할 수 있습니다.",
       examples: ["대표자변경", "사무소 이전", "목적 변경"],
     },

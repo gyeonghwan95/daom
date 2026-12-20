@@ -80,26 +80,30 @@ function LecturePhotoCard({
   compact?: boolean;
 }) {
   return (
-    <figure
-      className={`shrink-0 overflow-hidden rounded-2xl border border-beige-dark bg-white shadow-sm ${
+    <Link
+      href={item.href}
+      aria-label={`${item.institution} ${item.title} 강의 기록 보기`}
+      className={`card-action card-action--media block shrink-0 overflow-hidden rounded-2xl no-underline ${
         compact ? "w-[11rem] sm:w-[13rem]" : "w-[14rem] sm:w-[16rem]"
       }`}
     >
-      <div className="relative aspect-[4/3] bg-beige">
-        <Image
-          src={item.src}
-          alt={item.alt}
-          fill
-          className="object-cover"
-          sizes="256px"
-        />
-      </div>
-      {!compact ? (
-        <figcaption className="space-y-0.5 px-3 py-2.5">
-          <p className="truncate text-sm font-medium text-navy">{item.title}</p>
-          <p className="truncate text-xs text-navy/70">{item.institution}</p>
-        </figcaption>
-      ) : null}
-    </figure>
+      <figure>
+        <div className="relative aspect-[4/3] bg-beige">
+          <Image
+            src={item.src}
+            alt={item.alt}
+            fill
+            className="object-cover"
+            sizes="256px"
+          />
+        </div>
+        {!compact ? (
+          <figcaption className="space-y-0.5 px-3 py-2.5">
+            <p className="truncate text-sm font-medium text-navy">{item.title}</p>
+            <p className="truncate text-xs text-navy/70">{item.institution}</p>
+          </figcaption>
+        ) : null}
+      </figure>
+    </Link>
   );
 }

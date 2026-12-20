@@ -360,7 +360,7 @@ export default function OfficePage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="flex h-full flex-col rounded-xl border border-beige-dark bg-white px-4 py-3.5 transition-colors hover:border-navy/25 hover:bg-beige/40"
+                    className="flex h-full flex-col rounded-xl border border-beige-dark bg-white px-4 py-3.5 transition-colors hover:border-navy/25 hover:bg-beige/40 card-action"
                   >
                     <span className="font-semibold text-navy">{link.label}</span>
                     <span className="mt-1 text-sm text-navy/70">{link.hint}</span>

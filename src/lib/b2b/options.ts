@@ -288,18 +288,22 @@ export const VERIFIED_TRUST_ITEMS = [
   {
     label: "법무사 직접 상담·진행",
     detail: "안윤정 법무사가 내용을 확인하고 진행합니다.",
+    href: "/about",
   },
   {
     label: "공인중개사 자격",
     detail: "부동산 거래 흐름을 이해한 상태에서 등기 절차를 안내합니다.",
+    href: "/about#qualifications",
   },
   {
     label: "기업·공공기관 협력 활동",
     detail: "기관·교육·정책 자문 등 문서 중심 소통 경험이 있습니다.",
+    href: "/about#appointments",
   },
   {
     label: "부산 해운대구·센텀 사무소",
     detail: "부산 현지 사무소에서 업무를 진행합니다.",
+    href: "/location",
   },
 ] as const;
 

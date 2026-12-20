@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getPeerPagePath } from "@/lib/internal-links/peer-context";
 import { getRecordedLastModified } from "@/lib/seo/lastmod-lookup";
 
@@ -18,11 +19,14 @@ export function PageTrustNote() {
 
   return (
     <aside
-      className="mt-10 rounded-2xl border border-beige-dark bg-white/60 px-5 py-4 text-sm leading-relaxed text-navy/75 print:hidden"
+      className="card-static mt-10 rounded-2xl px-5 py-4 text-sm leading-relaxed text-navy/75 print:hidden"
       aria-label="작성 및 근거 안내"
     >
       <p>
-        <span className="whitespace-nowrap font-semibold text-navy">작성·운영</span> 다옴법무사사무소 안윤정 법무사
+        <span className="whitespace-nowrap font-semibold text-navy">작성·운영</span> 다옴법무사사무소{" "}
+        <Link href="/about" className={LINK_CLASS}>
+          안윤정 법무사
+        </Link>
         {date ? (
           <>
             {" "}

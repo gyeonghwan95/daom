@@ -227,7 +227,7 @@ function caseVignettes(
     ? vignetteForTrait(secondTrait, place)
     : {
         title: `${place} 상담 전 서류 점검`,
-        body: `${place} 소재 사건의 등기부·가족관계·계약 일정을 먼저 확인합니다. ${TRAIT_ANGLE[traits[0]]} 각도에서 다음 순서를 안내합니다.`,
+        body: `${place} 소재 사건의 등기부·가족관계·계약 일정을 먼저 확인합니다. ${TRAIT_ANGLE[traits[0]]} 문의가 많은 지역이라, 그에 맞춰 준비 서류와 접수 순서를 안내합니다.`,
       };
   return [first, second];
 }
@@ -629,9 +629,9 @@ export function buildCaseRegionsHubPageData(): PageData {
     ],
     faqs: [
       {
-        question: "지역 페이지와 사례 탐색기는 무엇이 다른가요?",
+        question: "비슷한 사례가 없어도 상담할 수 있나요?",
         answer:
-          "사례 탐색기는 실제 정리된 업무 사례를 카테고리로 찾습니다. 지역별 안내는 부산 구·군·동·생활권별 관할과 자주 있는 업무를 정리한 상담 안내입니다.",
+          "네. 사례는 참고용입니다. 업무 종류와 부동산·본점 주소, 희망 일정만 알려 주시면 관할 등기소와 준비 서류부터 안내해 드립니다.",
       },
     ],
     includeFaqSchema: false,

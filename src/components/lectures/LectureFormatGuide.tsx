@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { durationOptionsDefault } from "@/lib/lectures/shared";
+import { TextLink } from "@/components/ui/TextLink";
 
 type LectureFormatGuideProps = {
   /** 페이지에서 강조할 시간대 라벨 */
@@ -97,10 +97,10 @@ export function LectureFormatGuide({
           return (
             <article
               key={format.label}
-              className={`rounded-2xl border p-4 md:p-5 ${
+              className={`card-static rounded-2xl p-4 md:p-5 ${
                 active
-                  ? "border-navy/20 bg-white"
-                  : "border-beige-dark bg-cream/30 opacity-90"
+                  ? "border-navy/20"
+                  : "border-beige-dark opacity-90"
               }`}
             >
               <h3 className="text-base font-semibold text-navy md:text-lg">
@@ -129,19 +129,13 @@ export function LectureFormatGuide({
       {showCta ? (
         <p className="text-sm text-navy/70">
           시간대별 상세 안내는{" "}
-          <Link
-            href="/강의시간별구성"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강의시간별구성">
             1시간·2시간·4시간 특강 구성
-          </Link>
+          </TextLink>
           에서, 일정 문의는{" "}
-          <Link
-            href="/강의문의"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강의문의">
             강의문의
-          </Link>
+          </TextLink>
           로 남겨 주세요.
         </p>
       ) : null}

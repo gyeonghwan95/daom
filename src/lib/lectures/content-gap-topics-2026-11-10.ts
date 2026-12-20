@@ -82,10 +82,10 @@ const seniorLecture: LecturePageContent = {
     { label: "이력", value: "노인 대상 출강 기록 없음 · 시민 대상 확인 이력 연결" },
   ],
   topicCards: [
-    { title: "상속 순위와 배우자 몫", description: "누가 상속인이고 얼마를 받는지" },
+    { title: "상속 순위와 배우자 몫", description: "누가 상속인이고 얼마를 받는지", href: "/상속순위" },
     { title: "유언의 다섯 가지 방식", description: "자필증서 요건과 검인", href: "/자필유언장요건" },
     { title: "후견 제도", description: "성년·한정·특정후견과 임의후견", href: "/성년후견신청" },
-    { title: "사망 후 기한", description: "3개월 포기·한정승인, 취득세 6개월" },
+    { title: "사망 후 기한", description: "3개월 포기·한정승인, 취득세 6개월", href: "/situations/parent-passed-away" },
   ],
   audienceCards: [
     { title: "어르신 본인", description: "미리 준비할 수 있는 순서" },
@@ -93,7 +93,7 @@ const seniorLecture: LecturePageContent = {
     { title: "복지관 담당자", description: "프로그램 기획·강사 검토" },
   ],
   institutionCards: [
-    { title: "노인복지·평생교육", topics: ["상속", "유언", "후견", "사망 후 기한"] },
+    { title: "노인복지·평생교육", topics: ["상속", "유언", "후견", "사망 후 기한"], href: "/상속특강" },
   ],
   formats,
   durationOptions: durationOptionsDefault,
@@ -247,8 +247,8 @@ const smallBusinessLecture: LecturePageContent = {
     { label: "이력", value: "소상공인 대상 출강 기록 없음 · 창업 대상 확인 이력 연결" },
   ],
   topicCards: [
-    { title: "거래 계약서 체크", description: "남겨 둘 항목과 증거 정리" },
-    { title: "상가 임대차 기한", description: "갱신요구 6개월~1개월, 전체 10년" },
+    { title: "거래 계약서 체크", description: "남겨 둘 항목과 증거 정리", href: "/부산기업채권관리" },
+    { title: "상가 임대차 기한", description: "갱신요구 6개월~1개월, 전체 10년", href: "/임대차전세" },
     { title: "외상값 회수 순서", description: "내용증명·지급명령·소액심판", href: "/내용증명효력" },
     { title: "기업 법률 특강", description: "직원 대상 계약·채권 실무", href: "/기업법률교육" },
   ],
@@ -258,7 +258,7 @@ const smallBusinessLecture: LecturePageContent = {
     { title: "지원센터 담당자", description: "프로그램 기획·강사 검토" },
   ],
   institutionCards: [
-    { title: "소상공인 지원", topics: ["거래 계약서", "상가 임대차", "미수금 회수", "증거 정리"] },
+    { title: "소상공인 지원", topics: ["거래 계약서", "상가 임대차", "미수금 회수", "증거 정리"], href: "/부산기업채권관리" },
   ],
   formats,
   durationOptions: durationOptionsDefault,
@@ -403,8 +403,8 @@ const leaseLecture: LecturePageContent = {
   ],
   topicCards: [
     { title: "등기부 읽기", description: "표제부·갑구·을구", href: "/등기부등본보는법" },
-    { title: "전입신고·확정일자", description: "대항력과 우선변제" },
-    { title: "갱신과 종료", description: "계약갱신요구권, 보증금 반환" },
+    { title: "전입신고·확정일자", description: "대항력과 우선변제", href: "/situations/전입신고-확정일자-없음" },
+    { title: "갱신과 종료", description: "계약갱신요구권, 보증금 반환", href: "/임대차전세" },
     { title: "전세사기 예방", description: "계약 전 점검", href: "/전세사기예방교육" },
   ],
   audienceCards: [
@@ -413,7 +413,7 @@ const leaseLecture: LecturePageContent = {
     { title: "주거복지 담당자", description: "프로그램 기획·강사 검토" },
   ],
   institutionCards: [
-    { title: "주거·시민교육", topics: ["임대차 계약", "대항력·확정일자", "갱신", "보증금 반환"] },
+    { title: "주거·시민교육", topics: ["임대차 계약", "대항력·확정일자", "갱신", "보증금 반환"], href: "/임대차전세" },
   ],
   formats,
   durationOptions: durationOptionsDefault,
@@ -468,9 +468,9 @@ const leaseLecture: LecturePageContent = {
         "가능합니다. 갱신 거절이나 보증금 반환에서 임대인이 놓치기 쉬운 부분도 함께 다룹니다. 임차인과 임대인을 섞어 열지 분리해 열지는 기관 목적에 맞춰 정합니다.",
     },
     {
-      question: "이력이 확인되는 강의는 어디서 보나요?",
+      question: "그동안 어떤 임대차 강의를 했나요?",
       answer:
-        "해운대청년채움공간 청년 전·월세 특강, 자립지원전담기관 주거 교육, 청년 주거계약 실전 가이드 강의를 강의 이력 페이지에서 일자와 대상과 함께 확인하실 수 있습니다.",
+        "해운대청년채움공간 청년 전·월세 특강, 자립지원전담기관 주거 교육, 청년 주거계약 실전 가이드 강의를 진행했습니다. 일자와 대상은 강의 이력에서 확인하실 수 있습니다.",
     },
   ],
   relatedLectureLinks: [

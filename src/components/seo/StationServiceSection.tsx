@@ -47,7 +47,7 @@ export function StationServiceSection({ station, content }: Props) {
           <li key={link.href}>
             <Link
               href={link.href}
-              className="inline-flex min-h-10 items-center rounded-lg border border-beige-dark bg-white px-3 py-2 text-sm font-medium text-navy hover:border-navy/25"
+              className="btn-secondary btn--sm"
             >
               {link.label}
             </Link>

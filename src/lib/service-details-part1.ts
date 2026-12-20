@@ -63,6 +63,9 @@ export const serviceDetails: ServiceDetail[] = [
       label: "해운대구 상속등기 사례",
     },
     relatedLinks: [
+      { href: "/부산상속등기", label: "부산 상속등기" },
+      { href: "/해외거주상속인", label: "해외 거주 상속인" },
+      { href: "/미성년상속인", label: "미성년 상속인" },
       { href: "/전국상속등기", label: "전국 상속등기 안내" },
       { href: "/여러지역상속부동산등기", label: "여러 지역 상속부동산" },
       { href: "/부산상속포기", label: "부산 상속포기 법무사" },

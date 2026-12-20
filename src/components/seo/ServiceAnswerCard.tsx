@@ -49,7 +49,7 @@ export function ServiceAnswerCard({ path }: { path?: string }) {
     <section
       aria-label={`${a.name} 핵심 답변`}
       data-service-answer
-      className="mt-4 rounded-2xl border border-beige-dark bg-white px-4 py-4 sm:px-5 md:mt-5"
+      className="card-static mt-4 rounded-2xl px-4 py-4 sm:px-5 md:mt-5"
     >
       {/* 라벨은 문단이 아니게 — H1 다음 첫 문단이 곧 답변 문장이 되도록 */}
       <div className="text-xs font-semibold tracking-wide text-navy/70">핵심 답변</div>

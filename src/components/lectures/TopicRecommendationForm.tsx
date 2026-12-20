@@ -125,10 +125,10 @@ export function TopicRecommendationForm() {
       </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <label className="text-sm font-medium text-navy">
-          기관 유형
+        <label className="block">
+          <span className="form-field__label">기관 유형</span>
           <select
-            className="mt-2 w-full rounded-lg border border-navy/15 px-3 py-2.5 text-sm"
+            className="form-control"
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
           >
@@ -146,10 +146,10 @@ export function TopicRecommendationForm() {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium text-navy">
-          교육 대상
+        <label className="block">
+          <span className="form-field__label">교육 대상</span>
           <select
-            className="mt-2 w-full rounded-lg border border-navy/15 px-3 py-2.5 text-sm"
+            className="form-control"
             value={audience}
             onChange={(e) => setAudience(e.target.value)}
           >
@@ -158,10 +158,10 @@ export function TopicRecommendationForm() {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium text-navy">
-          교육 목적
+        <label className="block">
+          <span className="form-field__label">교육 목적</span>
           <select
-            className="mt-2 w-full rounded-lg border border-navy/15 px-3 py-2.5 text-sm"
+            className="form-control"
             value={purpose}
             onChange={(e) => setPurpose(e.target.value)}
           >
@@ -177,10 +177,10 @@ export function TopicRecommendationForm() {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium text-navy">
-          강의 시간
+        <label className="block">
+          <span className="form-field__label">강의 시간</span>
           <select
-            className="mt-2 w-full rounded-lg border border-navy/15 px-3 py-2.5 text-sm"
+            className="form-control"
             value={minutes}
             onChange={(e) => setMinutes(e.target.value)}
           >
@@ -193,7 +193,7 @@ export function TopicRecommendationForm() {
         </label>
       </div>
 
-      <label className="mt-3 flex items-center gap-2 text-sm text-navy">
+      <label className="form-check mt-3">
         <input
           type="checkbox"
           checked={interactive}
@@ -207,19 +207,16 @@ export function TopicRecommendationForm() {
         <p className="text-sm text-navy/75">{result.format}</p>
         <ul className="space-y-3">
           {result.topics.map((topic) => (
-            <li
-              key={topic.href}
-              className="rounded-xl border border-navy/10 bg-cream/60 p-3"
-            >
+            <li key={topic.href}>
               <Link
                 href={topic.href}
-                className="font-semibold text-navy underline-offset-2 hover:underline"
+                className="card-action block rounded-xl p-3 no-underline"
               >
-                {topic.title}
+                <span className="block font-semibold text-navy">{topic.title}</span>
+                <span className="mt-1 block text-xs text-navy/70">
+                  추천 목차: {topic.outline.join(" · ")}
+                </span>
               </Link>
-              <p className="mt-1 text-xs text-navy/70">
-                추천 목차: {topic.outline.join(" · ")}
-              </p>
             </li>
           ))}
         </ul>

@@ -119,8 +119,7 @@ const emptyPrep: PrepState = {
   contact: "",
 };
 
-const FIELD =
-  "mt-1 w-full rounded-lg border border-beige-dark bg-white px-3 py-2 text-sm outline-none ring-navy/20 focus:ring-2";
+const FIELD = "form-control";
 
 export function PreservationB2BSections() {
   const [prep, setPrep] = useState<PrepState>(emptyPrep);
@@ -159,7 +158,7 @@ export function PreservationB2BSections() {
             <a
               key={item.id}
               href={item.href}
-              className="inline-flex min-h-11 items-center rounded-lg border border-beige-dark bg-beige/40 px-3 text-sm text-navy hover:bg-beige/70"
+              className="btn-secondary btn--sm"
             >
               {item.label}
             </a>
@@ -173,7 +172,7 @@ export function PreservationB2BSections() {
           {BUILDING_CHECKS.map((block) => (
             <div
               key={block.id}
-              className="rounded-xl border border-beige-dark bg-white p-4"
+              className="card-static p-4"
             >
               <h3 className="text-base font-semibold text-navy">{block.title}</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-navy/75">
@@ -282,8 +281,8 @@ export function PreservationB2BSections() {
               ["contact", "담당자 연락처"],
             ] as const
           ).map(([key, label]) => (
-            <label key={key} className="block text-sm font-medium text-navy">
-              {label}
+            <label key={key} className="block">
+              <span className="form-field__label">{label}</span>
               <input
                 className={FIELD}
                 value={prep[key]}

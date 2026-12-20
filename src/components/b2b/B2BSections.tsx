@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import type { B2BSection } from "@/lib/b2b/types";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 /** workRecordPath가 있으면 섹션 사이 두 곳에 실제 업무 기록 카드를 넣는다(협업 허브는 따로 배치) */
 export function B2BSections({ sections, workRecordPath }: { sections: B2BSection[]; workRecordPath?: string }) {
@@ -37,25 +38,29 @@ export function B2BSections({ sections, workRecordPath }: { sections: B2BSection
           ) : null}
           {section.kind === "cards" ? (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {section.cards.map((card) => (
-                <div
-                  key={card.title}
-                  className="rounded-xl border border-beige-dark bg-white p-4"
-                >
-                  <h3 className="text-base font-semibold text-navy">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy/75">
-                    {card.body}
-                  </p>
-                  {card.href ? (
-                    <Link
-                      href={card.href}
-                      className="mt-3 inline-flex text-sm font-medium text-navy-light underline"
-                    >
-                      자세히 보기
-                    </Link>
-                  ) : null}
-                </div>
-              ))}
+              {section.cards.map((card) => {
+                const body = (
+                  <>
+                    <h3 className="text-base font-semibold text-navy">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-navy/75">
+                      {card.body}
+                    </p>
+                  </>
+                );
+                return card.href ? (
+                  <Link
+                    key={card.title}
+                    href={card.href}
+                    className="card-action block p-4 no-underline"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div key={card.title} className="card-static p-4">
+                    {body}
+                  </div>
+                );
+              })}
             </div>
           ) : null}
           {section.kind === "steps" ? (
@@ -75,7 +80,7 @@ export function B2BSections({ sections, workRecordPath }: { sections: B2BSection
           ) : null}
           {section.kind === "table" ? (
             <>
-              <div className="mt-4 overflow-x-auto rounded-xl border border-beige-dark">
+              <ScrollTable className="mt-4 rounded-xl border border-beige-dark">
                 <table className="min-w-full text-left text-sm">
                   <thead className="bg-beige/60">
                     <tr>
@@ -101,7 +106,7 @@ export function B2BSections({ sections, workRecordPath }: { sections: B2BSection
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </ScrollTable>
               {section.note ? (
                 <p className="mt-2 text-sm text-navy/70">{section.note}</p>
               ) : null}

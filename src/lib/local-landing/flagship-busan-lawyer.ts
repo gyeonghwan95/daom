@@ -36,7 +36,7 @@ export function buildBusanLawyerFlagshipPage(
     regionKey: config.regionKey,
     neighborhoods: config.neighborhoods,
     problemStatement:
-      "부산에서 법무사를 찾는 이유는 사람마다 다릅니다. 부모님 사망 후 부동산·채무 정리, 아파트 매매 잔금 후 소유권이전, 법인 설립·임원변경, 카드·대출 누적에 따른 개인회생처럼 사건이 갈립니다. 이 페이지에서는 필요한 절차를 가린 뒤 상속·등기·법인·회생 안내로 이어집니다. 사무소·대표 안내는 다옴법무사사무소 홈에서 확인하시면 됩니다. 관할은 부동산·법인 본점 소재지에 따라 등기국·동부지원 등기과·남부산등기소·서부지원 등기과·북부산등기소와 부산가정법원·부산회생법원으로 나뉩니다. 처음 확인할 사실은 업무명이 아니라 지금 놓치면 안 되는 기한입니다.",
+      "부산에서 법무사를 찾는 이유는 사람마다 다릅니다. 부모님 사망 후 부동산·채무 정리, 아파트 매매 잔금 후 소유권이전, 법인 설립·임원변경, 카드·대출 누적에 따른 개인회생처럼 사건이 갈립니다. 여기서는 필요한 절차를 먼저 가린 뒤 상속·등기·법인·회생 안내로 이어 드립니다. 사무소 위치와 법무사 소개는 다옴법무사사무소 홈에서 확인하실 수 있습니다. 관할은 부동산·법인 본점 소재지에 따라 등기국·동부지원 등기과·남부산등기소·서부지원 등기과·북부산등기소와 부산가정법원·부산회생법원으로 나뉩니다. 처음 확인할 사실은 업무명이 아니라 지금 놓치면 안 되는 기한입니다.",
     whenNeeded: [
       "부모님 사망 후 상속등기·상속포기·한정승인을 어디에 맡길지 고민할 때",
       "부산 아파트·상가 매매·증여 후 소유권이전등기가 필요할 때",
@@ -123,7 +123,7 @@ export function buildBusanLawyerFlagshipPage(
     ],
     faqs: busanLawyerHubFaqs,
     lawyerOpinion: `${lawyerProfileMeta.fullTitle}는 ${lawyerProfileMeta.officeArea}에서 상속·부동산·법인·회생 사건을 직접 상담합니다. 검색으로 찾은 정보가 실제 절차와 맞는지 먼저 짚고, 업무명을 모르셔도 현재 상황만으로 1차 순서를 정리합니다. 작성·검토: ${lawyerProfileMeta.fullTitle}(다옴법무사사무소). 최종확인일 2026-08-17.`,
-    directionsNote: `사무소는 ${officeLocation.fullAddress}입니다. 센텀시티역·벡스코 인근이며, 방문은 네이버 예약 후 이용해 주세요.`,
+    directionsNote: `사무소는 ${officeLocation.fullAddress}입니다. 동해선 재송역·센텀역에서 걸어서 5분 거리이며, 방문은 네이버 예약 후 이용해 주세요.`,
     ctaDescription:
       "필요한 업무부터 확인하고 싶으시면 현재 상황과 준비된 자료만 남겨 주세요.",
     relatedBlogHrefs: [

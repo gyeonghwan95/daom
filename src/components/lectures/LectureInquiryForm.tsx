@@ -2,7 +2,6 @@
 
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { InquiryAltChannels } from "@/components/conversion/InquiryAltChannels";
 import { NaverSmartPlaceCta } from "@/components/cta/NaverSmartPlaceCta";
 import { InquiryDeliverySuccess } from "@/components/quick-inquiry/InquiryDeliverySuccess";
@@ -18,6 +17,18 @@ import {
 } from "@/lib/quick-inquiry/client";
 import { HONEYPOT_FIELD } from "@/lib/quick-inquiry/shared";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
+import { Button } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/TextLink";
+import {
+  FormAlert,
+  FormBadge,
+  FormCheck,
+  FormField,
+  SelectInput,
+  TextArea,
+  TextInput,
+  useFocusFirstInvalid,
+} from "@/components/ui/form";
 
 const TOPICS = [
   "전세사기 예방",
@@ -140,6 +151,7 @@ export function LectureInquiryForm({
   const [agree, setAgree] = useState(false);
   const startedRef = useRef(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formRef, focusFirstInvalid] = useFocusFirstInvalid<HTMLFormElement>();
   const [submitted, setSubmitted] = useState(false);
   const [queued, setQueued] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -251,6 +263,7 @@ export function LectureInquiryForm({
     const localErrors = validateLocal();
     if (Object.keys(localErrors).length > 0) {
       setErrors(localErrors);
+      focusFirstInvalid();
       return;
     }
 
@@ -295,12 +308,14 @@ export function LectureInquiryForm({
       else if (result.field === "turnstile") fieldErrors.turnstile = result.message;
       else fieldErrors.form = result.message;
       setErrors(fieldErrors);
+      focusFirstInvalid();
       setToken("");
       setResetSignal((n) => n + 1);
     } catch {
       setErrors({
         form: "네트워크 연결을 확인해 주세요. 작성하신 내용은 그대로 유지됩니다.",
       });
+      focusFirstInvalid();
     } finally {
       setSubmitting(false);
     }
@@ -347,6 +362,7 @@ export function LectureInquiryForm({
 
   return (
     <form
+      ref={formRef}
       onSubmit={(e) => void handleSubmit(e)}
       className="space-y-5 rounded-2xl border border-beige-dark bg-cream/50 p-5 md:p-6"
       aria-label={isTarget && heading ? heading : "법률 강의 문의"}
@@ -367,38 +383,28 @@ export function LectureInquiryForm({
         </p>
       </div>
 
-      {errors.form ? (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
-        >
-          {errors.form}
-        </div>
-      ) : null}
+      {errors.form ? <FormAlert>{errors.form}</FormAlert> : null}
 
       <fieldset className="space-y-4" disabled={submitting}>
-        <Field label="연락처" required error={errors.contact}>
-          <input
+        <FormField label="연락처" required error={errors.contact}>
+          <TextInput
             required
             aria-required="true"
-            className={fieldControlClass(true)}
             value={contact}
             onChange={(e) => setContact(e.target.value)}
             placeholder="전화번호 또는 이메일"
-            aria-invalid={Boolean(errors.contact)}
             autoComplete="tel"
           />
-        </Field>
+        </FormField>
 
-        <Field label="어떤 강의가 필요하신가요">
-          <textarea
-            className={fieldControlClass(false)}
+        <FormField label="어떤 강의가 필요하신가요" optional>
+          <TextArea
             rows={3}
             value={memo}
             onChange={(e) => setMemo(e.target.value)}
             placeholder="예: 11월 중 고2 대상 전세사기 예방 특강, 60분. 정해진 것이 적어도 됩니다."
           />
-        </Field>
+        </FormField>
 
         <details className="rounded-xl border border-navy/15 bg-white px-4 py-3">
           <summary className="cursor-pointer text-sm font-semibold text-navy">
@@ -408,19 +414,17 @@ export function LectureInquiryForm({
             </span>
           </summary>
           <div className="mt-4 space-y-4">
-        <Field label="기관명">
-          <input
-            className={fieldControlClass(false)}
+        <FormField label="기관명" optional>
+          <TextInput
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
             placeholder="예: ○○도서관, ○○고등학교, ○○(주) 인사팀"
             autoComplete="organization"
           />
-        </Field>
+        </FormField>
 
-        <Field label="희망 주제">
-          <select
-            className={fieldControlClass(false)}
+        <FormField label="희망 주제" optional>
+          <SelectInput
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
           >
@@ -429,12 +433,11 @@ export function LectureInquiryForm({
                 {item}
               </option>
             ))}
-          </select>
-        </Field>
+          </SelectInput>
+        </FormField>
 
-        <Field label="교육 대상">
-          <select
-            className={fieldControlClass(false)}
+        <FormField label="교육 대상" optional>
+          <SelectInput
             value={audience}
             onChange={(e) => setAudience(e.target.value)}
           >
@@ -444,14 +447,13 @@ export function LectureInquiryForm({
                 {item}
               </option>
             ))}
-          </select>
-        </Field>
+          </SelectInput>
+        </FormField>
 
         {isTarget ? (
           <>
-            <Field label="강의 시간">
-              <select
-                className={fieldControlClass(false)}
+            <FormField label="강의 시간" optional>
+              <SelectInput
                 value={length}
                 onChange={(e) =>
                   setLength(e.target.value as (typeof TARGET_LENGTHS)[number])
@@ -462,12 +464,11 @@ export function LectureInquiryForm({
                     {item}
                   </option>
                 ))}
-              </select>
-            </Field>
+              </SelectInput>
+            </FormField>
 
-            <Field label="진행 방식">
-              <select
-                className={fieldControlClass(false)}
+            <FormField label="진행 방식" optional>
+              <SelectInput
                 value={delivery}
                 onChange={(e) =>
                   setDelivery(e.target.value as (typeof TARGET_DELIVERY)[number])
@@ -478,32 +479,29 @@ export function LectureInquiryForm({
                     {item}
                   </option>
                 ))}
-              </select>
-            </Field>
+              </SelectInput>
+            </FormField>
 
-            <Field label="학년">
-              <input
-                className={fieldControlClass(false)}
+            <FormField label="학년" optional>
+              <TextInput
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
                 placeholder="예: 고2 전체, 중3 희망자"
               />
-            </Field>
+            </FormField>
 
-            <Field label="장소">
-              <input
-                className={fieldControlClass(false)}
+            <FormField label="장소" optional>
+              <TextInput
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
                 placeholder="예: 강당, 교실 순환, 도서관 강연실"
               />
-            </Field>
+            </FormField>
           </>
         ) : (
           <>
-            <Field label="행사 형태">
-              <select
-                className={fieldControlClass(false)}
+            <FormField label="행사 형태" optional>
+              <SelectInput
                 value={format}
                 onChange={(e) =>
                   setFormat(e.target.value as (typeof FORMATS)[number])
@@ -514,42 +512,38 @@ export function LectureInquiryForm({
                     {item}
                   </option>
                 ))}
-              </select>
-            </Field>
+              </SelectInput>
+            </FormField>
           </>
         )}
 
-        <Field label="희망 일정">
-          <input
-            className={fieldControlClass(false)}
+        <FormField label="희망 일정" optional>
+          <TextInput
             value={schedule}
             onChange={(e) => setSchedule(e.target.value)}
             placeholder="예: 2026-11-12 3교시, 또는 11월 둘째 주 평일 오후"
           />
-        </Field>
+        </FormField>
 
-        <Field label="예상 인원">
-          <input
-            className={fieldControlClass(false)}
+        <FormField label="예상 인원" optional>
+          <TextInput
             value={headcount}
             onChange={(e) => setHeadcount(e.target.value)}
             placeholder="예: 30명 (선택)"
           />
-        </Field>
+        </FormField>
 
-        <Field label="지역">
-          <input
-            className={fieldControlClass(false)}
+        <FormField label="지역" optional>
+          <TextInput
             value={region}
             onChange={(e) => setRegion(e.target.value)}
             placeholder="예: 해운대구, 부산 전역 (선택)"
           />
-        </Field>
+        </FormField>
 
         {isTarget ? (
-          <Field label="기관 강사료 기준">
-            <select
-              className={fieldControlClass(false)}
+          <FormField label="기관 강사료 기준" optional>
+            <SelectInput
               value={feeBasis}
               onChange={(e) =>
                 setFeeBasis(e.target.value as (typeof TARGET_FEE_BASIS)[number])
@@ -560,48 +554,29 @@ export function LectureInquiryForm({
                   {item}
                 </option>
               ))}
-            </select>
-          </Field>
+            </SelectInput>
+          </FormField>
         ) : null}
 
-        <label className="flex items-start gap-3 rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy">
-          <input
-            type="checkbox"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-navy"
-            checked={needPlan}
-            onChange={(e) => setNeedPlan(e.target.checked)}
-          />
-          <span className="leading-relaxed">
-            강의계획서·강사 프로필이 필요합니다
-          </span>
-        </label>
+        <FormCheck checked={needPlan} onChange={(e) => setNeedPlan(e.target.checked)}>
+          강의계획서·강사 프로필이 필요합니다
+        </FormCheck>
           </div>
         </details>
 
-        <label className="flex items-start gap-3 rounded-xl border border-navy/25 bg-white px-4 py-3 text-sm text-navy shadow-[inset_3px_0_0_0_var(--navy)]">
-          <input
-            type="checkbox"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-navy"
-            checked={agree}
-            onChange={(e) => setAgree(e.target.checked)}
-            required
-            aria-required="true"
-            aria-invalid={Boolean(errors.agreed)}
-          />
-          <span className="min-w-0 leading-relaxed">
-            <span className="mb-1 flex flex-wrap items-center gap-2 font-semibold">
-              개인정보 수집 동의
-              <RequiredBadge />
-            </span>
-            <PrivacyConsentLabel
-              lead="문의 회신을 위한"
-              suffix="(민감정보 제외)"
-            />
-            {errors.agreed ? (
-              <span className="mt-1 block text-red-700">{errors.agreed}</span>
-            ) : null}
+        <FormCheck
+          checked={agree}
+          onChange={(e) => setAgree(e.target.checked)}
+          required
+          aria-required="true"
+          error={errors.agreed}
+        >
+          <span className="mb-1 flex flex-wrap items-center gap-2 font-semibold">
+            개인정보 수집 동의
+            <FormBadge kind="required" />
           </span>
-        </label>
+          <PrivacyConsentLabel lead="문의 회신을 위한" suffix="(민감정보 제외)" />
+        </FormCheck>
       </fieldset>
 
       <label className="inquiry-form__hp" htmlFor={`${formId}-hp`}>
@@ -624,32 +599,18 @@ export function LectureInquiryForm({
           resetSignal={resetSignal}
         />
         {errors.turnstile ? (
-          <p className="mt-2 text-sm text-red-700" role="alert">
-            {errors.turnstile}
-          </p>
+          <div className="mt-2">
+            <FormAlert>{errors.turnstile}</FormAlert>
+          </div>
         ) : null}
       </div>
 
       {errors.form || errors.turnstile ? <InquiryFailureFallback /> : null}
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <button
-          type="submit"
-          disabled={!agree || submitting}
-          className="interactive-surface inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 text-sm font-semibold text-cream hover:bg-navy/90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {submitting ? (
-            <>
-              <span
-                className="inquiry-form__spinner inquiry-form__spinner--button"
-                aria-hidden
-              />
-              전송 중…
-            </>
-          ) : (
-            "바로 메일 보내기"
-          )}
-        </button>
+        <Button type="submit" block loading={submitting}>
+          바로 메일 보내기
+        </Button>
         <NaverSmartPlaceCta
           variant="reservation"
           placement="page_conversion"
@@ -657,7 +618,6 @@ export function LectureInquiryForm({
           size="lg"
           fullWidth
           label="네이버 예약하기"
-          className="!text-sm"
         />
       </div>
       {!agree ? (
@@ -675,66 +635,15 @@ export function LectureInquiryForm({
 
       <p className="text-center text-xs text-navy/70">
         보통 영업일 기준 빠르게 회신드립니다.{" "}
-        <Link
-          href="/강사소개"
-          className="font-medium text-navy underline-offset-2 hover:underline"
-        >
+        <TextLink href="/강사소개" quiet>
           강사 프로필
-        </Link>
+        </TextLink>
         {" · "}
-        <Link
-          href="/법률강의"
-          className="font-medium text-navy underline-offset-2 hover:underline"
-        >
+        <TextLink href="/법률강의" quiet>
           강의 안내
-        </Link>
+        </TextLink>
       </p>
     </form>
   );
 }
 
-function RequiredBadge() {
-  return (
-    <span className="inline-flex items-center rounded-md bg-navy px-1.5 py-0.5 text-xs font-bold leading-none tracking-wide text-cream">
-      필수
-    </span>
-  );
-}
-
-function fieldControlClass(required: boolean) {
-  if (required) {
-    return "mt-2 w-full rounded-lg border border-navy/35 bg-white px-3 py-3 text-sm text-navy shadow-[inset_3px_0_0_0_var(--navy)] outline-none ring-navy/15 focus:ring-2 disabled:opacity-70";
-  }
-  return "mt-2 w-full rounded-lg border border-navy/15 bg-white px-3 py-3 text-sm text-navy outline-none ring-navy/15 focus:ring-2 disabled:opacity-70";
-}
-
-function Field({
-  label,
-  required,
-  error,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block text-sm">
-      <span className="flex flex-wrap items-center gap-2 font-semibold text-navy">
-        {label}
-        {required ? (
-          <RequiredBadge />
-        ) : (
-          <span className="text-xs font-medium text-navy/70">선택</span>
-        )}
-      </span>
-      {children}
-      {error ? (
-        <span className="mt-1 block text-sm text-red-700" role="alert">
-          {error}
-        </span>
-      ) : null}
-    </label>
-  );
-}

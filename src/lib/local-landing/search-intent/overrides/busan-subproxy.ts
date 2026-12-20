@@ -4,6 +4,8 @@ import type { SearchIntentContent } from "../types";
 export const subproxyJurisdictionData = [
   {
     officeName: "부산지방법원 등기국",
+    /** 이 등기소의 접수 절차·서류 안내 */
+    officeHref: "/부산지방법원등기국",
     jurisdiction: "중·서·동·영도·부산진·동래·연제·금정 부동산등기 및 부산 전역 상업등기",
     available: true,
     acceptedWork: ["부동산등기 접수", "상업등기 접수", "보정 대응 협조", "완료서류 수령 지원"],
@@ -14,6 +16,8 @@ export const subproxyJurisdictionData = [
   },
   {
     officeName: "부산지방법원 동부지원 등기과",
+    /** 이 등기소의 접수 절차·서류 안내 */
+    officeHref: "/부산지방법원동부지원등기과",
     jurisdiction: "해운대구·기장군 부동산등기",
     available: true,
     acceptedWork: ["부동산등기 접수", "보정 대응 협조"],
@@ -24,6 +28,8 @@ export const subproxyJurisdictionData = [
   },
   {
     officeName: "남부산등기소",
+    /** 이 등기소의 접수 절차·서류 안내 */
+    officeHref: "/남부산등기소법무사",
     jurisdiction: "남구·수영구 부동산등기",
     available: true,
     acceptedWork: ["부동산등기 접수", "보정 대응 협조"],
@@ -44,6 +50,8 @@ export const subproxyJurisdictionData = [
   },
   {
     officeName: "북부산등기소",
+    /** 이 등기소의 접수 절차·서류 안내 */
+    officeHref: "/북부산등기소법무사",
     jurisdiction: "북구·사상구 부동산등기",
     available: true,
     acceptedWork: ["부동산등기 접수", "보정 대응 협조"],

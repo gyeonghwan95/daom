@@ -100,14 +100,14 @@ export const corporateIntentPages: CorporatePageContent[] = [
         answer: "변경된 임원만 등기합니다. 동시에 사임·취임이 있으면 함께 접수하는 경우가 많습니다.",
       },
       {
-        question: "임원변경등기 페이지와 무엇이 다른가요?",
+        question: "대표이사 변경은 다른 임원변경과 무엇이 다른가요?",
         answer:
-          "임원변경등기는 취임·사임·주소변경 전반을 다루고, 이 페이지는 대표이사·대표권 이전에 초점을 둡니다.",
+          "임원변경등기는 취임·사임·주소변경 전반을 말하고, 대표이사 변경은 그중 대표권이 누구에게 넘어가는지가 핵심입니다.",
       },
       {
-        question: "부산 대표이사 변경만 검색해도 여기인가요?",
+        question: "대표이사가 바뀌면 언제까지 등기해야 하나요?",
         answer:
-          "네. 대표권·은행·사업자등록까지 이어지는 변경은 이 페이지에서 보고, 이사·감사 전반은 임원변경등기 안내로 이어집니다.",
+          "대표이사 변경도 임원 변경이라 바뀐 날부터 2주 안에 본점 소재지에서 등기해야 하고, 늦으면 500만 원 이하 과태료 대상입니다(상법 제317조 제4항·제183조, 제635조 제1항 제1호). 새 대표이사는 법인인감을 새로 신고하고 은행·사업자등록 정보도 바꿔야 합니다.",
       },
     ],
     relatedLinks: [
@@ -208,6 +208,7 @@ export const corporateIntentPages: CorporatePageContent[] = [
       { href: "/situations/임원-임기-만료", label: "상황별: 임원 임기 만료" },
       { href: "/부산대표이사변경등기", label: "대표이사 변경등기" },
       { href: "/부산법인등기과태료", label: "법인등기 과태료" },
+      { href: "/blog/missed-director-term-expiry", label: "임원 임기 만료를 놓쳤을 때" },
       ...baseRelated,
     ],
     ctaTitle: "임기·등기 상태 확인",
@@ -325,6 +326,7 @@ export const corporateIntentPages: CorporatePageContent[] = [
       { href: "/전국법인본점이전등기", label: "전국 본점이전등기" },
       { href: "/본점이전등기비용", label: "본점이전등기 비용" },
       { href: "/faq/corporate-address-change-faq", label: "본점이전 FAQ" },
+      { href: "/blog/head-office-move-in-out-district", label: "본점이전 관내·관외 차이" },
       ...baseRelated,
     ],
     ctaTitle: "본점이전 등기 상담",
@@ -406,11 +408,6 @@ export const corporateIntentPages: CorporatePageContent[] = [
         question: "사업목적을 추가하면 정관도 변경해야 하나요?",
         answer:
           "등기된 목적과 다른 업종을 본격적으로 하려면 정관 목적 조항 변경과 목적변경등기가 함께 필요한 경우가 많습니다.",
-      },
-      {
-        question: "정관 업무 안내와 이 페이지의 차이는?",
-        answer:
-          "정관 전반은 법인 정관업무 안내에서, 여러 변경 항목의 정관 개정 여부는 법인 정관변경 안내에서 다룹니다. 이 페이지는 사업목적·업종 추가의 등기 실무에 집중합니다.",
       },
       {
         question: "의사록 공증은 필요한가요?",

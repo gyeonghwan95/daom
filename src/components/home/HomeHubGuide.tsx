@@ -18,7 +18,7 @@ export function HomeHubGuide() {
             <article
               key={section.id}
               id={section.id}
-              className="scroll-mt-[calc(var(--header-height)+1rem)] rounded-2xl border border-beige-dark bg-white p-6 md:p-8"
+              className="card-static scroll-mt-[calc(var(--header-height)+1rem)] rounded-2xl p-6 md:p-8"
             >
               <h3 className="text-lg font-semibold text-navy md:text-xl">
                 {section.title}

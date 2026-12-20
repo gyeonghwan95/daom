@@ -201,7 +201,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
             {content.topicClusters.map((cluster) => (
               <div
                 key={cluster.title}
-                className="rounded-2xl border border-beige-dark bg-white p-5"
+                className="card-static rounded-2xl p-5"
               >
                 <h3 className="text-lg font-semibold text-navy">{cluster.title}</h3>
                 <p className="mt-1 text-sm text-navy/70">{cluster.intro}</p>
@@ -210,7 +210,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="block rounded-xl border border-beige-dark/80 bg-cream/30 p-3 no-underline hover:bg-cream/60"
+                        className="block rounded-xl border border-beige-dark/80 bg-cream/30 p-3 no-underline hover:bg-cream/60 card-action"
                       >
                         <span className="font-medium text-navy">{link.label}</span>
                         <p className="mt-1 text-xs text-navy/70">{link.description}</p>

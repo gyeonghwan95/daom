@@ -35,6 +35,7 @@ export default function MediaPage() {
           { href: "/about", label: "법무사 소개" },
           { href: "/부산법률전문가", label: "안윤정 법무사 활동 전체 보기" },
           { href: "/법률강의", label: "법률 강의·특강" },
+          { href: "/강의이력", label: "강의 이력" },
           { href: "/전세사기예방교육", label: "전세사기 예방교육" },
           { href: "/강의문의", label: "강의 문의" },
           { href: "/office", label: "사무소 소개" },

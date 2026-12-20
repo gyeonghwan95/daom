@@ -47,7 +47,7 @@ function Checklist({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="flex gap-3 rounded-xl border border-beige-dark bg-white px-4 py-3.5 text-sm leading-relaxed text-navy/80"
+          className="card-static flex gap-3 px-4 py-3.5 text-sm leading-relaxed text-navy/80"
         >
           <span
             className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-navy/15 text-xs font-bold text-navy/70"

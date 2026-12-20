@@ -24,6 +24,10 @@ export type AboutProofItem = {
   value: string;
   label: string;
   hint: string;
+  /** 다른 페이지에서 걸 때 근거 기록 주소 */
+  href: string;
+  /** 소개 페이지 안에서 걸 때 같은 페이지 위치 */
+  aboutHref: string;
 };
 
 export type AboutApproachItem = {
@@ -154,6 +158,8 @@ export function getAboutAppeal(): AboutAppeal {
       value: String(nationalCount + accreditedCount),
       label: "검증된 자격",
       hint: `국가자격 ${nationalCount} · 국가공인 ${accreditedCount}`,
+      href: "/about#credentials",
+      aboutHref: "#credentials",
     },
   ];
 
@@ -164,6 +170,8 @@ export function getAboutAppeal(): AboutAppeal {
       value: `${awards.length}건`,
       label: "협회장 표창",
       hint: year ? `대한법무사협회 · ${year}년` : "대한법무사협회",
+      href: "/about#awards",
+      aboutHref: "#awards",
     });
   }
 
@@ -171,12 +179,16 @@ export function getAboutAppeal(): AboutAppeal {
     value: `${lectures.lectureCount}회`,
     label: "현장 강의",
     hint: `${lectures.institutionCount}곳`,
+    href: "/강의이력",
+    aboutHref: "#track-record",
   });
 
   proof.push({
     value: `${appointments.length}건`,
     label: "공공 위촉",
     hint: "일자리·청년·구정·민주평통",
+    href: "/about#appointments",
+    aboutHref: "#appointments",
   });
 
   if (press.length > 0) {
@@ -184,18 +196,24 @@ export function getAboutAppeal(): AboutAppeal {
       value: `${press.length}건`,
       label: "언론 소개",
       hint: "보도·방송",
+      href: "/media#press",
+      aboutHref: "#press",
     });
   } else if (reviews.stats.totalCount > 0) {
     proof.push({
       value: `${reviews.stats.totalCount}건`,
       label: "네이버 후기",
       hint: "스마트플레이스 공개 후기",
+      href: "/reviews",
+      aboutHref: "#voices",
     });
   } else if (cases.length > 0) {
     proof.push({
       value: `${cases.length}건`,
       label: "공개 사례",
       hint: "홈페이지에 정리한 실제 진행",
+      href: "/cases",
+      aboutHref: "/cases",
     });
   }
 
@@ -297,6 +315,7 @@ export function getAboutAppeal(): AboutAppeal {
     jumps: [
       { href: "#voices", label: "고객 후기" },
       { href: "#at-a-glance", label: "한눈에" },
+      { href: "#timeline", label: "연도별 활동" },
       { href: "#qualifications", label: "자격" },
       { href: "#track-record", label: "이력" },
       { href: "#process", label: "진행 방식" },
@@ -316,4 +335,24 @@ export function getAboutAppeal(): AboutAppeal {
     civicLines: civic.map((item) => item.title),
     lectureLine: `${lectures.lectureCount}회 · ${lectures.institutionCount}곳 · ${lectures.topicCount}개 주제`,
   };
+}
+
+/**
+ * 홈 신뢰 띠 — 소개 페이지와 같은 숫자(자격·표창·강의·위촉·언론)에 네이버 방문자 후기 수를 더한다.
+ * 숫자는 모두 기록에서 계산한다.
+ */
+export function getHomeTrustStats(): AboutProofItem[] {
+  const { proof } = getAboutAppeal();
+  const reviews = getNaverPlaceReviewsFeed();
+  const items = [...proof];
+  if (reviews.stats.totalCount > 0 && !items.some((item) => item.href === "/reviews")) {
+    items.push({
+      value: `${reviews.stats.totalCount}건`,
+      label: "네이버 방문자 후기",
+      hint: "스마트플레이스 공개 후기",
+      href: "/reviews",
+      aboutHref: "#voices",
+    });
+  }
+  return items;
 }

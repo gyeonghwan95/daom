@@ -27,6 +27,7 @@ import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const SCOPE_LABELS: Record<CounselScopeLevel, string> = {
   "direct-support": "직접 지원",
@@ -217,7 +218,7 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
       </ContentSection>
 
       <ContentSection id="scope" title="지원 가능한 업무와 별도 검토가 필요한 업무">
-        <div className="overflow-x-auto">
+        <ScrollTable>
           <table className="min-w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-beige-dark bg-cream/50">
@@ -238,7 +239,7 @@ export function CounselIntentPageView({ page }: CounselIntentPageViewProps) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <p className="mt-3 text-sm text-navy/70">
           소송대리·형사변호·협상대리는 이 사무소가 수행하지 않습니다. 법원
           제출서류 작성과 등기·회생파산 신청 대리는 위 표의 범위에서 진행합니다.

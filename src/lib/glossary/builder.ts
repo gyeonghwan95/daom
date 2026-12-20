@@ -126,7 +126,10 @@ export function buildGlossaryTermPageData(slug: string): PageData | null {
     },
     internalLinks: uniqueLinks([
       ...(owner ? [owner] : []),
+      ...t.serviceLinks,
       ...t.diagnosisLinks.slice(0, 2),
+      ...t.faqLinks,
+      ...t.caseLinks,
       { href: "/glossary", label: "용어 목록" },
       { href: "/situations", label: "상황별 안내" },
     ]),
@@ -149,7 +152,7 @@ export function buildGlossaryTermPageData(slug: string): PageData | null {
     primaryKeywords: [t.term],
     includeFaqSchema: false,
     ctaTitle: `${policy.serviceOwnerLabel}에서 절차를 확인합니다`,
-    ctaText: `${josa(t.term, "을/를")} 신청·등기해야 하면 대표 안내 페이지로 이동합니다.`,
+    ctaText: `${josa(t.term, "을/를")} 신청·등기까지 맡기시려면 업무 안내에서 서류와 절차를 확인해 보세요.`,
   });
 }
 

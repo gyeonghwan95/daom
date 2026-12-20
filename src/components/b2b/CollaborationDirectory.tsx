@@ -23,7 +23,7 @@ export function CollaborationDirectory() {
               <li key={`${section.id}-${link.href}`}>
                 <Link
                   href={link.href}
-                  className="block rounded-xl border border-beige-dark bg-white px-4 py-3 no-underline transition-colors hover:bg-beige/40"
+                  className="block rounded-xl border border-beige-dark bg-white px-4 py-3 no-underline transition-colors hover:bg-beige/40 card-action"
                 >
                   <span className="block text-sm font-semibold text-navy md:text-[0.9375rem]">
                     {link.label}

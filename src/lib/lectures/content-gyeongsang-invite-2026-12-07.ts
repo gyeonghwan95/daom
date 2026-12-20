@@ -113,7 +113,7 @@ const gyeongnamLecture: LecturePageContent = {
     { title: "기관·단체 담당", description: "청년·시민 강좌, 세미나" },
   ],
   institutionCards: [
-    { title: "경남 출강", topics: ["창원", "진주", "통영", "사천", "밀양", "김해", "양산", "거제"] },
+    { title: "경남 출강", topics: ["창원", "진주", "통영", "사천", "밀양", "김해", "양산", "거제"], href: "/강의이력/changwon-youth-vision-center" },
   ],
   formats: regionFormats,
   durationOptions: durationOptionsDefault,
@@ -223,7 +223,7 @@ const gyeongbukLecture: LecturePageContent = {
     { title: "학교·대학 담당", description: "진로특강·부동산 교육·비교과" },
   ],
   institutionCards: [
-    { title: "경북 출강", topics: ["포항", "경주", "김천", "안동", "구미", "영주", "영천", "상주", "문경", "경산"] },
+    { title: "경북 출강", topics: ["포항", "경주", "김천", "안동", "구미", "영주", "영천", "상주", "문경", "경산"], href: "/강의문의" },
   ],
   formats: regionFormats,
   durationOptions: durationOptionsDefault,
@@ -333,7 +333,7 @@ const daeguLecture: LecturePageContent = {
     { title: "기관 담당", description: "직원·시민 생활법률 강좌" },
   ],
   institutionCards: [
-    { title: "대구 출강", topics: ["고등학교", "대학교", "기업", "공공기관", "평생학습·복지기관"] },
+    { title: "대구 출강", topics: ["고등학교", "대학교", "기업", "공공기관", "평생학습·복지기관"], href: "/강의문의" },
   ],
   formats: regionFormats,
   durationOptions: durationOptionsDefault,
@@ -450,7 +450,7 @@ const inviteLecture: LecturePageContent = {
     { title: "교육청·학교·공공기관", description: "교사·학부모·공무원 연수" },
   ],
   institutionCards: [
-    { title: "세미나·강연 초청", topics: ["협회 세미나", "조찬 강연", "고객 세미나", "포럼·컨퍼런스", "연수", "온라인 특강"] },
+    { title: "세미나·강연 초청", topics: ["협회 세미나", "조찬 강연", "고객 세미나", "포럼·컨퍼런스", "연수", "온라인 특강"], href: "/강의문의" },
   ],
   formats: lectureFormatsDefault,
   durationOptions: durationOptionsDefault,

@@ -29,6 +29,7 @@ import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 type PreservationRegistrationPageViewProps = {
   page: PageData;
@@ -123,7 +124,12 @@ export function PreservationRegistrationPageView({
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {content.buildingTypes.map((card) => (
-            <InfoCard key={card.title} variant="highlight">
+            <InfoCard
+              key={card.title}
+              variant="highlight"
+              href={card.href}
+              cue={`${card.title} 안내`}
+            >
               <h3 className="text-base font-semibold text-navy md:text-lg">
                 {card.title}
               </h3>
@@ -142,7 +148,7 @@ export function PreservationRegistrationPageView({
         id="comparison"
         title="일반건물 보존등기와 집합건물 보존등기 차이"
       >
-        <div className="overflow-x-auto rounded-xl border border-beige-dark">
+        <ScrollTable className="rounded-xl border border-beige-dark">
           <table className="min-w-full text-left text-sm md:text-base">
             <thead className="bg-beige/60 text-navy">
               <tr>
@@ -171,7 +177,7 @@ export function PreservationRegistrationPageView({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <WarningBox title="비교표 안내">
           <p>{content.comparisonNote}</p>
         </WarningBox>
@@ -246,7 +252,7 @@ export function PreservationRegistrationPageView({
         <FAQAccordion items={content.faqs} />
       </ContentSection>
 
-      <ContentSection id="related" title="관련 내부 링크">
+      <ContentSection id="related" title="함께 보면 좋은 안내">
         <RelatedContentGrid links={content.internalLinks} />
       </ContentSection>
 

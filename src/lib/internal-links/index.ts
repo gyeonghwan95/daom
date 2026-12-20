@@ -10,6 +10,7 @@ export {
   recommendationFromService,
   recommendationFromSituation,
   recommendationFromTool,
+  recommendationFromPageData,
 } from "./input-builders";
 export {
   categoriesMatch,

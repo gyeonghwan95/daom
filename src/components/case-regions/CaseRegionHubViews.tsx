@@ -64,7 +64,7 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
           <li key={card.href}>
             <Link
               href={card.href}
-              className="flex h-full flex-col rounded-2xl border border-beige-dark bg-white p-5 no-underline shadow-sm transition-colors hover:bg-beige/30"
+              className="flex h-full flex-col rounded-2xl border border-beige-dark bg-white p-5 no-underline shadow-sm transition-colors hover:bg-beige/30 card-action"
             >
               <span className="text-base font-semibold text-navy">
                 {card.title}
@@ -115,7 +115,7 @@ function CaseList({
           <li key={c.slug}>
             <Link
               href={c.href}
-              className="flex h-full flex-col rounded-2xl border border-beige-dark bg-white p-4 no-underline transition-colors hover:border-navy/25 hover:bg-beige/20"
+              className="flex h-full flex-col rounded-2xl border border-beige-dark bg-white p-4 no-underline transition-colors hover:border-navy/25 hover:bg-beige/20 card-action"
               data-case-card={c.slug}
             >
               <span className="text-xs font-semibold text-navy-light">{c.category}</span>

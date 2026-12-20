@@ -52,7 +52,7 @@ function Checklist({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="flex gap-3 rounded-xl border border-beige-dark bg-white px-4 py-3.5 text-sm leading-relaxed text-navy/80"
+          className="card-static flex gap-3 px-4 py-3.5 text-sm leading-relaxed text-navy/80"
         >
           <span
             className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-navy/15 text-xs font-bold text-navy/70"
@@ -74,7 +74,7 @@ function LinkGrid({ links }: { links: { href: string; label: string }[] }) {
         <li key={link.href}>
           <Link
             href={link.href}
-            className="interactive-surface card-surface flex min-h-11 items-center px-4 py-3 text-sm font-semibold text-navy hover:bg-beige/40"
+            className="interactive-surface card-surface flex min-h-11 items-center px-4 py-3 text-sm font-semibold text-navy hover:bg-beige/40 card-action card-action--cued"
           >
             {link.label} →
           </Link>
@@ -119,7 +119,7 @@ export function ToolCalculatorResultView({
             {result.details.map((detail) => (
               <li
                 key={detail}
-                className="rounded-lg border border-beige-dark bg-white/80 px-3.5 py-2.5 text-sm text-navy/75"
+                className="card-static rounded-lg px-3.5 py-2.5 text-sm text-navy/75"
               >
                 {detail}
               </li>

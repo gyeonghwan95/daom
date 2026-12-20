@@ -92,6 +92,8 @@ export type ProcessStep = {
 export type TrustItem = {
   label: string;
   detail: string;
+  /** 근거를 확인할 수 있는 페이지 — 있으면 카드 전체가 링크가 된다 */
+  href?: string;
 };
 
 export type B2BPageContent = {

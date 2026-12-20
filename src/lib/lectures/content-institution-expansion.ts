@@ -58,6 +58,7 @@ export const libraryLecture: LecturePageContent = {
     {
       title: "도서관·평생학습",
       topics: ["생활법률", "주거", "상속 기초", "디지털"],
+      href: "/법률강의",
     },
   ],
   formats: lectureFormatsDefault,
@@ -196,6 +197,7 @@ export const lawyerLecture: LecturePageContent = {
     {
       title: "법무사 강의가 맞는 경우",
       topics: ["등기·계약 예방", "서류 확인", "생활법률", "진로"],
+      href: "/강사소개",
     },
   ],
   formats: lectureFormatsDefault,
@@ -335,10 +337,12 @@ export const institutionLecture: LecturePageContent = {
     {
       title: "공공·복지·청년",
       topics: ["생활법률", "전세사기", "디지털"],
+      href: "/공공기관법률교육",
     },
     {
       title: "협회·단체·업체",
       topics: ["계약", "채권", "개인정보", "창업"],
+      href: "/기업법률교육",
     },
   ],
   formats: lectureFormatsDefault,

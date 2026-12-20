@@ -99,9 +99,9 @@ export const 가압류신청서류준비Override: SearchIntentContent = {
         "아닙니다. 가압류는 보전 절차이며 그 자체로 변제를 보장하지 않습니다. 이후 본안·집행은 별도입니다.",
     },
     {
-      question: "부산 가압류말소 안내와 무엇이 다른가요?",
+      question: "가압류 신청과 가압류 말소는 무엇이 다른가요?",
       answer:
-        "말소는 이미 등기된 가압류를 지우는 등기이고, 이 페이지는 신청 전 서류 준비입니다.",
+        "말소는 이미 등기된 가압류를 지우는 등기입니다. 신청은 그 전에 법원에 가압류를 구하는 절차라 준비하는 서류가 다릅니다.",
     },
     {
       question: "부동산가압류와 채권가압류는 서류가 같나요?",
@@ -125,6 +125,9 @@ export const 가압류신청서류준비Override: SearchIntentContent = {
       href: "/방문없이준비하는지급명령서류",
       label: "지급명령 서류 원격 준비",
     },
+    { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
+    { href: "/glossary/provisional-attachment", label: "가압류 용어" },
+    { href: "/blog/loan-repayment-claim-documents", label: "대여금 청구 서류" },
     { href: "/가처분신청서류준비", label: "가처분 신청 서류 준비" },
     {
       href: "/채권압류추심서류준비",
@@ -140,7 +143,7 @@ export const 가압류신청서류준비Override: SearchIntentContent = {
   ],
   bottomCtaText:
     "청구 원인·금액과 ‘부동산인지 예금·채권인지’만 남겨주셔도 신청 전 확인 항목을 안내합니다. 인용·회수 결과는 보장하지 않습니다.",
-  serviceSlug: "real-estate-registration",
+  serviceSlug: "payment-order",
   showRemoteLegalProcess: true,
   showRemoteCostChecklist: true,
   remoteCostChecklistVariant: "civil",
@@ -257,14 +260,19 @@ export const 내용증명작성준비Override: SearchIntentContent = {
       href: "/situations/내용증명-받았을-때",
       label: "내용증명을 받았을 때",
     },
+    { href: "/glossary/certified-mail", label: "내용증명 용어" },
+    { href: "/blog/certified-mail-before-sending", label: "내용증명 보내기 전 확인" },
+    { href: "/내용증명효력", label: "내용증명 효력" },
     {
       href: "/방문없이준비하는지급명령서류",
       label: "지급명령 서류 원격 준비",
     },
+    { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
     {
       href: "/이사후임차권등기명령준비",
       label: "이사 후 임차권등기명령 준비",
     },
+    { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
     { href: "/가압류신청서류준비", label: "가압류 신청 서류 준비" },
     { href: "/내용증명자가진단", label: "내용증명 자가진단" },
   ],
@@ -276,7 +284,7 @@ export const 내용증명작성준비Override: SearchIntentContent = {
   ],
   bottomCtaText:
     "요구 내용과 근거 자료 종류만 알려주셔도 보내기 전 정리할 항목을 안내합니다. 결과·효력을 보장하지 않습니다.",
-  serviceSlug: "real-estate-registration",
+  serviceSlug: "certified-mail",
   showRemoteLegalProcess: true,
   showRemoteCostChecklist: true,
   remoteCostChecklistVariant: "civil",
@@ -552,11 +560,6 @@ export const 제주타지역상속인부동산Override: SearchIntentContent = {
       question: "제주 지점이 있어야 하나요?",
       answer:
         "저희는 부산에서 상담·서류 준비를 합니다. 지점 유무와 진행 가능 여부는 별개로, 관할·서류를 확인합니다.",
-    },
-    {
-      question: "경상도 타지역 상속인 안내와 무엇이 다른가요?",
-      answer:
-        "같은 ‘거주지≠부동산’ 쪽이지만, 이 페이지는 제주 필지·육지 상속인 조합과 이동 부담에 맞춘 안내입니다.",
     },
   ],
   relatedCaseLinks: [

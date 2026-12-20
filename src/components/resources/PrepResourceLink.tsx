@@ -21,12 +21,14 @@ export function PrepResourceLink({ byPath }: PrepResourceLinkProps) {
   const item = byPath[normalize(usePathname() ?? "/")];
   if (!item) return null;
   return (
-    <p className="mt-4 rounded-xl border border-navy/15 bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-navy">
+    <Link
+      href={item.href}
+      className="card-action mt-4 block rounded-xl px-4 py-3 text-[0.95rem] leading-relaxed text-navy no-underline"
+      data-cta="prep-resource"
+    >
       <span className="font-semibold text-navy-light">의뢰 전 준비자료 · </span>
-      <Link href={item.href} className="font-semibold underline underline-offset-2" data-cta="prep-resource">
-        {item.title}
-      </Link>
+      <span className="font-semibold text-navy">{item.title}</span>
       <span className="text-navy/70"> — 가족·담당자와 공유할 PNG·PDF</span>
-    </p>
+    </Link>
   );
 }

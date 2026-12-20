@@ -53,7 +53,7 @@ export function InflowIntentRail() {
           <li key={item.href}>
             <Link
               href={item.href}
-              className="readability-link-card rounded-lg border border-beige-dark bg-white px-4"
+              className="readability-link-card card-action card-action--cued rounded-lg px-4"
             >
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-navy">

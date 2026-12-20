@@ -28,7 +28,7 @@ export default function FaqPage() {
         intro="다옴법무사사무소를 찾아주시는 분들이 자주 묻는 질문을 모았습니다. 아래 내용으로도 궁금증이 해소되지 않으면 안윤정 법무사에게 직접 문의해 주세요."
         relatedLinks={[
           ...getFeaturedDiagnosisLinks(),
-          ...getMainLandingHubLinks().slice(0, 6),
+          ...getMainLandingHubLinks().slice(0, 10),
           { href: "/services", label: "업무안내" },
           { href: "/contact", label: "상담 신청" },
           { href: "/blog", label: "블로그" },

@@ -107,6 +107,7 @@ export const realEstateTradePages = [
       { href: "/faq/how-to-book-consultation-faq", label: "상담 예약" },
     ],
     extraLinks: [
+      { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
       { href: "/blog/delayed-ownership-transfer-after-balance", label: "잔금 후 등기 지연" },
       { href: "/blog/when-seller-withholds-registration-documents", label: "매도인 서류 미제출" },
       { href: "/services/cases/centum-ownership-transfer-case", label: "센텀 소유권이전 사례" },
@@ -242,6 +243,8 @@ export const realEstateTradePages = [
       { href: "/faq/inheritance-registration-with-mortgage", label: "근저당 있는 부동산" },
     ],
     extraLinks: [
+      { href: "/부산공동명의등기", label: "부산 공동명의등기" },
+      { href: "/부산지분이전등기", label: "부산 지분이전등기" },
       { href: "/blog/real-estate-ownership-transfer-procedure", label: "소유권이전 절차" },
       { href: "/부산부동산등기", label: "부산 부동산등기" },
       { href: "/센텀부동산등기", label: "센텀 부동산등기" },
@@ -506,8 +509,9 @@ export const realEstateTradePages = [
       { href: "/faq/how-to-book-consultation-faq", label: "상담 예약" },
     ],
     extraLinks: [
-      { href: "/blog/real-estate-ownership-transfer-procedure", label: "소유권이전 절차" },
+      { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
       { href: "/부산부동산등기", label: "부산 부동산등기" },
+      { href: "/blog/real-estate-ownership-transfer-procedure", label: "소유권이전 절차" },
       { href: "/services/cases/centum-ownership-transfer-case", label: "등기 사례" },
       { href: "/contact", label: "상담 문의" },
     ],
@@ -638,6 +642,8 @@ export const realEstateTradePages = [
       { href: "/faq/lawyer-fee-and-remote-faq", label: "수임료·원격" },
     ],
     extraLinks: [
+      { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
+      { href: "/부산잔금일법무사", label: "부산 잔금일 법무사" },
       { href: "/부산법무사", label: "부산 법무사 종합 안내" },
       { href: "/부산법무사방문상담", label: "방문상담 안내" },
       { href: "/blog/delayed-ownership-transfer-after-balance", label: "잔금 후 이전 지연" },

@@ -7,12 +7,12 @@ export function HomeServiceAllLinks() {
   return (
     <nav
       aria-label="업무 분야 전체"
-      className="mt-8 border-t border-beige-dark pt-8"
+      className=""
     >
       <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-navy-light">
         업무 분야
       </h3>
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="mt-3 flex flex-wrap gap-2">
         {links.map((link) => (
           <li key={link.href}>
             <Link

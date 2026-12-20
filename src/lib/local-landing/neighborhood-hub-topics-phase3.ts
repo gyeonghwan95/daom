@@ -98,9 +98,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/동구법무사", label: "동구 법무사 종합" },
     faqs: [
       {
-        question: "초량동 법무사와 부산역 법무사 페이지 차이는?",
+        question: "초량동 다가구주택 상속은 무엇을 먼저 확인하나요?",
         answer:
-          "부산역 페이지는 역세권 상가·KTX 동선 중심이고, 초량동 페이지는 좌천·수정동을 포함한 배후 주거·다가구의 상속·임대차 정리에 초점을 둡니다.",
+          "다가구주택은 건물 전체가 한 개의 등기부라 상속인들이 지분으로 나누거나 한 사람 명의로 모으는 협의가 필요합니다. 세입자 보증금 반환 의무도 함께 상속되므로 임대차 현황부터 확인합니다.",
       },
       {
         question: "좌천동 다가구 세입자가 많아도 상속등기가 되나요?",
@@ -296,11 +296,6 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
           "담보·시세·채무 구조에 따라 검토합니다. 상담 시 등기부와 대출 잔액을 함께 확인합니다.",
       },
       {
-        question: "덕천동 페이지와 무엇이 다른가요?",
-        answer:
-          "덕천은 교차로·상권 중심 안내이고, 구포·만덕은 역·터널 생활권의 구축 주거와 담보·상속 결합 상담에 초점을 둡니다.",
-      },
-      {
         question: "타지역으로 이사해도 구포동 주소 회생이 가능한가요?",
         answer:
           "관할·주민등록·실제 생활 근거를 사건별로 확인합니다. 주소만으로 단정하지 않습니다.",
@@ -392,11 +387,6 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
           "서류 확인 후 전화·카카오톡으로 진행 가능한 경우가 많습니다. 필요한 원본만 방문·우편으로 맞춥니다.",
       },
       {
-        question: "하단법무사 페이지와 차이는?",
-        answer:
-          "하단은 역세권·괴정·당리 중심이고, 다대·장림·감천은 해안·공단 배후 장기 보유 주택·다가구에 초점을 둡니다.",
-      },
-      {
         question: "세입자 있는 장림 다가구도 팔 수 있나요?",
         answer:
           "매매특약으로 승계·반환 조건을 정하면 검토할 수 있습니다. 등기와 임대차 정산을 분리합니다.",
@@ -477,9 +467,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/사하구법무사", label: "사하구 법무사 종합" },
     faqs: [
       {
-        question: "당리동·신평동 법무사도 여기인가요?",
+        question: "당리동·신평동 사건도 상담하나요?",
         answer:
-          "네. 당리동·신평동 매매·전세·상속 상담을 괴정동 종합 안내에서 안내합니다.",
+          "네. 당리동·신평동 매매·전세·상속도 괴정동과 같은 사하구 생활권으로 상담합니다. 부동산 소재지를 알려 주시면 관할 등기소부터 확인합니다.",
       },
       {
         question: "전세 끼고 산 괴정 아파트 등기는?",
@@ -571,8 +561,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/부산진구법무사", label: "부산진구 법무사 종합" },
     faqs: [
       {
-        question: "가야동·당감동 법무사도 이 페이지인가요?",
-        answer: "네. 가야동·당감동 주거 상속·매매를 개금동 종합 안내에서 함께 안내합니다.",
+        question: "가야동·당감동 사건도 상담하나요?",
+        answer:
+          "네. 가야동·당감동 주거 상속·매매도 개금동과 같은 부산진구 생활권으로 함께 상담합니다. 부산진구 부동산등기는 부산지방법원 등기국 관할입니다.",
       },
       {
         question: "서면법무사와 무엇이 다른가요?",
@@ -664,8 +655,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/동래구법무사", label: "동래구 법무사 종합" },
     faqs: [
       {
-        question: "명장동·수안동 법무사도 여기인가요?",
-        answer: "네. 명장동·수안동 상속·매매 상담을 안락동 종합 안내에서 안내합니다.",
+        question: "명장동·수안동 사건도 상담하나요?",
+        answer:
+          "네. 명장동·수안동 상속·매매도 안락동과 같은 동래구 생활권으로 상담하며, 동래구 부동산등기는 부산지방법원 등기국 관할입니다.",
       },
       {
         question: "재건축 때문에 급하게 상속등기가 필요한가요?",
@@ -757,8 +749,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/금정구법무사", label: "금정구 법무사 종합" },
     faqs: [
       {
-        question: "서동·청룡동 법무사 검색도 여기인가요?",
-        answer: "네. 서동·청룡동 상담을 구서동 종합 안내에서 함께 안내합니다.",
+        question: "서동·청룡동 사건도 상담하나요?",
+        answer:
+          "네. 서동·청룡동도 구서동과 같은 금정구 생활권으로 상담하며, 금정구 부동산등기는 부산지방법원 등기국 관할입니다.",
       },
       {
         question: "임대보증금도 상속 빚인가요?",
@@ -850,8 +843,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/해운대법무사", label: "해운대구 법무사 종합" },
     faqs: [
       {
-        question: "석대동·회동동 법무사도 여기인가요?",
-        answer: "네. 석대동·회동동 토지·주택 상담을 반송동 종합 안내에서 안내합니다.",
+        question: "석대동·회동동 사건도 상담하나요?",
+        answer:
+          "네. 석대동(해운대구)과 회동동(금정구)은 반송동과 맞닿은 생활권이라 함께 상담합니다. 다만 구가 달라 부동산등기 관할 등기소가 다를 수 있어 소재지부터 확인합니다.",
       },
       {
         question: "반여동법무사와 차이는?",
@@ -864,9 +858,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
           "등기 대상과 공유 관계에 따라 확인합니다. 건물과 분리된 토지인지부터 봅니다.",
       },
       {
-        question: "주소가 반송인데 반여로 검색해도 되나요?",
+        question: "반송동과 반여동은 서류에 주소를 어떻게 적나요?",
         answer:
-          "검색은 가능하지만 서류·계약은 실제 행정동 주소를 기준으로 작성해야 합니다.",
+          "생활권은 붙어 있어도 계약서와 등기 신청서에는 등기부와 주민등록에 적힌 실제 주소를 그대로 적어야 합니다. 주소가 하나라도 다르면 보정이 나올 수 있습니다.",
       },
       {
         question: "타지역에서도 반송동 토지를 정리할 수 있나요?",
@@ -943,8 +937,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/사상구법무사", label: "사상구 법무사 종합" },
     faqs: [
       {
-        question: "학장동·모라동 법무사도 여기인가요?",
-        answer: "네. 학장동·모라동 주거 상담을 주례동 종합 안내에서 안내합니다.",
+        question: "학장동·모라동 사건도 상담하나요?",
+        answer:
+          "네. 학장동·모라동 주거도 주례동과 같은 사상구 생활권으로 상담합니다. 부동산 소재지를 알려 주시면 관할 등기소부터 확인합니다.",
       },
       {
         question: "사상법무사와 차이는?",
@@ -1036,18 +1031,14 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/영도구법무사", label: "영도구 법무사 종합" },
     faqs: [
       {
-        question: "영선동·청학동 법무사도 여기인가요?",
-        answer: "네. 영선동·청학동 주거 상담을 동삼동 종합 안내에서 안내합니다.",
+        question: "영선동·청학동 사건도 상담하나요?",
+        answer:
+          "네. 영선동·청학동 주거도 동삼동과 같은 영도구 생활권으로 상담하며, 영도구 부동산등기는 부산지방법원 등기국 관할입니다.",
       },
       {
         question: "영도에 직접 가야만 하나요?",
         answer:
           "사건·서류에 따라 다릅니다. 가능한 범위에서 비대면으로 준비하고 필수 원본만 맞춥니다.",
-      },
-      {
-        question: "영도구법무사 페이지와 차이는?",
-        answer:
-          "구 종합 안내는 영도구법무사에 두고, 동삼·영선·청학은 주거 상속·원격 정리에 특화했습니다.",
       },
       {
         question: "공동상속 매도에 형제 모두가 와야 하나요?",
@@ -1129,8 +1120,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/남구법무사", label: "남구 법무사 종합" },
     faqs: [
       {
-        question: "감만동·용당동 법무사도 여기인가요?",
-        answer: "네. 감만동·용당동 상담을 우암동 종합 안내에서 안내합니다.",
+        question: "감만동·용당동 사건도 상담하나요?",
+        answer:
+          "네. 감만동·용당동도 우암동과 같은 남구 생활권으로 상담합니다. 부동산 소재지를 알려 주시면 관할 등기소부터 확인합니다.",
       },
       {
         question: "용호동법무사와 차이는?",
@@ -1222,8 +1214,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/기장군법무사", label: "기장군 법무사 종합" },
     faqs: [
       {
-        question: "장안읍·철마면 법무사도 여기인가요?",
-        answer: "네. 장안읍·철마면 토지·주택 상담을 기장읍 종합 안내에서 안내합니다.",
+        question: "장안읍·철마면 사건도 상담하나요?",
+        answer:
+          "네. 장안읍·철마면 토지·주택도 기장읍과 같은 기장군 생활권으로 상담합니다. 농지를 매매로 취득하면 농지취득자격증명이 필요하고 상속은 필요하지 않아, 농지인지부터 확인합니다.",
       },
       {
         question: "정관법무사와 차이는?",
@@ -1316,8 +1309,9 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     relatedGuPage: { href: "/부산진구법무사", label: "부산진구 법무사 종합" },
     faqs: [
       {
-        question: "초읍동 법무사도 여기인가요?",
-        answer: "네. 초읍동 상담을 연지동 종합 안내에서 안내합니다.",
+        question: "초읍동 사건도 상담하나요?",
+        answer:
+          "네. 초읍동도 연지동과 같은 부산진구 생활권으로 상담하며, 부산진구 부동산등기는 부산지방법원 등기국 관할입니다.",
       },
       {
         question: "서면법무사와 차이는?",
@@ -1407,11 +1401,6 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
     ],
     relatedGuPage: { href: "/기장군법무사", label: "기장군 법무사 종합" },
     faqs: [
-      {
-        question: "동부산 법무사로 검색해도 되나요?",
-        answer:
-          "네. 오시리아·동부산 권역 상담을 이 페이지에서 안내합니다.",
-      },
       {
         question: "분양 중 상속이 발생하면?",
         answer:

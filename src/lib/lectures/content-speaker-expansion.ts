@@ -170,6 +170,7 @@ const welfareSpeaker: LecturePageContent = {
     {
       title: "복지·자립지원",
       topics: ["전세·주거", "일상분쟁", "계약·금전", "생활법률"],
+      href: "/전세사기예방교육",
     },
   ],
   formats: lectureFormatsDefault.filter((f) =>
@@ -369,6 +370,7 @@ const feeGuide: LecturePageContent = {
     {
       title: "견적 협의 시",
       topics: ["시간·회차", "형식", "이동·온라인", "자료 범위"],
+      href: "/강의문의",
     },
   ],
   formats: lectureFormatsDefault,
@@ -545,6 +547,7 @@ const checklistGuide: LecturePageContent = {
     {
       title: "체크리스트 활용",
       topics: ["목적·대상", "일정·형식", "프로필·이력", "비용·당일"],
+      href: "/강의문의",
     },
   ],
   formats: lectureFormatsDefault,
@@ -741,14 +744,17 @@ const topicRecommend: LecturePageContent = {
     {
       title: "청년·복지",
       topics: ["전세사기", "일상분쟁", "생활법률"],
+      href: "/청년생활법률특강",
     },
     {
       title: "도서관·공공",
       topics: ["시민 생활법률", "디지털", "상속 기초"],
+      href: "/부산도서관법률특강",
     },
     {
       title: "학교·창업지원",
       topics: ["진로", "창업 입문", "계약"],
+      href: "/창업법률교육",
     },
   ],
   formats: lectureFormatsDefault,
@@ -935,6 +941,7 @@ const durationGuide: LecturePageContent = {
     {
       title: "시간대별 적합",
       topics: ["60분 핵심", "90~120분 사례", "반일 실습"],
+      href: "/기관특강주제추천",
     },
   ],
   formats: lectureFormatsDefault,

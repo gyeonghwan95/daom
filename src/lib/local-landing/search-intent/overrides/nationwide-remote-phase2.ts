@@ -395,11 +395,6 @@ export const 부모자녀다른지역증여등기Override: SearchIntentContent =
     "세금과 등기 비용을 한 금액으로만 비교하는 경우",
   ],
   faqs: [
-    {
-      question: "부산 부모자녀 아파트 증여 안내와 무엇이 다른가요?",
-      answer:
-        "그 페이지는 관계·아파트 권리관계 중심이고, 이 페이지는 거주지·소재지 분산에 따른 서류 전달·서명 일정에 초점을 둡니다.",
-    },
   ],
   relatedCaseLinks: [],
   relatedServiceLinks: [

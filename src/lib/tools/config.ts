@@ -56,6 +56,8 @@ export const toolDefinitions: ToolDefinition[] = [
       { href: "/한정승인자가진단", label: "한정승인 자가진단" },
     ],
     serviceLinks: [
+      { href: "/부산상속등기", label: "부산 상속등기" },
+      { href: "/상속등기기간", label: "상속등기 기간" },
       { href: "/services/inheritance-registration", label: "상속등기 업무안내" },
       { href: "/상속", label: "상속 종합 안내" },
     ],
@@ -102,6 +104,7 @@ export const toolDefinitions: ToolDefinition[] = [
     ],
     serviceLinks: [
       { href: "/상속등기비용", label: "상속등기 비용 안내" },
+      { href: "/부산상속등기", label: "부산 상속등기" },
       { href: "/services/inheritance-registration", label: "상속등기 업무안내" },
       { href: "/상속취득세와등기순서", label: "상속 취득세와 등기 순서" },
     ],
@@ -187,6 +190,7 @@ export const toolDefinitions: ToolDefinition[] = [
     ],
     serviceLinks: [
       { href: "/부산상속포기", label: "부산 상속포기 법무사" },
+      { href: "/부산한정승인", label: "부산 한정승인" },
       { href: "/services/qualified-acceptance", label: "한정승인 안내" },
     ],
     faqs: [
@@ -222,6 +226,7 @@ export const toolDefinitions: ToolDefinition[] = [
     ],
     diagnosisLinks: [{ href: "/임원변경등기자가진단", label: "임원변경등기 자가진단" }],
     serviceLinks: [
+      { href: "/부산임원변경등기", label: "부산 임원변경등기" },
       { href: "/services/director-change", label: "임원변경등기 안내" },
       { href: "/법인등기", label: "법인등기 안내" },
     ],
@@ -258,6 +263,7 @@ export const toolDefinitions: ToolDefinition[] = [
     ],
     diagnosisLinks: [{ href: "/법인등기자가진단", label: "법인등기 자가진단" }],
     serviceLinks: [
+      { href: "/부산본점이전등기", label: "부산 본점이전등기" },
       { href: "/services/corporate-registration", label: "법인등기 안내" },
       { href: "/센텀법인등기", label: "센텀 법인등기" },
     ],
@@ -298,6 +304,8 @@ export const toolDefinitions: ToolDefinition[] = [
       { href: "/임차권등기명령자가진단", label: "임차권등기명령 자가진단" },
     ],
     serviceLinks: [
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
       { href: "/임대차전세", label: "임대차·전세 안내" },
       { href: "/services/real-estate-registration", label: "부동산등기 안내" },
     ],
@@ -313,6 +321,7 @@ export const toolDefinitions: ToolDefinition[] = [
   {
     slug: "payment-order-fee-check",
     path: "/tools/payment-order-fee-check",
+    serviceSlug: "payment-order",
     calculatorType: "payment-order-fee",
     cardTitle: "지급명령 준비금액 체크",
     cardDescription: "청구금액 기준 인지대·비용 참고",
@@ -362,6 +371,9 @@ export const toolDefinitions: ToolDefinition[] = [
     serviceLinks: [
       { href: "/민사소송", label: "민사·채권 안내" },
       { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+      { href: "/부산가압류신청", label: "부산 가압류 신청" },
+      { href: "/부산기업채권관리", label: "기업 채권관리" },
     ],
     faqs: [
       {
@@ -398,6 +410,8 @@ export const toolDefinitions: ToolDefinition[] = [
       { href: "/소유권이전등기자가진단", label: "소유권이전등기 자가진단" },
     ],
     serviceLinks: [
+      { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
+      { href: "/등기부등본보는법", label: "등기부등본 보는 법" },
       { href: "/services/ownership-transfer", label: "소유권이전등기 안내" },
       { href: "/부동산등기", label: "부동산등기 안내" },
     ],
@@ -439,6 +453,8 @@ export const toolDefinitions: ToolDefinition[] = [
     serviceLinks: [
       { href: "/services/personal-rehabilitation", label: "개인회생 안내" },
       { href: "/부산개인회생", label: "부산 개인회생" },
+      { href: "/부산개인파산", label: "부산 개인파산" },
+      { href: "/개인회생파산", label: "회생·파산 비교" },
     ],
     faqs: [
       {

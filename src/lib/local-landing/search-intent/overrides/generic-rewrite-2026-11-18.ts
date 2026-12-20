@@ -678,7 +678,10 @@ export const 부산잔금일법무사Override: SearchIntentContent = {
     { href: "/부산근저당말소등기", label: "부산 근저당 말소등기" },
     { href: "/소유권이전등기비용", label: "소유권이전등기 비용" },
   ],
-  relatedGuideLinks: [{ href: "/contact/inquiry?field=ownership-transfer&from=부산잔금일법무사", label: "잔금일 등기 일정 문의" }],
+  relatedGuideLinks: [
+    { href: "/blog/delayed-ownership-transfer-after-balance", label: "잔금 후 이전 지연" },
+    { href: "/contact/inquiry?field=ownership-transfer&from=부산잔금일법무사", label: "잔금일 등기 일정 문의" },
+  ],
   breadcrumbParent: regHub,
   bottomCtaText: "잔금일과 계약서·등기부 사진을 보내 주시면 당일 순서와 비용 항목을 미리 정리해 드립니다.",
   serviceSlug: "ownership-transfer",

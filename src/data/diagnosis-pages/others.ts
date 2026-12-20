@@ -118,7 +118,10 @@ export const companyEstablishmentDiagnosis = simplifiedDiagnosis(
       ],
     },
   ],
-  [{ href: "/창업법무", label: "창업법무 안내" }],
+  [
+    { href: "/창업법무", label: "창업법무 안내" },
+    { href: "/부산법인설립등기", label: "부산 법인설립등기" },
+  ],
 );
 
 export const depositDiagnosis = simplifiedDiagnosis(
@@ -250,6 +253,7 @@ export const adultGuardianshipDiagnosis: Diagnosis = {
     ],
     [
       { href: "/가족후견", label: "가족후견 안내" },
+      { href: "/성년후견신청", label: "성년후견 신청 절차" },
       { href: "/부산가정법원성년후견", label: "부산 성년후견 법무사" },
     ],
   ),
@@ -331,7 +335,11 @@ export const specialRepresentativeDiagnosis = simplifiedDiagnosis(
       ],
     },
   ],
-  [{ href: "/민사소송", label: "민사소송 안내" }],
+  [
+    { href: "/가족후견", label: "가족후견 안내" },
+    { href: "/미성년상속인", label: "미성년 상속인·특별대리" },
+    { href: "/민사소송", label: "민사소송 안내" },
+  ],
 );
 
 export const shipRegistrationDiagnosis = simplifiedDiagnosis(

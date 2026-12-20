@@ -57,7 +57,7 @@ export function RelatedContentGrid({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="readability-link-card rounded-lg border border-beige-dark bg-white px-4"
+                className="readability-link-card card-action card-action--cued rounded-lg px-4"
               >
                 <LinkBody
                   label={link.label}
@@ -71,7 +71,7 @@ export function RelatedContentGrid({
             ) : (
               <Link
                 href={link.href}
-                className="readability-link-card rounded-lg border border-beige-dark bg-white px-4"
+                className="readability-link-card card-action card-action--cued rounded-lg px-4"
               >
                 <LinkBody
                   label={link.label}

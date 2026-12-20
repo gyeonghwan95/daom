@@ -10,6 +10,9 @@ import {
   DISTRICT_METAS,
   type DistrictKey,
 } from "@/lib/case-regions";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/TextLink";
 
 export function CaseRegionExplorer() {
   const [query, setQuery] = useState("");
@@ -52,7 +55,7 @@ export function CaseRegionExplorer() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="예: 반여동, 센텀, 연산동, 정관"
-          className="mt-3 w-full min-h-12 rounded-xl border border-beige-dark bg-cream/40 px-4 text-base text-navy outline-none ring-navy/20 focus:ring-2"
+          className="form-control mt-3"
         />
       </div>
 
@@ -94,20 +97,35 @@ export function CaseRegionExplorer() {
               : `${DISTRICT_METAS.find((d) => d.key === districtKey)?.name ?? ""} 지역`}
         </h2>
         {results.length === 0 ? (
-          <p className="mt-3 text-sm text-navy/70">
-            검색 결과가 없습니다. 구·군 탭을 이용하거나{" "}
-            <Link href="/contact" className="underline">
-              상담 문의
-            </Link>
-            로 알려 주세요.
-          </p>
+          <EmptyState
+            className="mt-4"
+            title="검색 결과가 없습니다"
+            description={
+              <>
+                구·군 이름으로 다시 찾거나, 찾는 지역이 없으면{" "}
+                <TextLink href="/contact">상담 문의</TextLink>로 알려 주세요.
+              </>
+            }
+            action={
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setQuery("");
+                  setDistrictKey("all");
+                }}
+              >
+                전체 구·군 보기
+              </Button>
+            }
+          />
         ) : (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((entry) => (
               <li key={entry.slug}>
                 <Link
                   href={caseRegionPath(entry.slug)}
-                  className="flex min-h-[5.5rem] flex-col rounded-xl border border-beige-dark bg-white px-4 py-3 no-underline transition-colors hover:bg-beige/40"
+                  className="flex min-h-[5.5rem] flex-col rounded-xl border border-beige-dark bg-white px-4 py-3 no-underline transition-colors hover:bg-beige/40 card-action"
                 >
                   <span className="text-sm font-semibold text-navy">
                     {entry.displayName} 법무사

@@ -10,6 +10,7 @@ import { setPeerPagePath } from "@/lib/internal-links/peer-context";
 import { buildLectureEventSchema } from "@/lib/lectures/event-schema";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { PageDataTemplate } from "@/components/page-data/PageDataTemplate";
+import { recommendationFromPageData } from "@/lib/internal-links/input-builders";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LawyerTrustShowcase } from "@/components/trust/LawyerTrustShowcase";
@@ -434,7 +435,10 @@ export default async function NestedKoreanLandingChildPage({ params }: Props) {
 
     return (
       <PageContainer>
-        <PageDataTemplate page={page}>
+        <PageDataTemplate
+          page={page}
+          recommendationSource={recommendationFromPageData(page)}
+        >
           {children.length > 0 ? (
             <section className="space-y-3">
               <h2 className="section-heading">이 지역 세부 안내</h2>
@@ -443,7 +447,7 @@ export default async function NestedKoreanLandingChildPage({ params }: Props) {
                   <li key={region.slug}>
                     <Link
                       href={caseRegionPath(region.slug)}
-                      className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40"
+                      className="flex min-h-11 items-center rounded-lg border border-beige-dark bg-white px-3 text-sm font-medium text-navy no-underline hover:bg-beige/40 card-action"
                     >
                       {region.displayName}
                     </Link>

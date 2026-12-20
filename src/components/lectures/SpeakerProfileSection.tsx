@@ -46,7 +46,7 @@ export function SpeakerProfileSection({
             {qualifications.map((item) => (
               <li
                 key={item.name}
-                className="rounded-xl border border-beige-dark bg-white px-3 py-2.5"
+                className="card-static px-3 py-2.5"
               >
                 <p className="text-sm font-medium text-navy">{item.name}</p>
                 {item.detail ? (
@@ -62,7 +62,7 @@ export function SpeakerProfileSection({
             {awards.map((item) => (
               <li
                 key={item.name}
-                className="rounded-xl border border-beige-dark bg-white px-3 py-2.5"
+                className="card-static px-3 py-2.5"
               >
                 <p className="text-sm font-medium text-navy">{item.name}</p>
                 <p className="mt-0.5 text-xs text-navy/70">
@@ -93,7 +93,7 @@ export function SpeakerProfileSection({
           {experience.map((item) => (
             <li
               key={item.title}
-              className="rounded-xl border border-beige-dark bg-white px-4 py-3"
+              className="card-static px-4 py-3"
             >
               <p className="text-xs font-medium text-navy/70">{item.period}</p>
               <p className="mt-0.5 text-sm font-semibold text-navy">

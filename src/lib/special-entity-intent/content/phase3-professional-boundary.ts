@@ -80,11 +80,6 @@ export const phase3ProfessionalBoundaryPage: SpecialEntityPageContent = {
         answer:
           "각각 ‘특허법인 설립등기’, ‘관세법인 설립등기’, ‘감정평가법인 설립등기’에서 등기만 안내합니다. 특허·통관·감정 업무는 해당 자격자 영역입니다.",
       },
-      {
-        question: "세무법인·노무법인 페이지와 무엇이 다른가요?",
-        answer:
-          "세무·노무 법인도 설립등기 안내 페이지이며, 세무신고·노무자문을 대행한다는 뜻이 아닙니다. ‘세무법인 설립등기’, ‘노무법인 설립등기’에서 등기 중심 안내를 확인하세요.",
-      },
     ],
   relatedLinks: [
     { href: "/전문직법인등기", label: "전문직 법인 안내" },

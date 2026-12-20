@@ -92,7 +92,7 @@ export const staticPageSeo = {
   location: {
     title: buildSeoTitle("오시는 길 · 센텀"),
     description:
-      "다옴법무사사무소 오시는 길. 부산 해운대구 센텀동로 200 D동 1층, 센텀시티역에서 가까운 사무소의 주차·건물 출입 방법과 네이버 예약·지도 링크를 안내합니다.",
+      "다옴법무사사무소 오시는 길. 부산 해운대구 센텀동로 200 D동 1층, 동해선 재송역·센텀역에서 걸어서 5분 거리인 사무소의 주차·건물 출입 방법과 네이버 예약·지도 링크를 안내합니다.",
     path: "/location",
     keywords: ["오시는 길", "센텀시티 방문", seoBrand.siteName],
   },

@@ -35,7 +35,7 @@ function buildDirectionsNote(config: LocalLandingConfig): string {
   const district = districtProfiles[config.regionKey];
   return (
     district?.directionsFromOffice ??
-    `다옴법무사사무소는 ${officeLocation.fullAddress}에 있습니다. ${config.regionLabel}에서 센텀시티역·벡스코 인근으로 방문하실 수 있으며, 네이버 예약 후 상담해 주세요.`
+    `다옴법무사사무소는 ${officeLocation.fullAddress}에 있습니다. ${config.regionLabel}에서도 방문하실 수 있으며(동해선 재송역·센텀역 도보 5분), 네이버 예약 후 상담해 주세요.`
   );
 }
 

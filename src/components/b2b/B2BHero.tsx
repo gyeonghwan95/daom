@@ -112,14 +112,25 @@ export function B2BHero({
       {trustItems.length > 0 ? (
         <ul className="grid gap-3 sm:grid-cols-2">
           {trustItems.map((item) => (
-            <li
-              key={item.label}
-              className="rounded-lg border border-beige-dark/80 bg-white/70 px-3 py-3"
-            >
-              <p className="text-sm font-semibold text-navy">{item.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-navy/70">
-                {item.detail}
-              </p>
+            <li key={item.label}>
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="card-action flex h-full flex-col rounded-lg px-3 py-3 no-underline"
+                >
+                  <span className="text-sm font-semibold text-navy">{item.label}</span>
+                  <span className="mt-1 text-xs leading-relaxed text-navy/70">
+                    {item.detail}
+                  </span>
+                </Link>
+              ) : (
+                <div className="card-static h-full rounded-lg px-3 py-3">
+                  <p className="text-sm font-semibold text-navy">{item.label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-navy/70">
+                    {item.detail}
+                  </p>
+                </div>
+              )}
             </li>
           ))}
         </ul>

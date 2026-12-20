@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { setPeerPagePath } from "@/lib/internal-links/peer-context";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { CaseDetailView } from "@/components/cases/CaseDetailView";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CaseDetailPage({ params }: Props) {
   const { slug } = await params;
   const normalized = normalizeRouteSlug(slug);
+  setPeerPagePath(`/services/cases/${normalized}`);
   const page = resolveCasePageData(normalized);
   const record = getCaseRecord(normalized);
   const meta = getContentMeta("cases", normalized);

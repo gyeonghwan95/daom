@@ -5,6 +5,7 @@ import type { Swiper as SwiperInstance } from "swiper";
 import { HomeContinueScrollHint } from "@/components/home/HomeContinueScrollHint";
 import { HomeSlideFooter } from "@/components/home/HomeSlideFooter";
 import { HomeSwiperProgress } from "@/components/home/HomeSwiperProgress";
+import { HomeSlideDots } from "@/components/home/HomeSlideDots";
 import { bindHomeSlideNestedScroll } from "@/lib/home-slide-scroll";
 import {
   HOME_FULLPAGE_MEDIA_QUERY,
@@ -32,6 +33,8 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  // 한 번이라도 본 화면 — CSS가 그 화면의 [data-animate] 요소를 차례로 드러낸다(globals.css '홈 화면 등장')
+  const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set([0]));
   const slides = useMemo(() => Children.toArray(children), [children]);
 
   if (process.env.NODE_ENV !== "production" && slides.length !== HOME_SECTION_IDS.length) {
@@ -98,7 +101,11 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
           onlyInViewport: true,
         },
         on: {
-          slideChange: (s) => setActiveIndex(s.activeIndex ?? 0),
+          slideChange: (s) => {
+            const index = s.activeIndex ?? 0;
+            setActiveIndex(index);
+            setSeen((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+          },
         },
       });
       unbindNestedScroll = bindHomeSlideNestedScroll(instance);
@@ -127,6 +134,7 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
   return (
     <>
       {swiper ? <HomeSwiperProgress swiper={swiper} sectionCount={slides.length} /> : null}
+      {swiper ? <HomeSlideDots activeIndex={activeIndex} /> : null}
       {/*
         Swiper 기본 클래스(swiper·swiper-vertical·swiper-wrapper·swiper-slide)를 정적 HTML에 쓰지 않는다.
         그 클래스에 걸린 Swiper CSS(overflow: hidden, height: 100%, transform, touch-action: pan-x)가 휴대폰에서도
@@ -138,7 +146,13 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
           {slides.map((slide, index) => {
             const id = HOME_SECTION_IDS[index] ?? `home-section-${index}`;
             return (
-              <div key={id} id={id} className="home-fullpage-slide home-section-anchor">
+              <div
+                key={id}
+                id={id}
+                className="home-fullpage-slide home-section-anchor"
+                data-seen={swiper && seen.has(index) ? "" : undefined}
+                data-active={swiper && index === activeIndex ? "" : undefined}
+              >
                 <div
                   className={`home-fullpage-slide__inner${
                     swiper && index === lastIndex ? " home-fullpage-slide__inner--with-footer" : ""

@@ -123,6 +123,9 @@ export const paymentOrderDiagnosis: Diagnosis = {
   faqs: standardFaqs("지급명령"),
   relatedLinks: standardRelatedLinks("지급명령", [
     { href: "/내용증명자가진단", label: "내용증명 자가진단" },
+    { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
+    { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+    { href: "/부산가압류신청", label: "부산 가압류 신청" },
     { href: "/부산지방법원법무사", label: "부산지방법원 안내" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,
@@ -202,6 +205,8 @@ export const certifiedMailDiagnosis: Diagnosis = {
   faqs: standardFaqs("내용증명"),
   relatedLinks: standardRelatedLinks("내용증명", [
     { href: "/지급명령자가진단", label: "지급명령 자가진단" },
+    { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+    { href: "/부산답변서작성", label: "답변서 작성 안내" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,
   ctaText: DIAGNOSIS_CTA_TEXT,

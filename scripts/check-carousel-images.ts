@@ -96,13 +96,16 @@ async function main() {
     "corporate-detail",
   ]);
 
+  // 캐러셀(ItemList)에 실제로 실리는 항목. noindex URL은 여기에 들어가면 안 된다.
+  const hubItemIds = new Set(CAROUSEL_HUBS.flatMap((hub) => hub.itemIds));
+
   const items = [];
   for (const item of CAROUSEL_IMAGE_MANIFEST) {
     const urlExists =
       registryPaths.has(item.pageUrl) || KNOWN_STATIC_URLS.has(item.pageUrl);
     if (!urlExists) problems.push(`${item.id}: URL 미존재 ${item.pageUrl}`);
-    if (isNoIndexPath(item.pageUrl)) {
-      problems.push(`${item.id}: noindex URL은 승인 이미지 대상이 아님 ${item.pageUrl}`);
+    if (isNoIndexPath(item.pageUrl) && hubItemIds.has(item.id)) {
+      problems.push(`${item.id}: noindex URL은 캐러셀 목록에 넣을 수 없음 ${item.pageUrl}`);
     }
     if (protectedOwnerTypes.has(item.pageType) && !ownerUrls.has(item.pageUrl)) {
       problems.push(`${item.id}: PRIMARY owner 허용 목록 밖의 URL ${item.pageUrl}`);

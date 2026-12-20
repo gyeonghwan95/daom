@@ -70,7 +70,7 @@ export function SearchGuidesHubView() {
                 <li key={`${entry.href}-${entry.label}`}>
                   <Link
                     href={entry.href}
-                    className="interactive-surface flex min-h-[4.75rem] flex-col justify-center rounded-2xl border border-beige-dark bg-white px-4 py-3 no-underline hover:border-navy/20 hover:bg-beige/30"
+                    className="interactive-surface flex min-h-[4.75rem] flex-col justify-center rounded-2xl border border-beige-dark bg-white px-4 py-3 no-underline hover:border-navy/20 hover:bg-beige/30 card-action"
                   >
                     <span className="font-semibold text-navy">{entry.label}</span>
                     {entry.existing ? (

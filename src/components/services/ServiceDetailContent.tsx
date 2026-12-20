@@ -147,7 +147,7 @@ export function ServiceDetailContent({ service }: ServiceDetailContentProps) {
           {service.commonIssues.map((issue) => (
             <li
               key={issue}
-              className="card-surface px-4 py-3 text-base leading-relaxed text-navy/80 md:px-5 md:py-4"
+              className="card-static px-4 py-3 text-base leading-relaxed text-navy/80 md:px-5 md:py-4"
             >
               {issue}
             </li>

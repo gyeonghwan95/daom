@@ -22,6 +22,9 @@ export default function ReviewsPage() {
         relatedLinks={[
           { href: "/contact", label: "상담 신청" },
           { href: "/services", label: "업무안내" },
+          { href: "/업무사례", label: "업무 사례" },
+          { href: "/about", label: "법무사 소개" },
+          { href: "/faq", label: "자주 묻는 질문" },
           { href: "/media", label: "언론·활동" },
           { href: "/blog", label: "블로그" },
         ]}

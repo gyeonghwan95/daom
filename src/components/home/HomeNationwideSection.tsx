@@ -53,7 +53,7 @@ export function HomeNationwideSection() {
           <li key={card.href}>
             <Link
               href={card.href}
-              className="flex h-full flex-col rounded-2xl border border-beige-dark bg-white/90 p-4 no-underline shadow-sm transition-colors hover:bg-beige/40"
+              className="flex h-full flex-col rounded-2xl border border-beige-dark bg-white/90 p-4 no-underline shadow-sm transition-colors hover:bg-beige/40 card-action"
             >
               <span className="font-semibold text-navy">{card.title}</span>
               <span className="mt-2 text-sm leading-relaxed text-navy/70">

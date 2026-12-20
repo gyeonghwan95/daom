@@ -215,6 +215,7 @@ const hub: BusinessPageContent = {
     {
       title: "중소·소상공인",
       description: "법인등기 기한, 미수금 서류, 사업장 등기 점검",
+      href: "/부산법인등기",
     },
     {
       title: "스타트업·초기기업",
@@ -334,9 +335,9 @@ const hub: BusinessPageContent = {
         "이 사무소는 국세 신고 대리와 노무 자문을 수행하지 않으므로 세무사·노무사와 별도로 확인하셔야 합니다. 등기에 필요한 취득세·등록면허세 신고·납부와 등기·신청서류 업무는 이 사무소가 담당합니다.",
     },
     {
-      question: "기업법무·회사법무로 검색하면 이 페이지가 맞나요?",
+      question: "법무사가 맡는 기업 업무는 어디까지인가요?",
       answer:
-        "회사 운영 중 어떤 등기·서류가 필요한지부터 보려면 부산 법인 업무 안내(‘부산 법인 법무사’)가 출발점입니다. 여기서는 법인등기·채권서류·기업 부동산처럼 법무사가 맡는 기업 업무를 유형별로 정리했습니다. 소송 등 변호사 업무는 포함하지 않습니다.",
+        "법인설립·임원변경·본점이전 같은 법인등기, 회사 부동산의 매매·담보 등기, 지급명령·가압류 같은 채권 회수 서류 작성과 제출까지 맡습니다. 소송 대리와 분쟁에 대한 법률 자문은 변호사 업무입니다.",
     },
     {
       question: "소송대리가 필요한 사안은 어떻게 구분하나요?",
@@ -399,10 +400,12 @@ const debt: BusinessPageContent = {
     {
       title: "미수금 직후 자료 확인",
       description: "계약·발주·세금계산서·입금 내역 정리",
+      href: "/resources/unpaid-evidence",
     },
     {
       title: "내용증명",
       description: "이행·지급 요청 사실을 문서로 남김",
+      href: "/내용증명작성준비",
     },
     {
       title: "지급명령 검토",
@@ -412,6 +415,7 @@ const debt: BusinessPageContent = {
     {
       title: "보전 절차 검토",
       description: "가압류 등 신청서류가 필요한지 상담",
+      href: "/부산가압류신청",
     },
   ],
   supportItems: [
@@ -515,6 +519,9 @@ const debt: BusinessPageContent = {
     { href: "/민사소송", label: "민사 서류 안내" },
     { href: "/지급명령자가진단", label: "지급명령 자가진단" },
     { href: "/내용증명자가진단", label: "내용증명 자가진단" },
+    { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+    { href: "/resources/unpaid-evidence", label: "미수금 청구 전 거래자료" },
+    { href: "/부산가압류신청", label: "부산 가압류 신청" },
     { href: "/tools/payment-order-fee-check", label: "지급명령 비용 점검" },
     { href: "/기업업무문의", label: "기업 업무 문의" },
   ],
@@ -561,6 +568,7 @@ const realEstate: BusinessPageContent = {
     {
       title: "법인 명의 처분",
       description: "매도 시 인감·의결·등기 서류 확인",
+      href: "/부산소유권이전등기",
     },
     {
       title: "공장·창고·상가",

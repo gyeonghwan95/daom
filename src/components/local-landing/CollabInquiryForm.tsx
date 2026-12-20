@@ -47,10 +47,10 @@ export function CollabInquiryForm() {
         초기 단계에서 받지 않습니다.
       </p>
 
-      <label className="block text-sm font-medium text-navy">
-        협업 유형
+      <label className="block">
+        <span className="form-field__label">협업 유형</span>
         <select
-          className="mt-2 w-full rounded-lg border border-navy/15 bg-white px-3 py-3 text-sm"
+          className="form-control"
           value={workType}
           onChange={(e) => setWorkType(e.target.value)}
         >

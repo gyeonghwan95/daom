@@ -36,6 +36,10 @@ const SLUG_CATEGORY: Record<string, DiagnosisContentCategory> = {
   임차권등기명령자가진단: "jeonse",
   지급명령자가진단: "civil",
   내용증명자가진단: "civil",
+  공탁자가진단: "civil",
+  성년후견자가진단: "inheritance",
+  특별대리인자가진단: "inheritance",
+  선박등기자가진단: "real-estate",
 };
 
 const IMMEDIATE_CHECKS: Record<DiagnosisContentCategory, string[]> = {

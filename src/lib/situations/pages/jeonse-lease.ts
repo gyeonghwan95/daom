@@ -109,6 +109,8 @@ export const jeonseLeasePages = [
       { href: "/faq/ownership-transfer-documents", label: "등기 관련 FAQ" },
     ],
     extraLinks: [
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
       { href: "/blog/jeonse-deposit-return-certified-mail", label: "전세보증금 반환 내용증명" },
       { href: "/tools/jeonse-deposit-timeline", label: "전세 타임라인 도구" },
       { href: "/blog/jeonse-right-vs-lease-registration-order", label: "전세권 vs 임차권등기명령" },
@@ -244,6 +246,8 @@ export const jeonseLeasePages = [
       { href: "/faq/ownership-transfer-documents", label: "등기 서류 FAQ" },
     ],
     extraLinks: [
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+      { href: "/이사후임차권등기명령준비", label: "이사 후 임차권등기명령 준비" },
       { href: "/blog/jeonse-right-vs-lease-registration-order", label: "전세권 vs 임차권등기명령" },
       { href: "/tools/jeonse-deposit-timeline", label: "전세 타임라인" },
       { href: "/수영구전세권설정", label: "전세 관련 안내" },
@@ -379,6 +383,7 @@ export const jeonseLeasePages = [
       { href: "/faq/ownership-transfer-documents", label: "등기 FAQ" },
     ],
     extraLinks: [
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
       { href: "/blog/jeonse-deposit-return-certified-mail", label: "전세보증금 반환" },
       { href: "/tools/jeonse-deposit-timeline", label: "전세 타임라인" },
       { href: "/blog/when-jeonse-right-registration-needed", label: "전세권등기 필요 시점" },
@@ -513,6 +518,8 @@ export const jeonseLeasePages = [
       { href: "/faq/ownership-transfer-documents", label: "등기 FAQ" },
     ],
     extraLinks: [
+      { href: "/등기부등본보는법", label: "등기부등본 보는 법" },
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
       { href: "/blog/jeonse-deposit-return-certified-mail", label: "전세보증금 반환" },
       { href: "/tools/jeonse-deposit-timeline", label: "전세 타임라인" },
       { href: "/blog/certified-mail-before-sending", label: "내용증명 보내기 전" },

@@ -46,7 +46,7 @@ export function ResourceInquiry({ slug, button, intent, message, facts, topic, k
       <p className="mt-1.5 text-[0.98rem] leading-relaxed text-navy">{message}</p>
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {facts.map((f) => (
-          <li key={f} className="rounded-full border border-navy/15 bg-white px-2.5 py-1 text-sm text-navy">
+          <li key={f} className="rounded-full border border-beige-dark bg-beige/45 px-2.5 py-1 text-sm text-navy">
             {f}
           </li>
         ))}

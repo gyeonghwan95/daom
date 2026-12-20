@@ -102,13 +102,25 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/when-to-file-inheritance-registration", label: "상속등기 신청 시기" },
       { href: "/faq/who-needs-inheritance-registration", label: "상속등기가 필요한 경우" },
       { href: "/faq/multiple-heirs-inheritance-registration", label: "상속인이 여럿일 때" },
+      { href: "/faq/inheritance-renunciation-deadline", label: "상속포기 기한 FAQ" },
+      { href: "/faq/qualified-acceptance-procedure", label: "한정승인 절차" },
       { href: "/faq/inheritance-registration-cost", label: "상속등기 비용" },
     ],
     extraLinks: [
+      { href: "/상속순위", label: "상속순위·상속인 확인" },
+      { href: "/resources/inheritance-family", label: "상속등기 전 가족 확인 준비자료" },
+      { href: "/tools/inheritance-registration-deadline", label: "상속등기 기한 계산기" },
       { href: "/blog/busan-inheritance-registration-procedure-documents", label: "부산 상속등기 절차·서류" },
       { href: "/services/cases/haeundae-inheritance-registration-case", label: "해운대 상속등기 사례" },
       { href: "/해운대구상속등기", label: "해운대구 상속등기" },
       { href: "/부산상속등기", label: "부산 상속등기" },
+      { href: "/부산한정승인", label: "부산 한정승인" },
+    ],
+    relatedSituationSlugs: [
+      "상속-후-첫-절차",
+      "상속포기-한정승인-선택",
+      "inheritance-unknown-debt",
+      "siblings-not-cooperating",
     ],
     faqs: [
       {
@@ -187,10 +199,18 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/qualified-acceptance-procedure", label: "한정승인 절차" },
     ],
     extraLinks: [
+      { href: "/부산상속등기", label: "부산 상속등기" },
+      { href: "/상속재산분할협의서준비", label: "상속재산분할협의서 준비" },
+      { href: "/연락두절상속인", label: "연락두절 상속인" },
       { href: "/services/cases/jaesong-inheritance-renunciation-consultation", label: "재송동 상속포기 상담 사례" },
       { href: "/blog/inheritance-renunciation-vs-qualified-acceptance", label: "상속포기 vs 한정승인" },
       { href: "/재송동법무사", label: "재송동 법무사" },
-      { href: "/faq", label: "FAQ 전체" },
+    ],
+    relatedSituationSlugs: [
+      "parent-passed-away",
+      "상속포기-한정승인-선택",
+      "상속-후-첫-절차",
+      "inheritance-unknown-debt",
     ],
     faqs: [
       {
@@ -264,13 +284,19 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/what-is-qualified-acceptance", label: "한정승인이란" },
       { href: "/faq/when-to-choose-qualified-acceptance", label: "한정승인 선택 시기" },
       { href: "/faq/what-is-inheritance-renunciation", label: "상속포기란" },
-      { href: "/faq/inheritance-renunciation-deadline", label: "상속포기 기한" },
+      { href: "/faq/inheritance-renunciation-deadline", label: "상속포기 기한 FAQ" },
     ],
     extraLinks: [
       { href: "/blog/inheritance-renunciation-vs-qualified-acceptance", label: "상속포기 vs 한정승인 비교" },
       { href: "/부산한정승인", label: "부산 한정승인" },
       { href: "/부산상속포기", label: "부산 상속포기" },
       { href: "/services/cases/dongnae-qualified-acceptance-consultation", label: "한정승인 상담 사례" },
+    ],
+    relatedSituationSlugs: [
+      "상속포기-한정승인-선택",
+      "parent-passed-away",
+      "상속-후-첫-절차",
+      "siblings-not-cooperating",
     ],
     faqs: [
       {
@@ -343,10 +369,17 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/inheritance-registration-with-mortgage", label: "근저당 있는 부동산" },
     ],
     extraLinks: [
+      { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
       { href: "/blog/real-estate-ownership-transfer-procedure", label: "소유권이전 절차" },
       { href: "/services/cases/centum-ownership-transfer-case", label: "센텀 소유권이전 사례" },
       { href: "/부산부동산등기", label: "부산 부동산등기" },
       { href: "/센텀부동산등기", label: "센텀 부동산등기" },
+    ],
+    relatedSituationSlugs: [
+      "잔금일-소유권이전",
+      "잔금-후-소유권이전-거부",
+      "근저당-말소-지연",
+      "셀프등기-실수",
     ],
     faqs: [
       {
@@ -418,10 +451,17 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/jeonse-registration-faq", label: "전세권·임차권 FAQ" },
     ],
     extraLinks: [
+      { href: "/부산임차권등기명령", label: "부산 임차권등기명령" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
       { href: "/blog/jeonse-right-vs-lease-registration-order", label: "전세권 vs 임차권등기명령" },
       { href: "/수영구전세권설정", label: "수영구 전세 관련" },
       { href: "/faq", label: "FAQ 더 보기" },
       { href: "/contact", label: "상담 문의" },
+    ],
+    relatedSituationSlugs: [
+      "임차권등기명령-필요할-때",
+      "집주인-연락-두절",
+      "전세-경매-진행",
     ],
     faqs: [
       {
@@ -494,10 +534,17 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/capital-increase-registration-faq", label: "증자 등기 FAQ" },
     ],
     extraLinks: [
+      { href: "/부산임원변경등기", label: "부산 임원변경등기" },
+      { href: "/부산본점이전등기", label: "부산 본점이전등기" },
       { href: "/blog/director-change-registration-deadline-penalty", label: "임원변경 과태료" },
       { href: "/services/cases/yeonje-director-change-case", label: "임원변경 사례" },
       { href: "/센텀법인등기", label: "센텀 법인등기" },
       { href: "/부산법인등기", label: "부산 법인등기" },
+    ],
+    relatedSituationSlugs: [
+      "임원-임기-만료",
+      "본점-이전-등기",
+      "대표자-사망-법인",
     ],
     faqs: [
       {
@@ -570,10 +617,21 @@ const legacySituationPages: LegacySituationPageInput[] = [
     ],
     extraLinks: [
       { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
+      { href: "/부산가압류신청", label: "부산 가압류 신청" },
+      { href: "/부산답변서작성", label: "답변서 작성 안내" },
       { href: "/부산지방법원채권회수", label: "부산 채권회수" },
       { href: "/contact", label: "상담 문의" },
       { href: "/자가진단", label: "자가진단 모음" },
+      { href: "/glossary/payment-order", label: "지급명령 용어" },
+      { href: "/blog/payment-order-application-pre-check", label: "지급명령 신청 전 확인" },
     ],
+    relatedSituationSlugs: [
+      "대여금-못-받음",
+      "내용증명-받았을-때",
+      "공사대금-못-받음",
+    ],
+    serviceSlug: "payment-order",
     faqs: [
       {
         question: "지급명령과 소송의 차이는 무엇인가요?",
@@ -646,10 +704,16 @@ const legacySituationPages: LegacySituationPageInput[] = [
       { href: "/faq/who-can-file-bankruptcy-faq", label: "파산 신청 자격" },
     ],
     extraLinks: [
+      { href: "/부산개인회생", label: "부산 개인회생" },
+      { href: "/부산개인파산", label: "부산 개인파산" },
       { href: "/blog/bankruptcy-vs-personal-rehabilitation", label: "회생·파산 비교 글" },
       { href: "/blog/personal-rehabilitation-before-application", label: "신청 전 체크" },
       { href: "/services/cases/busan-personal-rehabilitation-consultation", label: "개인회생 상담 사례" },
-      { href: "/부산개인회생", label: "부산 개인회생" },
+    ],
+    relatedSituationSlugs: [
+      "회생-파산-선택-고민",
+      "빚-감당-어려울-때",
+      "개인회생-가능-여부",
     ],
     faqs: [
       {

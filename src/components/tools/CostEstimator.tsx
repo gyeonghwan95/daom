@@ -141,7 +141,7 @@ ${url}`);
                 {result.details.map((line) => (
                   <li
                     key={line}
-                    className="rounded-xl border border-beige-dark bg-white px-4 py-3 text-sm leading-relaxed text-navy/80"
+                    className="card-static px-4 py-3 text-sm leading-relaxed text-navy/80"
                   >
                     {line}
                   </li>
@@ -207,7 +207,7 @@ ${url}`);
         {result && costReview ? (
           <NaverPlaceReviewLink
             placement="trust_review"
-            className="block rounded-xl border border-beige-dark bg-cream/40 px-5 py-4 text-sm leading-relaxed text-navy/80 hover:bg-cream/70"
+            className="block rounded-xl border border-beige-dark bg-cream/40 px-5 py-4 text-sm leading-relaxed text-navy/80 hover:bg-cream/70 card-action card-action--cued"
           >
             <span className="block">“{costReview}”</span>
             <span className="mt-1.5 block text-xs font-semibold text-navy/70">

@@ -49,10 +49,6 @@ export const corporateSeoIntentArticles: SeoIntentArticle[] = [
       ],
       faq: [
         {
-          question: "기존 블로그 과태료 글과 다른가요?",
-          answer: "이 글은 기한·준비 중심입니다. 과태료 계산은 계산기·FAQ를 함께 보세요.",
-        },
-        {
           question: "부산 법인도 같은 기한인가요?",
           answer: "전국 동일 기준입니다. 관할 등기소는 본점 소재지 기준입니다.",
         },
@@ -342,10 +338,6 @@ export const corporateSeoIntentArticles: SeoIntentArticle[] = [
         "설립만 하고 운영 정비를 안 하면 세무 리스크가 있습니다.",
       ],
       faq: [
-        {
-          question: "기존 설립 체크리스트 글과 다른가요?",
-          answer: "이 글은 1인 주주에 특화된 체크리스트입니다.",
-        },
         {
           question: "부산·센텀에서 설립 가능한가요?",
           answer: "본점 소재지 기준으로 설립등기합니다.",

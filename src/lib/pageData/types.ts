@@ -54,6 +54,8 @@ export type PageFaqItem = {
 export type PageConsultationExample = {
   title: string;
   body: string;
+  /** 같은 내용을 자세히 정리한 업무 사례 페이지 — 있으면 카드 전체가 그 사례로 이동한다 */
+  href?: string;
 };
 
 /** 사이트 전체 URL의 중앙 페이지 데이터 */

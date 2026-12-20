@@ -5,6 +5,7 @@ import type { Diagnosis } from "@/data/diagnosis";
 import type { GlossaryTerm } from "@/lib/glossary/types";
 import type { SituationPage } from "@/lib/situations/types";
 import type { ToolDefinition } from "@/lib/tools/types";
+import type { PageData } from "@/lib/pageData/types";
 import { getServiceDomain } from "./domains";
 import type { LinkContentKind, RecommendationSource } from "./types";
 
@@ -121,6 +122,18 @@ export function recommendationFromGlossaryTerm(term: GlossaryTerm): Recommendati
     relatedDiagnosis: term.relatedDiagnosis,
     relatedBlogs: term.relatedBlogs,
     tags: term.tags ?? [term.term],
+  });
+}
+
+export function recommendationFromPageData(
+  page: PageData,
+): RecommendationSource | undefined {
+  if (!page.serviceSlug) return undefined;
+  return base("service", page.slug, page.path, {
+    category: getServiceDomain(page.serviceSlug) ?? page.category,
+    serviceSlug: page.serviceSlug,
+    relatedServices: [page.serviceSlug],
+    tags: page.primaryKeywords,
   });
 }
 

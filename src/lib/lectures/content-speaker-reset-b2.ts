@@ -49,6 +49,7 @@ export const careerSpec: LectureTargetSpec = {
       title: "청소년수련관·진로체험지원센터·청년센터에서 진로 강연이 필요하다",
       description:
         "기관 진로 프로그램도 학교와 같은 구성을 50~90분으로 진행합니다. 기관 진로 프로그램으로 진행한 기록은 아직 없어, 양산제일고 진로특강과 청년센터 강의 기록을 함께 안내합니다.",
+      href: "/강의이력/yangsan-jeil-high-career-talk",
     },
     {
       title: "법무사 되는 법·현직자 멘토링을 요청받았다",
@@ -64,6 +65,7 @@ export const careerSpec: LectureTargetSpec = {
       title: "중학교",
       description: "직업 세계 첫 탐색",
       bullets: ["법 관련 직업의 종류", "법무사가 도와주는 생활 장면", "관심이 생겼을 때 해볼 활동"],
+      href: "/부산중학교특강",
     },
     {
       title: "고등학교",
@@ -293,16 +295,19 @@ export const highSchoolSpec: LectureTargetSpec = {
       title: "온라인·SNS 생활법률",
       description: "게시물·단톡방·사진 공유로 생기는 문제",
       bullets: ["모욕과 명예훼손의 기본 구분", "사진·영상 무단 게시", "캡처로 기록 남기기"],
+      href: "/디지털법률교육",
     },
     {
       title: "돈과 계약 첫걸음",
       description: "친구 사이 돈거래와 중고거래",
       bullets: ["빌려준 돈 기록 남기기", "중고거래 사기 대처 순서", "미성년자 계약의 기본"],
+      href: "/부산청소년법률교육",
     },
     {
       title: "첫 아르바이트",
       description: "근로계약서를 받을 때",
       bullets: ["근로계약서 필수 항목", "최저임금·주휴 개념 소개(노무 상담 아님)", "문제가 생겼을 때 도움받는 기관"],
+      href: "/학교법률교육",
     },
     {
       title: "졸업 앞둔 3학년 첫 집·자취 계약",

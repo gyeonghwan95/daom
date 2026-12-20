@@ -13,7 +13,7 @@ export function PressCard({ article }: PressCardProps) {
   return (
     <Link
       href={getPressArticleHref(article.slug)}
-      className="card-surface group flex h-full flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-lg hover:shadow-navy/5"
+      className="card-surface group flex h-full flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-lg hover:shadow-navy/5 card-action card-action--media card-action--cued"
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-beige-dark bg-beige">
         <Image

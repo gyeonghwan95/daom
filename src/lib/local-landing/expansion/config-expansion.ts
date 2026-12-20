@@ -64,7 +64,7 @@ export const expansionLandingConfigs: LocalLandingConfig[] = [
   { slug: "부산오피스텔소유권이전등기", pageType: "real-estate-dev", serviceSlug: "ownership-transfer", regionKey: "busanjin", regionLabel: "부산진구", neighborhoods: ["서면", "전포동"], realEstateDevKey: "officetel", caseAngle: "서면 오피스텔 매매 등기" },
   { slug: "부산상가등기", pageType: "real-estate-dev", serviceSlug: "real-estate-registration", regionKey: "junggu", regionLabel: "중구", neighborhoods: ["남포동", "중앙동"], realEstateDevKey: "commercial", caseAngle: "남포동 상가 매매 등기" },
   { slug: "부산토지상속등기", pageType: "real-estate-dev", serviceSlug: "inheritance-registration", regionKey: "busan", regionLabel: "부산", neighborhoods: ["기장군", "금정구"], realEstateDevKey: "landInheritance", caseAngle: "토지·임야 공동상속 분할" },
-  { slug: "기장토지상속등기", pageType: "real-estate-dev", serviceSlug: "inheritance-registration", regionKey: "gijang", regionLabel: "기장군", neighborhoods: ["기장읍", "정관읍"], realEstateDevKey: "gijangLand", caseAngle: "기장군 농지·전원주택 상속" },
+  { slug: "기장토지상속등기", pageType: "real-estate-dev", serviceSlug: "inheritance-registration", regionKey: "gijang", regionLabel: "기장군", neighborhoods: ["기장읍", "정관읍"], realEstateDevKey: "gijangLand", caseAngle: "기장군 농지·전원주택 상속", relatedCaseSlug: "gijang-land-inheritance-case" },
   { slug: "해운대재개발상속등기", pageType: "real-estate-dev", serviceSlug: "inheritance-registration", regionKey: "haeundae", regionLabel: "해운대", neighborhoods: ["우동", "재송동"], realEstateDevKey: "haeundaeRedev", caseAngle: "재개발 지역 조합원 지위 상속" },
 
   // 신규 업무+지역 (기존 부산파산 유지)

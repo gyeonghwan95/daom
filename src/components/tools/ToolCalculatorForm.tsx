@@ -9,10 +9,9 @@ type ToolCalculatorFormProps = {
   onSubmit: () => void;
 };
 
-const inputClass =
-  "w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy shadow-sm focus:border-navy/30 focus:outline-none focus:ring-2 focus:ring-navy/10";
+const inputClass = "form-control";
 
-const labelClass = "mb-1.5 block text-sm font-semibold text-navy";
+const labelClass = "form-field__label";
 
 type FieldProps = {
   input: ToolCalculatorInput;
@@ -55,7 +54,7 @@ function AmountField({
         required
       />
       {readable ? (
-        <p id={`${id}-readable`} className="mt-1 text-xs text-navy/70">
+        <p id={`${id}-readable`} className="form-field__hint">
           {readable}
         </p>
       ) : null}

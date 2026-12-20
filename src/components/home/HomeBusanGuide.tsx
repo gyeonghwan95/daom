@@ -1,10 +1,17 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { BUSAN_REGISTRY_OFFICES } from "@/lib/geo/busan-registry";
+import { TextLink } from "@/components/ui/TextLink";
+import { ScrollTable } from "@/components/ui/ScrollTable";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { Tabs } from "@/components/ui/Tabs";
+import { HomeSectionHead } from "@/components/home/HomeSectionHead";
+import { animateOrder } from "@/lib/animate-style";
+import { consultationDecisionLine } from "@/lib/consultation-copy";
 
 /**
- * 홈 — 부산에서 법무사를 찾는 분이 가장 먼저 묻는 두 가지(어디서 처리하나, 비용은 어떻게 정해지나)를
- * 정적 HTML 표·목록으로 답한다. 관할은 src/lib/geo/busan-registry.ts(공식 출처 기록)만 쓰고,
+ * 홈 — 부산에서 법무사를 찾는 분이 가장 먼저 묻는 것(공공 상담과 사무소 의뢰의 차이, 어디서 처리하나, 비용은 어떻게 정해지나)을
+ * 두 장의 선택 카드와 접는 상세 표로 답한다. 표·출처는 <details> 안에 두어 첫 화면의 글을 줄이되 HTML에는 그대로 남긴다. 관할은 src/lib/geo/busan-registry.ts(공식 출처 기록)만 쓰고,
  * 법원 관할은 사이트에 이미 확인된 문장 범위만 적는다. 금액은 쓰지 않는다(비용 페이지로 연결).
  */
 const REGISTRY_ORDER = ["deunggiguk", "dongbu", "nambusan", "seobu", "bukbusan"] as const;
@@ -99,167 +106,266 @@ const FIRST_CHECK = [
   },
 ] as const;
 
-export function HomeBusanGuide() {
-  return (
-    <section id="busan-guide" className="w-full bg-white py-14 md:py-24">
-      <Container>
-        <p className="home-section-label text-navy-light">Busan guide</p>
-        <h2 className="section-heading mt-2">부산 법무사, 공공 상담과 사무소 의뢰는 다릅니다</h2>
-        <p className="mt-3 text-sm leading-relaxed text-navy/75 md:text-base">
-          부산에서 법무사에게 물어볼 곳은 법원·시청 무료 법률상담실과 법무사 사무소, 두 갈래입니다. 짧은 질문은 공공 창구로도 충분하고,
-          서류 작성과 등기소·법원 접수까지 맡길 때는 법무사 사무소가 필요합니다. 사무소는 부산 해운대구 센텀에 있습니다. 관할 등기소와 비용 항목은 아래 표에서 확인하세요.
-        </p>
+/** 공공 상담 공식 안내 — 2026-10-18 각 기관 페이지에서 확인 */
+const COURT_LINKS = [
+  { href: "https://busan.scourt.go.kr/bsgodung/civil/civil_03/lawadvice_01/index.html", label: "부산고등법원 안내" },
+  { href: "https://busan.scourt.go.kr/bsfamily/civil/civil_03/lawadvice_01/index.html", label: "부산가정법원 안내" },
+  { href: "https://bsb.scourt.go.kr/bsb/civil/civil_02/index.html", label: "부산회생법원 안내" },
+  { href: "https://www.busan.go.kr/depart/freelegaladvice", label: "부산시 무료 법률상담" },
+] as const;
 
-        <div className="mt-8">
-          <h3 className="text-lg font-bold text-navy">부산에서 법무사 상담을 받을 수 있는 곳</h3>
-          <p className="mt-2 text-sm leading-relaxed text-navy/75">
-            짧은 질문은 공공 상담 창구로도 충분합니다. 서류 작성과 등기소·법원 접수, 보정 대응까지 맡기려면 사건을 처음부터 끝까지 진행할
-            법무사 사무소가 필요합니다.
-          </p>
-          <div className="mt-4 rounded-xl border border-beige-dark">
-            <table className="block w-full text-left text-sm md:table">
-              <caption className="sr-only">부산 법무사 상담 창구 비교</caption>
-              <thead className="hidden bg-[var(--surface-muted)] text-navy/70 md:table-header-group">
+/** 사무소에 맡기면 진행되는 순서 */
+const OFFICE_STEPS = [
+  { step: "01", title: "상황 확인", body: "전화·카카오톡으로 남긴 내용을 먼저 봅니다" },
+  { step: "02", title: "범위·서류·비용 안내", body: "보수와 공과금을 나눠 알려 드립니다" },
+  { step: "03", title: "작성·접수·보정", body: "맡기시면 끝까지 직접 진행합니다" },
+] as const;
+
+export function HomeBusanGuide() {
+  const firstCheck = (
+    <div>
+      <h3 className="home-tab-title">맡길 때 먼저 알려 주시면 되는 것</h3>
+      <p className="mt-1 text-sm leading-relaxed text-navy/75">
+        업무명을 몰라도 됩니다. 아래만 있어도 먼저 안내해 드릴 수 있습니다.
+      </p>
+      <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        {FIRST_CHECK.map((row) => (
+          <li key={row.work}>
+            <Link href={row.href} className="spotlight card-action block h-full px-4 py-3 no-underline">
+              <span className="block text-[0.95rem] font-bold text-navy">{row.work}</span>
+              <span className="mt-0.5 block text-sm leading-relaxed text-navy/75">{row.need}</span>
+              <span className="sr-only"> — {row.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
+  const publicConsult = (
+    <div>
+      <h3 className="home-tab-title">법원 무료 법률상담을 찾는 경우</h3>
+      <p className="mt-1 text-sm leading-relaxed text-navy/75">
+        짧은 질문에 답하는 창구입니다. 서류 작성과 등기소·법원 접수, 보정은 따로 준비하셔야 합니다.
+      </p>
+      <dl className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+        <div className="card-static px-4 py-3">
+          <dt className="font-bold text-navy">부산법원종합청사</dt>
+          <dd className="mt-0.5 leading-relaxed text-navy/75">
+            연제구 법원로 31, 2층 211·212호 · 평일 10:00–12:00 법무사 상담 · 번호표 순서, 전화 예약 없음
+          </dd>
+        </div>
+        <div className="card-static px-4 py-3">
+          <dt className="font-bold text-navy">부산시청 시민 무료법률상담실</dt>
+          <dd className="mt-0.5 leading-relaxed text-navy/75">1층 · 화·목 사전예약제</dd>
+        </div>
+      </dl>
+      <Disclosure summary="창구별 운영 안내와 공식 링크" className="mt-4">
+        <p className="text-sm leading-relaxed text-navy/75">
+          부산고등법원·부산가정법원·부산회생법원 안내가 같은 청사 상담실을 가리킵니다. 일정은 바뀔 수 있으니 방문 전 공식 안내를
+          확인하세요.
+        </p>
+        <div className="mt-3 rounded-xl border border-beige-dark bg-white">
+          <table className="block w-full text-left text-sm">
+            <caption className="sr-only">부산 법무사 상담 창구 비교</caption>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">창구</th>
+                <th scope="col">이용 방법</th>
+                <th scope="col">이럴 때</th>
+              </tr>
+            </thead>
+            <tbody className="block divide-y divide-beige-dark">
+              {CONSULT_PLACES.map((p) => (
+                <tr key={p.place} className="block px-4 py-3 align-top">
+                  <th scope="row" className="block font-semibold text-navy">
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="tap-44 underline underline-offset-2">
+                      {p.place}
+                      <span className="sr-only"> (새 창)</span>
+                    </a>
+                  </th>
+                  <td className="mt-1 block leading-relaxed text-navy/85">{p.when}</td>
+                  <td className="mt-1 block text-navy/85">
+                    <span className="font-medium text-navy">이럴 때 · </span>
+                    {p.fit}
+                  </td>
+                </tr>
+              ))}
+              <tr className="block bg-[var(--surface-muted)]/50 px-4 py-3 align-top">
+                <th scope="row" className="block font-semibold text-navy">
+                  <Link href="/부산법무사상담" className="tap-44 underline underline-offset-2">
+                    다옴법무사사무소
+                  </Link>
+                </th>
+                <td className="mt-1 block leading-relaxed text-navy/85">
+                  해운대구 센텀동로 200. 전화·카카오톡으로 먼저 상황을 남기고, 방문은 평일 09:00–18:00 예약 후 이용
+                </td>
+                <td className="mt-1 block text-navy/85">
+                  <span className="font-medium text-navy">이럴 때 · </span>
+                  상담 뒤 서류 작성·접수·보정까지 안윤정 법무사에게 맡길 때
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-x-4 text-sm">
+          {COURT_LINKS.map((link) => (
+            <li key={link.href}>
+              <TextLink href={link.href} className="inline-flex min-h-11 items-center">
+                {link.label}
+              </TextLink>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-xs leading-relaxed text-navy/70">
+          출처: {CONSULT_PLACES.map((p) => p.linkLabel).join(", ")} · 부산가정법원·부산회생법원 법률상담안내(2026년 10월 18일 확인).
+        </p>
+      </Disclosure>
+    </div>
+  );
+
+  const jurisdiction = (
+    <div>
+      <h3 className="home-tab-title">어디에 접수하나요</h3>
+      <p className="mt-1 text-sm leading-relaxed text-navy/75">
+        법무사가 대신 접수하는 기관은 업무 종류와 부동산·주소 소재지로 정해집니다. 아래는 부산 기준이며, 정확한 접수처는 등기부와 주소를
+        보고 상담 때 다시 확인합니다.
+      </p>
+      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+        <div>
+          <h4 className="text-sm font-bold text-navy">부동산등기 관할 (매매·증여·상속 등)</h4>
+          <ScrollTable className="mt-2 rounded-xl border border-beige-dark bg-white">
+            <table className="w-full min-w-[20rem] text-left text-sm">
+              <caption className="sr-only">부산 구·군별 부동산등기 관할 등기소</caption>
+              <thead className="bg-[var(--surface-muted)] text-navy/70">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-semibold">창구</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">이용 방법</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">이럴 때</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">구·군</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">관할 등기소</th>
                 </tr>
               </thead>
-              <tbody className="block divide-y divide-beige-dark md:table-row-group">
-                {CONSULT_PLACES.map((p) => (
-                  <tr key={p.place} className="block px-4 py-3 align-top md:table-row md:p-0">
-                    <th scope="row" className="block font-semibold text-navy md:table-cell md:px-3 md:py-2.5">
-                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="tap-44 underline underline-offset-2">
-                        {p.place}
-                      </a>
-                    </th>
-                    <td className="mt-1 block text-navy/85 md:mt-0 md:table-cell md:px-3 md:py-2.5">{p.when}</td>
-                    <td className="mt-1 block text-navy/85 md:mt-0 md:table-cell md:px-3 md:py-2.5">
-                      <span className="font-medium text-navy md:hidden">이럴 때 · </span>
-                      {p.fit}
-                    </td>
-                  </tr>
-                ))}
-                <tr className="block bg-[var(--surface-muted)]/50 px-4 py-3 align-top md:table-row md:p-0">
-                  <th scope="row" className="block font-semibold text-navy md:table-cell md:px-3 md:py-2.5">
-                    <Link href="/부산법무사상담" className="tap-44 underline underline-offset-2">
-                      다옴법무사사무소
-                    </Link>
-                  </th>
-                  <td className="mt-1 block text-navy/85 md:mt-0 md:table-cell md:px-3 md:py-2.5">
-                    해운대구 센텀동로 200. 전화·카카오톡으로 먼저 상황을 남기고, 방문은 평일 09:00–18:00 예약 후 이용
-                  </td>
-                  <td className="mt-1 block text-navy/85 md:mt-0 md:table-cell md:px-3 md:py-2.5">
-                    <span className="font-medium text-navy md:hidden">이럴 때 · </span>
-                    상담 뒤 서류 작성·접수·보정까지 안윤정 법무사에게 맡길 때
-                  </td>
-                </tr>
+              <tbody className="divide-y divide-beige-dark">
+                {REGISTRY_ORDER.map((id) => {
+                  const office = BUSAN_REGISTRY_OFFICES[id];
+                  return (
+                    <tr key={id} className="align-top">
+                      <td className="px-3 py-2 text-navy/85">{office.districts.join("·")}</td>
+                      <td className="px-3 py-2 font-medium text-navy">
+                        {id === "deunggiguk" ? (
+                          <Link href="/부산지방법원등기국" className="tap-44 underline underline-offset-2">
+                            {office.name}
+                          </Link>
+                        ) : (
+                          office.name
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
           <p className="mt-2 text-xs leading-relaxed text-navy/70">
-            출처: {CONSULT_PLACES.map((p) => p.linkLabel).join(", ")} · 부산가정법원·부산회생법원 법률상담안내(2026년 10월 18일 확인).
-            일정은 기관 사정으로 바뀔 수 있으니 방문 전 각 기관에 확인하세요.
+            2021년부터 부산진·중부산·금정등기소 사무는 부산지방법원 등기국으로 통합되었습니다. 출처: 등기정보광장, 부산지방법원
+            동부·서부지원 안내.
           </p>
         </div>
-
-        <div className="mt-10">
-          <h3 className="text-lg font-bold text-navy">맡길 때 먼저 알려 주시면 되는 것</h3>
-          <p className="mt-2 text-sm leading-relaxed text-navy/75">
-            공공 상담은 짧은 확인에 맞춰져 있습니다. 서류를 작성하고 접수·보정까지 맡기려면 아래만 있어도 먼저 안내해 드릴 수 있습니다.
-            업무명을 몰라도 됩니다.
-          </p>
-          <ul className="mt-4 divide-y divide-beige-dark rounded-xl border border-beige-dark">
-            {FIRST_CHECK.map((row) => (
-              <li key={row.work} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between">
-                <div>
-                  <p className="font-semibold text-navy">{row.work}</p>
-                  <p className="text-sm text-navy/75">{row.need}</p>
-                </div>
-                <Link href={row.href} className="text-sm font-medium text-navy-light underline underline-offset-4">
-                  {row.label}
-                </Link>
+        <div>
+          <h4 className="text-sm font-bold text-navy">법원·법인 관련 업무</h4>
+          <ul className="mt-2 divide-y divide-beige-dark rounded-xl border border-beige-dark bg-white px-4">
+            {COURTS.map((c) => (
+              <li key={c.work} className="py-2.5">
+                <TextLink href={c.href}>{c.work}</TextLink>
+                <p className="mt-0.5 text-sm leading-relaxed text-navy/75">{c.where}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm leading-relaxed text-navy/75">
-            문의 뒤에는 상황을 확인하고, 업무 범위·준비서류·보수와 공과금을 나눈 뒤, 맡기시면 작성·접수·보정을 진행합니다.
-            비용과 순서를 알려 드린 뒤, 맡기실지만 정하시면 됩니다. 평일 2시간 안에 회신합니다.
-          </p>
         </div>
+      </div>
+    </div>
+  );
 
-        <p className="mt-12 text-sm leading-relaxed text-navy/75 md:text-base">
-          법무사가 대신 접수하는 기관은 업무 종류와 부동산·주소 소재지로 정해집니다. 아래는 부산 기준이며, 정확한 접수처는 등기부와
-          주소를 보고 상담 때 다시 확인합니다.
-        </p>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-2">
-          <div>
-            <h3 className="text-lg font-bold text-navy">부동산등기 관할 (매매·증여·상속 등)</h3>
-            <div className="mt-3 overflow-x-auto rounded-xl border border-beige-dark">
-              <table className="w-full min-w-[22rem] text-left text-sm">
-                <caption className="sr-only">부산 구·군별 부동산등기 관할 등기소</caption>
-                <thead className="bg-[var(--surface-muted)] text-navy/70">
-                  <tr>
-                    <th scope="col" className="px-3 py-2 font-semibold">구·군</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">관할 등기소</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-beige-dark">
-                  {REGISTRY_ORDER.map((id) => {
-                    const office = BUSAN_REGISTRY_OFFICES[id];
-                    return (
-                      <tr key={id} className="align-top">
-                        <td className="px-3 py-2.5 text-navy/85">{office.districts.join("·")}</td>
-                        <td className="px-3 py-2.5 font-medium text-navy">
-                          {id === "deunggiguk" ? (
-                            <Link href="/부산지방법원등기국" className="tap-44 underline underline-offset-2">
-                              {office.name}
-                            </Link>
-                          ) : (
-                            office.name
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-navy/70">
-              2021년부터 부산진·중부산·금정등기소 사무는 부산지방법원 등기국으로 통합되었습니다. 출처: 등기정보광장, 부산지방법원 동부·서부지원 안내.
-            </p>
+  const costs = (
+    <div>
+      <h3 className="home-tab-title">비용은 두 가지로 나뉩니다</h3>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+        {COSTS.map((c) => (
+          <div key={c.title} className="card-static px-4 py-3.5">
+            <dt className="font-semibold text-navy">{c.title}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-navy/75">{c.body}</dd>
           </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-sm text-navy/75">
+        비용을 확인하실 때는 총액보다 두 항목을 나눠 보시면 정확합니다.{" "}
+        <Link href="/부산법무사비용" className="font-semibold text-navy underline underline-offset-2">
+          부산 법무사 비용 안내
+        </Link>
+      </p>
+    </div>
+  );
 
-          <div>
-            <h3 className="text-lg font-bold text-navy">법원·법인 관련 업무</h3>
-            <ul className="mt-3 divide-y divide-beige-dark rounded-xl border border-beige-dark">
-              {COURTS.map((c) => (
-                <li key={c.work} className="px-4 py-3">
-                  <Link href={c.href} className="font-semibold text-navy underline-offset-2 hover:underline">
-                    {c.work}
-                  </Link>
-                  <p className="mt-1 text-sm leading-relaxed text-navy/75">{c.where}</p>
+  return (
+    <section id="busan-guide" className="home-busan w-full bg-white py-12 md:py-16 lg:py-8">
+      <Container>
+        <HomeSectionHead
+          label="Busan guide"
+          title="부산 법무사, 공공 상담과 사무소 의뢰는 다릅니다"
+          description="짧은 질문은 법원·시청 무료 법률상담실로도 충분하고, 서류 작성과 등기소·법원 접수까지 맡길 때는 법무사 사무소가 필요합니다. 사무소는 부산 해운대구 센텀에 있습니다."
+        />
+
+        <div className="mt-6 grid gap-5 lg:grid-cols-12 lg:gap-6">
+          {/* 맡길 일을 먼저 보여 준다: 무료상담 안내가 앞에 있으면 방문자가 그 주소로 떠났다(2026-11-15 전환 점검) */}
+          <section
+            aria-labelledby="busan-guide-office-title"
+            className="home-busan__office flex flex-col rounded-2xl p-5 md:p-6 lg:col-span-5"
+            data-animate
+            style={animateOrder(1)}
+          >
+            <p className="text-xs font-bold tracking-[0.08em] text-white/70">사무소 의뢰</p>
+            <h3 id="busan-guide-office-title" className="mt-1.5 text-xl font-bold text-white md:text-2xl">
+              서류 작성과 접수까지 맡기실 때
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-white/80 md:text-[0.95rem]">
+              안윤정 법무사가 사안을 확인한 뒤 업무 범위, 준비서류, 보수와 공과금 구분을 안내합니다.
+            </p>
+            <ol className="home-busan__steps mt-5">
+              {OFFICE_STEPS.map((item) => (
+                <li key={item.step}>
+                  <span className="home-busan__step-num">{item.step}</span>
+                  <span>
+                    <span className="block text-sm font-bold text-white">{item.title}</span>
+                    <span className="block text-xs leading-relaxed text-white/70">{item.body}</span>
+                  </span>
                 </li>
               ))}
-            </ul>
-
-            <h3 className="mt-8 text-lg font-bold text-navy">비용은 두 가지로 나뉩니다</h3>
-            <dl className="mt-3 space-y-3">
-              {COSTS.map((c) => (
-                <div key={c.title} className="rounded-xl border border-beige-dark px-4 py-3">
-                  <dt className="font-semibold text-navy">{c.title}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-navy/75">{c.body}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-sm text-navy/75">
-              견적을 비교하실 때는 총액보다 두 항목을 나눠 보시는 것이 정확합니다.{" "}
-              <Link href="/부산법무사비용" className="font-semibold text-navy underline underline-offset-2">
-                부산 법무사 비용 안내
-              </Link>
+            </ol>
+            <p className="mt-4 text-sm leading-relaxed text-white/75">
+              {consultationDecisionLine} 평일 2시간 안에 회신합니다.
             </p>
+            <div className="mt-auto pt-5">
+              <Link href="/contact" className="home-busan__cta">
+                다옴법무사사무소에 상담하기
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-white/60">
+              소송 대리와 형사 변론은 변호사 업무입니다. 안윤정 법무사는 부산지방법원 동부지원 무료법률상담(부산지방법무사회)에도
+              참여하고 있습니다.
+            </p>
+          </section>
+
+          <div className="lg:col-span-7" data-animate style={animateOrder(2)}>
+            <Tabs
+              label="부산 법무사 상담 안내"
+              transitionName="home-busan-tabs"
+              className="home-busan__tabs"
+              tabs={[
+                { id: "first", label: "먼저 알려 주실 것", content: firstCheck },
+                { id: "public", label: "공공 무료 상담", content: publicConsult },
+                { id: "where", label: "어디에 접수하나요", content: jurisdiction },
+                { id: "cost", label: "비용 구분", content: costs },
+              ]}
+            />
           </div>
         </div>
       </Container>

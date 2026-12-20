@@ -154,7 +154,7 @@ export const 부산집단등기Override: SearchIntentContent = {
   relatedGuideLinks: [
     { href: "/등기실무", label: "등기 실무 안내" },
     { href: "/집단등기실수모음", label: "집단등기 실수 모음" },
-    { href: "/아파트집단등기", label: "아파트 집단등기(대표 안내 연계)" },
+    { href: "/아파트집단등기", label: "아파트 집단등기" },
     { href: "/contact", label: "상담 문의" },
   ],
   bottomCtaText:

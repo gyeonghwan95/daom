@@ -548,7 +548,7 @@ export function buildLocalLandingPage(
 
   const directionsNote =
     district.directionsFromOffice ??
-    `다옴법무사사무소는 ${officeLocation.fullAddress}에 있습니다. ${config.regionLabel}에서 센텀시티역·벡스코 인근으로 방문하실 수 있으며, 네이버 예약 후 상담해 주세요.`;
+    `다옴법무사사무소는 ${officeLocation.fullAddress}에 있습니다. ${config.regionLabel}에서도 방문하실 수 있으며(동해선 재송역·센텀역 도보 5분), 네이버 예약 후 상담해 주세요.`;
 
   return {
     slug: config.slug,
@@ -731,6 +731,20 @@ function enrichBusinessCrossLinks(page: LocalLandingPage): LocalLandingPage {
       { href: "/부산등기법무사", label: "부동산·상속·법인등기 전체 보기" },
       { href: "/부산법률상담", label: "부산 법률상담 — 절차 분류" },
       { href: "/상담", label: "상황 선택형 상담" },
+    ],
+    기장토지상속등기: [
+      { href: "/services/cases/gijang-land-inheritance-case", label: "기장 토지 상속등기 사례" },
+      { href: "/기장군상속등기", label: "기장군 상속등기" },
+    ],
+    부산신축아파트소유권이전등기: [
+      { href: "/blog/new-apartment-ownership-transfer", label: "신축아파트 소유권이전 안내" },
+      { href: "/부산소유권이전등기", label: "부산 소유권이전등기" },
+    ],
+    부산근저당말소등기: [
+      { href: "/services/cases/suyeong-mortgage-cancellation-case", label: "수영구 근저당 말소 사례" },
+    ],
+    부산잔금일법무사: [
+      { href: "/blog/delayed-ownership-transfer-after-balance", label: "잔금 후 이전 지연" },
     ],
     상담: [
       { href: "/부산법률상담", label: "부산 법률상담 — 절차 분류" },

@@ -1,9 +1,10 @@
-import Link from "next/link";
 import {
   REMOTE_SERVICE_MATRIX,
   getRemoteSuitabilityLabel,
   type RemoteSuitability,
 } from "@/lib/remote/remote-service-matrix";
+import { TextLink } from "@/components/ui/TextLink";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const BADGE: Record<RemoteSuitability, string> = {
   A: "bg-emerald-50 text-emerald-900",
@@ -49,7 +50,7 @@ export function RemoteServiceMatrixTable({
         유형입니다. 모든 업무를 “완전 비대면”으로 단정하지 않습니다.
       </p>
 
-      <div className="mt-5 overflow-x-auto rounded-xl border border-beige-dark">
+      <ScrollTable className="mt-5 rounded-xl border border-beige-dark">
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
           <caption className="sr-only">원격 진행 적합도 업무표</caption>
           <thead className="bg-navy text-white">
@@ -84,12 +85,9 @@ export function RemoteServiceMatrixTable({
                 </td>
                 <td className="px-3 py-3 font-semibold text-navy">
                   {row.relatedPaths[0] ? (
-                    <Link
-                      href={row.relatedPaths[0]}
-                      className="underline-offset-2 hover:underline"
-                    >
+                    <TextLink href={row.relatedPaths[0]}>
                       {row.label}
-                    </Link>
+                    </TextLink>
                   ) : (
                     row.label
                   )}
@@ -106,7 +104,7 @@ export function RemoteServiceMatrixTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollTable>
       <p className="mt-3 text-xs text-navy/70">
         A · {getRemoteSuitabilityLabel("A")} / B ·{" "}
         {getRemoteSuitabilityLabel("B")} / C · {getRemoteSuitabilityLabel("C")}

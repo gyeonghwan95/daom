@@ -4,6 +4,8 @@ import {
   trackRecordCommittees,
   type TrackRecordActivity,
 } from "@/lib/lawyer-track-record";
+import { TextLink } from "@/components/ui/TextLink";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const KIND_CLASS: Record<TrackRecordActivity["kind"], string> = {
   강의: "bg-navy/10 text-navy",
@@ -39,19 +41,16 @@ export function LawyerTrackRecordTables({
         <p className="body-text mt-3 max-w-3xl text-[0.9375rem] md:text-base">
           공식 프로필에 기재한 위원회 참여와 최근 강의·공익 활동을 일자·기관별로
           정리했습니다. 상세 강의 페이지·현장 사진은{" "}
-          <Link
-            href="/강의이력"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강의이력">
             강의 이력
-          </Link>
+          </TextLink>
           에서도 확인하실 수 있습니다.
         </p>
       </div>
 
       <div>
         <h3 className="text-lg font-bold text-navy md:text-xl">위원회 참여현황</h3>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-beige-dark bg-white shadow-sm">
+        <ScrollTable className="mt-4 rounded-2xl border border-beige-dark bg-white shadow-sm">
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm md:text-base">
             <caption className="sr-only">
               안윤정 법무사 위원회 참여현황
@@ -101,7 +100,7 @@ export function LawyerTrackRecordTables({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </div>
 
       <div>
@@ -116,7 +115,7 @@ export function LawyerTrackRecordTables({
             전체 강의 이력 보기
           </Link>
         </div>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-beige-dark bg-white shadow-sm">
+        <ScrollTable className="mt-4 rounded-2xl border border-beige-dark bg-white shadow-sm">
           <table className="w-full min-w-[40rem] border-collapse text-left text-sm md:text-base">
             <caption className="sr-only">
               안윤정 법무사 강의 및 기타 활동
@@ -164,23 +163,17 @@ export function LawyerTrackRecordTables({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <p className="mt-3 text-sm text-navy/70">
           최근 {activities.length}건을 표시합니다. 시민도서관·청년기관 연속 특강과
           공익 상담 이력은{" "}
-          <Link
-            href="/강의이력"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/강의이력">
             강의 이력
-          </Link>
+          </TextLink>
           ·
-          <Link
-            href="/media"
-            className="font-medium text-navy underline-offset-2 hover:underline"
-          >
+          <TextLink href="/media">
             언론·활동
-          </Link>
+          </TextLink>
           에서 이어서 확인하실 수 있습니다.
         </p>
       </div>

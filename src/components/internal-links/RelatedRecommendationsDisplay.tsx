@@ -29,7 +29,7 @@ function LinkGroup({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="interactive-surface card-surface flex min-h-11 items-center px-4 py-3 text-sm font-medium text-navy/85 hover:bg-beige/40"
+              className="interactive-surface card-surface flex min-h-11 items-center px-4 py-3 text-sm font-medium text-navy/85 hover:bg-beige/40 card-action card-action--cued"
             >
               {link.label} →
             </Link>
@@ -40,7 +40,7 @@ function LinkGroup({
   );
 }
 
-const RELATED_DISPLAY_CAP = 12;
+const RELATED_DISPLAY_CAP = 18;
 
 export function RelatedRecommendationsDisplay({
   groups,

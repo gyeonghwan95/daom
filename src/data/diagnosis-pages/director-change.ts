@@ -129,6 +129,7 @@ export const directorChangeDiagnosis: Diagnosis = {
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [
     { href: "/법인등기자가진단", label: "법인등기 자가진단" },
+    { href: "/부산임원변경등기", label: "부산 임원변경등기" },
     { href: "/services/director-change", label: "임원변경 업무 상세" },
   ]),
   ctaTitle: DIAGNOSIS_CTA_TITLE,

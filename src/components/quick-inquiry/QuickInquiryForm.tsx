@@ -17,6 +17,7 @@ import {
 import { TurnstileWidget, isTurnstileConfigured } from "./TurnstileWidget";
 import { useDialogIds } from "./useDialogA11y";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
+import { useFocusFirstInvalid } from "@/components/ui/form/useFocusFirstInvalid";
 
 type QuickInquiryFormProps = {
   pageTitle: string;
@@ -57,6 +58,7 @@ export function QuickInquiryForm({
   const [done, setDone] = useState(false);
   const [queued, setQueued] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formRef, focusFirstInvalid] = useFocusFirstInvalid<HTMLFormElement>();
 
   const resetForm = useCallback(() => {
     setMessage("");
@@ -95,6 +97,7 @@ export function QuickInquiryForm({
     const localErrors = validateLocal();
     if (Object.keys(localErrors).length > 0) {
       setErrors(localErrors);
+      focusFirstInvalid();
       return;
     }
 
@@ -133,12 +136,14 @@ export function QuickInquiryForm({
         if ("hint" in result && result.hint) console.warn("[quick-inquiry]", result.hint);
       }
       setErrors(fieldErrors);
+      focusFirstInvalid();
       setResetSignal((n) => n + 1);
       setToken("");
     } catch {
       setErrors({
         form: "네트워크 연결을 확인해 주세요. 작성하신 내용은 그대로 유지됩니다.",
       });
+      focusFirstInvalid();
     } finally {
       setSubmitting(false);
     }
@@ -189,6 +194,7 @@ export function QuickInquiryForm({
 
   return (
     <form
+      ref={formRef}
       className={`quick-inquiry__form quick-inquiry__form--${variant}`}
       onSubmit={onSubmit}
       noValidate
@@ -305,7 +311,7 @@ export function QuickInquiryForm({
         </div>
 
         {errors.form ? (
-          <div className="quick-inquiry__form-error" role="alert">
+          <div className="quick-inquiry__form-error" role="alert" data-form-alert tabIndex={-1}>
             <p>{errors.form}</p>
             <a
               href={phoneHref}

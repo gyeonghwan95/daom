@@ -609,9 +609,9 @@ export const specialEntityHubPages: SpecialEntityPageContent[] = [
     diyErrors: ["인가 전 등기", "출자금 납입 미완료 상태 등기"],
     faqs: [
       {
-        question: "영농조합법인도 이 페이지에서 다루나요?",
+        question: "영농조합법인 등기도 협동조합과 같은 절차인가요?",
         answer:
-          "영농조합법인은 농업협동조합법 등 별도 법률이 적용됩니다. 농업 관련 법인은 ‘부산 농업회사법인 설립’ 등 별도 안내를 참고하세요.",
+          "아닙니다. 영농조합법인은 농어업경영체 육성 및 지원에 관한 법률이 적용되어, 협동조합기본법의 협동조합과 설립 요건·등기 절차가 다릅니다. 농업 관련 법인은 농업회사법인 설립 안내를 함께 확인하세요.",
       },
     ],
     relatedLinks: [
@@ -711,8 +711,9 @@ export const specialEntityHubPages: SpecialEntityPageContent[] = [
     diyErrors: ["승인 전 등기", "사임만 하고 취임 미등기"],
     faqs: [
       {
-        question: "임원변경만 별도 페이지가 있나요?",
-        answer: "네. ‘비영리법인 임원변경등기’에서 임원 변경에 초점을 둔 안내를 확인할 수 있습니다.",
+        question: "비영리법인 이사가 바뀌면 언제까지 등기하나요?",
+        answer:
+          "사단·재단법인은 이사가 바뀌면 3주 안에 주된 사무소 소재지에서 변경등기를 해야 합니다(민법 제52조·제49조). 주무관청의 허가나 보고가 필요한 법인은 그 절차와 순서도 함께 확인합니다.",
       },
     ],
     relatedLinks: [

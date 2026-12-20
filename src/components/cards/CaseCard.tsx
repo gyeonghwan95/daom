@@ -49,17 +49,20 @@ export function CaseCard({
     </>
   );
 
-  const cardClass = image
-    ? "interactive-surface card-surface group block overflow-hidden p-0 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-navy/5"
-    : "interactive-surface card-surface block p-5 hover:bg-beige/50 hover:shadow-lg hover:shadow-navy/5 md:p-6";
+  const linkClass = image
+    ? "card-action card-action--media card-action--cued card-surface group block overflow-hidden p-0"
+    : "card-action card-action--cued card-surface block p-5 md:p-6";
+  const staticClass = image
+    ? "card-static overflow-hidden p-0"
+    : "card-static p-5 md:p-6";
 
   if (href) {
     return (
-      <Link href={href} className={cardClass}>
+      <Link href={href} className={linkClass}>
         {content}
       </Link>
     );
   }
 
-  return <article className={cardClass}>{content}</article>;
+  return <article className={staticClass}>{content}</article>;
 }

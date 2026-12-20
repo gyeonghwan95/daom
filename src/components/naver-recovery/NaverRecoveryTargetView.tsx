@@ -5,6 +5,8 @@ import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
 import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
+import { ActionCard } from "@/components/ui/ActionCard";
+import { CardCue } from "@/components/ui/CardCue";
 import { EarlyConsultCta } from "@/components/lazy/landing-islands";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -33,6 +35,7 @@ import { HeroTrustLine } from "@/components/readability/HeroTrustLine";
 import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 type NaverRecoveryTargetViewProps = {
   page: PageData;
   target: NaverRecoveryTarget;
@@ -205,13 +208,14 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
           </div>
         </section>
 
-        <aside className="rounded-xl border border-navy/10 bg-white/80 px-4 py-3 text-sm leading-relaxed text-navy/70">
+        <aside className="card-static rounded-xl px-4 py-3 text-sm leading-relaxed text-navy/70">
           <p>
             <span className="font-semibold text-navy/80">다른 지역에 계신 경우 · </span>
             {spec.remoteNote}
           </p>
           <p className="mt-2 text-xs text-navy/70">
-            {spec.reviewNote} 최종 수정 {getEffectiveModified(page.path, spec.dateModified)}.
+            {spec.reviewNote} 최종 수정 {getEffectiveModified(page.path, spec.dateModified)}.{" "}
+            <Link href="/about">법무사 소개</Link>
           </p>
         </aside>
       </article>
@@ -264,7 +268,7 @@ export function BlockView({ block }: { block: NrBlock }) {
     }
     case "table":
       return (
-        <div className="overflow-x-auto rounded-xl border border-navy/10">
+        <ScrollTable className="rounded-xl border border-navy/10">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm md:text-[0.95rem]">
             <caption className="sr-only">{block.caption}</caption>
             <thead className="bg-cream/70 text-navy">
@@ -294,24 +298,28 @@ export function BlockView({ block }: { block: NrBlock }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       );
     case "cards":
       return (
         <div className="grid gap-3 sm:grid-cols-2">
           {block.items.map((card) => (
-            <div key={card.title} className="rounded-xl border border-navy/10 bg-white/80 p-4">
-              <h3 className="font-semibold text-navy">{card.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-navy/75">{card.body}</p>
-              {card.link ? (
-                <Link
-                  href={card.link.href}
-                  className="mt-2 inline-block text-sm font-medium text-navy underline underline-offset-2"
-                >
-                  {card.link.label}
-                </Link>
-              ) : null}
-            </div>
+            card.link ? (
+              <ActionCard
+                key={card.title}
+                href={card.link.href}
+                className="card-action--cued flex h-full flex-col p-4"
+              >
+                <h3 className="font-semibold text-navy">{card.title}</h3>
+                <p className="mt-1 flex-1 text-sm leading-relaxed text-navy/75">{card.body}</p>
+                <CardCue>{card.link.label}</CardCue>
+              </ActionCard>
+            ) : (
+              <div key={card.title} className="card-static p-4">
+                <h3 className="font-semibold text-navy">{card.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-navy/75">{card.body}</p>
+              </div>
+            )
           ))}
         </div>
       );
@@ -319,18 +327,18 @@ export function BlockView({ block }: { block: NrBlock }) {
       return (
         <ul className="space-y-3">
           {block.items.map((record) => (
-            <li key={record.title} className="rounded-xl border border-navy/10 bg-cream/40 p-4">
-              <span className="text-xs font-semibold tracking-wide text-navy/70">
-                {STATUS_LABEL[record.status]}
-              </span>
-              <h3 className="mt-0.5 font-semibold text-navy">{record.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-navy/75">{record.body}</p>
-              <Link
+            <li key={record.title}>
+              <ActionCard
                 href={record.link.href}
-                className="mt-2 inline-block text-sm font-medium text-navy underline underline-offset-2"
+                className="card-action--cued flex h-full flex-col p-4"
               >
-                {record.link.label}
-              </Link>
+                <span className="text-xs font-semibold tracking-wide text-navy/70">
+                  {STATUS_LABEL[record.status]}
+                </span>
+                <h3 className="mt-0.5 font-semibold text-navy">{record.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-navy/75">{record.body}</p>
+                <CardCue>{record.link.label}</CardCue>
+              </ActionCard>
             </li>
           ))}
         </ul>

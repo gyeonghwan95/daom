@@ -21,8 +21,8 @@ export function CustomerReviewCard({
       placement="homepage_reviews"
       className={
         isCompact
-          ? "home-review-card home-review-card--compact"
-          : "home-review-card card-surface flex h-full flex-col p-5 md:p-6"
+          ? "home-review-card home-review-card--compact card-action card-action--cued"
+          : "home-review-card card-action card-action--cued card-surface flex h-full flex-col p-5 md:p-6"
       }
     >
       <div className="flex items-start justify-between gap-3">

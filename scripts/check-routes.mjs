@@ -121,8 +121,12 @@ function assertStaticExportConfig() {
       "[check-routes] next.config에 output: export 가 조건부(STATIC_EXPORT)로 설정됨 — build-static.mjs 사용 확인",
     );
   }
-  if (!nextConfig.includes("unoptimized: true")) {
-    fail("next.config images.unoptimized: true 필요 (static export)");
+  // 정적 export는 Next 이미지 서버가 없으므로 unoptimized 이거나, 빌드 전에 만든 파일을 고르는
+  // 자체 로더(loader: "custom" + loaderFile)여야 한다.
+  const customLoader =
+    /loader:\s*["']custom["']/.test(nextConfig) && /loaderFile:\s*["'][^"']+["']/.test(nextConfig);
+  if (!nextConfig.includes("unoptimized: true") && !customLoader) {
+    fail('next.config images: unoptimized: true 또는 loader: "custom" + loaderFile 필요 (static export)');
   }
 }
 

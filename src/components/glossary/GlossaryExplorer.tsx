@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Button } from "@/components/ui/Button";
 // 클라이언트 컴포넌트 — 무거운 glossary index(빌더·메타데이터) 대신 필요한 모듈만 직접 가져온다
 import { GLOSSARY_SITUATION_SHORTCUTS } from "@/lib/glossary/policy";
 import type { GlossaryCategory } from "@/lib/glossary/types";
@@ -188,7 +190,7 @@ export function GlossaryExplorer({ groups, allTerms }: GlossaryExplorerProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="interactive-surface flex min-h-12 items-center rounded-xl border border-navy/10 bg-white px-4 py-3 text-sm font-semibold text-navy hover:bg-beige/50"
+                  className="interactive-surface flex min-h-12 items-center rounded-xl border border-navy/10 bg-white px-4 py-3 text-sm font-semibold text-navy hover:bg-beige/50 card-action card-action--cued"
                 >
                   {item.label} →
                 </Link>
@@ -199,21 +201,15 @@ export function GlossaryExplorer({ groups, allTerms }: GlossaryExplorerProps) {
       ) : null}
 
       {totalCount === 0 && situationHits.length === 0 ? (
-        <div className="glossary-search__empty" role="status">
-          <p className="text-base font-semibold text-navy">
-            &apos;{deferredQuery}&apos;에 맞는 용어를 찾지 못했습니다
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-navy/70">
-            용어 이름으로 다시 검색하거나, 상황별 안내에서 지금 할 일을 고르세요.
-          </p>
-          <button
-            type="button"
-            onClick={clearSearch}
-            className="btn-secondary mt-4 inline-flex min-h-11 items-center px-5"
-          >
-            검색 초기화
-          </button>
-        </div>
+        <EmptyState
+          title={<>&apos;{deferredQuery}&apos;에 맞는 용어를 찾지 못했습니다</>}
+          description="용어 이름으로 다시 검색하거나, 상황별 안내에서 지금 할 일을 고르세요."
+          action={
+            <Button variant="secondary" size="sm" onClick={clearSearch}>
+              검색 초기화
+            </Button>
+          }
+        />
       ) : (
         uniqueGroups.map((group) => (
           <section key={`${group.category}-${group.label}`} id={`glossary-${group.category}`}>
@@ -223,7 +219,7 @@ export function GlossaryExplorer({ groups, allTerms }: GlossaryExplorerProps) {
                 <li key={term.slug}>
                   <Link
                     href={term.path}
-                    className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 hover:shadow-[0_8px_32px_rgba(26,39,68,0.08)] sm:p-6"
+                    className="interactive-surface group flex h-full flex-col rounded-2xl border border-navy/10 bg-gradient-to-br from-white via-cream/30 to-beige/40 p-5 shadow-[0_4px_24px_rgba(26,39,68,0.05)] hover:border-navy/20 hover:shadow-[0_8px_32px_rgba(26,39,68,0.08)] sm:p-6 card-action card-action--cued"
                   >
                     <span className="glossary-card__badge">{term.categoryLabel}</span>
                     <h3 className="mt-2 text-lg font-semibold text-navy group-hover:text-navy-dark">

@@ -9,7 +9,8 @@ export type LinkContentKind =
   | "blog"
   | "glossary"
   | "diagnosis"
-  | "tool";
+  | "tool"
+  | "resource";
 
 export type LinkCatalogItem = ContentRelations & {
   kind: LinkContentKind;
@@ -32,7 +33,8 @@ export type RecommendationGroupKey =
   | "services"
   | "blogs"
   | "situations"
-  | "tools";
+  | "tools"
+  | "resources";
 
 export type RecommendationGroups = Partial<
   Record<RecommendationGroupKey, PageRelatedLink[]>
@@ -47,17 +49,19 @@ export const RECOMMENDATION_GROUP_LABELS: Record<RecommendationGroupKey, string>
   blogs: "관련 블로그",
   situations: "관련 상황별 안내",
   tools: "관련 법률 계산기",
+  resources: "관련 준비자료",
 };
 
 export const RECOMMENDATION_GROUP_ORDER: RecommendationGroupKey[] = [
   "diagnosis",
-  "cases",
+  "tools",
   "faqs",
   "glossary",
+  "resources",
+  "cases",
+  "situations",
   "services",
   "blogs",
-  "situations",
-  "tools",
 ];
 
-export const MAX_LINKS_PER_GROUP = 4;
+export const MAX_LINKS_PER_GROUP = 3;

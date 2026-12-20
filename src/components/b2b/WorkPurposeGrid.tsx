@@ -64,7 +64,7 @@ export function WorkPurposeGrid({
         <li key={card.id}>
           <Link
             href={card.href}
-            className="flex min-h-12 items-center rounded-xl border border-beige-dark bg-white px-4 py-3 text-sm font-medium text-navy no-underline transition-colors hover:bg-beige/40"
+            className="flex min-h-12 items-center rounded-xl border border-beige-dark bg-white px-4 py-3 text-sm font-medium text-navy no-underline transition-colors hover:bg-beige/40 card-action"
           >
             {card.title}
           </Link>

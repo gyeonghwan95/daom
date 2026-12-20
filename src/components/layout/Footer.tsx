@@ -16,6 +16,7 @@ const FOOTER_QUICK_LINKS = [
   { href: "/reviews", label: "고객후기" },
   { href: "/자가진단", label: "자가진단" },
   { href: "/법률강의", label: "강의·특강" },
+  { href: "/강의이력", label: "강의 이력" },
   { href: "/partners", label: "협업문의" },
   { href: "/situations", label: "상황별 안내" },
   { href: "/resources", label: "의뢰 전 준비자료" },

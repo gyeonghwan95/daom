@@ -110,8 +110,10 @@ export const debtCollectionPages = [
     ],
     extraLinks: [
       { href: "/부산지방법원지급명령", label: "부산지방법원 지급명령" },
+      { href: "/부산가압류신청", label: "부산 가압류 신청" },
       { href: "/가압류신청서류준비", label: "가압류 신청 서류 준비" },
       { href: "/채권압류추심서류준비", label: "채권압류·추심 서류 준비" },
+      { href: "/내용증명작성준비", label: "내용증명 작성 준비" },
       { href: "/blog/certified-mail-before-sending", label: "내용증명 보내기 전" },
     ],
     faqs: [

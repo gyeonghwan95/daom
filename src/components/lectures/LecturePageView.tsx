@@ -37,6 +37,7 @@ import {
   getRelatedLectureHistoryForPage,
 } from "@/data/lectures/history";
 import { getLectureContent } from "@/lib/lectures/content";
+import { lectureAudienceHref } from "@/lib/lectures/audience-links";
 import { getLectureTargetSpec } from "@/lib/lectures/target-specs";
 import { LectureTargetLayout } from "@/components/lectures/LectureTargetLayout";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
@@ -46,6 +47,7 @@ import { siteImages } from "@/lib/site-images";
 import type { PageData } from "@/lib/pageData/types";
 import type { LecturePageContent } from "@/lib/lectures/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { TextLink } from "@/components/ui/TextLink";
 
 type LecturePageViewProps = {
   page: PageData;
@@ -96,7 +98,7 @@ export function LecturePageView({ page }: LecturePageViewProps) {
       {content.kind === "speaker" ? (
         <SpeakerLayout content={content} page={page} />
       ) : content.kind === "expert" ? (
-        <ExpertLayout content={content} />
+        <ExpertLayout content={content} page={page} />
       ) : content.kind === "inquiry" ? (
         <InquiryLayout content={content} page={page} />
       ) : content.kind === "hiring" ? (
@@ -212,12 +214,9 @@ function SpeakerLayout({
           </div>
           <p className="mt-3 text-sm text-navy/70">
             주제별 상세 구성은{" "}
-            <Link
-              href="/법률강의"
-              className="font-medium text-navy underline-offset-2 hover:underline"
-            >
+            <TextLink href="/법률강의">
               법률 강의 안내
-            </Link>
+            </TextLink>
             에서 확인할 수 있습니다.
           </p>
         </ContentSection>
@@ -240,8 +239,10 @@ function SpeakerLayout({
 
 function ExpertLayout({
   content,
+  page,
 }: {
   content: LecturePageContent;
+  page: PageData;
 }) {
   const trackSummary = buildLectureTrackRecordSummary();
   const featuredHistory = getFeaturedLectureHistory().slice(0, 6);
@@ -309,13 +310,7 @@ function ExpertLayout({
         <ContentSection id="audience" title="이런 담당자께 필요합니다">
           <div className="grid gap-3 sm:grid-cols-2">
             {content.audienceCards.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-navy/10 p-4"
-              >
-                <p className="font-semibold text-navy">{card.title}</p>
-                <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-              </div>
+              <AudienceLinkCard key={card.title} card={card} currentPath={page.path} />
             ))}
           </div>
         </ContentSection>
@@ -418,13 +413,7 @@ function HiringLayout({
         <ContentSection id="audience" title="이런 기관·대상에 맞습니다">
           <div className="grid gap-3 sm:grid-cols-2">
             {content.audienceCards.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-navy/10 p-4"
-              >
-                <p className="font-semibold text-navy">{card.title}</p>
-                <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-              </div>
+              <AudienceLinkCard key={card.title} card={card} currentPath={page.path} />
             ))}
           </div>
         </ContentSection>
@@ -451,7 +440,7 @@ function HiringLayout({
             {content.formats.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-navy/10 p-4"
+                className="card-static p-4"
               >
                 <p className="font-semibold text-navy">{item.title}</p>
                 <p className="mt-1 text-sm text-navy/75">{item.description}</p>
@@ -467,7 +456,7 @@ function HiringLayout({
             {content.durationOptions.map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-navy/10 p-4"
+                className="card-static p-4"
               >
                 <p className="font-semibold text-navy">{item.label}</p>
                 <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-navy/75">
@@ -577,13 +566,7 @@ function HubLayout({
         <ContentSection id="audience" title="이런 기관·대상에 맞습니다">
           <div className="grid gap-3 sm:grid-cols-2">
             {content.audienceCards.slice(0, 6).map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-navy/10 p-4"
-              >
-                <p className="font-semibold text-navy">{card.title}</p>
-                <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-              </div>
+              <AudienceLinkCard key={card.title} card={card} currentPath={page.path} />
             ))}
           </div>
         </ContentSection>
@@ -598,26 +581,17 @@ function HubLayout({
           </div>
           <p className="mt-3 text-sm text-navy/70">
             도서관·기관·법무사 강의 전용 안내는{" "}
-            <Link
-              href="/부산도서관법률특강"
-              className="font-medium text-navy underline-offset-2 hover:underline"
-            >
+            <TextLink href="/부산도서관법률특강">
               도서관 법률특강
-            </Link>
+            </TextLink>
             ,{" "}
-            <Link
-              href="/부산기관법률특강"
-              className="font-medium text-navy underline-offset-2 hover:underline"
-            >
+            <TextLink href="/부산기관법률특강">
               기관 법률특강
-            </Link>
+            </TextLink>
             ,{" "}
-            <Link
-              href="/부산법무사강의"
-              className="font-medium text-navy underline-offset-2 hover:underline"
-            >
+            <TextLink href="/부산법무사강의">
               부산 법무사 강의
-            </Link>
+            </TextLink>
             에서 이어집니다.
           </p>
         </ContentSection>
@@ -811,6 +785,8 @@ function TopicLayout({
         </ContentSection>
       ) : null}
 
+      <SpeakerLectureGallery compact dualRow={false} />
+
       {content.audienceCards.length ? (
         <ContentSection
           id="audience"
@@ -818,13 +794,17 @@ function TopicLayout({
         >
           <div className="grid gap-3 sm:grid-cols-2">
             {content.audienceCards.slice(0, 6).map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-navy/10 p-4"
-              >
-                <p className="font-semibold text-navy">{card.title}</p>
-                <p className="mt-1 text-sm text-navy/70">{card.description}</p>
-              </div>
+              <AudienceLinkCard key={card.title} card={card} currentPath={page.path} />
+            ))}
+          </div>
+        </ContentSection>
+      ) : null}
+
+      {content.institutionCards.length ? (
+        <ContentSection id="institutions" title="기관·단체별 맞춤 안내">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {content.institutionCards.map((card) => (
+              <InstitutionCard key={card.title} card={card} />
             ))}
           </div>
         </ContentSection>
@@ -836,7 +816,7 @@ function TopicLayout({
             {content.formats.slice(0, 4).map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-navy/10 p-4"
+                className="card-static p-4"
               >
                 <p className="font-semibold text-navy">{item.title}</p>
                 <p className="mt-1 text-sm text-navy/70">{item.description}</p>
@@ -855,7 +835,7 @@ function TopicLayout({
             {content.durationOptions.map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-navy/10 p-4"
+                className="card-static p-4"
               >
                 <p className="font-semibold text-navy">{item.label}</p>
                 <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-navy/75">
@@ -982,7 +962,7 @@ function InstitutionCard({
     return (
       <Link
         href={card.href}
-        className="block rounded-xl border border-navy/10 bg-cream/40 p-4 transition hover:border-navy/25 hover:bg-cream/70"
+        className="block rounded-xl border border-navy/10 bg-cream/40 p-4 transition hover:border-navy/25 hover:bg-cream/70 card-action"
       >
         {inner}
       </Link>
@@ -990,8 +970,34 @@ function InstitutionCard({
   }
 
   return (
-    <div className="rounded-xl border border-navy/10 bg-cream/40 p-4">{inner}</div>
+    <div className="card-static p-4">{inner}</div>
   );
+}
+
+function AudienceLinkCard({
+  card,
+  currentPath,
+}: {
+  card: LecturePageContent["audienceCards"][number];
+  currentPath?: string;
+}) {
+  const href = lectureAudienceHref(card, currentPath);
+  const body = (
+    <>
+      <p className="font-semibold text-navy">{card.title}</p>
+      <p className="mt-1 text-sm text-navy/70">{card.description}</p>
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className="card-action block p-4 no-underline">
+        {body}
+      </Link>
+    );
+  }
+
+  return <div className="card-static p-4">{body}</div>;
 }
 
 function TopicLinkCard({
@@ -1001,25 +1007,33 @@ function TopicLinkCard({
   card: LecturePageContent["topicCards"][number];
   detailed?: boolean;
 }) {
-  const className = detailed
-    ? "rounded-2xl border border-beige-dark bg-white/80 p-4"
-    : "rounded-xl border border-beige-dark bg-white/80 px-4 py-3";
-
-  return (
-    <div className={className}>
-      {card.href ? (
-        <Link
-          href={card.href}
-          className="font-semibold text-navy underline-offset-2 hover:underline"
-        >
-          {card.title}
-        </Link>
-      ) : (
-        <p className="font-semibold text-navy">{card.title}</p>
-      )}
+  const body = (
+    <>
+      <p className="font-semibold text-navy">{card.title}</p>
       {card.description ? (
         <p className="mt-1 text-sm text-navy/70">{card.description}</p>
       ) : null}
+    </>
+  );
+
+  if (card.href) {
+    return (
+      <Link
+        href={card.href}
+        className={
+          detailed
+            ? "card-action block rounded-2xl p-4 no-underline"
+            : "card-action block px-4 py-3 no-underline"
+        }
+      >
+        {body}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={detailed ? "card-static rounded-2xl p-4" : "card-static px-4 py-3"}>
+      {body}
     </div>
   );
 }

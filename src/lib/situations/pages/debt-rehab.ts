@@ -502,9 +502,10 @@ export const debtRehabPages = [
       { href: "/faq/lawyer-fee-and-remote-faq", label: "수임료 안내" },
     ],
     extraLinks: [
+      { href: "/부산개인회생", label: "부산 개인회생" },
+      { href: "/부산개인파산", label: "부산 개인파산" },
       { href: "/blog/personal-rehabilitation-before-application", label: "신청 전 체크" },
       { href: "/blog/bankruptcy-vs-personal-rehabilitation", label: "회생·파산 비교" },
-      { href: "/부산개인회생", label: "부산 개인회생" },
       { href: "/contact", label: "상담 문의" },
     ],
     faqs: [
@@ -633,6 +634,8 @@ export const debtRehabPages = [
       { href: "/faq/personal-rehabilitation-documents-faq", label: "개인회생 서류" },
     ],
     extraLinks: [
+      { href: "/부산개인회생", label: "부산 개인회생" },
+      { href: "/부산개인파산", label: "부산 개인파산" },
       { href: "/부산법무사", label: "부산 법무사 종합 안내" },
       { href: "/부산법무사상담", label: "상담 준비" },
       { href: "/blog/bankruptcy-vs-personal-rehabilitation", label: "회생·파산 비교 글" },
