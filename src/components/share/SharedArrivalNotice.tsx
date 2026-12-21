@@ -33,7 +33,7 @@ export function SharedArrivalNotice() {
     <aside
       role="status"
       aria-live="polite"
-      className="fixed inset-x-3 z-[55] mx-auto max-w-md rounded-2xl border border-navy/10 bg-white p-4 shadow-[0_18px_44px_-16px_rgba(30,58,95,0.5)] max-lg:bottom-[calc(var(--mobile-cta-reserve)+env(safe-area-inset-bottom,0px)+0.5rem)] lg:bottom-6 lg:left-6 lg:right-auto lg:mx-0 lg:w-[22rem] print:hidden"
+      className="shared-arrival fixed inset-x-3 z-[55] mx-auto max-w-md rounded-2xl border border-navy/10 bg-white p-4 shadow-[0_18px_44px_-16px_rgba(30,58,95,0.5)] max-lg:bottom-[calc(var(--mobile-cta-reserve)+env(safe-area-inset-bottom,0px)+0.5rem)] lg:bottom-6 lg:left-6 lg:right-auto lg:mx-0 lg:w-[22rem] print:hidden"
       data-shared-arrival={audience}
     >
       <div className="flex items-start gap-3">

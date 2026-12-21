@@ -42,6 +42,22 @@ export function shouldConsumeVerticalScroll(
   return false;
 }
 
+/**
+ * 슬라이드 안에 따로 스크롤되는 상자(첫 장면 안내 카드 등)가 있으면 그 상자를 찾는다.
+ * 휠을 그 상자가 먼저 써야 화면이 다음 슬라이드로 넘어가지 않는다.
+ */
+export function findNestedScroller(target: EventTarget | null, boundary: HTMLElement): HTMLElement | null {
+  let node = target instanceof Element ? target : null;
+  while (node && node !== boundary) {
+    if (node instanceof HTMLElement && node.scrollHeight > node.clientHeight + SCROLL_EDGE) {
+      const overflowY = getComputedStyle(node).overflowY;
+      if (overflowY === "auto" || overflowY === "scroll") return node;
+    }
+    node = node.parentElement;
+  }
+  return null;
+}
+
 export function resetSlideScrollerScroll(scroller: HTMLElement | null): void {
   if (scroller) scroller.scrollTop = 0;
 }
@@ -59,6 +75,12 @@ export function bindHomeSlideNestedScroll(swiper: SwiperInstance): () => void {
   const onWheel = (event: WheelEvent) => {
     const scroller = getActiveSlideScroller(swiper);
     if (!scroller) return;
+
+    const nested = findNestedScroller(event.target, scroller);
+    if (nested && shouldConsumeVerticalScroll(nested, event.deltaY)) {
+      event.stopPropagation();
+      return;
+    }
 
     if (shouldConsumeVerticalScroll(scroller, event.deltaY)) {
       event.stopPropagation();

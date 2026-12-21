@@ -1,6 +1,6 @@
 "use client";
 
-import { SuccessBurst, SendPlane } from "@/components/consultation/InquiryMotion";
+import { SealReceipt, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
@@ -89,6 +89,7 @@ export function ConsultWizardShell() {
   const panelRef = useRef<HTMLDivElement>(null);
   const ids = useDialogIds("consult-wizard");
   const [queued, setQueued] = useState(false);
+  const [sentAt, setSentAt] = useState<number | undefined>(undefined);
   const [phase, setPhase] = useState<Phase>("form");
   const [draft, setDraft] = useState<ConsultWizardDraft>(() =>
     createEmptyDraft(),
@@ -363,6 +364,7 @@ export function ConsultWizardShell() {
 
       clearConsultDraft();
       setQueued(Boolean(result.queued));
+      setSentAt(Date.now());
       setPhase("success");
       trackConsultEvent({
         event: "consult_complete",
@@ -463,7 +465,7 @@ export function ConsultWizardShell() {
         <div className="consult-wizard__body">
           {phase === "success" ? (
             <div className="consult-wizard__success" role="status">
-              <SuccessBurst className="consult-wizard__success-burst" />
+              <SealReceipt className="consult-wizard__receipt" queued={queued} sentAt={sentAt} />
               {queued ? <InquiryQueuedNote className="consult-wizard__success-text" /> : null}
               <PostInquiryNextSteps />
               <p className="consult-wizard__success-text consult-wizard__success-hint">

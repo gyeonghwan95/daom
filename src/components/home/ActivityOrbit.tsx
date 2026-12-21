@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { ActivityPhoto } from "@/lib/activity-orbit";
+import { HERO_SCENE_CLIPS } from "@/lib/home-hero-scene";
 import type { OrbitSceneHandle } from "@/components/home/activity-orbit-scene";
 
 /** 활동 종류 색 — /about 연도별 활동 범례(tl-*)와 같은 색 */
@@ -79,6 +80,9 @@ export function ActivityOrbit({ photos, portrait, children }: ActivityOrbitProps
           tooltip: tipRef.current,
           items: photos.map((photo) => ({ thumb: photo.thumb, accent: KIND_COLOR[photo.kind] ?? "#152a45" })),
           portrait,
+          // 가운데 화면은 첫 장면 영상을 이어 튼다(같은 파일이라 이미 받은 만큼은 다시 받지 않는다)
+          reel: HERO_SCENE_CLIPS.map(({ src, poster }) => ({ src, poster })),
+          pauseSource: document.querySelector<HTMLElement>(".hero-scene"),
           onHover: setHovered,
           onOpen: (index) => {
             const href = index === -1 ? portrait.href : photos[index]?.href;

@@ -1,6 +1,6 @@
 "use client";
 
-import { SuccessBurst, SendPlane } from "@/components/consultation/InquiryMotion";
+import { SealReceipt, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { useCallback, useId, useMemo, useState } from "react";
@@ -374,7 +374,7 @@ export function ConsultationInquiryForm({
         role="status"
         aria-live="polite"
       >
-        <SuccessBurst className="inquiry-form__success-burst" />
+        <SealReceipt className="inquiry-form__receipt" queued={queued} />
         <h2 className="inquiry-form__success-title">
           남겨 주셨습니다
         </h2>

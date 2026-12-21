@@ -1,6 +1,6 @@
 "use client";
 
-import { SuccessBurst, SendPlane } from "@/components/consultation/InquiryMotion";
+import { SealReceipt, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
@@ -153,7 +153,7 @@ export function QuickInquiryForm({
   if (done) {
     return (
       <div className="quick-inquiry__success" role="status" aria-live="polite">
-        <SuccessBurst className="quick-inquiry__success-burst" />
+        <SealReceipt className="quick-inquiry__receipt" queued={queued} />
         <h3 className="quick-inquiry__success-title">{copy.successTitle}</h3>
         {queued ? <InquiryQueuedNote className="quick-inquiry__success-text" /> : null}
         <PostInquiryNextSteps />

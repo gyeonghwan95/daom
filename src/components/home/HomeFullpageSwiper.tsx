@@ -7,6 +7,7 @@ import { HomeSlideFooter } from "@/components/home/HomeSlideFooter";
 import { HomeSwiperProgress } from "@/components/home/HomeSwiperProgress";
 import { HomeSlideDots } from "@/components/home/HomeSlideDots";
 import { bindHomeSlideNestedScroll } from "@/lib/home-slide-scroll";
+import { runHeroMorph } from "@/lib/home-hero-morph";
 import {
   HOME_FULLPAGE_MEDIA_QUERY,
   HOME_SECTION_IDS,
@@ -49,10 +50,13 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
     const root = rootRef.current;
     let instance: SwiperInstance | null = null;
     let unbindNestedScroll: (() => void) | null = null;
+    let stopMorph: (() => void) | null = null;
     let generation = 0;
 
     const teardown = () => {
       generation += 1;
+      stopMorph?.();
+      stopMorph = null;
       unbindNestedScroll?.();
       unbindNestedScroll = null;
       if (instance && !instance.destroyed) instance.destroy(true, true);
@@ -101,6 +105,15 @@ export function HomeFullpageSwiper({ children }: HomeFullpageSwiperProps) {
           onlyInViewport: true,
         },
         on: {
+          // 첫 장면 → 두 번째 화면: 영상 장면이 작아지며 법무사 사진 자리에 내려앉는다(lib/home-hero-morph)
+          slideChangeTransitionStart: (s) => {
+            // 이어짐 도중 다시 넘기면(되돌아가기 포함) 떠 있던 장면을 바로 치운다
+            stopMorph?.();
+            stopMorph = null;
+            if (s.previousIndex !== 0 || s.activeIndex !== 1 || !rootRef.current) return;
+            const [from, to] = [s.slides[0], s.slides[1]];
+            if (from && to) stopMorph = runHeroMorph({ root: rootRef.current, from, to, duration: 900 });
+          },
           slideChange: (s) => {
             const index = s.activeIndex ?? 0;
             setActiveIndex(index);

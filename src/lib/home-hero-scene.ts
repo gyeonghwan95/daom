@@ -1,0 +1,214 @@
+import type { ConsultDocGroup, ConsultSituationId } from "@/lib/consult-wizard/catalog";
+import type { InlineDeadlineCalculator } from "@/lib/tools/page-tool-callout";
+
+/**
+ * 홈 첫 장면(2026-12-21) 데이터.
+ *
+ * - 배경 영상: 법무사 인사 → 강의 현장 → 부산MBC 인터뷰를 차례로 이어 튼다(조작 막대 없이 장면 표시만).
+ *   포스터는 각 영상의 첫 프레임이라 영상이 시작될 때 화면이 튀지 않는다.
+ * - 상황 선택판: 업무명을 몰라도 겪고 있는 일을 고르면 먼저 할 일 3가지·기한·준비 서류가 그 자리에서 열린다.
+ *   기한은 계산기 페이지와 같은 함수(runToolCalculator)로 계산하고, 문장은 계산기·상담 신청 단계의 문구를 따른다.
+ *   법률 판단이 아니라 법에 정해진 일반 기한만 보여 준다(구체 판단은 상담에서).
+ */
+
+export type HeroSceneClip = {
+  src: string;
+  poster: string;
+  /** 장면 표시줄 이름 */
+  label: string;
+};
+
+export const HERO_SCENE_CLIPS: readonly HeroSceneClip[] = [
+  { src: "/video/법무사소개.mp4", poster: "/image/영상-법무사소개-첫장면.jpg", label: "법무사 인사" },
+  { src: "/video/강의진행.mp4", poster: "/image/영상-강의진행-첫장면.jpg", label: "강의 현장" },
+  { src: "/video/MBC뉴스인터뷰.mp4", poster: "/image/영상-MBC뉴스인터뷰-첫장면.jpg", label: "부산MBC 인터뷰" },
+];
+
+/** 날짜 하나로 기한을 보여 주는 도구 */
+export type HeroSituationTool =
+  | {
+      kind: "calculator";
+      calculatorType: InlineDeadlineCalculator;
+      field: "deathDate" | "knownDate" | "changeDate" | "moveDate" | "leaseEndDate";
+      label: string;
+      /** 오늘 이후 날짜도 받는지(계약 만료일처럼 앞으로 올 날) */
+      allowFuture: boolean;
+      /** 결과에서 보여 줄 줄(계산기 timeline 라벨에 이 글자가 들어간 줄만) */
+      rows: RegExp;
+      href: string;
+      linkLabel: string;
+    }
+  | {
+      /** 매매: 잔금일부터 60일(지방세법 제20조 취득세, 부동산등기 특별조치법 제2조 소유권이전등기) */
+      kind: "sale";
+      label: string;
+      href: string;
+      linkLabel: string;
+    };
+
+export type HeroSituation = {
+  id: string;
+  /** 칩에 보이는 상황 */
+  chip: string;
+  /** 칩 아래 작은 업무명 */
+  service: string;
+  title: string;
+  steps: readonly [string, string, string];
+  tool?: HeroSituationTool;
+  /** 날짜 도구가 없을 때 대신 보여 줄 도구 링크 */
+  toolLink?: { href: string; label: string };
+  docGroup: ConsultDocGroup;
+  preset: ConsultSituationId;
+  guide: { href: string; label: string };
+  /** 이 상황을 고른 방문자에게 "이어 보기" 카드를 보여 줄 업무 페이지(주소를 풀어 쓴 경로에 대해 검사) */
+  resumeOn: RegExp;
+};
+
+export const HERO_SITUATIONS: readonly HeroSituation[] = [
+  {
+    id: "inherit",
+    chip: "가족이 돌아가셨어요",
+    service: "상속등기·상속포기·한정승인",
+    title: "가족이 돌아가셨다면, 먼저 이 순서입니다",
+    steps: [
+      "가족관계증명서·등기부등본으로 상속인과 재산을 확인합니다.",
+      "빚이 있는지 조회한 뒤 상속포기·한정승인·상속등기 가운데 방향을 정합니다.",
+      "상속인끼리 재산 나눌 방법을 협의하고 상속등기를 신청합니다.",
+    ],
+    tool: {
+      kind: "calculator",
+      calculatorType: "inheritance-registration-deadline",
+      field: "deathDate",
+      label: "돌아가신 날",
+      allowFuture: false,
+      rows: /상속포기·한정승인 신고 기한|상속 취득세 신고·납부 기한/,
+      href: "/tools/inheritance-registration-deadline",
+      linkLabel: "상속 기한 계산기에서 자세히",
+    },
+    docGroup: "inheritance",
+    preset: "family-passed",
+    guide: { href: "/상속", label: "상속 안내 전체 보기" },
+    resumeOn: /상속|한정승인|inheritance/,
+  },
+  {
+    id: "property",
+    chip: "집을 사고팔았어요",
+    service: "부동산 소유권이전등기",
+    title: "부동산을 사고팔았다면, 잔금일부터 60일입니다",
+    steps: [
+      "매매계약서·등기부등본으로 부동산과 당사자를 확인합니다.",
+      "잔금일부터 60일 안에 취득세를 신고·납부합니다.",
+      "같은 60일 안에 소유권이전등기를 신청합니다.",
+    ],
+    tool: {
+      kind: "sale",
+      label: "잔금일",
+      href: "/소유권이전등기기한",
+      linkLabel: "소유권이전등기 기한 자세히",
+    },
+    docGroup: "real-estate",
+    preset: "real-estate-trade",
+    guide: { href: "/부산부동산등기", label: "부동산등기 안내 보기" },
+    resumeOn: /소유권|부동산|매매|ownership|real-estate/,
+  },
+  {
+    id: "company",
+    chip: "임원이 바뀌었어요",
+    service: "법인 변경등기",
+    title: "임원이 바뀌었다면, 변경일부터 2주 안에 등기합니다",
+    steps: [
+      "등기부등본·정관으로 결의 요건을 확인합니다.",
+      "주주총회·이사회 의사록과 취임승낙서를 준비합니다.",
+      "변경일부터 2주 안에 변경등기를 신청합니다. 늦으면 과태료가 나올 수 있습니다.",
+    ],
+    tool: {
+      kind: "calculator",
+      calculatorType: "director-change-penalty",
+      field: "changeDate",
+      label: "임원 변경일",
+      allowFuture: true,
+      rows: /등기 신청 참고 기한/,
+      href: "/tools/director-change-penalty-deadline",
+      linkLabel: "임원변경 기한 계산기에서 자세히",
+    },
+    docGroup: "corporate",
+    preset: "corporate",
+    guide: { href: "/부산법인등기", label: "법인등기 안내 보기" },
+    resumeOn: /법인|임원|대표이사|본점|director|corporate/,
+  },
+  {
+    id: "lease",
+    chip: "전세금이 걱정돼요",
+    service: "임차권등기명령",
+    title: "전세금을 돌려받지 못할까 걱정된다면",
+    steps: [
+      "전세계약서·확정일자·보증금 이체 내역을 확인합니다.",
+      "임대인 등기부등본으로 근저당·경매 여부를 봅니다.",
+      "만료 뒤에도 돌려받지 못하면 임차권등기명령을 검토합니다.",
+    ],
+    tool: {
+      kind: "calculator",
+      calculatorType: "jeonse-deposit-timeline",
+      field: "leaseEndDate",
+      label: "전세 계약 만료일",
+      allowFuture: true,
+      rows: /.+/,
+      href: "/tools/jeonse-deposit-timeline",
+      linkLabel: "보증금 대응 일정 자세히",
+    },
+    docGroup: "jeonse",
+    preset: "jeonse-deposit",
+    guide: { href: "/부산임차권등기명령", label: "임차권등기명령 안내 보기" },
+    resumeOn: /임차|전세|보증금|jeonse|lease/,
+  },
+  {
+    id: "debt",
+    chip: "빚 때문에 힘들어요",
+    service: "개인회생·파산",
+    title: "빚이 감당하기 어렵다면, 먼저 정리할 것",
+    steps: [
+      "빚 목록(금융기관·금액)과 소득·재산 자료를 모읍니다.",
+      "개인회생은 소득·생계비·변제계획 자료가, 파산은 지급불능·재산 자료가 더 중요합니다.",
+      "신청서와 첨부 서류를 갖춰 관할 법원에 신청합니다.",
+    ],
+    toolLink: { href: "/tools/rehab-income-debt-check", label: "소득·채무로 먼저 점검해 보기" },
+    docGroup: "rehab",
+    preset: "rehab-bankruptcy",
+    guide: { href: "/개인회생파산", label: "개인회생·파산 안내 보기" },
+    resumeOn: /회생|파산|채무|rehab|bankrupt/,
+  },
+];
+
+/** 계산기는 "2027년 3월 31일"처럼 한국어 날짜를 돌려준다 */
+export function parseKrDate(text?: string): Date | null {
+  if (!text) return null;
+  const m = /(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(text);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+
+/** 날짜 입력칸 값(연-월-일). 없는 날짜(2월 30일 등)는 받지 않는다 */
+export function parseYmd(value: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(y, mo - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d || y < 1900) return null;
+  return date;
+}
+
+/**
+ * 매매: 잔금일 다음 날부터 60일째(초일 불산입). 마지막 날이 토·일요일이면 그다음 월요일.
+ * 취득세(지방세법 제20조)와 소유권이전등기(부동산등기 특별조치법 제2조) 모두 잔금일부터 60일이다.
+ */
+export function saleDeadline(base: Date): Date {
+  const end = new Date(base);
+  end.setDate(end.getDate() + 60);
+  while (end.getDay() === 0 || end.getDay() === 6) end.setDate(end.getDate() + 1);
+  return end;
+}
+
+/** 상담 창에 함께 넘길 한 줄 — 고른 상황과, 기한을 봤다면 넣은 날짜 */
+export function situationInquiryNote(situation: HeroSituation, input?: string): string {
+  const date = input && situation.tool ? ` · ${situation.tool.label} ${input}` : "";
+  return `홈에서 고른 상황 — ${situation.chip}${date}`;
+}

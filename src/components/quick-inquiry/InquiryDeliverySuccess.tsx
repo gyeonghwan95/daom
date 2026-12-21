@@ -1,6 +1,6 @@
 "use client";
 
-import { SuccessBurst } from "@/components/consultation/InquiryMotion";
+import { SealReceipt } from "@/components/consultation/InquiryMotion";
 import Link from "next/link";
 import { ConsultationFeeNotice } from "@/components/consultation/ConsultationFeeNotice";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
@@ -40,7 +40,7 @@ export function InquiryDeliverySuccess({
       role="status"
       aria-live="polite"
     >
-      <SuccessBurst className="inquiry-form__success-burst" />
+      <SealReceipt className="inquiry-form__receipt" queued={queued} />
       <h2 className="inquiry-form__success-title">{queued ? "문의가 접수되었습니다" : title}</h2>
       {queued ? <InquiryQueuedNote className="inquiry-form__success-text" /> : null}
       {!queued && (description || detail) ? (

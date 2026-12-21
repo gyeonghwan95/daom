@@ -22,6 +22,8 @@ export type ActivityPhoto = {
   /** 날짜 · 기관·매체 */
   meta: string;
   href: string;
+  /** 첫 화면 사진 띠·오프닝용 가장 작은 WebP(256px) */
+  thumbSmall: string;
   /** 3D 텍스처·필름 카드용 작은 WebP(빌드 때 만든 파생본) */
   thumb: string;
   /** 필름 카드 srcset용 조금 큰 파생본 */
@@ -67,6 +69,7 @@ export function getActivityPhotos(limit = 36): ActivityPhoto[] {
       title: shortLabel(entry),
       meta: metaLine(entry),
       href: entry.href,
+      thumbSmall: optimizedImageSrc(src, 256),
       thumb: optimizedImageSrc(src, 384),
       thumbLarge: optimizedImageSrc(src, 640),
       srcSet: optimizedSrcSet(src),

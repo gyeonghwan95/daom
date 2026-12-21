@@ -401,7 +401,7 @@ export function buildWebPageSchema(input: {
       : undefined,
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".page-title", ".home-hero__title-text"],
+      cssSelector: ["h1", ".page-title", ".hero-scene__title-text"],
     },
     ...(significant.length > 0 ? { significantLink: significant } : {}),
   });

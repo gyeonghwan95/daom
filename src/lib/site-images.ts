@@ -230,24 +230,6 @@ export const siteImages = {
       img(imagePaths.appointmentCertificate, "위원 위촉장", 1200, 800),
       img(imagePaths.officeExterior, "다옴법무사사무소 전경", 1200, 800),
     ],
-    /** 홈 히어로 풀블리드 배경 전환 순서 */
-    heroStageSlides: [
-      img(imagePaths.stockLegalConsultation, "상담 협의", 1200, 800),
-      img(
-        imagePaths.activityYouthBudgetUnboxing2,
-        "청년예산 언박싱 2027에서 질의하는 안윤정 법무사",
-        2559,
-        1439,
-      ),
-      img(imagePaths.appointmentCertificate, "위촉장", 1200, 800),
-      img(imagePaths.officeFront, "사무소 정면", 1200, 800),
-      img(imagePaths.lectureJeonseLegalEducation, "전세사기 예방 법률 교육 특강", 1200, 800),
-      img(imagePaths.busanRegistryOffice, "부산지방등기국", 1200, 800),
-      img(imagePaths.officeOnPhone, "전화 상담 중인 사무소", 1200, 800),
-      img(imagePaths.officeInterior, "다옴법무사사무소 내부", 1200, 800),
-      img(imagePaths.officeExterior, "다옴법무사사무소 전경", 1200, 800),
-      img(imagePaths.officeNameBadge, "다옴법무사사무소 명패", 1200, 600),
-    ],
     trust: img(imagePaths.homeTrust, "안윤정 법무사 상담", 1000, 800),
     activities: [
       img(

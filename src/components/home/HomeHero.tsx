@@ -1,118 +1,88 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { HeroStage } from "@/components/home/HeroStage";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { InquiryStartButton } from "@/components/consultation/InquiryStartButton";
+import { FormIcon } from "@/components/consultation/ConsultationIcons";
+import { HeroActivityPulse } from "@/components/home/HeroActivityPulse";
+import { HeroActivityStrip } from "@/components/home/HeroActivityStrip";
+import { HeroChannelLinks } from "@/components/home/HeroChannelLinks";
+import { HeroSceneVideo } from "@/components/home/HeroSceneVideo";
+import { HeroSituationPicker } from "@/components/home/HeroSituationPicker";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
-import { HomeHeroChannels } from "@/components/home/HomeHeroChannels";
-import { trackCTA } from "@/lib/analytics/track-cta";
 import { homeHero } from "@/lib/home-content";
-import { heroTransition } from "@/lib/motion";
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: heroTransition,
-  },
-};
+import { HERO_SCENE_CLIPS } from "@/lib/home-hero-scene";
+import { optimizedImageSrc, optimizedSrcSet } from "@/lib/image-variants";
 
 /**
- * 메인 첫 화면 — 대표 인물(영상·사진 무대) + 핵심 문장 + 연락·안내 버튼(HomeHeroChannels).
- * 초기 HTML에서 문장·링크가 보이도록 등장 애니메이션은 숨김 상태에서 시작하지 않는다(JS 지연·영상 실패 대비).
- * 버튼 아래에는 전화번호만 글자로 남긴다(번호를 보고 직접 거는 분).
+ * 메인 첫 장면(2026-12-21 개편) — 한 장면, 한 문장, 한 버튼.
+ *
+ * - 배경: 법무사 인사·강의·인터뷰 영상이 이어지는 화면(HeroSceneVideo). 데스크톱은 오른쪽 넓게, 휴대폰은 위.
+ * - 글: 머리말 · H1 · 헤드라인 · 상황 선택판(HeroSituationPicker) · 간편 문의와 전화.
+ * - 활동: 올해 활동 기록 판(HeroActivityPulse)과 아래 활동 사진 띠(HeroActivityStrip) — 누를 곳은 각각 하나.
+ * - 휴대폰은 첫 화면 아래에 소개 문단·업무 바로가기·위치를 이어 둔다(데스크톱 첫 장면에는 넣지 않는다).
+ *
+ * 오프닝(SiteIntro)이 끝날 때 이름이 H1 자리로, 마름모가 H1 앞 표식 자리로 이어진다(globals.css '오프닝 → 첫 장면').
  */
-export function HomeHero({ activity }: { activity?: ReactNode }) {
+export function HomeHero() {
   const { phone } = getContactInfo();
-  const reduced = useReducedMotion();
-  const track = (kind: string, href?: string) => trackCTA(`home-hero-${kind}`, "/", href);
+  const posters = HERO_SCENE_CLIPS.map((clip) => ({
+    src: optimizedImageSrc(clip.poster, 1280),
+    srcSet: optimizedSrcSet(clip.poster),
+  }));
 
   return (
-    <section className="home-hero home-hero--stage">
-      <motion.div
-        className="home-hero__copy"
-        variants={reduced ? undefined : stagger}
-        initial={false}
-        animate="visible"
-      >
-        <div className="home-hero__copy-main">
-          <motion.p variants={item} className="home-hero__eyebrow">
-            {homeHero.locationLabel}
-          </motion.p>
-          <motion.h1 variants={item} className="home-hero__title">
-            <span className="home-hero__title-ornament" aria-hidden>
-              <span className="home-hero__title-diamond" />
-              <span className="home-hero__title-stem" />
+    <section className="home-hero hero-scene" aria-labelledby="hero-scene-title">
+      <HeroSceneVideo posters={posters} />
+      <div className="hero-scene__shade" aria-hidden="true" />
+
+      <div className="hero-scene__copy">
+        <div className="hero-scene__intro">
+          <p className="hero-scene__eyebrow">{homeHero.locationLabel}</p>
+          <h1 id="hero-scene-title" className="hero-scene__title">
+            <span className="hero-scene__mark" aria-hidden="true">
+              <span className="hero-scene__mark-diamond" />
             </span>
-            <span className="home-hero__title-text">
-              <span className="home-hero__office">{homeHero.h1}</span>
-            </span>
-          </motion.h1>
-
-          <motion.p variants={item} className="home-hero__subtitle home-hero__headline">
-            {homeHero.headline}
-          </motion.p>
-
-          <span className="home-hero__rule" aria-hidden />
-
-          <motion.p variants={item} className="home-hero__sub home-hero__lead">
-            {homeHero.sub}
-          </motion.p>
-
-          <motion.div variants={item}>
-            <HomeHeroChannels />
-          </motion.div>
-          <motion.p variants={item} className="home-hero__cta-note">
-            {homeHero.ctaNote}
-          </motion.p>
-
-          <motion.ul variants={item} className="home-hero__proof" aria-label="확인할 수 있는 근거">
-            {homeHero.proofLinks.map((proof) => (
-              <li key={proof.label}>
-                <Link href={proof.href} className="home-hero__proof-link">
-                  {proof.label}
-                </Link>
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.nav variants={item} className="home-hero__quick" aria-label="업무 바로가기">
-            <span className="home-hero__quick-label">업무 바로가기</span>
-            {homeHero.quickLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="home-hero__quick-link">
-                {link.label}
-              </Link>
-            ))}
-          </motion.nav>
-
-          <motion.p variants={item} className="home-hero__location">
-            {homeHero.locationHint}
-          </motion.p>
-
-          <motion.p variants={item} className="home-hero__contact-line">
-            <a href={getPhoneHref(phone)} onClick={() => track("phone")}>
-              전화 {phone}
-            </a>
-            <span aria-hidden>·</span>
-            <span>평일 09:00–18:00 · 방문은 예약제</span>
-          </motion.p>
+            <span className="hero-scene__title-text">{homeHero.h1}</span>
+          </h1>
+          <p className="hero-scene__headline">{homeHero.headline}</p>
         </div>
-      </motion.div>
-      {/* HTML은 제목·소개가 먼저(크롤러·스크린리더). 화면은 모바일에서 CSS order로 미디어가 위, 데스크톱은 absolute 전면 배경 */}
-      <div className="home-hero__photo">
-        <HeroStage />
-        <div className="home-hero__fade" aria-hidden />
+
+        <div className="hero-scene__body">
+          <HeroSituationPicker />
+          <div className="hero-scene__contact">
+            <InquiryStartButton className="hero-scene__cta" source="inline" note="메인 첫 화면 간편하게 문의하기">
+              <span className="hero-scene__cta-icon" aria-hidden="true">
+                <FormIcon className="h-4 w-4" />
+              </span>
+              <span className="hero-scene__cta-text">
+                <span className="hero-scene__cta-title">{homeHero.ctaPrimary}</span>
+                <span className="hero-scene__cta-sub">한두 줄만 남기시면 평일 2시간 안에 확인합니다</span>
+              </span>
+            </InquiryStartButton>
+            <p className="hero-scene__phone">
+              <a href={getPhoneHref(phone)} data-cta="phone">
+                전화 {phone}
+              </a>
+              <span className="hero-scene__hours">평일 09:00–18:00 · 방문은 예약제</span>
+            </p>
+            <HeroChannelLinks />
+          </div>
+        </div>
       </div>
-      {/* 활동 기록 패널: 데스크톱은 영상 위 오른쪽, 휴대폰은 영상 바로 아래(같은 order라 HTML 순서대로) */}
-      {activity}
+
+      <HeroActivityPulse />
+      <HeroActivityStrip />
+
+      <div className="hero-scene__about">
+        <p className="hero-scene__about-text">{homeHero.sub}</p>
+        <nav className="hero-scene__quick" aria-label="업무 바로가기">
+          <span className="hero-scene__quick-label">업무 바로가기</span>
+          {homeHero.quickLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="hero-scene__quick-link">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <p className="hero-scene__location">{homeHero.locationHint}</p>
+      </div>
     </section>
   );
 }

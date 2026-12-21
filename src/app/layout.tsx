@@ -9,6 +9,8 @@ import { getMetadataBaseUrl } from "@/lib/site-url";
 import { SharedArrivalNotice } from "@/components/share/SharedArrivalNotice";
 import { INTRO_HEAD_SCRIPT } from "@/lib/site-intro";
 import { PageMorphTracker } from "@/components/motion/PageMorphTracker";
+import { SituationResume } from "@/components/consultation/SituationResume";
+import { LuxuryCursor } from "@/components/motion/LuxuryCursor";
 import "./globals.css";
 import "./noto-sans-kr-subset.css";
 
@@ -91,6 +93,12 @@ export default function RootLayout({
             있으면 정적 HTML에 Footer NAP이 Main/H1보다 먼저 출력된다.
           */}
           {children}
+          <PublicOnly>
+            {/* 홈에서 고른 상황 이어 보기(관련 업무 페이지에서만, 화면 위에 뜸) — 본문 뒤에 두어 키보드 순서도 본문 다음 */}
+            <SituationResume />
+            {/* 데스크톱 마우스 커서 장식(마우스·움직임 허용일 때만) */}
+            <LuxuryCursor />
+          </PublicOnly>
         </AppClientShell>
       </body>
     </html>

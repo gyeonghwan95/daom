@@ -8,7 +8,6 @@ import { HomeFullpageSwiper } from "@/components/home/HomeFullpageSwiper";
 import { HomeHero } from "@/components/home/HomeHero";
 import { SiteIntro } from "@/components/home/SiteIntro";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { HeroActivityPulse } from "@/components/home/HeroActivityPulse";
 import { HomeFeaturedCases } from "@/components/home/HomeFeaturedCases";
 import { HomePopularSearches } from "@/components/home/HomePopularSearches";
 import { HomeServices } from "@/components/home/HomeServices";
@@ -57,7 +56,7 @@ export default function Home() {
         <SiteIntro />
         {/* 순서는 src/lib/home-scroll.ts의 HOME_SECTIONS와 같아야 한다(12화면) */}
         <HomeFullpageSwiper>
-          <HomeHero activity={<HeroActivityPulse />} />
+          <HomeHero />
           <HomeTrust />
           <HomeServices />
           <HomeFeaturedCases />

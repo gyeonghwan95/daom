@@ -1781,6 +1781,42 @@
    "format": "jpeg"
   }
  },
+ "/image/영상-강의진행-첫장면.jpg": {
+  "width": 1280,
+  "height": 720,
+  "format": "jpeg",
+  "bytes": 127656,
+  "og": {
+   "src": "/_img/image/영상-강의진행-첫장면.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
+ "/image/영상-법무사소개-첫장면.jpg": {
+  "width": 1280,
+  "height": 720,
+  "format": "jpeg",
+  "bytes": 101690,
+  "og": {
+   "src": "/_img/image/영상-법무사소개-첫장면.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
+ "/image/영상-MBC뉴스인터뷰-첫장면.jpg": {
+  "width": 1280,
+  "height": 720,
+  "format": "jpeg",
+  "bytes": 84537,
+  "og": {
+   "src": "/_img/image/영상-MBC뉴스인터뷰-첫장면.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
  "/image/오시는길-지도.png": {
   "width": 1405,
   "height": 1059,
