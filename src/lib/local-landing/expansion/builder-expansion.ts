@@ -37,6 +37,7 @@ import {
   busanFamilyCourtFiling,
   getRegistryOfficeForRegionKey,
 } from "@/lib/geo/busan-registry";
+import { GU_OFFICE_PHOTOS, REGISTRY_PHOTOS } from "@/lib/geo/busan-office-photos";
 import { formatPlaceList, withRegionLabel } from "../region-label";
 import { serviceLinkPath } from "@/lib/seo/service-path";
 import { josa } from "@/lib/korean/josa";
@@ -139,6 +140,91 @@ const regionRecommendKeywords: Record<string, string[]> = {
   강서구법무사: ["강서구 법무사 추천"],
   동구법무사: ["동구 법무사 추천"],
 };
+
+/** 생활권 허브 regionKey → 구청 사진 키(GU_OFFICE_PHOTOS)와 구 이름 */
+const REGION_KEY_TO_GU: Record<string, { photoKey: string; gu: string }> = {
+  haeundae: { photoKey: "haeundae", gu: "해운대구" },
+  centum: { photoKey: "haeundae", gu: "해운대구" },
+  jaesong: { photoKey: "haeundae", gu: "해운대구" },
+  banyeo: { photoKey: "haeundae", gu: "해운대구" },
+  suyeong: { photoKey: "suyeong", gu: "수영구" },
+  gwanganri: { photoKey: "suyeong", gu: "수영구" },
+  yeonje: { photoKey: "yeonje", gu: "연제구" },
+  dongnae: { photoKey: "dongnae", gu: "동래구" },
+  busanjin: { photoKey: "busanjin", gu: "부산진구" },
+  namgu: { photoKey: "nam", gu: "남구" },
+  nam: { photoKey: "nam", gu: "남구" },
+  munhyeon: { photoKey: "nam", gu: "남구" },
+  geumjeong: { photoKey: "geumjeong", gu: "금정구" },
+  buk: { photoKey: "buk", gu: "북구" },
+  gijang: { photoKey: "gijang", gu: "기장군" },
+  jeonggwan: { photoKey: "gijang", gu: "기장군" },
+  sasang: { photoKey: "sasang", gu: "사상구" },
+  saha: { photoKey: "saha", gu: "사하구" },
+  junggu: { photoKey: "jung", gu: "중구" },
+  jung: { photoKey: "jung", gu: "중구" },
+  seogu: { photoKey: "seo", gu: "서구" },
+  seo: { photoKey: "seo", gu: "서구" },
+  yeongdo: { photoKey: "yeongdo", gu: "영도구" },
+  gangseo: { photoKey: "gangseo", gu: "강서구" },
+  myeongji: { photoKey: "gangseo", gu: "강서구" },
+  donggu: { photoKey: "dong", gu: "동구" },
+  dong: { photoKey: "dong", gu: "동구" },
+};
+
+type RegionOfficeSection = {
+  title: string;
+  body: string;
+  items?: string[];
+  images?: { src: string; alt: string; caption: string }[];
+};
+
+/**
+ * 구·생활권 허브의 '등기를 접수하는 곳' — 관할 등기소(SSOT: busan-registry)와 취득세 신고 구청을 사무소가 찍은 사진과 함께 보여 준다.
+ * 사진이 없는 구청(동구·서구·북구·사상구)은 등기소 사진만 둔다. 사진·관할이 없으면 섹션을 만들지 않는다.
+ */
+export function buildRegionOfficeSection(regionKey: string, regionLabel: string, hasFilingTable: boolean): RegionOfficeSection | null {
+  const office = getRegistryOfficeForRegionKey(regionKey);
+  const guInfo = REGION_KEY_TO_GU[regionKey];
+  if (!office || !guInfo) return null;
+  const gu = guInfo.gu;
+  const place = gu.startsWith(regionLabel) ? `부산 ${gu}` : `${regionLabel}(${gu})`;
+  const registryPhoto = REGISTRY_PHOTOS[office.id];
+  const guPhoto = GU_OFFICE_PHOTOS[guInfo.photoKey];
+  const images = [
+    ...(registryPhoto
+      ? [{
+          src: registryPhoto.src,
+          alt: `${place} 부동산등기를 접수하는 ${registryPhoto.label}`,
+          caption: `${place} 부동산등기를 접수하는 ${registryPhoto.label}(${office.address}). 다옴법무사사무소가 직접 다니며 접수하는 곳입니다.`,
+        }]
+      : []),
+    ...(guPhoto
+      ? [{
+          src: guPhoto.src,
+          alt: `${place} 부동산 취득세를 신고하는 ${guPhoto.label}`,
+          caption: `${place} 부동산을 상속·매매·증여로 받으면 등기 전에 ${guPhoto.label}에 취득세를 신고·납부합니다.`,
+        }]
+      : []),
+  ];
+  const sameOffice = office.districts.filter((d) => d !== gu);
+  return {
+    title: `${regionLabel} 등기를 접수하는 곳`,
+    body: hasFilingTable
+      ? ""
+      : `${place} 부동산의 상속·매매·증여·근저당 등기는 ${office.name}(${office.address})에 접수합니다. 취득세는 등기 신청 전에 ${gu}청에 신고·납부합니다. 법인 설립·변경등기와 상속포기·한정승인은 부동산과 접수처가 다릅니다.`,
+    items: hasFilingTable
+      ? undefined
+      : [
+          `부동산등기: ${office.name} — ${office.address}${sameOffice.length ? ` (${sameOffice.join("·")}도 같은 곳)` : ""}`,
+          ...(office.note ? [office.note] : []),
+          `취득세 신고: ${gu}청 세무 부서 — 등기 신청 전에 신고·납부`,
+          "법인 설립·변경(상업등기): 부산지방법원 등기국 — 부산광역시 연제구 법원로 8 (부산 전역 같은 곳)",
+          `상속포기·한정승인: ${BUSAN_FAMILY_COURT.name} — ${BUSAN_FAMILY_COURT.address} (돌아가신 분의 마지막 주소가 부산이면 16개 구·군 모두 같은 곳)`,
+        ],
+    ...(images.length ? { images } : {}),
+  };
+}
 
 function buildRegionHubPage(config: LocalLandingConfig): LocalLandingPage | null {
   if (config.slug === "부산법무사") {
@@ -281,8 +367,16 @@ function buildRegionHubPage(config: LocalLandingConfig): LocalLandingPage | null
       ]
     : [];
 
+  // 2026-12-22: 구·생활권 허브에 사무소가 직접 찍은 관할 등기소·구청 사진과 실제 접수처를 둔다.
+  // 같은 사진·접수처 문장은 업무사례 동 페이지에만 있었고, 구 허브 본문은 구 이름만 다른 공통 문장이 대부분이었다.
+  const officeSection = buildRegionOfficeSection(config.regionKey, config.regionLabel, Boolean(registryOffice));
+  if (registryOffice && officeSection?.images && filingSection[0]) {
+    Object.assign(filingSection[0], { images: officeSection.images });
+  }
+
   const extraPageSections = [
     ...filingSection,
+    ...(!registryOffice && officeSection ? [officeSection] : []),
     {
       title: `${config.regionLabel}에서 자주 맡기시는 업무`,
       body: `${config.regionLabel}에서 자주 문의하시는 아래 업무를 중심으로 안내합니다.`,

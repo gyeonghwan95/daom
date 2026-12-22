@@ -4,7 +4,7 @@ import { lawyerProfileMeta } from "@/lib/lawyer-profile";
 import { officeLocation } from "@/lib/office-location";
 import type { LocalLandingConfig, LocalLandingPage } from "@/types/local-landing";
 import { districtProfiles } from "./districts";
-import { getJurisdictionGuide } from "./expansion/builder-expansion";
+import { buildRegionOfficeSection, getJurisdictionGuide } from "./expansion/builder-expansion";
 import { getNeighborhoodTopic } from "./neighborhood-hub-topics";
 import { buildStationSectionsForHost } from "@/lib/seo/station-sections";
 import { withConsultHubLink } from "@/lib/seo/consult-hub-link";
@@ -72,6 +72,9 @@ export function buildNeighborhoodHubPage(
   ]);
 
   const jurisdictionFromDistrict = getJurisdictionGuide(config);
+  // 2026-12-22: 동·생활권 페이지에도 관할 등기소·구청 사진(사무소 촬영)과 실제 접수처를 둔다.
+  // 동 검색에서 구 페이지가 동 페이지보다 먼저 잡히는 일이 많아, 동 페이지에 그 동의 접수처 정보를 직접 적는다.
+  const officeSection = buildRegionOfficeSection(config.regionKey, config.regionLabel, false);
 
   return {
     slug: config.slug,
@@ -114,6 +117,7 @@ export function buildNeighborhoodHubPage(
     relatedServiceLinks: internalLinks,
     relatedRegionLinks: topic.relatedGuPage ? [topic.relatedGuPage] : [],
     neighborhoodLivingArea: topic.livingAreaBody,
+    ...(officeSection ? { extraPageSections: [officeSection] } : {}),
     breadcrumbParent: topic.relatedGuPage,
     stationSections: buildStationSectionsForHost(`/${config.slug}`),
   };

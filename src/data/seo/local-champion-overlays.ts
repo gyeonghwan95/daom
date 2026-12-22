@@ -85,8 +85,8 @@ export const LOCAL_CHAMPION_OVERLAYS: Record<string, LocalChampionOverlay> = {
   "hood-yangjeong": {
     regionId: "hood-yangjeong",
     slug: "양정동법무사",
-    metaTitle: "양정동 법무사 | 양정역·개금 인접 주거 등기",
-    h1: "양정동 법무사, 양정역 환승 주거·상가 등기를 볼 때",
+    metaTitle: "부산 양정동 법무사 | 양정역·개금 인접 주거 등기",
+    h1: "부산 양정동 법무사, 양정역 환승 주거·상가 등기를 볼 때",
     metaDescription:
       "양정동 법무사 상담. 양정역 인근 오래된 주택·상가의 매매·상속등기와 근저당 말소까지 순서를 정리해 드립니다. 해운대 센텀 다옴법무사사무소.",
     introParagraphs: [

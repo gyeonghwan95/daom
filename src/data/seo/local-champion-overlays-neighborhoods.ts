@@ -172,11 +172,6 @@ export const SEO_LANDING_REGION_OVERLAYS: Record<string, LocalChampionOverlay> =
     ],
     faqs: [
       {
-        question: "연산역 법무사와 연산동 법무사는 다른가요?",
-        answer:
-          "역 이름은 접근 동선 검색이고, 동 생활권·등기국 서류는 연산동 안내, 구 전체는 연제구 안내를 보시면 됩니다. 관할은 주소 기준입니다.",
-      },
-      {
         question: "연산역 근처에 사무소가 있어야 하나요?",
         answer:
           "아닙니다. 해운대 센텀 사무소에서 연산역 인근 소재 사건을 상담합니다.",
@@ -225,9 +220,9 @@ export const SEO_LANDING_REGION_OVERLAYS: Record<string, LocalChampionOverlay> =
     ],
     faqs: [
       {
-        question: "송정동 법무사와 해운대 법무사 중 어디를 보나요?",
+        question: "송정·청사포 부동산등기는 어디에 접수하나요?",
         answer:
-          "송정·청사포 주소 부동산은 이 페이지, 해운대구 전체와 센텀·재송은 해운대 안내를 보시면 됩니다.",
+          "해운대구 송정동·청사포 부동산은 부산지방법원 동부지원 등기과(해운대구 재반로112번길 20)에 접수합니다. 취득세는 등기 신청 전에 해운대구청에 신고·납부합니다.",
       },
       {
         question: "펜션 매매도 일반 부동산등기와 같나요?",
@@ -270,7 +265,7 @@ export const SEO_LANDING_REGION_OVERLAYS: Record<string, LocalChampionOverlay> =
       },
       {
         title: "송정·우동과의 생활권 분기",
-        body: "송정·청사포 숙박시설은 송정동 안내, 마린시티 주거는 우동 안내에 있고, 해운대역·중동 주소는 이 안내에서 보시면 됩니다.",
+        body: "해운대역·중동 상권 상가와 해변 숙박시설, 마린시티 주거는 모두 해운대구라 부산지방법원 동부지원 등기과에 접수합니다. 물건 종류에 따라 준비 서류가 달라 주소와 등기부부터 확인합니다.",
         links: [
           { href: "/송정동법무사", label: "송정동 법무사" },
           { href: "/우동법무사", label: "우동 법무사" },
@@ -336,11 +331,6 @@ export const SEO_LANDING_REGION_OVERLAYS: Record<string, LocalChampionOverlay> =
         answer:
           "대출·보증금 규모가 불명확하면 기한을 포함해 먼저 검토할 수 있습니다. 부곡동 안내의 한정승인 설명과 이 페이지를 함께 보시면 됩니다.",
       },
-      {
-        question: "장전동과 구서동 안내는 어떻게 나누나요?",
-        answer:
-          "구서동은 대단지 아파트 상속·매매가, 장전동은 부산대 인근 원룸·다가구·상가주택 등기가 많습니다. 두 곳 모두 금정구라 부동산등기는 부산지방법원 등기국 관할입니다.",
-      },
     ],
     serviceLinks: [
       workChoice,
@@ -386,9 +376,9 @@ export const SEO_LANDING_REGION_OVERLAYS: Record<string, LocalChampionOverlay> =
     ],
     faqs: [
       {
-        question: "부전동 법무사와 서면 법무사 중 어디를 보나요?",
+        question: "부전동 상가·오피스텔 등기는 어디에 접수하나요?",
         answer:
-          "부전 지번 상가·오피스텔 등기 실무는 이 페이지, 서면 상권 전반은 서면 안내, 구 전체는 부산진구 안내를 보시면 됩니다.",
+          "부산진구 부전동 부동산은 부산지방법원 등기국(연제구 법원로 8)에 접수합니다. 2021년 부산진등기소 사무가 등기국으로 통합되어 부산진등기소 창구는 따로 없습니다.",
       },
       {
         question: "부전역 주변 사건도 상담하나요?",
@@ -440,7 +430,7 @@ export const SEO_LANDING_REGION_OVERLAYS: Record<string, LocalChampionOverlay> =
     ],
     faqs: [
       {
-        question: "광안동 법무사와 광안리 법무사는 다른가요?",
+        question: "광안동 아파트와 광안리 해변 상가는 무엇을 먼저 확인하나요?",
         answer:
           "관할은 주소로 정해지지만 자주 받는 문의는 다릅니다. 광안리는 해변 상가·전세권, 광안동은 실거주 아파트·다가구 매매·상속 문의가 많습니다.",
       },

@@ -556,8 +556,10 @@ export function buildLocalLandingPage(
     pageType: config.pageType ?? "service-region",
     serviceSlug: config.serviceSlug,
     title,
-    h1: `${config.regionLabel} ${serviceLabel} 상담`,
-    metaTitle: `${config.regionLabel} ${serviceLabel} | ${config.neighborhoods[0] ?? config.regionLabel} 관할·서류`,
+    h1: BUSAN_GU_INHERIT_HEADINGS[config.slug]?.h1 ?? `${config.regionLabel} ${serviceLabel} 상담`,
+    metaTitle:
+      BUSAN_GU_INHERIT_HEADINGS[config.slug]?.metaTitle ??
+      `${config.regionLabel} ${serviceLabel} | ${config.neighborhoods[0] ?? config.regionLabel} 관할·서류`,
     description,
     regionLabel: config.regionLabel,
     regionKey: config.regionKey,
@@ -593,6 +595,31 @@ export function buildLocalLandingPage(
     relatedRegionLinks: parentAndNeighborhoodLinks(config),
   };
 }
+
+/**
+ * 구 상속등기 페이지 제목·H1에 '부산'과 '법무사'를 넣는다(2026-12-22).
+ * 2026-12-14 실측: '연제구·북구 상속 법무사'는 2위(1위는 '/연제구-상속-변호사'처럼 검색어를 주소로 쓴 사이트),
+ * '북구 상속 법무사'는 대구 북구 페이지가 대신 잡혔다. 제목이 '연제구 상속등기 | 연산동 관할·서류'라 '법무사'·'부산'이 없었다.
+ * '○○구 상속등기' 구절은 그대로 둔다. 이미 1위인 해운대·동래·수영·기장군은 건드리지 않는다.
+ */
+const BUSAN_GU_INHERIT_HEADINGS: Record<string, { metaTitle: string; h1: string }> = {
+  연제구상속등기: {
+    metaTitle: "부산 연제구 상속등기 법무사｜연산동·거제동 관할 등기소와 서류",
+    h1: "부산 연제구 상속등기 법무사, 연산동·거제동 부동산 명의를 정리할 때",
+  },
+  북구상속등기: {
+    metaTitle: "부산 북구 상속등기 법무사｜덕천·구포·화명 관할 등기소와 서류",
+    h1: "부산 북구 상속등기 법무사, 덕천·구포·화명 부동산 명의를 정리할 때",
+  },
+  사상구상속등기: {
+    metaTitle: "부산 사상구 상속등기 법무사｜엄궁·감전·주례 관할 등기소와 서류",
+    h1: "부산 사상구 상속등기 법무사, 엄궁·감전·주례 부동산 명의를 정리할 때",
+  },
+  금정구상속등기: {
+    metaTitle: "부산 금정구 상속등기 법무사｜부곡·서동·장전 관할 등기소와 서류",
+    h1: "부산 금정구 상속등기 법무사, 부곡·서동·장전 부동산 명의를 정리할 때",
+  },
+};
 
 /**
  * 구·군 단위 상속 페이지 → 부산 전체 담당 페이지 링크 1개 (2026-12-14).

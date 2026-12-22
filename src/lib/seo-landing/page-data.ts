@@ -12,7 +12,40 @@ import { buildSeoLandingContent } from "./content";
 import { applyServiceIntentFixes } from "./service-intent-fixes";
 import type { SeoLandingSpec } from "./types";
 import { buildRegionJurisdictionSection } from "./region-jurisdiction";
+import { buildRegionOfficeSection } from "@/lib/local-landing/expansion/builder-expansion";
 import { serviceLinkPath } from "@/lib/seo/service-path";
+
+/**
+ * 구 상속등기 페이지(틀 경로) 제목·H1 — '부산 ○○구 상속등기 법무사'로 시작하게 한다(2026-12-22).
+ * 2026-12-14 실측: '사하구 상속 법무사' 2위, 1위는 '/사하구-상속-변호사' 주소의 사이트. 제목이 '사하구 상속등기 안내'뿐이었다.
+ * 덧씌움(region-service-overlays)이 제목을 정한 남구·부산진구·기장·센텀시티역은 여기서 다루지 않는다.
+ */
+const BUSAN_GU_INHERIT_SEO_HEADINGS: Record<string, { metaTitle: string; h1: string }> = {
+  사하구상속등기: {
+    metaTitle: "부산 사하구 상속등기 법무사｜하단·괴정·다대 관할 등기소와 서류",
+    h1: "부산 사하구 상속등기 법무사, 하단·괴정·다대 부동산 명의를 정리할 때",
+  },
+  강서구상속등기: {
+    metaTitle: "부산 강서구 상속등기 법무사｜명지·대저·녹산 관할 등기소와 서류",
+    h1: "부산 강서구 상속등기 법무사, 명지·대저 아파트와 농지 명의를 정리할 때",
+  },
+  동구상속등기: {
+    metaTitle: "부산 동구 상속등기 법무사｜초량·수정·범일 관할 등기소와 서류",
+    h1: "부산 동구 상속등기 법무사, 초량·수정·범일 부동산 명의를 정리할 때",
+  },
+  서구상속등기: {
+    metaTitle: "부산 서구 상속등기 법무사｜대신·암남·남부민 관할 등기소와 서류",
+    h1: "부산 서구 상속등기 법무사, 대신·암남·남부민 부동산 명의를 정리할 때",
+  },
+  중구상속등기: {
+    metaTitle: "부산 중구 상속등기 법무사｜남포·중앙·영주 관할 등기소와 서류",
+    h1: "부산 중구 상속등기 법무사, 남포·중앙·영주 부동산 명의를 정리할 때",
+  },
+  영도구상속등기: {
+    metaTitle: "부산 영도구 상속등기 법무사｜동삼·영선·청학 관할 등기소와 서류",
+    h1: "부산 영도구 상속등기 법무사, 동삼·영선·청학 부동산 명의를 정리할 때",
+  },
+};
 
 function metaTitleForSeoLanding(
   spec: SeoLandingSpec,
@@ -20,6 +53,8 @@ function metaTitleForSeoLanding(
 ): string {
   const slugOverlay = getSeoLandingSlugOverlay(spec.slug);
   if (slugOverlay?.metaTitle) return slugOverlay.metaTitle;
+  const guInherit = BUSAN_GU_INHERIT_SEO_HEADINGS[spec.slug];
+  if (guInherit) return guInherit.metaTitle;
   if (overlay?.metaTitle) return overlay.metaTitle;
   if (spec.slug === "등기소근처법무사") {
     return "등기소 근처 법무사 | 관할·위치 확인 - 다옴법무사사무소";
@@ -188,6 +223,24 @@ function mapLandingPageType(spec: SeoLandingSpec) {
   return "service-region" as const;
 }
 
+/**
+ * 동 단위 담당 페이지(덧씌움 경로로 만들어지는 곳)에도 구 허브·동 허브와 같은 '등기를 접수하는 곳' 사진 섹션을 붙인다.
+ * 2026-12-22: 동 검색어에서 구 허브가 동 페이지를 이기던 곳 — 동 페이지에 그 동의 실제 접수처·관공서 사진이 없었다.
+ * 역 페이지는 동 페이지와 겹치지 않도록 넣지 않는다.
+ */
+const NEIGHBORHOOD_OFFICE_SECTION: Record<string, { regionKey: string; label: string }> = {
+  광안동법무사: { regionKey: "suyeong", label: "광안동" },
+  민락동법무사: { regionKey: "suyeong", label: "민락동" },
+  온천동법무사: { regionKey: "dongnae", label: "온천동" },
+  부전동법무사: { regionKey: "busanjin", label: "부전동" },
+  양정동법무사: { regionKey: "busanjin", label: "양정동" },
+  중동법무사: { regionKey: "haeundae", label: "해운대 중동" },
+  송정동법무사: { regionKey: "haeundae", label: "송정동" },
+  명지동법무사: { regionKey: "gangseo", label: "명지동" },
+  장전동법무사: { regionKey: "geumjeong", label: "장전동" },
+  기장법무사: { regionKey: "gijang", label: "기장읍" },
+};
+
 export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
   const content = buildSeoLandingContent(spec);
   const siteSlug = resolveServiceSiteSlug(spec.serviceId ?? "");
@@ -196,6 +249,10 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
     overlay && overlay.slug === spec.slug ? overlay : undefined;
   const stationSections = buildStationSectionsForHost(spec.path);
   const regionJurisdiction = buildRegionJurisdictionSection(spec);
+  const officeTarget = NEIGHBORHOOD_OFFICE_SECTION[spec.slug];
+  const officeSection = officeTarget
+    ? buildRegionOfficeSection(officeTarget.regionKey, officeTarget.label, false)
+    : null;
   // 업무×의도 자동 생성 문구가 모든 페이지에서 같아 구체적 서류·기한·조문이 없던 페이지에 사실 정리 블록을 앞쪽에 더한다
   const factSheet = getSeoLandingFactSheet(spec.slug);
   const sections = [
@@ -207,6 +264,7 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
       links: s.links,
     })),
     ...(regionJurisdiction ? [regionJurisdiction] : []),
+    ...(officeSection ? [{ id: "region-office", ...officeSection, body: officeSection.body }] : []),
     ...content.sections,
   ];
 
@@ -250,6 +308,7 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
     h1:
       factSheet?.h1 ??
       getSeoLandingSlugOverlay(spec.slug)?.h1 ??
+      BUSAN_GU_INHERIT_SEO_HEADINGS[spec.slug]?.h1 ??
       overlayMeta?.h1 ??
       (spec.slug === "등기소근처법무사"
         ? "등기소 근처 법무사를 찾을 때 먼저 확인할 것"

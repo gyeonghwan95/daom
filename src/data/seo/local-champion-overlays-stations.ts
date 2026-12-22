@@ -107,11 +107,6 @@ export const SEO_LANDING_STATION_OVERLAYS: Record<string, StationOverlay> = {
         },
       ],
       faqs: [
-        {
-          question: "센텀시티역 법무사와 센텀 법무사는 다른가요?",
-          answer:
-            "센텀 업무지구의 법인·오피스 등기는 센텀 법무사 안내에 더 자세히 정리했습니다.",
-        },
       ],
       serviceLinks: [
         workChoice,
@@ -146,11 +141,6 @@ export const SEO_LANDING_STATION_OVERLAYS: Record<string, StationOverlay> = {
         },
       ],
       faqs: [
-        {
-          question: "서면역 법무사와 서면 법무사는 다른가요?",
-          answer:
-            "역은 환승·접근 검색이고, 서면 상권 등기 본문은 서면 법무사 안내입니다. 관할은 주소 지번 기준입니다.",
-        },
       ],
       serviceLinks: [
         workChoice,
@@ -224,11 +214,6 @@ export const SEO_LANDING_STATION_OVERLAYS: Record<string, StationOverlay> = {
         },
       ],
       faqs: [
-        {
-          question: "광안역 법무사와 광안리 법무사는 다른가요?",
-          answer:
-            "역은 접근 검색이고, 해변·전세권 본문은 광안리 안내입니다. 행정동 실거주는 광안동 안내를 보시면 됩니다.",
-        },
       ],
       serviceLinks: [
         workChoice,
@@ -303,11 +288,6 @@ export const SEO_LANDING_STATION_OVERLAYS: Record<string, StationOverlay> = {
         },
       ],
       faqs: [
-        {
-          question: "명지역 법무사와 명지 법무사는 다른가요?",
-          answer:
-            "역은 접근 검색이고, 신도시·법인 본문은 명지 법무사 안내입니다. 기존 명지동 지번은 명지동 안내를 보시면 됩니다.",
-        },
       ],
       serviceLinks: [
         workChoice,

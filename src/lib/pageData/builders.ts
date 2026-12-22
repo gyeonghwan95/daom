@@ -125,6 +125,7 @@ function sectionsFromLocalLanding(page: LocalLandingPage): PageSection[] {
         items: s.items,
         table: s.table,
         links: s.links,
+        ...(s.images?.length ? { images: s.images } : {}),
       })),
     );
     if (isInheritanceHub) {

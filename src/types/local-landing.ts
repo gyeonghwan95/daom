@@ -108,6 +108,8 @@ export type LocalLandingPage = {
     items?: string[];
     table?: ContentTable;
     links?: { href: string; label: string }[];
+    /** 사무소가 직접 찍은 사진(관할 등기소·구청 등) */
+    images?: { src: string; alt: string; caption: string }[];
   }[];
   /** 역세권 Entity 섹션 (기존 Host에만 추가, 신규 URL 아님) */
   stationSections?: {

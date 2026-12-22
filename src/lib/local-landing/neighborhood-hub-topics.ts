@@ -329,10 +329,10 @@ export const neighborhoodTopics: Record<string, NeighborhoodTopic> = {
   연산동법무사: {
     slug: "연산동법무사",
     title: "연산동 법무사",
-    metaTitle: "연산동 법무사｜등기국 인근 법인·부동산등기",
+    metaTitle: "부산 연산동 법무사｜등기국 인근 법인·부동산등기",
     metaDescription:
       "연산동 법무사. 부산지방법원 등기국 인근 법인등기·부동산등기. 연산역·거제동 생활권은 센텀에서 상담합니다.",
-    h1: "연산동 법무사 — 등기국 인근 법인·부동산 상담",
+    h1: "부산 연산동 법무사 — 등기국 인근 법인·부동산 상담",
     serviceSlug: "corporate-registration",
     primaryKeywords: ["연산동 법무사", "연산역 법인등기", "등기국 인근 등기"],
     summaryParagraphs: [
