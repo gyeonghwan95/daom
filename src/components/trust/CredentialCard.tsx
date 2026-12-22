@@ -51,7 +51,7 @@ export function CredentialCard() {
       aria-labelledby={`${CREDENTIAL_CARD_ID}-title`}
       className="credential"
     >
-      <div className="credential__card">
+      <div className="credential__card" data-paper="">
         <div className="credential__head">
           <span className="credential__seal" aria-hidden>
             <svg viewBox="0 0 64 64">

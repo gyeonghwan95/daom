@@ -11,6 +11,7 @@ import { INTRO_HEAD_SCRIPT } from "@/lib/site-intro";
 import { PageMorphTracker } from "@/components/motion/PageMorphTracker";
 import { SituationResume } from "@/components/consultation/SituationResume";
 import { LuxuryCursor } from "@/components/motion/LuxuryCursor";
+import { PaperSheen } from "@/components/motion/PaperSheen";
 import "./globals.css";
 import "./noto-sans-kr-subset.css";
 
@@ -98,6 +99,7 @@ export default function RootLayout({
             <SituationResume />
             {/* 데스크톱 마우스 커서 장식(마우스·움직임 허용일 때만) */}
             <LuxuryCursor />
+            <PaperSheen />
           </PublicOnly>
         </AppClientShell>
       </body>

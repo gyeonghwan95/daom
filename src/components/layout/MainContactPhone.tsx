@@ -5,7 +5,7 @@ import { PageTrustNote } from "@/components/trust/PageTrustNote";
 import { NeighborhoodHubLinks } from "@/components/internal-links/NeighborhoodHubLinks";
 import { PeerPageLinks } from "@/components/internal-links/PeerPageLinks";
 import { SpecialistGuideLinks } from "@/components/internal-links/SpecialistGuideLinks";
-import { getPeerPagePath, wasToolCalloutShown } from "@/lib/internal-links/peer-context";
+import { getPeerPagePath, wasCaseFileShown, wasToolCalloutShown } from "@/lib/internal-links/peer-context";
 import { pageToolCallout } from "@/lib/tools/page-tool-callout";
 import { InlineDeadlineTool } from "@/components/tools/InlineDeadlineTool";
 import Link from "next/link";
@@ -15,7 +15,9 @@ export function MainContactPhone() {
   const { phone } = getContactInfo();
   if (!phone) return null;
   // 핵심 요약 상자가 없는 페이지(사례·용어·일부 업무 페이지)에도 주제 계산기 한 줄을 둔다 — 이미 보였으면 생략
-  const tool = wasToolCalloutShown() ? null : pageToolCallout(getPeerPagePath());
+  const found = wasToolCalloutShown() ? null : pageToolCallout(getPeerPagePath());
+  // 첫 화면 내 사건 정리표가 같은 기한을 계산하는 페이지는 날짜 계산 상자를 다시 두지 않는다
+  const tool = found?.inline && wasCaseFileShown() ? null : found;
 
   return (
     <>

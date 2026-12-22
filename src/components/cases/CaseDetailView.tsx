@@ -3,18 +3,13 @@ import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { PageCoverBanner } from "@/components/sections/PageCoverBanner";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { RelatedRecommendations } from "@/components/internal-links/RelatedRecommendations";
-import { CASE_RESULT_NOTICE } from "@/lib/service-conversion/copy";
 import {
-  ChecklistBox,
   ConsultationCTA,
   ContentSection,
-  InfoCard,
   KeywordBadges,
   PageHero,
   PageTableOfContents,
-  ProseParagraphs,
   RelatedContentGrid,
-  StepTimeline,
   SummaryBox,
   WarningBox,
 } from "@/components/readability";
@@ -29,7 +24,7 @@ import { NationwideRemoteBanner } from "@/components/nationwide/NationwideRemote
 import { shouldShowNationwideRegionChip } from "@/lib/nationwide/show-region-chip";
 import type { PageData } from "@/lib/pageData/types";
 import { serviceLinkPath } from "@/lib/seo/service-path";
-import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { CaseStory } from "@/components/cases/CaseStory";
 
 type CaseDetailViewProps = {
   page: PageData;
@@ -127,54 +122,8 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
 
       <PageTableOfContents items={tocItems} />
 
-      {sections.background ? (
-        <ContentSection id="case-background" title="사건 배경">
-          <ProseParagraphs
-            paragraphs={sections.background.split(/\n\n+/).filter(Boolean)}
-          />
-        </ContentSection>
-      ) : null}
-
-      {sections.concerns.length > 0 ? (
-        <ContentSection id="case-concerns" title="의뢰인이 처음 걱정한 점">
-          <ChecklistBox items={sections.concerns} />
-        </ContentSection>
-      ) : null}
-
-      {sections.issues.length > 0 ? (
-        <ContentSection id="case-issues" title="쟁점">
-          <ChecklistBox items={sections.issues} />
-        </ContentSection>
-      ) : null}
-
-      <WorkRecordInline path={page.path} slot={0} outcomeSteps={sections.procedures} />
-
-      {sections.documents.length > 0 ? (
-        <ContentSection id="case-documents" title="준비서류">
-          <ChecklistBox documents items={sections.documents} />
-        </ContentSection>
-      ) : null}
-
-      {sections.procedures.length > 0 ? (
-        <ContentSection id="case-procedures" title="진행 절차">
-          <StepTimeline steps={sections.procedures} showOutcome />
-        </ContentSection>
-      ) : null}
-
-      <WorkRecordInline path={page.path} slot={1} outcomeSteps={sections.procedures} />
-
-      {sections.outcome ? (
-        <ContentSection id="case-outcome" title="결과">
-          <InfoCard variant="highlight">
-            <p className="text-sm leading-relaxed text-navy/85 md:text-base">
-              {sections.outcome}
-            </p>
-          </InfoCard>
-          <WarningBox title="결과 안내">
-            <p>{CASE_RESULT_NOTICE}</p>
-          </WarningBox>
-        </ContentSection>
-      ) : null}
+      {/* 사건 배경 → 결과까지 장(章)으로 — 데스크톱은 고정 무대의 장면이 읽는 장에 맞춰 바뀐다(2026-12-22) */}
+      <CaseStory record={record} />
 
       {sections.cautions.length > 0 ? (
         <ContentSection id="case-cautions" title="비슷한 상황에서 주의할 점">

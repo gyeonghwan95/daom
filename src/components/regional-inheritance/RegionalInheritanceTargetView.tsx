@@ -23,6 +23,7 @@ import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { ConsultEmpathyLead } from "@/components/consultation/ConsultEmpathyLead";
 import { HeroTrustLine } from "@/components/readability/HeroTrustLine";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
+import { CaseFileHero } from "@/components/case-file/CaseFileHero";
 type RegionalInheritanceTargetViewProps = {
   target: RegionalInheritanceTarget;
   breadcrumbs: BreadcrumbItem[];
@@ -67,6 +68,7 @@ export function RegionalInheritanceTargetView({
               </p>
             ))}
           </div>
+          <CaseFileHero path={target.path} title={target.h1} />
           {/* 서두 비용 문의 안내 */}
           <CostInquiryNote variant="intro" className="mt-5" />
           <dl className="mt-5 grid gap-2 sm:grid-cols-3">

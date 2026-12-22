@@ -1,5 +1,6 @@
 import { DocumentChecklist } from "@/components/readability/DocumentChecklist";
 import { getPeerPagePath } from "@/lib/internal-links/peer-context";
+import { HeirTreeSlot } from "@/components/case-file/HeirTreeSlot";
 
 type ChecklistBoxProps = {
   items: string[];
@@ -16,7 +17,13 @@ export function ChecklistBox({ items, note, documents = false }: ChecklistBoxPro
 
   if (documents) {
     const path = getPeerPagePath();
-    return <DocumentChecklist items={items} note={note} storageKey={`${path}|${items[0]}`.slice(0, 160)} />;
+    return (
+      <>
+        {/* 상속 페이지면 첫 서류 체크 앞에 가계도(절차 레일보다 먼저 나오면 여기, 페이지에 한 번) */}
+        <HeirTreeSlot />
+        <DocumentChecklist items={items} note={note} storageKey={`${path}|${items[0]}`.slice(0, 160)} />
+      </>
+    );
   }
 
   return (

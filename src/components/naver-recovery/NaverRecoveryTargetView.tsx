@@ -36,6 +36,7 @@ import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
 import { ScrollTable } from "@/components/ui/ScrollTable";
+import { CaseFileHero } from "@/components/case-file/CaseFileHero";
 type NaverRecoveryTargetViewProps = {
   page: PageData;
   target: NaverRecoveryTarget;
@@ -106,6 +107,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
               </p>
             ))}
           </div>
+          <CaseFileHero path={page.path} title={owner.h1} />
           <OfficeProfileCard path={page.path} />
           {/* 서두 비용 문의 안내 */}
           <CostInquiryNote variant="intro" className="mt-5" />

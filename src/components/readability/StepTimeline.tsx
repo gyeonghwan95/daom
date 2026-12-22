@@ -3,6 +3,7 @@ import { getPeerPagePath } from "@/lib/internal-links/peer-context";
 import { encodePublicSrc } from "@/lib/encode-public-src";
 import { RecordZoom } from "@/components/trust/RecordZoom";
 import { RegistryChange, type RegistryChangeKind } from "@/components/trust/RegistryChange";
+import { HeirTreeSlot } from "@/components/case-file/HeirTreeSlot";
 
 type StepTimelineProps = {
   steps: string[];
@@ -26,7 +27,8 @@ function StepText({ text }: { text: string }) {
 }
 
 /**
- * 절차 레일 — 읽어 내려가면 번호가 차례로 켜지고 선이 차오른다(CSS 스크롤 연동, 자바스크립트 없음).
+ * 절차 레일 — 읽어 내려가면 번호가 금빛 도장처럼 차례로 눌리고 선이 금색으로 차오르며, 넓은 화면에서는 '절차 n / N' 계기가 따라온다
+ * (CSS 스크롤 연동, 자바스크립트 없음).
  * 스크롤 연동을 못 하는 브라우저·움직임 줄이기에서는 지금처럼 모두 켜진 목록이다.
  */
 export function StepTimeline({ steps, showOutcome = false }: StepTimelineProps) {
@@ -38,6 +40,25 @@ export function StepTimeline({ steps, showOutcome = false }: StepTimelineProps) 
 
   return (
     <>
+    {/* 상속 페이지면 첫 절차 레일 앞에 가계도(페이지에 한 번) */}
+    <HeirTreeSlot />
+    <div
+      className={steps.length >= 4 ? "readability-rail readability-rail--meter" : "readability-rail"}
+      style={{ ["--steps" as string]: steps.length }}
+    >
+    {/* 넓은 화면·스크롤 연동 브라우저에서만 보이는 '절차 n / N' 계기(CSS가 숫자를 센다, 글자 아님) */}
+    {steps.length >= 4 ? (
+      <p className="readability-rail__meter" aria-hidden="true">
+        <span className="readability-rail__pill">
+          <span className="readability-rail__word">절차</span>
+          <span className="readability-rail__count" />
+          <span className="readability-rail__total">/ {steps.length}</span>
+          <span className="readability-rail__track">
+            <span className="readability-rail__fill" />
+          </span>
+        </span>
+      </p>
+    ) : null}
     <ol className="readability-timeline">
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;
@@ -72,6 +93,7 @@ export function StepTimeline({ steps, showOutcome = false }: StepTimelineProps) 
         );
       })}
     </ol>
+    </div>
     {change ? <RegistryChange kind={change} /> : null}
     </>
   );

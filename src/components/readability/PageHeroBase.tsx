@@ -40,6 +40,8 @@ export type PageHeroProps = {
   answerSlot?: ReactNode;
   /** 도입 문단 뒤 사무소 정보 자리(서버 PageHero가 OfficeProfileCard를 넣는다) */
   profileSlot?: ReactNode;
+  /** 핵심 답변 바로 뒤 '내 사건 정리표' 자리(서버 PageHero가 CaseFileHero를 넣는다 — 해당 업무가 아니면 비어 있다) */
+  caseSlot?: ReactNode;
   /**
    * false면 히어로 안의 상담 카드·버튼을 그리지 않는다. 계산기처럼 도구가 본론인 페이지가
    * 도구를 H1 바로 아래에 두고 상담 카드는 도구 뒤에 따로 놓을 때 쓴다(기본 true).
@@ -77,6 +79,7 @@ export function PageHeroBase({
   sideImage,
   answerSlot,
   profileSlot,
+  caseSlot,
   showConsultCtas = true,
   children,
 }: PageHeroProps) {
@@ -94,6 +97,8 @@ export function PageHeroBase({
       <h1 className="page-title">{h1}</h1>
       {/* 검색 AI가 H1 다음 문장을 답으로 읽으므로 결론·한눈 표를 신뢰 배지보다 먼저 둔다(2026-11-19) */}
       {answerSlot}
+      {/* 질문 세 개로 기한·접수처·준비를 정리하는 첫 화면 도구(2026-12-22) — 업무 페이지에서만 그려진다 */}
+      {caseSlot}
     </>
   );
 

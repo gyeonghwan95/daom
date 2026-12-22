@@ -28,6 +28,7 @@ import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
 import { RegistryMap } from "@/components/trust/RegistryMap";
+import { CaseFileHero } from "@/components/case-file/CaseFileHero";
 
 /** 관할 지도(구·군 → 등기소)를 붙이는 섹션 — "경로#섹션 id" */
 const REGISTRY_MAP_SECTIONS = new Set(["/부산법무사#where"]);
@@ -92,6 +93,7 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
               </p>
             ))}
           </div>
+          <CaseFileHero path={spec.path} title={spec.h1} />
           <OfficeProfileCard path={spec.path} />
           {/* 서두 비용 문의 안내 */}
           <CostInquiryNote variant="intro" className="mt-5" />

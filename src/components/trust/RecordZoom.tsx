@@ -127,6 +127,7 @@ export function RecordZoom({
         ref={frameRef}
         type="button"
         className={`record-zoom record-zoom--${variant} ${className}`.trim()}
+        data-paper=""
         onClick={() => {
           setZoomed(false);
           setOpen(true);

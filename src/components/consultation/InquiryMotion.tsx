@@ -82,7 +82,7 @@ export function SealReceipt({
 
   return (
     <div ref={ref} className={`seal-receipt ${className}`.trim()}>
-      <div className="seal-receipt__paper">
+      <div className="seal-receipt__paper" data-paper="">
         <p className="seal-receipt__head">
           <span className="seal-receipt__title">상담 접수증</span>
           <span className="seal-receipt__office">다옴법무사사무소</span>

@@ -145,7 +145,7 @@ export function RegistryChange({ kind }: { kind: RegistryChangeKind }) {
         <span className={reveal < 50 ? "is-on" : ""}>{copy.before}</span>
         <span className={reveal >= 50 ? "is-on" : ""}>{copy.after}</span>
       </div>
-      <div className="registry-change__stage">
+      <div className="registry-change__stage" data-paper="">
         {sheet("before")}
         <div className="registry-change__after-clip">{sheet("after")}</div>
         <span className="registry-change__divider" aria-hidden />

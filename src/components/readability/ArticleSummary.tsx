@@ -1,7 +1,7 @@
 import { splitLongParagraph } from "@/lib/readability/split-paragraph";
 import Link from "next/link";
 import { SummaryTriggerActions } from "@/components/readability/SummaryTriggerActions";
-import { getPeerPagePath, markToolCalloutShown } from "@/lib/internal-links/peer-context";
+import { getPeerPagePath, markToolCalloutShown, wasCaseFileShown } from "@/lib/internal-links/peer-context";
 import { pageToolCallout } from "@/lib/tools/page-tool-callout";
 import { InlineDeadlineTool } from "@/components/tools/InlineDeadlineTool";
 
@@ -34,7 +34,9 @@ export function ArticleSummary({
   const isTopicWord = (t: string) => t.replace(/\s/g, "").length <= 7;
   const topicMode = triggers.filter(isTopicWord).length * 2 > triggers.length;
   // 이 페이지 주제에 맞는 계산기(기한·비용·서류) — 없으면 그리지 않는다
-  const tool = pageToolCallout(getPeerPagePath());
+  // 첫 화면 내 사건 정리표가 같은 날짜 기한을 이미 계산하면 날짜 계산 상자는 다시 그리지 않는다(비용·서류 링크는 남김)
+  const found = pageToolCallout(getPeerPagePath());
+  const tool = found?.inline && wasCaseFileShown() ? null : found;
   if (tool) markToolCalloutShown();
 
   return (
