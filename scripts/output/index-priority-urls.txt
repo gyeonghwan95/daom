@@ -1,5 +1,5 @@
 # 다옴법무사사무소 — 색인 우선순위 URL 전체 목록
-# 생성: 2026-12-20T07:32:17.801Z
+# 생성: 2026-12-22T13:28:14.216Z
 # 사이트: https://xn--2j1br1na42lvxja38mk8r.kr
 # 총 URL: 1645 (제외 304)
 #
@@ -1945,7 +1945,6 @@ Tier 8 — 후순위 (언론·강의) (40개)
 # [EXCLUDED:noindex] /한정승인기한
 # [EXCLUDED:noindex] /한정승인보수표
 # [EXCLUDED:noindex] /한정승인준비서류
-# [EXCLUDED:redirect] /blog/external/224500645912
 # [EXCLUDED:redirect] /blog/external/224503464574
 # [EXCLUDED:redirect] /blog/external/224506715045
 # [EXCLUDED:redirect] /blog/external/224509350418
@@ -1953,6 +1952,7 @@ Tier 8 — 후순위 (언론·강의) (40개)
 # [EXCLUDED:redirect] /blog/external/224515084726
 # [EXCLUDED:redirect] /blog/external/224516495744
 # [EXCLUDED:redirect] /blog/external/224521092633
+# [EXCLUDED:redirect] /blog/external/224524526490
 # [EXCLUDED:redirect] /cases
 # [EXCLUDED:noindex] /glossary/acquisition-tax
 # [EXCLUDED:noindex] /glossary/answer-brief
