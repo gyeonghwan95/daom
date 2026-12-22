@@ -69,7 +69,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full">
       <head>
-        {/* 홈 첫 방문 오프닝을 그리기 전에 켤지 정한다(홈이 아니면 바로 끝남). src/lib/site-intro.ts */}
+        {/* 홈 첫 방문 오프닝, 홈 밖 첫 방문 도장 효과를 그리기 전에 켤지 정한다. src/lib/site-intro.ts */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
       </head>
       <body className="has-mobile-cta min-h-full flex flex-col font-sans antialiased">

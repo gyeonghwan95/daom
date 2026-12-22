@@ -16960,3 +16960,147 @@ html[data-intro="done"] .scene-strip {
     }
   }
 }
+
+/* ───────────────────────── 홈 밖 첫 방문 — 도장 브랜드 효과(2026-12-22) ─────────────────────────
+ * html[data-brand="play"]는 layout head 스크립트(src/lib/site-intro.ts)가 그리기 전에 붙이고 2.4초 뒤 뗀다.
+ * 검색으로 답을 찾으러 온 방문이라 본문은 가리지 않고 머리글 로고만 움직인다(합계 약 1.6초).
+ *   0~0.6초  로고가 위에서 내려와 '꾹' 눌린다(날인)
+ *   0.42초~  눌린 자리에서 금색 인주 고리가 번진다
+ *   0.4초~   상호·대표 이름이 왼쪽부터 드러나고 0.9초에 금빛이 한 번 스친다
+ *   0.55초~  머리글 아래 선을 금빛이 훑는다
+ * 움직이는 것은 transform·opacity·clip-path·배경 위치뿐이라 자리가 밀리지 않는다.
+ */
+.site-header__brand-mark {
+  position: relative;
+}
+
+html[data-brand="play"] .site-header__brand-mark {
+  animation: brand-stamp-press 0.62s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+html[data-brand="play"] .site-header__brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid #c9a35c;
+  box-shadow:
+    0 0 0 3px rgb(216 184 120 / 0.28),
+    0 0 18px 2px rgb(216 184 120 / 0.5);
+  pointer-events: none;
+  opacity: 0;
+  animation: brand-stamp-ink 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+html[data-brand="play"] .site-header__brand-text {
+  animation: brand-stamp-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+html[data-brand="play"] .site-header__brand-name {
+  background: linear-gradient(100deg, var(--navy) 0 38%, #c9a35c 47%, #f1dcae 50%, #c9a35c 53%, var(--navy) 62% 100%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brand-stamp-shine 0.9s ease-in-out 0.9s both;
+}
+
+html[data-brand="play"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #d8b878 45%, #f1dcae 50%, #d8b878 55%, transparent) no-repeat;
+  background-size: 38% 100%;
+  background-position: -60% 0;
+  animation: brand-stamp-sweep 1s cubic-bezier(0.45, 0, 0.2, 1) 0.55s both;
+}
+
+@keyframes brand-stamp-press {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.6rem) scale(1.32) rotate(-6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(0.92) rotate(0deg);
+  }
+  78% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes brand-stamp-ink {
+  0% {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes brand-stamp-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.35rem);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes brand-stamp-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes brand-stamp-sweep {
+  0% {
+    opacity: 1;
+    background-position: -60% 0;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 160% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-brand="play"] .site-header__brand-mark,
+  html[data-brand="play"] .site-header__brand-mark::after,
+  html[data-brand="play"] .site-header__brand-text,
+  html[data-brand="play"] .site-header__brand-name,
+  html[data-brand="play"] .site-header::after {
+    animation: none;
+  }
+  html[data-brand="play"] .site-header__brand-name {
+    color: var(--navy);
+    background: none;
+  }
+  html[data-brand="play"] .site-header::after {
+    content: none;
+  }
+}

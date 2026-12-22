@@ -12,6 +12,16 @@
  */
 export const INTRO_STORAGE_KEY = "daom-intro-seen";
 
+/**
+ * 홈이 아닌 페이지로 처음 들어온 창 — 본문을 가리지 않는 '도장' 브랜드 효과(2026-12-22).
+ * 검색으로 바로 답을 찾으러 온 방문이라 막을 씌우지 않고, 머리글 로고만 1.6초 안에 움직인다.
+ * 로고가 내려와 눌리고(날인) → 금색 고리가 번지고 → 상호가 드러나며 금빛이 스치고 → 머리글 아래 선을 금빛이 훑는다.
+ * html[data-brand="play"]를 붙였다가 2.4초 뒤 뗀다. 홈 오프닝을 이미 본 창, 움직임 줄이기, 검색엔진·자동화 브라우저는 붙이지 않는다.
+ * 주소에 ?brand=1을 붙이면 다시 볼 수 있다(확인용). CSS: globals.css '홈 밖 첫 방문 — 도장 브랜드 효과'.
+ */
+export const BRAND_STAMP_STORAGE_KEY = "daom-brand-stamp-seen";
+const BRAND_STAMP_MS = 2400;
+
 /** 마름모가 열리기 시작하는 때(ms) — View Transition 있음 */
 const REVEAL_VT_MS = { desk: 2900, mobile: 2100 };
 /** 막이 다 걷힌 뒤(ms) — View Transition 없음(CSS intro-curtain 끝) */
@@ -19,13 +29,23 @@ const REVEAL_CSS_MS = { desk: 3700, mobile: 3000 };
 
 export const INTRO_HEAD_SCRIPT = `(function(){try{
 var d=document.documentElement,l=location;
-if(l.pathname!=="/")return;
+var bot=navigator.webdriver||/bot|crawl|spider|slurp|yeti|lighthouse|headless|preview|inspection/i.test(navigator.userAgent);
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(l.pathname!=="/"){
+if(l.pathname.indexOf("/admin")===0)return;
+if(!/[?&]brand=1(&|$)/.test(l.search)){
+if(bot||calm)return;
+if(sessionStorage.getItem("${BRAND_STAMP_STORAGE_KEY}")||sessionStorage.getItem("${INTRO_STORAGE_KEY}"))return;
+}
+sessionStorage.setItem("${BRAND_STAMP_STORAGE_KEY}","1");
+d.setAttribute("data-brand","play");
+setTimeout(function(){d.removeAttribute("data-brand");},${BRAND_STAMP_MS});
+return;
+}
 var force=/[?&]intro=1(&|$)/.test(l.search);
 if(!force){
 if(l.hash)return;
-if(navigator.webdriver)return;
-if(/bot|crawl|spider|slurp|yeti|lighthouse|headless|preview|inspection/i.test(navigator.userAgent))return;
-if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(bot||calm)return;
 if(sessionStorage.getItem("${INTRO_STORAGE_KEY}"))return;
 }
 sessionStorage.setItem("${INTRO_STORAGE_KEY}","1");
