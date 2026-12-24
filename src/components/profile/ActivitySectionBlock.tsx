@@ -104,8 +104,8 @@ export function ActivitySectionBlock({
     <div
       className={
         imageOnTop
-          ? "overflow-hidden rounded-xl border border-beige-dark bg-white"
-          : "relative min-h-[12rem] overflow-hidden rounded-xl border border-beige-dark bg-white sm:min-h-[14rem] lg:min-h-0 lg:h-full"
+          ? "media-reveal overflow-hidden rounded-xl border border-beige-dark bg-white"
+          : "media-reveal relative min-h-[12rem] overflow-hidden rounded-xl border border-beige-dark bg-white sm:min-h-[14rem] lg:min-h-0 lg:h-full"
       }
     >
       <Image

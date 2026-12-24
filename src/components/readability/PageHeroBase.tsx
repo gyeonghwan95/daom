@@ -1,3 +1,4 @@
+import { PageAsk } from "@/components/readability/PageAsk";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -99,6 +100,10 @@ export function PageHeroBase({
       {answerSlot}
       {/* 질문 세 개로 기한·접수처·준비를 정리하는 첫 화면 도구(2026-12-22) — 업무 페이지에서만 그려진다 */}
       {caseSlot}
+      {/* 휴대폰: 이 글에서 묻기(넓은 화면은 왼쪽 목차 맨 위) — 서버 HTML에는 높이만 잡은 빈 자리 */}
+      <div className="page-ask-slot lg:hidden">
+        <PageAsk variant="inline" />
+      </div>
     </>
   );
 

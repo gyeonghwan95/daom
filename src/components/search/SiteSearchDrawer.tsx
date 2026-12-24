@@ -208,7 +208,7 @@ export function SiteSearchDrawer({
           </button>
         </div>
 
-        <div className="mt-3 max-h-[min(60dvh,28rem)] overflow-y-auto overscroll-contain pb-[max(0.5rem,env(safe-area-inset-bottom))] md:max-h-[min(55dvh,32rem)]">
+        <div className="scroll-quiet scroll-fade-y mt-3 max-h-[min(60dvh,28rem)] overflow-y-auto overscroll-contain pb-[max(0.5rem,env(safe-area-inset-bottom))] md:max-h-[min(55dvh,32rem)]">
           <div className="mx-auto w-full max-w-3xl">
             <SiteSearchResults
               query={deferredQuery}

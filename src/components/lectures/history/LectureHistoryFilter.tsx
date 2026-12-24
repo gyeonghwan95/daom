@@ -51,7 +51,7 @@ export function LectureHistoryFilter({ items }: LectureHistoryFilterProps) {
 
         <div>
           <p className="mb-2 text-xs font-semibold text-navy/70">주제</p>
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="scroll-rail scroll-fade-x flex gap-2 overflow-x-auto pb-1">
             {LECTURE_CATEGORY_FILTERS.map((item) => {
               const active = category === item.id;
               return (

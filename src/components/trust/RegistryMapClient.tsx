@@ -7,6 +7,19 @@ import {
   type BusanRegistryOfficeId,
 } from "@/lib/geo/busan-registry";
 import { trackCtaEvent } from "@/lib/admin-ops/track-client";
+import type { RegistrySceneHandle } from "@/components/trust/registry-map-scene";
+
+/** 3D 지도는 넓은 화면·움직임 허용일 때만(휴대폰은 아래 칸 모식도) */
+const DESKTOP_QUERY = "(min-width: 64rem) and (prefers-reduced-motion: no-preference)";
+
+function canUseWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 /**
  * 부산 16개 구·군 모식도 — 위치를 대략 나타낸 칸(가로 100 × 세로 76 좌표의 가운데 점).
@@ -48,6 +61,12 @@ const OFFICE = { x: 75, y: 36 };
 const OFFICE_BY_DISTRICT: Record<string, BusanRegistryOfficeId> = Object.fromEntries(
   Object.values(BUSAN_REGISTRY_OFFICES).flatMap((office) => office.districts.map((district) => [district, office.id])),
 );
+/** 3D 장면에 넘기는 선택: 고른 구, 그 등기소, 같은 등기소 관할의 다른 구 */
+function selectionFor(name: string) {
+  const id = OFFICE_BY_DISTRICT[name] ?? "deunggiguk";
+  return { district: name, officeId: id, same: BUSAN_REGISTRY_OFFICES[id].districts.filter((d) => d !== name) };
+}
+
 export type MapPhoto = { src: string; srcSet?: string; label: string };
 
 /** 사무소 → 등기소 곡선(가운데를 살짝 들어 올린 2차 곡선) */
@@ -77,7 +96,15 @@ export function RegistryMapClient({
   guPhotos: Record<string, MapPhoto>;
 }) {
   const [district, setDistrict] = useState(OFFICE_BY_DISTRICT[initialDistrict] ? initialDistrict : "해운대구");
+  const [is3d, setIs3d] = useState(false);
+  const [inView, setInView] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const officeLabelRef = useRef<HTMLSpanElement>(null);
+  const labelRefs = useRef(new Map<string, HTMLElement>());
+  const sceneRef = useRef<RegistrySceneHandle | null>(null);
+  const pickRef = useRef<(name: string) => void>(() => {});
+  const districtRef = useRef(district);
   const officeId = OFFICE_BY_DISTRICT[district] ?? "deunggiguk";
   const office = BUSAN_REGISTRY_OFFICES[officeId];
   const photo = registryPhotos[officeId];
@@ -89,13 +116,14 @@ export function RegistryMapClient({
     const root = rootRef.current;
     if (!root) return;
     if (typeof IntersectionObserver === "undefined") {
-      root.classList.add("is-in");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 관찰기가 없는 브라우저는 바로 보이게
+      setInView(true);
       return;
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
-        root.classList.add("is-in");
+        setInView(true);
         observer.disconnect();
       },
       { threshold: 0.3 },
@@ -110,11 +138,80 @@ export function RegistryMapClient({
     trackCtaEvent("registry-map");
   };
 
+  useEffect(() => {
+    pickRef.current = pick;
+  });
+
+  // 넓은 화면: 지도 가까이 오면 three.js 장면을 불러와 실제 구 경계 모양으로 세운다(실패하면 칸 모식도 그대로)
+  useEffect(() => {
+    const root = rootRef.current;
+    const host = hostRef.current;
+    if (!root || !host) return;
+    const media = window.matchMedia(DESKTOP_QUERY);
+    let cancelled = false;
+    let near: IntersectionObserver | null = null;
+
+    const teardown = () => {
+      cancelled = true;
+      near?.disconnect();
+      near = null;
+      sceneRef.current?.destroy();
+      sceneRef.current = null;
+      setIs3d(false);
+    };
+
+    const setup = () => {
+      cancelled = false;
+      if (!media.matches || !canUseWebGL() || typeof IntersectionObserver === "undefined") return;
+      near = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return;
+          near?.disconnect();
+          near = null;
+          void import("@/components/trust/registry-map-scene")
+            .then(({ createRegistryMapScene }) => {
+              if (cancelled || !hostRef.current) return;
+              sceneRef.current = createRegistryMapScene({
+                host: hostRef.current,
+                labels: labelRefs.current,
+                officeLabel: officeLabelRef.current,
+                initial: selectionFor(districtRef.current),
+                onPick: (name) => pickRef.current(name),
+                onReady: () => {
+                  if (!cancelled) setIs3d(true);
+                },
+              });
+            })
+            .catch(() => {});
+        },
+        { rootMargin: "600px 0px" },
+      );
+      near.observe(root);
+    };
+
+    const onChange = () => {
+      teardown();
+      setup();
+    };
+    setup();
+    media.addEventListener("change", onChange);
+    return () => {
+      media.removeEventListener("change", onChange);
+      teardown();
+    };
+  }, []);
+
+  useEffect(() => {
+    districtRef.current = district;
+    sceneRef.current?.select(selectionFor(district));
+  }, [district]);
+
   return (
-    <div ref={rootRef} className="registry-map">
+    <div ref={rootRef} className={`registry-map${inView ? " is-in" : ""}${is3d ? " is-3d" : ""}`}>
       <p className="registry-map__lead">부동산이 있는 구·군을 누르면 신청하는 등기소가 나옵니다.</p>
       <div className="registry-map__layout">
         <div className="registry-map__board" role="group" aria-label="부산 구·군 선택">
+          <div ref={hostRef} className="registry-map__host" aria-hidden="true" />
           {/* 선은 칸 아래(구 이름을 가리지 않게), 점은 칸 위에 그린다 */}
           <svg className="registry-map__lines registry-map__lines--route" viewBox={`0 0 100 ${MAP_H}`} aria-hidden>
             <path key={officeId} d={routePath(pin)} pathLength={1} className="registry-map__route" />
@@ -150,6 +247,12 @@ export function RegistryMapClient({
                   } as React.CSSProperties
                 }
                 aria-pressed={selected}
+                ref={(el) => {
+                  if (el) labelRefs.current.set(tile.name, el);
+                  else labelRefs.current.delete(tile.name);
+                }}
+                onPointerEnter={() => sceneRef.current?.hover(tile.name)}
+                onPointerLeave={() => sceneRef.current?.hover(null)}
                 onClick={() => pick(tile.name)}
               >
                 {tile.name}
@@ -157,6 +260,7 @@ export function RegistryMapClient({
             );
           })}
           <span
+            ref={officeLabelRef}
             className="registry-map__office-label"
             style={{ left: `${OFFICE.x}%`, top: `${(OFFICE.y / MAP_H) * 100}%` }}
             aria-hidden
@@ -221,6 +325,9 @@ export function RegistryMapClient({
           </ul>
         </div>
       </div>
+      {is3d ? (
+        <p className="registry-map__source">구·군 경계: 통계청 행정구역 경계 자료를 단순화한 모양입니다.</p>
+      ) : null}
       <p className="registry-map__foot">
         그림은 위치를 대략 나타낸 것입니다. 상속·유증 등기는 관할 특례(부동산등기법 제7조의3)로 다른 등기소에서도 할 수 있어,
         접수처는 상담할 때 등기부와 주소로 다시 확인합니다.

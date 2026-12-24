@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SidebarConsultationPanel } from "@/components/consultation/SidebarConsultationPanel";
-import { computeBottomFixedAboveFooter } from "@/lib/section-nav/footer-boundary";
+import { computeBottomFixedAboveFooter, FOOTER_UI_GAP_PX } from "@/lib/section-nav/footer-boundary";
 
 type SidebarConsultationPanelFixedProps = {
   left: number;
@@ -75,6 +75,9 @@ export function SidebarConsultationPanelFixed({
   }, []);
 
   const show = isReady && layout.visible;
+  // 숨길 때(바닥글이 올라온 때)는 높이 한도를 줄이지 않는다. 줄이면 패널 높이가 0이 되고, 높이 0은 '보임·맨 아래'로
+  // 판정돼 다시 나타났다 숨었다를 되풀이했다 — 바닥글 위에 반쯤 비친 패널이 약관·지역 링크를 덮었다(2026-12-24 점검).
+  const capBottom = layout.visible ? layout.bottom : FOOTER_UI_GAP_PX;
 
   // 왼쪽 고정 상담 패널이 있는 화면에서는 오른쪽 아래 플로팅 상담 버튼을 숨겨 같은 진입점이 둘 보이지 않게 한다
   useEffect(() => {
@@ -86,7 +89,7 @@ export function SidebarConsultationPanelFixed({
   return (
     <div
       ref={panelRef}
-      className={`fixed z-30 hidden transition-opacity duration-200 lg:block ${
+      className={`scroll-quiet fixed z-30 hidden transition-opacity duration-200 lg:block ${
         show ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       style={{
@@ -94,7 +97,7 @@ export function SidebarConsultationPanelFixed({
         left,
         width,
         // 짧은 창에서도 헤더 아래 목차(약 13rem)를 남기고, 패널 안에서는 스크롤한다.
-        maxHeight: `min(calc(100dvh - ${layout.bottom}px - var(--header-height, 80px) - 12px), calc(100dvh - var(--header-height, 80px) - 13rem))`,
+        maxHeight: `min(calc(100dvh - ${capBottom}px - var(--header-height, 80px) - 12px), calc(100dvh - var(--header-height, 80px) - 13rem))`,
         overflowY: "auto",
         overscrollBehavior: "contain",
       }}

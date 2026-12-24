@@ -25,6 +25,7 @@ const ctaItem = mainNavigation.find((item) => item.cta);
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const headerBarRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const wasMenuOpen = useRef(false);
@@ -83,6 +84,26 @@ export function Header() {
     };
   }, []);
 
+  // 스크롤하면 헤더 아래 금빛 실선·그림자(높이는 그대로 — --header-height가 흔들리지 않게)
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      header.dataset.scrolled = window.scrollY > 8 ? "1" : "0";
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const openMenu = useCallback(() => {
@@ -100,6 +121,7 @@ export function Header() {
   return (
     <>
       <header
+        ref={headerRef}
         // 배경 흐림(backdrop-blur)은 스크롤할 때마다 헤더 아래 내용을 다시 흐리게 그려 저사양 휴대폰 스크롤을 무겁게 한다.
         // 배경이 95% 흰색이라 흐림은 거의 보이지 않으므로 단색 흰 배경으로 같은 모양을 낸다.
         className={`site-header sticky top-0 w-full overflow-visible border-b border-beige-dark bg-white ${
@@ -175,48 +197,25 @@ export function Header() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-beige-dark bg-beige text-navy lg:hidden"
+                className="menu-toggle lg:hidden"
                 aria-expanded={menuOpen}
                 aria-controls={menuOpen ? "mobile-menu" : undefined}
                 aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
                 onClick={openMenu}
               >
-                {menuOpen ? (
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6 6l12 12M18 6L6 18"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ) : (
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 7h16M4 12h16M4 17h16"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                )}
+                {/* 세 줄이 X로 바뀐다(globals.css .menu-toggle) */}
+                <span className="menu-toggle__bars" aria-hidden>
+                  <span />
+                  <span />
+                  <span />
+                </span>
               </button>
             </div>
           </Container>
         </div>
 
+        {/* 데스크톱 드롭다운이 열리면 본문을 살짝 어둡게(누름은 그대로 통과 — 바깥을 누르면 드롭다운이 닫힌다) */}
+        <div className="nav-scrim" aria-hidden />
         {searchDrawer}
       </header>
 

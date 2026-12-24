@@ -47,11 +47,15 @@ export function DocumentChecklist({ items, note, storageKey }: DocumentChecklist
   const [checked, setChecked] = useState<boolean[]>(() => items.map(() => false));
   const [loaded, setLoaded] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
+  /** 저장된 표시를 불러온 장 수 — 이 장들은 떨어지는 효과 없이 처음부터 쌓여 있다 */
+  const [restored, setRestored] = useState(0);
 
   // 저장된 표시는 화면이 뜬 뒤에 읽는다(서버 HTML과 첫 렌더가 같아야 한다)
   useEffect(() => {
+    const saved = readSaved(storageKey, items);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 마운트 뒤에만 읽을 수 있다
-    setChecked(readSaved(storageKey, items));
+    setRestored(saved.filter(Boolean).length);
+    setChecked(saved);
     setLoaded(true);
   }, [storageKey, items]);
 
@@ -62,6 +66,7 @@ export function DocumentChecklist({ items, note, storageKey }: DocumentChecklist
 
   function toggle(index: number) {
     const next = checked.map((value, i) => (i === index ? !value : value));
+    setRestored((value) => Math.min(value, next.filter(Boolean).length));
     setChecked(next);
     try {
       const kept = items.filter((_, i) => next[i]);
@@ -99,6 +104,19 @@ export function DocumentChecklist({ items, note, storageKey }: DocumentChecklist
             <path className="doc-check__ring-check" d="M15.5 22.5 20 27l8.5-9.5" pathLength={1} />
           </svg>
           <span className="doc-check__ring-num">{complete ? "" : done}</span>
+        </span>
+        {/* 서류철 — 표시한 만큼 종이가 툭 떨어져 쌓이고, 다 모으면 "준비 완료" 도장 */}
+        <span className="doc-folder" aria-hidden>
+          <span className="doc-folder__back" />
+          {Array.from({ length: Math.min(done, 8) }, (_, index) => (
+            <span
+              key={index}
+              className={`doc-folder__sheet${index >= restored ? " is-new" : ""}`}
+              style={{ ["--n" as string]: index }}
+            />
+          ))}
+          <span className="doc-folder__front" />
+          <span className="doc-folder__stamp">준비 완료</span>
         </span>
         <div className="doc-check__head-text">
           <p className="doc-check__title" id={`${uid}-title`}>
@@ -161,6 +179,7 @@ export function DocumentChecklist({ items, note, storageKey }: DocumentChecklist
             onClick={() => {
               setChecked(items.map(() => false));
               setCelebrate(false);
+              setRestored(0);
               try {
                 window.localStorage.removeItem(STORAGE_PREFIX + storageKey);
               } catch {

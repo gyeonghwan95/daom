@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { isDesktopNavFlyoutActive } from "@/components/layout/nav-flyout-hover";
 
 type DesktopNavFlyoutProps = {
   open: boolean;
@@ -22,9 +23,14 @@ type DesktopNavFlyoutProps = {
   maxWidth?: number;
 };
 
+/** 넓은 메뉴도 본문 폭(헤더 안쪽)보다 넓어지지 않게 */
+const WIDE_MAX = 1240;
+
 /**
- * 뷰포트 전체 너비 드롭다운.
+ * 뷰포트 전체 너비 드롭다운(globals.css .nav-flyout).
  * 배경은 화면 전체, 내부 목록은 트리거 메뉴 아래를 중심으로 배치(화면 밖으로 넘치면 clamp).
+ * 처음 열 때는 위에서 아래로 펼쳐지고 열이 차례로 올라온다. 다른 메뉴에서 옮겨 오면(data-switch) 펼침 없이 내용만 바뀐다.
+ * 패널 위쪽 금빛 꼭지(--caret-x)가 지금 연 메뉴를 가리킨다.
  */
 export function DesktopNavFlyout({
   open,
@@ -36,10 +42,11 @@ export function DesktopNavFlyout({
   wide = false,
   maxWidth: maxWidthProp = 640,
 }: DesktopNavFlyoutProps) {
-  const panelInnerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [contentStyle, setContentStyle] = useState<{
     left: number;
     width: number;
+    caret: number;
   } | null>(null);
 
   const updatePosition = useCallback(() => {
@@ -47,38 +54,27 @@ export function DesktopNavFlyout({
     if (!trigger || typeof window === "undefined") return;
 
     const rect = trigger.getBoundingClientRect();
-    const viewport = window.innerWidth;
+    const viewport = document.documentElement.clientWidth || window.innerWidth;
     const edge = viewport < 768 ? 12 : 24;
-
-    if (wide) {
-      // 메가메뉴: 화면 거의 전체 너비 (좌우 여백만)
-      setContentStyle({
-        left: edge,
-        width: Math.max(280, viewport - edge * 2),
-      });
-      return;
-    }
-
-    // 일반 드롭다운: 해당 메뉴 아래 중심 + 화면 밖으로 넘치면 clamp
-    const maxWidth = Math.min(maxWidthProp, viewport - edge * 2);
-    const width = Math.max(260, maxWidth);
     const center = rect.left + rect.width / 2;
-    const idealLeft = center - width / 2;
-    const left = Math.min(
-      Math.max(edge, idealLeft),
-      viewport - width - edge,
-    );
 
-    setContentStyle({ left, width });
+    const maxWidth = Math.min(wide ? WIDE_MAX : maxWidthProp, viewport - edge * 2);
+    const width = Math.max(260, maxWidth);
+    // 넓은 메뉴는 화면 가운데, 일반 메뉴는 트리거 아래 가운데
+    const idealLeft = wide ? (viewport - width) / 2 : center - width / 2;
+    const left = Math.min(Math.max(edge, idealLeft), viewport - width - edge);
+
+    setContentStyle({ left, width, caret: center });
   }, [triggerRef, wide, maxWidthProp]);
 
   useLayoutEffect(() => {
     if (!open) return;
-    const frame = window.requestAnimationFrame(updatePosition);
+    // 다른 드롭다운이 아직 열려 있으면(메뉴 사이 이동) 펼침 효과를 건너뛴다 — 그 드롭다운은 이 뒤 effect에서 닫힌다
+    if (panelRef.current) panelRef.current.dataset.switch = isDesktopNavFlyoutActive() ? "1" : "0";
+    updatePosition();
     window.addEventListener("resize", updatePosition);
     window.addEventListener("scroll", updatePosition, true);
     return () => {
-      window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", updatePosition);
       window.removeEventListener("scroll", updatePosition, true);
     };
@@ -88,21 +84,22 @@ export function DesktopNavFlyout({
 
   return (
     <div
+      ref={panelRef}
       id={panelId}
       role="region"
       aria-label={ariaLabel}
-      className="fixed inset-x-0 z-[60] border-b border-beige-dark bg-white shadow-[0_12px_32px_-12px_rgba(30,58,95,0.22)] motion-reduce:transition-none"
-      style={{
-        top: "var(--header-height)",
-        transition: "none",
-        animation: "none",
-      }}
+      className="nav-flyout"
+      style={
+        contentStyle
+          ? ({ "--caret-x": `${contentStyle.caret}px` } as React.CSSProperties)
+          : undefined
+      }
       onMouseEnter={onMouseEnter}
     >
-      <div className="relative max-h-[min(70vh,36rem)] overflow-y-auto overscroll-contain py-4 md:py-5">
+      <span className="nav-flyout__caret" aria-hidden />
+      <div className="nav-flyout__scroll">
         <div
-          ref={panelInnerRef}
-          className="relative"
+          className="nav-flyout__inner"
           style={
             contentStyle
               ? {

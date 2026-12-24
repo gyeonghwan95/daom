@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SidebarConsultationPanelFixed } from "@/components/consultation/SidebarConsultationPanelFixed";
+import { PageAsk } from "@/components/readability/PageAsk";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { filterAvailableSections } from "@/lib/section-nav/filter-available-sections";
 import {
@@ -53,6 +54,9 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
   const [tocMaxHeight, setTocMaxHeight] = useState<number | undefined>(
     undefined,
   );
+  /** 읽기 서류철: 다 읽고 지나간 칸(확인 도장)과 남은 읽기 분 */
+  const [readIds, setReadIds] = useState<Set<string>>(() => new Set());
+  const [minutesLeft, setMinutesLeft] = useState<number | null>(null);
 
   const showToc = availableSections.length >= 2;
 
@@ -148,6 +152,44 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
     };
   }, [showToc, availableSections.length, isReady, isDesktop]);
 
+  // 읽은 칸 표시 — 칸의 아래 끝이 화면 위쪽 1/3을 지나면 다 읽은 것으로 본다. 남은 시간은 남은 칸 글자 수 ÷ 분당 500자
+  useEffect(() => {
+    if (!showToc || !isDesktop) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.34;
+      const next = new Set<string>();
+      let left = 0;
+      for (const section of availableSections) {
+        const el = document.getElementById(section.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const chars = (el.textContent ?? "").replace(/\s+/g, "").length;
+        if (rect.bottom < line) {
+          next.add(section.id);
+          continue;
+        }
+        // 읽는 중인 칸은 남은 비율만큼만 센다
+        const remain = rect.top >= line ? 1 : Math.min(1, Math.max(0, (rect.bottom - line) / Math.max(1, rect.height)));
+        left += chars * remain;
+      }
+      setReadIds((prev) => (prev.size === next.size && [...next].every((id) => prev.has(id)) ? prev : next));
+      setMinutesLeft(Math.round(left / 500));
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [availableSections, showToc, isDesktop]);
+
   const scrollToSection = useCallback(
     (id: string) => {
       const element = document.getElementById(id);
@@ -220,6 +262,19 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
 
   const showTocNav = showToc && isReady && tocVisible;
 
+  // 목차가 상자보다 길면(작은 화면) 지금 읽는 칸이 목차 상자 안에 보이도록 목차를 따라 내린다
+  useEffect(() => {
+    const nav = tocRef.current;
+    if (!nav || nav.scrollHeight <= nav.clientHeight + 2) return;
+    const current = nav.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!current) return;
+    const top = current.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop;
+    const visibleTop = nav.scrollTop;
+    const visibleBottom = visibleTop + nav.clientHeight;
+    if (top >= visibleTop + 8 && top + current.offsetHeight <= visibleBottom - 8) return;
+    nav.scrollTo({ top: Math.max(0, top - nav.clientHeight * 0.35), behavior: reduced ? "auto" : "smooth" });
+  }, [resolvedActiveId, reduced, showTocNav]);
+
   return (
     <>
       <div
@@ -232,7 +287,7 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
         <nav
           ref={tocRef}
           aria-label="페이지 목차"
-          className={`fixed z-30 hidden overflow-y-auto pr-1 transition-opacity duration-200 lg:block ${
+          className={`scroll-quiet scroll-fade-y fixed z-30 hidden overflow-y-auto pr-1 transition-opacity duration-200 lg:block ${
             showTocNav ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
           style={{
@@ -246,12 +301,21 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
           }}
           aria-hidden={showTocNav ? undefined : true}
         >
-          <p className="mb-3 text-xs font-semibold tracking-wide text-navy-light/80">
-            페이지 목차
+          <PageAsk variant="toc" />
+          <p className="toc-file__head">
+            <span>페이지 목차</span>
+            {minutesLeft !== null ? (
+              <span className="toc-file__left" aria-live="off">
+                {readIds.size === availableSections.length || minutesLeft === 0
+                  ? "다 읽으셨습니다"
+                  : `남은 읽기 약 ${minutesLeft}분`}
+              </span>
+            ) : null}
           </p>
-          <ul className="space-y-1 border-l border-beige-dark/90">
+          <ul className="toc-file">
             {availableSections.map((section) => {
               const isActive = section.id === resolvedActiveId;
+              const isRead = readIds.has(section.id) && !isActive;
 
               return (
                 <li key={section.id}>
@@ -259,13 +323,12 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
                     type="button"
                     onClick={() => scrollToSection(section.id)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`block w-full border-l-2 py-1.5 pl-3 text-left text-[13px] leading-snug transition-colors duration-300 ${
-                      isActive
-                        ? "border-navy font-semibold text-navy"
-                        : "border-transparent text-navy/70 hover:border-navy/25 hover:text-navy"
-                    }`}
+                    data-read={isRead || undefined}
+                    className="toc-file__tab"
                   >
-                    {section.label}
+                    <span className="toc-file__seal" aria-hidden="true" />
+                    <span className="toc-file__label">{section.label}</span>
+                    {isRead ? <span className="sr-only">(읽음)</span> : null}
                   </button>
                 </li>
               );

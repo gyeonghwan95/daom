@@ -349,9 +349,10 @@ export function CaseFileCard({
                   id={`${uid}-date`}
                   type="date"
                   min="1900-01-01"
-                  max={allowFuture ? undefined : today}
+                  max={allowFuture ? "9999-12-31" : today}
                   className="form-control case-file__input"
                   value={shownDate}
+                  data-empty={shownDate ? undefined : ""}
                   onChange={(event) => setDateInput(event.target.value)}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? `${uid}-err` : undefined}

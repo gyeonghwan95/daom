@@ -87,7 +87,7 @@ export function RelatedContentCarousel({
         ref={listRef}
         tabIndex={0}
         aria-label={heading}
-        className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:thin] motion-reduce:scroll-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy,#1e3a5f)]"
+        className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scroll-rail px-1 pb-2 motion-reduce:scroll-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy,#1e3a5f)]"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") {
             e.preventDefault();

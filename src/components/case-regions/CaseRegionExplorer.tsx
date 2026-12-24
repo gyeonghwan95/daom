@@ -62,7 +62,7 @@ export function CaseRegionExplorer() {
       <div>
         <p className="mb-2 text-sm font-semibold text-navy">구·군 선택</p>
         <div
-          className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="scroll-rail scroll-fade-x flex gap-2 overflow-x-auto pb-2"
           role="tablist"
           aria-label="부산 구·군"
         >

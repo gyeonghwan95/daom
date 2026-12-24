@@ -78,8 +78,10 @@ export function InlineDeadlineTool({ lead, href, cta, config, className = "" }: 
             id={inputId}
             type="date"
             min="1900-01-01"
+            max="9999-12-31"
             className="form-control inline-deadline__input"
             value={value}
+            data-empty={value ? undefined : ""}
             onChange={(event) => {
               setValue(event.target.value);
               // 이미 결과를 본 뒤 날짜를 고치면 바로 다시 그린다

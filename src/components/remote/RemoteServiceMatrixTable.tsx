@@ -78,9 +78,11 @@ export function RemoteServiceMatrixTable({
                 <td className="whitespace-nowrap px-3 py-3">
                   <span
                     className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${BADGE[row.suitability]}`}
-                    title={getRemoteSuitabilityLabel(row.suitability)}
+                    data-tip={getRemoteSuitabilityLabel(row.suitability)}
+                    tabIndex={0}
                   >
                     {row.suitability}
+                    <span className="sr-only">: {getRemoteSuitabilityLabel(row.suitability)}</span>
                   </span>
                 </td>
                 <td className="px-3 py-3 font-semibold text-navy">

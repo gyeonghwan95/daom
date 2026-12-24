@@ -11,6 +11,7 @@ import { BusinessCredentialSlot } from "@/components/credentials/BusinessCredent
 import { AboutHeroGallery } from "@/components/profile/AboutHeroGallery";
 import { AboutReviewVoices } from "@/components/profile/AboutReviewVoices";
 import { AboutJourney } from "@/components/profile/AboutJourney";
+import { AboutProofCount } from "@/components/profile/AboutProofCount";
 import { getJourneyPhotos } from "@/lib/activity-orbit";
 import { getLawyerTimeline } from "@/lib/lawyer-timeline";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
@@ -97,6 +98,8 @@ export function AboutPageView() {
             </li>
           ))}
         </ul>
+        {/* 숫자 띠가 화면에 들어오면 0부터 세어 올라간다 */}
+        <AboutProofCount />
       </header>
 
       <CostInquiryNote variant="intro" />

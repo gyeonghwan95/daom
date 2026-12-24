@@ -115,10 +115,13 @@ export function DiagnosisQuestion({
           <input
             id={inputId}
             type="date"
+            min="1900-01-01"
+            max="9999-12-31"
             aria-labelledby={`${inputId}-label`}
             aria-invalid={Boolean(validationError)}
             aria-describedby={errorId}
             value={typeof value === "string" ? value : ""}
+            data-empty={typeof value === "string" && value ? undefined : ""}
             onChange={(event) => onSingleChange(event.target.value)}
             className="diagnosis-wizard__input"
           />

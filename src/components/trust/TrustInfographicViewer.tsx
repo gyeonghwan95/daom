@@ -102,7 +102,7 @@ export function TrustInfographicViewer({
         onClick={(event) => {
           if (event.target === event.currentTarget) setOpen(false);
         }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-navy-dark/90 backdrop:backdrop-blur-sm"
+        className="scroll-dark m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-navy-dark/90 backdrop:backdrop-blur-sm"
         aria-label={title}
       >
         {open ? (

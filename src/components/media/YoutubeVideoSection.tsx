@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -19,6 +20,9 @@ export function YoutubeEmbed({
   variant = "dark",
 }: YoutubeEmbedProps) {
   const reduced = useReducedMotion();
+  // 처음에는 표지 사진만 — 누르면 그때 YouTube 화면을 불러와 바로 튼다.
+  // 처음부터 iframe을 두면 그 위의 휠·터치가 iframe으로 들어가 홈 한 화면씩 넘김이 영상 위에서 멈췄다(2026-12-24 점검).
+  const [playing, setPlaying] = useState(false);
   const parsed = parseYoutubeUrl(video.youtubeUrl);
   const isDark = variant === "dark";
 
@@ -37,15 +41,51 @@ export function YoutubeEmbed({
       transition={{ duration: 0.85, ease: easeOutSoft }}
     >
       <div className="relative aspect-video">
-        <iframe
-          src={getYoutubeEmbedUrl(parsed.videoId, parsed.startSeconds)}
-          title={video.title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full border-0"
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        {playing ? (
+          <iframe
+            src={`${getYoutubeEmbedUrl(parsed.videoId, parsed.startSeconds)}&autoplay=1`}
+            title={video.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <button
+            type="button"
+            className="youtube-facade"
+            onClick={() => setPlaying(true)}
+            aria-label={`${video.title} 영상 재생`}
+          >
+            {/* YouTube 표지(외부 이미지) — next/image 로더는 자체 파일만 다룬다 */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`https://i.ytimg.com/vi/${parsed.videoId}/${featured ? "maxresdefault" : "hqdefault"}.jpg`}
+              alt=""
+              className="youtube-facade__img"
+              loading="lazy"
+              decoding="async"
+              onLoad={(event) => {
+                // 고화질 표지가 없는 영상은 YouTube가 120px 회색 그림을 돌려준다 — 기본 표지로 바꾼다
+                const img = event.currentTarget;
+                if (img.naturalWidth <= 120 && !img.src.includes("hqdefault")) {
+                  img.src = `https://i.ytimg.com/vi/${parsed.videoId}/hqdefault.jpg`;
+                }
+              }}
+              onError={(event) => {
+                const img = event.currentTarget;
+                if (!img.src.includes("hqdefault")) img.src = `https://i.ytimg.com/vi/${parsed.videoId}/hqdefault.jpg`;
+              }}
+            />
+            <span className="youtube-facade__shade" aria-hidden="true" />
+            <span className="youtube-facade__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.5v13l11-6.5z" />
+              </svg>
+            </span>
+            <span className="youtube-facade__label" aria-hidden="true">영상 보기</span>
+          </button>
+        )}
       </div>
     </motion.div>
   );

@@ -2,6 +2,7 @@ import { getStepOutcomeRecord, WORK_RECORDS, workRecordSrc } from "@/data/seo/wo
 import { getPeerPagePath } from "@/lib/internal-links/peer-context";
 import { encodePublicSrc } from "@/lib/encode-public-src";
 import { RecordZoom } from "@/components/trust/RecordZoom";
+import { OutcomeUnfold } from "@/components/readability/OutcomeUnfold";
 import { RegistryChange, type RegistryChangeKind } from "@/components/trust/RegistryChange";
 import { HeirTreeSlot } from "@/components/case-file/HeirTreeSlot";
 
@@ -73,14 +74,16 @@ export function StepTimeline({ steps, showOutcome = false }: StepTimelineProps) 
               </p>
               {isLast && outcome ? (
                 <figure className="readability-timeline__outcome">
-                  <RecordZoom
-                    variant="thumb"
-                    src={encodePublicSrc(workRecordSrc(outcome.file))}
-                    alt={`${outcome.caption}(다옴법무사사무소 실제 업무, 개인정보 가림)`}
-                    label={outcome.caption}
-                    className="readability-timeline__outcome-photo"
-                    imgClassName="readability-timeline__outcome-img"
-                  />
+                  <OutcomeUnfold src={encodePublicSrc(workRecordSrc(outcome.file))}>
+                    <RecordZoom
+                      variant="thumb"
+                      src={encodePublicSrc(workRecordSrc(outcome.file))}
+                      alt={`${outcome.caption}(다옴법무사사무소 실제 업무, 개인정보 가림)`}
+                      label={outcome.caption}
+                      className="readability-timeline__outcome-photo"
+                      imgClassName="readability-timeline__outcome-img"
+                    />
+                  </OutcomeUnfold>
                   <figcaption className="readability-timeline__outcome-text">
                     <span className="readability-timeline__outcome-kicker">끝나면 받는 서류</span>
                     <span className="readability-timeline__outcome-caption">{outcome.caption}</span>

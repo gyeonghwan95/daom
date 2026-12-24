@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DesktopNavFlyout } from "@/components/layout/DesktopNavFlyout";
-import { desktopLinkClass, NavChevron } from "@/components/layout/nav-trigger";
+import { desktopLinkClass, NavArrow, NavChevron } from "@/components/layout/nav-trigger";
 import { useDesktopNavFlyout } from "@/components/layout/useDesktopNavFlyout";
 import {
   linksForMegaArea,
@@ -46,7 +46,7 @@ export function CollaborationMegaMenu({
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-haspopup="true"
-        className={desktopLinkClass(active || open)}
+        className={desktopLinkClass(active, open)}
         onFocus={openMenu}
       >
         {label}
@@ -61,37 +61,32 @@ export function CollaborationMegaMenu({
         wide
         onMouseEnter={openMenu}
       >
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_15rem]">
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {megaMenuAreas.map((area) => {
+        <div className="nav-panel nav-panel--hub-end">
+          <div className="nav-cols" data-count={megaMenuAreas.length}>
+            {megaMenuAreas.map((area, areaIndex) => {
               const links = linksForMegaArea(area.id).slice(0, 7);
               if (!links.length) return null;
               return (
-                <div key={area.id} className="min-w-0">
-                  <p className="mb-2 border-b border-beige-dark pb-1.5 text-xs font-semibold tracking-wide text-navy/70">
+                <div key={area.id} className="nav-col" style={{ "--i": areaIndex } as React.CSSProperties}>
+                  <p className="nav-col__title">
+                    <span className="nav-col__no" aria-hidden>
+                      {String(areaIndex + 1).padStart(2, "0")}
+                    </span>
                     {area.title}
                   </p>
-                  <ul className="space-y-0.5">
+                  <ul className="nav-col__list">
                     {links.map((link) => {
-                      const linkActive = isNavLinkActive(
-                        pathname,
-                        link.href,
-                        href,
-                      );
+                      const linkActive = isNavLinkActive(pathname, link.href, href);
                       return (
                         <li key={`${area.id}-${link.href}-${link.label}`}>
                           <Link
                             href={link.href}
                             aria-current={linkActive ? "page" : undefined}
-                            className={[
-                              "block rounded-lg px-2 py-1.5 text-sm leading-snug no-underline",
-                              linkActive
-                                ? "bg-beige font-semibold text-navy"
-                                : "text-navy/80 hover:bg-beige hover:text-navy",
-                            ].join(" ")}
+                            className="nav-link"
                             onClick={closeMenu}
                           >
-                            {link.label}
+                            <span className="nav-link__label">{link.label}</span>
+                            {linkActive ? <span className="nav-link__here">현재</span> : <NavArrow />}
                           </Link>
                         </li>
                       );
@@ -102,30 +97,21 @@ export function CollaborationMegaMenu({
             })}
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-navy/10 bg-beige/50 p-4">
+          <div className="nav-hub" style={{ "--i": megaMenuAreas.length } as React.CSSProperties}>
             <div>
-              <p className="text-sm font-semibold text-navy">
-                어떤 페이지를 봐야 할지 모르시나요?
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-navy/70">
-                업무 종류, 소재지, 예상 건수와 희망 일정만 알려주시면 먼저 확인할
-                항목부터 안내합니다.
+              <p className="nav-hub__title">어떤 페이지를 봐야 할지 모르시나요?</p>
+              <p className="nav-hub__desc">
+                업무 종류, 소재지, 예상 건수와 희망 일정만 알려주시면 먼저 확인할 항목부터 안내합니다.
               </p>
             </div>
-            <div className="mt-4 space-y-2">
-              <Link
-                href="/협업문의"
-                className="btn-primary flex min-h-11 w-full items-center justify-center px-3 text-sm"
-                onClick={closeMenu}
-              >
+            <div className="nav-hub__actions">
+              <Link href="/협업문의" className="nav-hub__cta" onClick={closeMenu}>
                 협업 문의서 작성
+                <NavArrow />
               </Link>
-              <Link
-                href="/partners#all-services"
-                className="flex min-h-10 w-full items-center justify-center rounded-lg text-sm font-medium text-navy/75 underline-offset-2 hover:underline"
-                onClick={closeMenu}
-              >
+              <Link href="/partners#all-services" className="nav-hub__link" onClick={closeMenu}>
                 전체 협업업무 보기
+                <NavArrow />
               </Link>
             </div>
           </div>

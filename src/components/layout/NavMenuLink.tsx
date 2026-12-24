@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CollaborationMegaMenu } from "@/components/layout/CollaborationMegaMenu";
 import { DesktopNavFlyout } from "@/components/layout/DesktopNavFlyout";
-import { desktopLinkClass, NavChevron } from "@/components/layout/nav-trigger";
+import { desktopLinkClass, NavArrow, NavChevron } from "@/components/layout/nav-trigger";
 import { useDesktopNavFlyout } from "@/components/layout/useDesktopNavFlyout";
 import {
   isExactNavHref,
@@ -72,7 +72,7 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-haspopup="true"
-        className={desktopLinkClass(active || open)}
+        className={desktopLinkClass(active, open)}
         onFocus={openMenu}
       >
         {item.label}
@@ -85,82 +85,57 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
         ariaLabel={`${item.label} 하위 메뉴`}
         triggerRef={triggerRef}
         onMouseEnter={openMenu}
-        maxWidth={columnGroups.length >= 3 ? 1040 : 760}
+        maxWidth={columnGroups.length >= 4 ? 1160 : columnGroups.length === 3 ? 1040 : 760}
       >
-        <div className="grid gap-5 md:grid-cols-[13.5rem_minmax(0,1fr)] md:gap-6">
-          <div className="flex flex-col justify-between rounded-xl border border-navy/10 bg-beige/50 p-4">
+        <div className="nav-panel">
+          <div className="nav-hub" style={{ "--i": 0 } as React.CSSProperties}>
             <div>
-              <p className="text-[0.9375rem] font-semibold text-navy">{item.label}</p>
-              {item.description ? (
-                <p className="mt-1.5 text-xs leading-relaxed text-navy/70">
-                  {item.description}
-                </p>
-              ) : null}
-              <ul className="mt-3 space-y-1">
+              <p className="nav-hub__title">{item.label}</p>
+              {item.description ? <p className="nav-hub__desc">{item.description}</p> : null}
+              <ul className="nav-hub__links">
                 {hubLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       aria-current={isExactNavHref(pathname, link.href) ? "page" : undefined}
-                      className="group inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-navy no-underline hover:underline hover:underline-offset-4"
+                      className="nav-hub__link"
                       onClick={closeMenu}
                     >
                       {link.label}
-                      <span aria-hidden className="text-navy/70 transition-transform group-hover:translate-x-0.5">
-                        →
-                      </span>
+                      <NavArrow />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-            <Link
-              href="/contact"
-              className="btn-secondary btn--sm mt-4"
-              onClick={closeMenu}
-            >
+            <Link href="/contact" className="nav-hub__cta" onClick={closeMenu}>
               상황만 남기고 상담 받기
+              <NavArrow />
             </Link>
           </div>
 
-          <div
-            className={[
-              "grid content-start gap-x-6 gap-y-5",
-              columnGroups.length >= 4
-                ? "sm:grid-cols-2 xl:grid-cols-4"
-                : columnGroups.length === 3
-                  ? "sm:grid-cols-3"
-                  : columnGroups.length === 2
-                    ? "sm:grid-cols-2"
-                    : "grid-cols-1",
-            ].join(" ")}
-          >
-            {columnGroups.map((group) => (
-              <div key={group.title} className="min-w-0">
-                <p className="mb-2 border-b border-beige-dark pb-1.5 text-xs font-semibold tracking-wide text-navy/70">
+          <div className="nav-cols" data-count={columnGroups.length}>
+            {columnGroups.map((group, groupIndex) => (
+              <div key={group.title} className="nav-col" style={{ "--i": groupIndex + 1 } as React.CSSProperties}>
+                <p className="nav-col__title">
+                  <span className="nav-col__no" aria-hidden>
+                    {String(groupIndex + 1).padStart(2, "0")}
+                  </span>
                   {group.title}
                 </p>
-                <ul className="space-y-0.5">
+                <ul className="nav-col__list">
                   {group.links.map((link) => {
-                    const linkActive = isNavLinkActive(
-                      pathname,
-                      link.href,
-                      item.href,
-                    );
+                    const linkActive = isNavLinkActive(pathname, link.href, item.href);
                     return (
                       <li key={link.href}>
                         <Link
                           href={link.href}
                           aria-current={linkActive ? "page" : undefined}
-                          className={[
-                            "flex min-h-9 items-center rounded-lg px-2 text-sm leading-snug no-underline",
-                            linkActive
-                              ? "bg-beige font-semibold text-navy"
-                              : "text-navy/80 hover:bg-beige hover:text-navy",
-                          ].join(" ")}
+                          className="nav-link"
                           onClick={closeMenu}
                         >
-                          {link.label}
+                          <span className="nav-link__label">{link.label}</span>
+                          {linkActive ? <span className="nav-link__here">현재</span> : <NavArrow />}
                         </Link>
                       </li>
                     );

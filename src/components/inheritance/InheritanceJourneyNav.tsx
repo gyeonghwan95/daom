@@ -46,7 +46,7 @@ export function InheritanceJourneyNav({
         </Link>
       </div>
 
-      <ol className="mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ol className="scroll-rail scroll-fade-x mt-4 flex gap-2 overflow-x-auto pb-1">
         {INHERITANCE_JOURNEY_STAGES.map((stage) => {
           const active = stage.id === current.id;
           return (

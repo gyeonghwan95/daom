@@ -12,6 +12,8 @@ import { PageMorphTracker } from "@/components/motion/PageMorphTracker";
 import { SituationResume } from "@/components/consultation/SituationResume";
 import { LuxuryCursor } from "@/components/motion/LuxuryCursor";
 import { PaperSheen } from "@/components/motion/PaperSheen";
+import { HoverTip } from "@/components/ux/HoverTip";
+import { DateFieldOpener } from "@/components/ux/DateFieldOpener";
 import "./globals.css";
 import "./noto-sans-kr-subset.css";
 
@@ -100,6 +102,9 @@ export default function RootLayout({
             {/* 데스크톱 마우스 커서 장식(마우스·움직임 허용일 때만) */}
             <LuxuryCursor />
             <PaperSheen />
+            {/* 사이트 말풍선(data-tip) · 날짜 칸 어디를 눌러도 달력 */}
+            <HoverTip />
+            <DateFieldOpener />
           </PublicOnly>
         </AppClientShell>
       </body>

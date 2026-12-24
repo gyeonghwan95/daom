@@ -190,7 +190,7 @@ function DeadlineTool({
     todayYmd,
     () => undefined,
   );
-  const maxDate = allowFuture ? undefined : today;
+  const maxDate = allowFuture ? "9999-12-31" : today;
 
   const run = async (next: string) => {
     if (!next) {
@@ -242,6 +242,7 @@ function DeadlineTool({
             max={maxDate}
             className="form-control hero-pick__input"
             value={shownValue}
+            data-empty={shownValue ? undefined : ""}
             onChange={(event) => {
               setTouched(true);
               setValue(event.target.value);

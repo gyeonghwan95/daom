@@ -73,7 +73,7 @@ export function SeoContentCarousel({
 
       <ul
         ref={listRef}
-        className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-2 [scrollbar-width:thin] motion-reduce:scroll-auto"
+        className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scroll-rail px-1 pb-2 motion-reduce:scroll-auto"
       >
         {items.map((item) => (
           <SeoCarouselCard key={item.id} item={item} />

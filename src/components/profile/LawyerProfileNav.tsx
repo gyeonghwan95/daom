@@ -21,7 +21,7 @@ export function LawyerProfileNav({ className = "" }: { className?: string }) {
   const current = normalizeNavPath(usePathname() ?? "/");
   return (
     <nav aria-label="안윤정 법무사 더 알아보기" className={`print:hidden ${className}`.trim()}>
-      <ul className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      <ul className="scroll-rail scroll-fade-x -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {LINKS.map((l) => {
           const active = current === l.href;
           return (

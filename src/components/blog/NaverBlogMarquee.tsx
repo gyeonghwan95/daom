@@ -23,7 +23,7 @@ export function NaverBlogMarquee({ slides, blogUrl }: NaverBlogMarqueeProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="naver-blog-marquee__card group"
-            title={slide.alt}
+            data-tip={slide.alt && slide.alt !== slide.label ? slide.alt : undefined}
           >
             <span className="naver-blog-marquee__image-wrap">
               <Image

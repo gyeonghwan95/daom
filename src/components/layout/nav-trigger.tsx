@@ -1,4 +1,4 @@
-/** 데스크톱 주 메뉴 트리거 공통 스타일(일반 드롭다운·협업 메가메뉴·단일 링크). */
+/** 데스크톱 주 메뉴 트리거 공통 스타일(일반 드롭다운·협업 메가메뉴·단일 링크). 모양은 globals.css .nav-trigger */
 export function NavChevron({ open }: { open: boolean }) {
   return (
     <svg
@@ -7,21 +7,23 @@ export function NavChevron({ open }: { open: boolean }) {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden
-      className={[
-        "ml-1 shrink-0 text-navy/70 transition-transform duration-200 motion-reduce:transition-none",
-        open ? "rotate-180" : "",
-      ].join(" ")}
+      className={`nav-trigger__chevron${open ? " is-open" : ""}`}
     >
       <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function desktopLinkClass(active: boolean) {
-  return [
-    "inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-2 text-[0.875rem] transition-colors duration-200 xl:min-h-11 xl:px-3 xl:text-[0.9375rem]",
-    active
-      ? "bg-beige font-semibold text-navy shadow-sm ring-1 ring-inset ring-navy/10"
-      : "font-medium text-navy/75 hover:bg-beige/70 hover:text-navy",
-  ].join(" ");
+/** active: 지금 페이지가 이 메뉴 아래, open: 드롭다운이 열림 */
+export function desktopLinkClass(active: boolean, open = false) {
+  return `nav-trigger${active ? " is-active" : ""}${open ? " is-open" : ""}`;
+}
+
+/** 드롭다운 링크 끝 화살표(올리면 오른쪽으로 살짝 나온다) */
+export function NavArrow() {
+  return (
+    <svg className="nav-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }

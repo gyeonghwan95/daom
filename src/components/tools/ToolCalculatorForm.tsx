@@ -179,8 +179,10 @@ export function ToolCalculatorForm({
                 id="knownDate"
                 type="date"
                 min="1900-01-01"
+                max="9999-12-31"
                 className={inputClass}
                 value={String(input.knownDate ?? "")}
+                data-empty={input.knownDate ? undefined : ""}
                 onChange={(e) => setField("knownDate", e.target.value)}
                 aria-describedby="knownDate-help"
                 required
@@ -203,8 +205,10 @@ export function ToolCalculatorForm({
             id="deathDate"
             type="date"
             min="1900-01-01"
+            max="9999-12-31"
             className={inputClass}
             value={String(input.deathDate ?? "")}
+            data-empty={input.deathDate ? undefined : ""}
             onChange={(e) => setField("deathDate", e.target.value)}
             required
           />
@@ -422,8 +426,11 @@ export function ToolCalculatorForm({
           <input
             id="changeDate"
             type="date"
+            min="1900-01-01"
+            max="9999-12-31"
             className={inputClass}
             value={String(input.changeDate ?? "")}
+            data-empty={input.changeDate ? undefined : ""}
             onChange={(e) => setField("changeDate", e.target.value)}
             required
           />
@@ -438,8 +445,11 @@ export function ToolCalculatorForm({
           <input
             id="moveDate"
             type="date"
+            min="1900-01-01"
+            max="9999-12-31"
             className={inputClass}
             value={String(input.moveDate ?? "")}
+            data-empty={input.moveDate ? undefined : ""}
             onChange={(e) => setField("moveDate", e.target.value)}
             required
           />
@@ -454,8 +464,11 @@ export function ToolCalculatorForm({
           <input
             id="leaseEndDate"
             type="date"
+            min="1900-01-01"
+            max="9999-12-31"
             className={inputClass}
             value={String(input.leaseEndDate ?? "")}
+            data-empty={input.leaseEndDate ? undefined : ""}
             onChange={(e) => setField("leaseEndDate", e.target.value)}
             required
           />

@@ -27,7 +27,7 @@ export const SiteSearchButton = forwardRef<
       aria-label={open ? "사이트 전체 검색 닫기" : "사이트 전체 검색 열기"}
       aria-expanded={open}
       aria-controls={open ? "site-search-drawer" : undefined}
-      title={open ? "검색 닫기" : "사이트 검색"}
+      data-tip={open ? "검색 닫기" : "사이트 검색"}
       onClick={onClick}
     >
       {open ? <SearchCloseIcon /> : <SearchIcon />}
