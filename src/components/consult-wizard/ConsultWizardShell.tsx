@@ -84,6 +84,7 @@ export function ConsultWizardShell() {
     presetSituationIds,
     note: presetNote,
     checklist: presetChecklist,
+    highlights: presetHighlights,
   } = useQuickInquiry();
   const reducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -105,7 +106,7 @@ export function ConsultWizardShell() {
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
   const resetKey = open
-    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}`
+    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}\0${presetHighlights}`
     : "";
   const [appliedResetKey, setAppliedResetKey] = useState("");
 
@@ -124,7 +125,11 @@ export function ConsultWizardShell() {
         situationNote: saved?.situationNote || "",
         entryNote: presetNote || "",
         checklistNote: presetChecklist || "",
-        step: presetSituationIds.length || presetNote || presetChecklist ? 1 : migrateWizardStep(saved?.step),
+        highlightsNote: presetHighlights || "",
+        step:
+          presetSituationIds.length || presetNote || presetChecklist || presetHighlights
+            ? 1
+            : migrateWizardStep(saved?.step),
       }),
     );
     setPhase("form");
@@ -586,6 +591,19 @@ export function ConsultWizardShell() {
                     type="button"
                     className="consult-wizard__checklist-remove"
                     onClick={() => update({ checklistNote: "" })}
+                  >
+                    빼고 보내기
+                  </button>
+                </div>
+              ) : null}
+              {draft.highlightsNote ? (
+                <div className="consult-wizard__checklist">
+                  <p className="consult-wizard__checklist-title">이 글에서 읽은 핵심 문장이 함께 전달됩니다</p>
+                  <p className="consult-wizard__checklist-body">{draft.highlightsNote}</p>
+                  <button
+                    type="button"
+                    className="consult-wizard__checklist-remove"
+                    onClick={() => update({ highlightsNote: "" })}
                   >
                     빼고 보내기
                   </button>

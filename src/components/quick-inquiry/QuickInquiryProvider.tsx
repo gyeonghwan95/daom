@@ -31,6 +31,8 @@ export type QuickInquiryOpenOptions = {
   note?: string;
   /** 본문 "내 서류 체크"에서 표시한 결과(있는 서류·아직 없는 서류) — 고객에게도 상담 창에 보인다 */
   checklist?: string;
+  /** 본문에서 그어진 핵심 밑줄 문장(KeyLines 끝 카드) — 고객에게도 상담 창에 보인다 */
+  highlights?: string;
 };
 
 type QuickInquiryContextValue = {
@@ -41,6 +43,7 @@ type QuickInquiryContextValue = {
   presetSituationIds: ConsultSituationId[];
   note: string;
   checklist: string;
+  highlights: string;
   openInquiry: (options?: QuickInquiryOpenOptions) => void;
   closeInquiry: () => void;
 };
@@ -86,6 +89,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
   >([]);
   const [note, setNote] = useState("");
   const [checklist, setChecklist] = useState("");
+  const [highlights, setHighlights] = useState("");
 
   const openInquiry = useCallback((options?: QuickInquiryOpenOptions) => {
     const meta = resolvePageMeta(options);
@@ -100,6 +104,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
     setPresetSituationIds(presets);
     setNote(options?.note?.trim() ?? "");
     setChecklist(options?.checklist?.trim() ?? "");
+    setHighlights(options?.highlights?.trim() ?? "");
     setOpen(true);
 
     trackConsultEvent({
@@ -185,6 +190,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       presetSituationIds,
       note,
       checklist,
+      highlights,
       openInquiry,
       closeInquiry,
     }),
@@ -196,6 +202,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       presetSituationIds,
       note,
       checklist,
+      highlights,
       openInquiry,
       closeInquiry,
     ],

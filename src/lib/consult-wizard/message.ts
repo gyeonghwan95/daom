@@ -24,6 +24,8 @@ export type ConsultWizardDraft = {
   entryNote?: string;
   /** 본문 "내 서류 체크" 결과(있는 서류·아직 없는 서류) — 고객이 직접 표시한 내용 */
   checklistNote?: string;
+  /** 본문에서 읽으며 그어진 핵심 밑줄 문장 — 고객이 보고 보내기로 한 내용 */
+  highlightsNote?: string;
 };
 
 function labelDocs(ids: string[]): string {
@@ -63,6 +65,10 @@ export function buildConsultMessage(draft: ConsultWizardDraft): string {
     lines.push(`페이지 서류 체크: ${draft.checklistNote.trim()}`);
   }
 
+  if (draft.highlightsNote?.trim()) {
+    lines.push(`본문 밑줄 핵심: ${draft.highlightsNote.trim()}`);
+  }
+
   if (draft.entryNote?.trim()) {
     lines.push(`(문의 시작 위치: ${draft.entryNote.trim()})`);
   }
@@ -95,6 +101,7 @@ export function buildConsultSummaryLines(draft: ConsultWizardDraft): {
       value: labelDocs(draft.documentIds),
     },
     ...(draft.checklistNote?.trim() ? [{ label: "서류 체크", value: draft.checklistNote.trim() }] : []),
+    ...(draft.highlightsNote?.trim() ? [{ label: "읽은 핵심", value: draft.highlightsNote.trim() }] : []),
     { label: "성함", value: draft.name.trim() || "-" },
     { label: "연락처", value: draft.contact.trim() || "-" },
     { label: "선호 연락", value: `${pref} · ${time}` },

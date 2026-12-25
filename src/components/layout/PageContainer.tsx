@@ -8,6 +8,7 @@ import { RailDocument } from "@/components/readability/RailDocument";
 import { TermPeek } from "@/components/trust/TermPeek";
 import { InkReveal } from "@/components/motion/InkReveal";
 import { MarginNotes } from "@/components/readability/MarginNotes";
+import { KeyLines } from "@/components/readability/KeyLines";
 
 export function PageContainer({
   children,
@@ -24,6 +25,8 @@ export function PageContainer({
             {/* 말미 비용 문의·상담 전화는 본문 열 안에 둔다(좌측 패널 열과 겹치지 않게) */}
             <PageSectionNavLayout articleFirst={articleFirst}>
               {children}
+              {/* 읽는 만큼 그어지는 핵심 밑줄 + 요약 ↔ 본문 연결 + 글 끝 '이 글의 핵심 n가지' 카드(화면 준비 뒤에만) */}
+              <KeyLines />
               <MainContactPhone />
             </PageSectionNavLayout>
           </div>

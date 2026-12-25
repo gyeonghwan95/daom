@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import type { GlossaryPeekTerm } from "@/lib/glossary/peek-data";
+import { createPeekCard } from "@/lib/ux/peek-card";
 
 /**
  * 법률 용어 미리보기 카드 — 본문에 처음 나오는 "한정승인·근저당·임차권등기명령" 같은 용어에 금빛 점선을 긋고,
@@ -11,15 +12,14 @@ import type { GlossaryPeekTerm } from "@/lib/glossary/peek-data";
  * - 서버 HTML 글자는 그대로다. 화면 준비 뒤 글자 노드를 나눠 그 용어만 <button>으로 감싼다(글자·순서 동일).
  * - 용어 목록(33개)은 처음 불러오는 묶음에 없다 — 화면이 한가해진 뒤 따로 불러온다.
  * - 한 페이지에 용어마다 처음 한 번, 모두 8개까지. 링크·단추·제목·표 머리·직접 꾸민 부품 안은 건드리지 않는다.
+ * - 핵심 밑줄 문장(.key-line) 안도 건드리지 않는다 — 점선이 그어지는 밑줄과 겹친다. 카드 동작은 lib/ux/peek-card.ts.
  * - 용어 페이지(/glossary/…) 자신의 용어, 페이지 제목에 든 용어는 감싸지 않는다. 한 문단에 둘까지.
  */
 
 const SKIP =
-  "a, button, label, summary, form, nav, header:not(.readability-hero), footer, aside, dialog, figure, [popover], thead, h1, h2, h3, h4, .case-file, .heir-tree, .doc-check, .inline-deadline, .consult-wizard, .credential, .registry-map, .registry-change, .privacy-path, .law-ref, .my-case-chip, .term-peek, [data-no-law-ref], [data-no-term-peek]";
+  "a, button, label, summary, form, nav, header:not(.readability-hero), footer, aside, dialog, figure, [popover], thead, h1, h2, h3, h4, .case-file, .heir-tree, .doc-check, .inline-deadline, .consult-wizard, .credential, .registry-map, .registry-change, .privacy-path, .law-ref, .my-case-chip, .due-peek, .key-line, .term-peek, [data-no-law-ref], [data-no-term-peek]";
 const BLOCKS = "p, li, dd, td, .faq-accordion__body";
 const MAX_TERMS = 8;
-const OPEN_DELAY = 160;
-const CLOSE_DELAY = 220;
 
 type Found = { node: Text; index: number; length: number; term: GlossaryPeekTerm };
 
@@ -40,126 +40,27 @@ export function TermPeek() {
     const root = document.getElementById("main-content");
     if (!root) return;
     let cancelled = false;
-    let card: HTMLDivElement | null = null;
-    let active: HTMLButtonElement | null = null;
-    let openTimer = 0;
-    let closeTimer = 0;
     let terms: GlossaryPeekTerm[] = [];
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-
-    const ensureCard = () => {
-      if (card) return card;
-      card = document.createElement("div");
-      card.className = "term-peek-card";
-      card.id = "term-peek-card";
-      // popover(최상위 층)로 띄우면 고급 커서가 카드 뒤로 숨어 기본 커서로 바뀐다 — 마우스를 올릴 때마다 뜨는 카드라 일반 고정 층으로 둔다
-      card.setAttribute("role", "tooltip");
-      card.setAttribute("aria-hidden", "true");
-      card.innerHTML =
-        '<span class="term-peek-card__kicker">용어 풀이</span><strong class="term-peek-card__term"></strong><span class="term-peek-card__body"></span><a class="term-peek-card__link"></a>';
-      card.addEventListener("pointerenter", () => window.clearTimeout(closeTimer));
-      card.addEventListener("pointerleave", (event) => {
-        if (event.pointerType === "mouse") scheduleClose();
-      });
-      document.body.append(card);
-      return card;
-    };
-
-    const place = () => {
-      if (!card || !active) return;
-      const r = active.getBoundingClientRect();
-      const w = card.offsetWidth;
-      const h = card.offsetHeight;
-      const gap = 10;
-      const vw = document.documentElement.clientWidth;
-      const above = r.top - h - gap > 72;
-      const top = above ? r.top - h - gap : r.bottom + gap;
-      const center = r.left + r.width / 2;
-      const left = Math.min(vw - w - 12, Math.max(12, center - w / 2));
-      card.style.top = `${Math.round(top)}px`;
-      card.style.left = `${Math.round(left)}px`;
-      card.style.setProperty("--peek-x", `${Math.round(center - left)}px`);
-      card.dataset.side = above ? "top" : "bottom";
-    };
-
-    const open = (button: HTMLButtonElement) => {
-      const index = Number(button.dataset.termIndex);
-      const term = terms[index];
-      if (!term) return;
-      const el = ensureCard();
-      if (active && active !== button) active.setAttribute("aria-expanded", "false");
-      active = button;
-      button.setAttribute("aria-expanded", "true");
-      (el.querySelector(".term-peek-card__term") as HTMLElement).textContent = term.term;
-      (el.querySelector(".term-peek-card__body") as HTMLElement).textContent = term.definition;
-      const link = el.querySelector(".term-peek-card__link") as HTMLAnchorElement;
-      link.href = term.path;
-      link.textContent = `${term.term} 자세히 보기`;
-      el.removeAttribute("aria-hidden");
-      place();
-      el.classList.add("is-open");
-    };
-
-    const close = () => {
-      window.clearTimeout(openTimer);
-      if (active) active.setAttribute("aria-expanded", "false");
-      active = null;
-      if (card) {
-        card.classList.remove("is-open");
-        card.setAttribute("aria-hidden", "true");
-      }
-    };
-
-    const scheduleClose = () => {
-      window.clearTimeout(closeTimer);
-      closeTimer = window.setTimeout(close, CLOSE_DELAY);
-    };
-
-    const findTerm = (target: EventTarget | null) =>
-      (target as Element | null)?.closest?.<HTMLButtonElement>("button.term-peek") ?? null;
-
-    const onOver = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !finePointer.matches) return;
-      const button = findTerm(event.target);
-      if (!button) return;
-      window.clearTimeout(closeTimer);
-      window.clearTimeout(openTimer);
-      openTimer = window.setTimeout(() => open(button), active ? 0 : OPEN_DELAY);
-    };
-
-    const onOut = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      if (!findTerm(event.target)) return;
-      window.clearTimeout(openTimer);
-      scheduleClose();
-    };
-
-    const onClick = (event: MouseEvent) => {
-      const button = findTerm(event.target);
-      if (!button) return;
-      event.preventDefault();
-      if (active === button && card?.classList.contains("is-open")) close();
-      else open(button);
-    };
-
-    const onDocDown = (event: PointerEvent) => {
-      if (!active) return;
-      const target = event.target as Element | null;
-      if (target?.closest(".term-peek-card") || findTerm(target)) return;
-      close();
-    };
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && active) {
-        const button = active;
-        close();
-        button.focus();
-      }
-    };
-
-    const onMove = () => {
-      if (active) place();
-    };
+    const card = createPeekCard({
+      root,
+      trigger: "button.term-peek",
+      id: "term-peek-card",
+      className: "term-peek-card",
+      build: (el) => {
+        el.innerHTML =
+          '<span class="term-peek-card__kicker">용어 풀이</span><strong class="term-peek-card__term"></strong><span class="term-peek-card__body"></span><a class="term-peek-card__link"></a>';
+      },
+      fill: (button, el) => {
+        const term = terms[Number(button.dataset.termIndex)];
+        if (!term) return false;
+        (el.querySelector(".term-peek-card__term") as HTMLElement).textContent = term.term;
+        (el.querySelector(".term-peek-card__body") as HTMLElement).textContent = term.definition;
+        const link = el.querySelector(".term-peek-card__link") as HTMLAnchorElement;
+        link.href = term.path;
+        link.textContent = `${term.term} 자세히 보기`;
+        return true;
+      },
+    });
 
     const wrap = () => {
       if (cancelled) return;
@@ -248,28 +149,10 @@ export function TermPeek() {
     };
     const timer = window.setTimeout(() => idle(() => void start()), 900);
 
-    root.addEventListener("pointerover", onOver);
-    root.addEventListener("pointerout", onOut);
-    root.addEventListener("click", onClick);
-    document.addEventListener("pointerdown", onDocDown);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onMove, { passive: true });
-    window.addEventListener("resize", onMove);
-
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      window.clearTimeout(openTimer);
-      window.clearTimeout(closeTimer);
-      root.removeEventListener("pointerover", onOver);
-      root.removeEventListener("pointerout", onOut);
-      root.removeEventListener("click", onClick);
-      document.removeEventListener("pointerdown", onDocDown);
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onMove);
-      window.removeEventListener("resize", onMove);
-      close();
-      card?.remove();
+      card.destroy();
       unwrap();
     };
   }, [pathname]);

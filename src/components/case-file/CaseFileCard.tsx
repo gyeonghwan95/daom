@@ -9,7 +9,6 @@ import {
   CASE_FILE_CONFIGS,
   OUTSIDE_BUSAN,
   resolvePlace,
-  type CaseFileConfig,
   type CaseFileKind,
 } from "@/lib/case-file/kinds";
 import {
@@ -20,7 +19,7 @@ import {
   subscribeCaseFileStore,
   type CaseFileAnswers,
 } from "@/lib/case-file/memory";
-import { parseKrDate, parseYmd, saleDeadline } from "@/lib/home-hero-scene";
+import { computeCaseFileRows, type CaseFileRow } from "@/lib/case-file/rows";
 import {
   clearSituationMemory,
   dateToYmd,
@@ -35,7 +34,7 @@ import type { BusanRegistryOfficeId } from "@/lib/geo/busan-registry";
 
 export type CaseFilePhoto = { src: string; srcSet?: string; label: string };
 
-type Row = { label: string; date: string; note?: string };
+type Row = CaseFileRow;
 
 const QUESTION_COUNT = 3;
 
@@ -55,33 +54,6 @@ function ddayParts(days: number): { lead: string; num: string; tail: string } {
   if (days === 0) return { lead: "", num: "오늘", tail: "까지" };
   if (days > 0) return { lead: "D-", num: String(days), tail: "" };
   return { lead: "", num: String(-days), tail: "일 지남" };
-}
-
-async function computeRows(config: CaseFileConfig, value: string): Promise<{ rows?: Row[]; error?: string }> {
-  const q = config.date;
-  if (q.kind === "sale") {
-    const base = parseYmd(value);
-    if (!base) return { error: `${q.label}을 연-월-일로 골라 주세요.` };
-    return {
-      rows: [
-        {
-          label: "취득세 신고·납부와 소유권이전등기 신청 기한",
-          date: dateToYmd(saleDeadline(base)),
-          note: "잔금일부터 60일",
-        },
-      ],
-    };
-  }
-  const { runToolCalculator } = await import("@/lib/tools/calculators");
-  const result = runToolCalculator(q.calculatorType, { [q.field]: value, ...(q.extra ?? {}) });
-  if (result.invalid) return { error: result.summary };
-  const rows: Row[] = [];
-  for (const item of result.timeline ?? []) {
-    if (!q.rows.test(item.label)) continue;
-    const date = parseKrDate(item.date);
-    if (date) rows.push({ label: item.label, date: dateToYmd(date), note: item.note });
-  }
-  return rows.length ? { rows } : { error: "날짜를 다시 확인해 주세요." };
 }
 
 /** 정리표에 크게 쓰는 기한 — 아직 남은 것 가운데 가장 가까운 것, 다 지났으면 가장 최근 것 */
@@ -243,7 +215,7 @@ export function CaseFileCard({
     }
     setBusy(true);
     try {
-      const out = await computeRows(config, value);
+      const out = await computeCaseFileRows(config, value);
       if (out.error || !out.rows) {
         setError(out.error ?? "날짜를 다시 확인해 주세요.");
         return;

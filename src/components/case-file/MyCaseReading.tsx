@@ -10,7 +10,10 @@ import {
   type CaseFilePlaceMode,
 } from "@/lib/case-file/kinds";
 import { readCaseFileStore, subscribeCaseFileStore, type CaseFileAnswers } from "@/lib/case-file/memory";
+import { computeCaseFileRows, type CaseFileRow } from "@/lib/case-file/rows";
+import { createPeekCard } from "@/lib/ux/peek-card";
 import {
+  dateToYmd,
   daysFromToday,
   readSituationMemory,
   subscribeSituationMemory,
@@ -26,6 +29,10 @@ import {
  *   칩만 문단 끝에 덧붙인다(LawRefEnhancer와 같은 방식). 칩을 누르면 위의 정리표로 돌아간다.
  * - 정리표가 있는 페이지(data-case-file)에서, 이 기기에 저장된 답이 있을 때만 켠다. 답을 고치거나 지우면 바로 다시 그린다.
  * - 날짜는 정리표가 계산해 저장한 줄(rows)을 그대로 쓴다 — 계산을 두 번 하지 않아 정리표와 어긋나지 않는다.
+ *
+ * 아직 답이 없는 분(미리보기, 2026-12-25): 같은 기한 말("3개월")을 작은 단추로 감싸, 올리거나 누르면
+ * "돌아가신 날을 오늘로 두면 2027.03.25까지 · D-90" 카드가 뜬다. 카드의 "내 날짜로 계산하기"는 위 정리표 날짜 칸으로 데려간다.
+ * 오늘 날짜로 정리표와 같은 함수(computeCaseFileRows)를 돌려 셈한다. 답을 남기면 미리보기를 걷고 위의 '내 기준' 표시로 바뀐다.
  */
 
 type Rule = {
@@ -55,6 +62,8 @@ const SKIP =
 
 const BLOCKS = "p, li, dd, td, .faq-accordion__body";
 const MAX_CHIPS = 4;
+/** 미리보기 단추 — 기한마다 처음 한 곳, 페이지에 둘까지 */
+const MAX_PREVIEWS = 2;
 const MAX_PLACE_MARKS = 3;
 const HIGHLIGHT = "daom-mine";
 
@@ -140,6 +149,14 @@ function bodyBlocks(root: HTMLElement): HTMLElement[] {
   return [...out.filter((el) => !folded(el)), ...out.filter(folded)];
 }
 
+/** 받침이 있으면 "을", 없으면 "를" */
+function objectJosa(word: string): string {
+  const code = word.charCodeAt(word.length - 1) - 0xac00;
+  return code >= 0 && code <= 11171 && code % 28 !== 0 ? "을" : "를";
+}
+
+type Preview = { row: CaseFileRow; baseLabel: string };
+
 function makeChip(kicker: string, main: string, tail: string | null, title: string): HTMLButtonElement {
   const chip = document.createElement("button");
   chip.type = "button";
@@ -183,9 +200,42 @@ export function MyCaseReading() {
     if (!root) return;
     let observer: IntersectionObserver | null = null;
     let timers: number[] = [];
+    let generation = 0;
+    let previews: Preview[] = [];
     const steps = [`${HIGHLIGHT}-1`, `${HIGHLIGHT}-2`, HIGHLIGHT];
 
+    const peek = createPeekCard({
+      root,
+      trigger: "button.due-peek",
+      id: "due-peek-card",
+      className: "term-peek-card due-peek-card",
+      build: (el) => {
+        el.innerHTML =
+          '<span class="term-peek-card__kicker">오늘 기준으로 세어 보면</span><span class="due-peek-card__base"></span><strong class="due-peek-card__date"><span class="due-peek-card__ymd"></span><span class="due-peek-card__dday"></span></strong><span class="due-peek-card__row"></span><button type="button" class="due-peek-card__go">내 날짜로 계산하기</button>';
+      },
+      fill: (button, el) => {
+        const item = previews[Number(button.dataset.preview)];
+        if (!item) return false;
+        const base = el.querySelector(".due-peek-card__base") as HTMLElement;
+        base.textContent = `${item.baseLabel}${objectJosa(item.baseLabel)} 오늘로 두면`;
+        (el.querySelector(".due-peek-card__ymd") as HTMLElement).textContent = `${dotDate(item.row.date)}까지`;
+        (el.querySelector(".due-peek-card__dday") as HTMLElement).textContent = ddayText(item.row.date);
+        (el.querySelector(".due-peek-card__row") as HTMLElement).textContent = item.row.note
+          ? `${item.row.label} · ${item.row.note}`
+          : item.row.label;
+        return true;
+      },
+    });
+
     const clear = () => {
+      generation += 1;
+      peek.close();
+      previews = [];
+      root.querySelectorAll<HTMLButtonElement>("button.due-peek").forEach((button) => {
+        const parent = button.parentNode;
+        button.replaceWith(...button.childNodes);
+        parent?.normalize();
+      });
       observer?.disconnect();
       observer = null;
       timers.forEach((timer) => window.clearTimeout(timer));
@@ -194,13 +244,51 @@ export function MyCaseReading() {
       steps.forEach((name) => registry?.delete(name));
     };
 
+    /** 답이 없는 분: 오늘을 기준일로 셈한 날짜를 기한 말 위 카드로 보여 준다 */
+    const preview = async (kind: CaseFileKind, token: number) => {
+      const config = CASE_FILE_CONFIGS[kind];
+      const today = dateToYmd(new Date());
+      const { rows } = await computeCaseFileRows(config, today).catch(() => ({ rows: undefined }));
+      if (token !== generation || !rows?.length) return;
+      const blocks = bodyBlocks(root);
+      for (const rule of RULES[kind] ?? []) {
+        if (previews.length >= MAX_PREVIEWS) break;
+        const row = rows.find((item) => rule.row.test(item.label));
+        // 기준일과 같은 날인 줄(전세 '계약 만료일')은 셈할 것이 없다
+        if (!row || row.date === today) continue;
+        for (const block of blocks) {
+          const text = block.textContent ?? "";
+          if (!rule.phrase.test(text) || !rule.context.test(text)) continue;
+          const range = findRange(block, rule.phrase);
+          if (!range) continue;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "due-peek";
+          button.dataset.preview = String(previews.length);
+          button.setAttribute("aria-expanded", "false");
+          button.setAttribute("aria-controls", "due-peek-card");
+          try {
+            range.surroundContents(button);
+          } catch {
+            continue;
+          }
+          button.setAttribute("aria-label", `${button.textContent ?? ""} — 오늘 기준 날짜 보기`);
+          previews.push({ row, baseLabel: config.date.label });
+          break;
+        }
+      }
+    };
+
     const run = () => {
       clear();
       const card = root.querySelector<HTMLElement>("[data-case-file]");
       const kind = card?.dataset.caseFile as CaseFileKind | undefined;
       if (!kind || !CASE_FILE_CONFIGS[kind]) return;
       const answers = answersFor(kind);
-      if (!answers) return;
+      if (!answers) {
+        void preview(kind, generation);
+        return;
+      }
       const blocks = bodyBlocks(root);
       const marks: { block: HTMLElement; range: Range; chip: HTMLButtonElement | null }[] = [];
       const chipCount = () => marks.filter((mark) => mark.chip).length;
@@ -306,6 +394,24 @@ export function MyCaseReading() {
       new Set(marks.map((mark) => mark.block)).forEach((block) => observer?.observe(block));
     };
 
+    // 미리보기 카드의 "내 날짜로 계산하기" — 정리표 날짜 칸으로 가서 초점을 둔다
+    const onGo = (event: MouseEvent) => {
+      if (!(event.target as Element | null)?.closest(".due-peek-card__go")) return;
+      peek.close();
+      const card = root.querySelector<HTMLElement>("[data-case-file]");
+      if (!card) return;
+      const input = card.querySelector<HTMLInputElement>('input[type="date"]');
+      const target = input && input.offsetParent !== null ? input : card;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+      if (target === input) input.focus({ preventScroll: true });
+      const paper = card.querySelector<HTMLElement>(".case-file__paper");
+      paper?.classList.remove("is-called");
+      void paper?.offsetWidth;
+      paper?.classList.add("is-called");
+      timers.push(window.setTimeout(() => paper?.classList.remove("is-called"), 1900));
+    };
+
     // 칩을 누르면 위의 정리표로
     const onClick = (event: MouseEvent) => {
       const chip = (event.target as Element | null)?.closest(".my-case-chip");
@@ -327,12 +433,15 @@ export function MyCaseReading() {
     const unsubscribeFile = subscribeCaseFileStore(run);
     const unsubscribeHome = subscribeSituationMemory(run);
     root.addEventListener("click", onClick);
+    document.addEventListener("click", onGo);
     return () => {
       window.clearTimeout(timer);
       unsubscribeFile();
       unsubscribeHome();
       root.removeEventListener("click", onClick);
+      document.removeEventListener("click", onGo);
       clear();
+      peek.destroy();
     };
   }, [pathname]);
 
