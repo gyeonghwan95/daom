@@ -87,7 +87,7 @@ export const HERO_SITUATIONS: readonly HeroSituation[] = [
     },
     docGroup: "inheritance",
     preset: "family-passed",
-    guide: { href: "/상속", label: "상속 안내 전체 보기" },
+    guide: { href: "/부산상속법무사", label: "부산 상속 법무사 안내 보기" },
     resumeOn: /상속|한정승인|inheritance/,
   },
   {

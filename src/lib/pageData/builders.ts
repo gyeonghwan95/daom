@@ -39,6 +39,7 @@ import {
   PERSONAL_BANKRUPTCY_SUPPORT_MODULES,
   PERSONAL_REHAB_CHAMPION_MODULES,
 } from "@/data/seo/high-intent-rehab-modules";
+import { resolveSearchIntentParent } from "./search-intent-parent";
 import { buildMetaDescription, buildMetaTitle } from "./seo";
 import { createPageData } from "./template-helpers";
 import type { PageCategory, PageData, PageSection } from "./types";
@@ -661,7 +662,7 @@ export function buildPageDataFromLocalLanding(
                     label: page.breadcrumbParent.label,
                     href: page.breadcrumbParent.href,
                   }
-                : { label: "관련 안내", href: "/search-guides" },
+                : resolveSearchIntentParent(page.slug, page.serviceSlug),
               { label: page.title },
             ]
           : page.pageType === "b2b-collaboration"

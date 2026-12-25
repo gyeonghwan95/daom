@@ -5,8 +5,8 @@
  */
 import type { ServiceFaq } from "@/types/service";
 
-export const busanInheritanceHubReviewedOn = "2026-12-14";
-export const busanInheritanceHubReviewedLabel = "2026년 12월 14일";
+export const busanInheritanceHubReviewedOn = "2026-12-25";
+export const busanInheritanceHubReviewedLabel = "2026년 12월 25일";
 
 /** 렌더용 추가 요약 — topic.summaryParagraphs와 중복되지 않게 짧게만 */
 export const championExtraSummaryParagraphs: string[] = [

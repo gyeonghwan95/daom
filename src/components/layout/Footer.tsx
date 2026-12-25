@@ -26,6 +26,10 @@ const FOOTER_QUICK_LINKS = [
         { href: "/센텀법무사", label: "센텀 법무사" },
         { href: "/연제구법무사", label: "연제구 법무사" },
         { href: "/서면법무사", label: "서면 법무사" },
+        // 2026-12-25: 가장 많이 맡는 상속 업무의 부산 담당 페이지 — 어느 글에서든 바로 갈 수 있게 한다.
+        { href: "/부산상속법무사", label: "부산 상속 법무사" },
+        { href: "/부산상속포기", label: "부산 상속포기 법무사" },
+        { href: "/부산상속전문법무사", label: "부산 상속전문 법무사" },
   { href: "/glossary", label: "업무 용어" },
   { href: "/blog", label: "블로그" },
   { href: "/media", label: "언론·활동" },

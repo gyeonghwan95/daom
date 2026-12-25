@@ -469,7 +469,12 @@ export function buildLocalLandingPage(
     ...serviceRegionFaqs,
   ].slice(0, 12);
 
-  const description = `${withRegionLabel(config.regionLabel, `${serviceLabel} 실무 안내`)} — 다옴법무사사무소 안윤정 법무사. ${neighborhoodText} 일대 상담·서류·등기 대리. 전화·카카오톡 상담 가능.`;
+  // 2026-12-25: 상속포기·한정승인은 등기가 아니라 가정법원 신고인데 설명에 '등기 대리'로 나가고 있었다.
+  const workScope =
+    config.serviceSlug === "inheritance-renunciation" || config.serviceSlug === "qualified-acceptance"
+      ? "상담·신고서 작성·가정법원 접수"
+      : "상담·서류·등기 대리";
+  const description = `${withRegionLabel(config.regionLabel, `${serviceLabel} 실무 안내`)} — 다옴법무사사무소 안윤정 법무사. ${neighborhoodText} 일대 ${workScope}. 전화·카카오톡 상담 가능.`;
 
   const ssotGuide = buildJurisdictionGuideForRegionKey(config.regionKey);
   const regionOffice = getRegistryOfficeForRegionKey(config.regionKey);

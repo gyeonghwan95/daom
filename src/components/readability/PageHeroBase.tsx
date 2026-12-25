@@ -44,6 +44,11 @@ export type PageHeroProps = {
   /** 핵심 답변 바로 뒤 '내 사건 정리표' 자리(서버 PageHero가 CaseFileHero를 넣는다 — 해당 업무가 아니면 비어 있다) */
   caseSlot?: ReactNode;
   /**
+   * true면 도입 문단을 신뢰 배지 뒤가 아니라 H1 바로 다음(정리표 앞)에 둔다.
+   * 핵심 답변 카드가 없는 페이지에 정리표가 들어가면 H1 다음이 도구·구 이름 목록이 되어 답변 문장이 뒤로 밀린다(2026-12-25).
+   */
+  leadFirst?: boolean;
+  /**
    * false면 히어로 안의 상담 카드·버튼을 그리지 않는다. 계산기처럼 도구가 본론인 페이지가
    * 도구를 H1 바로 아래에 두고 상담 카드는 도구 뒤에 따로 놓을 때 쓴다(기본 true).
    */
@@ -81,11 +86,19 @@ export function PageHeroBase({
   answerSlot,
   profileSlot,
   caseSlot,
+  leadFirst = false,
   showConsultCtas = true,
   children,
 }: PageHeroProps) {
   const descriptions =
     introParagraphs.length > 0 ? introParagraphs : intro ? [intro] : [];
+
+  const leadBlock =
+    descriptions.length > 0 ? (
+      <div className="mt-4 md:mt-5">
+        <ProseParagraphs paragraphs={descriptions.slice(0, 2)} />
+      </div>
+    ) : null;
 
   const titleBlock = (
     <>
@@ -98,6 +111,7 @@ export function PageHeroBase({
       <h1 className="page-title">{h1}</h1>
       {/* 검색 AI가 H1 다음 문장을 답으로 읽으므로 결론·한눈 표를 신뢰 배지보다 먼저 둔다(2026-11-19) */}
       {answerSlot}
+      {leadFirst ? leadBlock : null}
       {/* 질문 세 개로 기한·접수처·준비를 정리하는 첫 화면 도구(2026-12-22) — 업무 페이지에서만 그려진다 */}
       {caseSlot}
       {/* 휴대폰: 이 글에서 묻기(넓은 화면은 왼쪽 목차 맨 위) — 서버 HTML에는 높이만 잡은 빈 자리 */}
@@ -111,11 +125,7 @@ export function PageHeroBase({
     <>
       <HeroTrustLine />
       <ConsultEmpathyLead />
-      {descriptions.length > 0 ? (
-        <div className="mt-4 md:mt-5">
-          <ProseParagraphs paragraphs={descriptions.slice(0, 2)} />
-        </div>
-      ) : null}
+      {leadFirst ? null : leadBlock}
       {/* 업체 추천형 검색 페이지에만: 도입 문단 뒤에 사무소 사실 묶음(OfficeProfileCard) */}
       {profileSlot}
       {children}
