@@ -40,7 +40,7 @@ export function ShowcaseImageCard({
       }`}
       whileHover={
         clickable
-          ? { y: -6, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }
+          ? { y: -6, transition: { duration: 0.45, ease: [0.2, 0.8, 0.2, 1] } }
           : undefined
       }
     >
@@ -49,7 +49,7 @@ export function ShowcaseImageCard({
           src={image.src}
           alt={image.alt}
           fill
-          className={`object-cover transition-transform duration-700 ease-out ${clickable ? "group-hover:scale-105" : ""}`}
+          className={`object-cover transition-transform duration-[450ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${clickable ? "group-hover:scale-105" : ""}`}
           sizes={`${width}px`}
         />
         <div className="showcase-card__shine pointer-events-none absolute inset-0" aria-hidden />

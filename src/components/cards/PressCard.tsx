@@ -13,14 +13,14 @@ export function PressCard({ article }: PressCardProps) {
   return (
     <Link
       href={getPressArticleHref(article.slug)}
-      className="card-surface group flex h-full flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-lg hover:shadow-navy/5 card-action card-action--media card-action--cued"
+      className="card-surface group flex h-full flex-col overflow-hidden p-0 transition-all duration-[260ms] hover:-translate-y-1 hover:border-navy/20 hover:shadow-lg hover:shadow-navy/5 card-action card-action--media card-action--cued"
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-beige-dark bg-beige">
         <Image
           src={article.image.src}
           alt={article.image.alt}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-[450ms] group-hover:scale-105"
           sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
         />
         <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-navy backdrop-blur-sm sm:bottom-3 sm:left-3 sm:px-3 sm:py-1 sm:text-xs">

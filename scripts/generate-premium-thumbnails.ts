@@ -7,6 +7,7 @@
  * - 메인 갤러리(public/image/cards/gallery), 본문 텍스트 카드(public/image/cards/*.jpg)
  * - 페이지 공유용 og(public/image/og/*.jpg — 4:3 본문 기록 사진은 제외), 자료실 og(public/resources/og)
  * - --hero: 페이지별 4:3 대표 썸네일(public/image/og-pages, 대표 페이지는 public/image/hero) — 본문 시작·og:image·관련 카드
+ * - --lead: 본문 첫 사진(글자 없는 3:2, public/image/lead)과 경로 대응표(src/data/seo/page-lead-photos.ts)
  * - 네이버 블로그 업로드용(reports/naver-15kw-2026-10-14/blog-editor-pack)
  *
  * - 원본 사진의 얼굴·몸은 변형하지 않는다(crop·톤 보정·타이포만).
@@ -218,6 +219,11 @@ async function main() {
   const onlyMissing = process.argv.includes("--missing");
 
   // --hero: 페이지 시작 4:3 대표 썸네일 — 같은 훅 문구, 지역·업무에 맞는 실제 사진
+  // --lead: 본문 첫 사진(글자 없는 3:2) — og:image·카드는 그대로 둔다
+  if (process.argv.includes("--lead")) {
+    await runLead(allJobs, resolve, dry);
+    return;
+  }
   if (process.argv.includes("--hero")) {
     await runHero(allJobs, resolve, { only, outDir, onlyMissing, dry, render });
     return;
@@ -293,6 +299,66 @@ type RenderFn = (o: {
   hero: boolean;
   quality: number;
 }) => Promise<{ buf: Buffer }>;
+
+/**
+ * 본문 첫 사진 — 페이지마다 실제 사진 한 장을 고르고(lead-sources.mjs) 서로 다른 사진만 public/image/lead 에 한 장씩 만든다.
+ * 글자를 굽지 않으므로 여러 페이지가 같은 파일을 함께 쓴다(배포 파일 수를 늘리지 않는다).
+ */
+async function runLead(allJobs: Job[], resolve: (j: Job) => { photo: string; title: string }, dry: boolean) {
+  const lib = await import(pathToFileURL(path.join(LIB, "lead-sources.mjs")).href);
+  const pages = new Map<string, string>();
+  for (const set of ["serp", "hook", "page"]) {
+    for (const j of allJobs) {
+      if (j.set === set && j.url && !pages.has(j.url)) pages.set(j.url, lib.pickLeadPhoto(j.url, resolve(j).photo));
+    }
+  }
+  // 문구 썸네일이 없어 표지 사진 한 장을 함께 쓰던 페이지
+  for (const url of JSON.parse(readFileSync(path.join(LIB, "lead-extra.json"), "utf8")) as string[]) {
+    if (!pages.has(url)) pages.set(url, lib.pickLeadPhoto(url, ""));
+  }
+  const uses = new Map<string, number>();
+  for (const photo of pages.values()) uses.set(photo, (uses.get(photo) ?? 0) + 1);
+  const photos = [...uses.keys()].sort((a, b) => lib.leadId(a).localeCompare(lib.leadId(b), "ko"));
+  console.log(photos.map((p) => `${uses.get(p)}\t${lib.leadId(p)}\t${lib.leadDesc(p)}`).join("\n"));
+  console.log(`쪽 ${pages.size} · 사진 ${photos.length}`);
+  if (dry) return;
+
+  const dir = path.join(PUBLIC, "image", "lead");
+  lib.cleanLead(dir, new Set(photos.map((p) => `${lib.leadId(p)}.jpg`)));
+  const rows: string[] = [];
+  for (const photo of photos) {
+    const id = lib.leadId(photo);
+    const { y, source } = await lib.writeLead(photo, path.join(dir, `${id}.jpg`));
+    if (source < 1200) console.warn(`작은 원본 ${source}px: ${photo}`);
+    rows.push(`  ${JSON.stringify(id)}: [${JSON.stringify(lib.leadDesc(photo))}, ${y}],`);
+  }
+  const body = [
+    "/**",
+    " * 생성물 — npm run thumbnails:lead (scripts/generate-premium-thumbnails.ts --lead). 직접 수정하지 않는다.",
+    " * 사진 고르기는 scripts/premium-thumbnails/lead-sources.mjs 에서 고친다.",
+    " * 서버에서만 쓴다 — 브라우저 번들에서는 page-lead-photos.client.ts(빈 모듈)로 바뀐다(next.config.ts).",
+    " */",
+    "/** 사진 이름 → [장면 설명, 넓은 틀에서 보일 세로 위치(%)] */",
+    "const LEAD_PHOTOS: Record<string, readonly [desc: string, y: number]> = {",
+    ...rows,
+    "};",
+    "",
+    "/** 경로 → 사진 이름 */",
+    "const PAGE_LEAD: Record<string, string> = {",
+    ...[...pages].sort((a, b) => a[0].localeCompare(b[0], "ko")).map(([u, p]) => `  ${JSON.stringify(u)}: ${JSON.stringify(lib.leadId(p))},`),
+    "};",
+    "",
+    "export function getPageLeadPhoto(path: string): { src: string; desc: string; y: number } | undefined {",
+    "  const id = PAGE_LEAD[path];",
+    "  const photo = id ? LEAD_PHOTOS[id] : undefined;",
+    "  return photo ? { src: `/image/lead/${id}.jpg`, desc: photo[0], y: photo[1] } : undefined;",
+    "}",
+    "",
+  ].join("\n");
+  const file = path.join(ROOT, "src/data/seo/page-lead-photos.ts");
+  writeFileSync(`${file}.tmp`, body, "utf8");
+  await renameWithRetry(`${file}.tmp`, file);
+}
 
 async function runHero(
   allJobs: Job[],

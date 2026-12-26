@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { InquiryStartButton } from "@/components/consultation/InquiryStartButton";
 import { FormIcon } from "@/components/consultation/ConsultationIcons";
 import { HeroActivityPulse } from "@/components/home/HeroActivityPulse";
@@ -14,10 +13,10 @@ import { optimizedImageSrc, optimizedSrcSet } from "@/lib/image-variants";
 /**
  * 메인 첫 장면(2026-12-21 개편) — 한 장면, 한 문장, 한 버튼.
  *
- * - 배경: 법무사 인사·강의·인터뷰 영상이 이어지는 화면(HeroSceneVideo). 데스크톱은 오른쪽 넓게, 휴대폰은 위.
+ * - 배경: 상담·법원 업무·강의·인터뷰 영상이 이어지는 화면(HeroSceneVideo). 데스크톱은 오른쪽 넓게, 휴대폰은 위.
  * - 글: 머리말 · H1 · 헤드라인 · 상황 선택판(HeroSituationPicker) · 간편 문의와 전화.
  * - 활동: 올해 활동 기록 판(HeroActivityPulse)과 아래 활동 사진 띠(HeroActivityStrip) — 누를 곳은 각각 하나.
- * - 휴대폰은 첫 화면 아래에 소개 문단·업무 바로가기·위치를 이어 둔다(데스크톱 첫 장면에는 넣지 않는다).
+ * - 휴대폰은 첫 화면 아래에 소개 문단과 위치를 이어 둔다(업무 바로가기는 상황 선택판·업무 카드와 겹쳐 뺐다, 2026-12-25).
  *
  * 오프닝(SiteIntro)이 끝날 때 이름이 H1 자리로, 마름모가 H1 앞 표식 자리로 이어진다(globals.css '오프닝 → 첫 장면').
  */
@@ -26,6 +25,8 @@ export function HomeHero() {
   const posters = HERO_SCENE_CLIPS.map((clip) => ({
     src: optimizedImageSrc(clip.poster, 1280),
     srcSet: optimizedSrcSet(clip.poster),
+    mobileSrc: optimizedImageSrc(clip.mobilePoster, 640),
+    mobileSrcSet: optimizedSrcSet(clip.mobilePoster),
   }));
 
   return (
@@ -73,14 +74,6 @@ export function HomeHero() {
 
       <div className="hero-scene__about">
         <p className="hero-scene__about-text">{homeHero.sub}</p>
-        <nav className="hero-scene__quick" aria-label="업무 바로가기">
-          <span className="hero-scene__quick-label">업무 바로가기</span>
-          {homeHero.quickLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hero-scene__quick-link">
-              {link.label}
-            </Link>
-          ))}
-        </nav>
         <p className="hero-scene__location">{homeHero.locationHint}</p>
       </div>
     </section>

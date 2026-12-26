@@ -152,7 +152,7 @@ export function NavMenuLink({ item, variant, onNavigate }: NavMenuLinkProps) {
 
 function mobileLinkClass(active: boolean) {
   return [
-    "flex min-h-12 items-center rounded-lg px-4 text-base transition-colors duration-200 no-underline",
+    "flex min-h-12 items-center rounded-lg px-4 text-base transition-colors duration-[160ms] no-underline",
     active
       ? "border-l-[3px] border-navy bg-beige pl-[calc(1rem-3px)] font-semibold text-navy"
       : "border-l-[3px] border-transparent font-medium text-navy/80 active:bg-beige/80",

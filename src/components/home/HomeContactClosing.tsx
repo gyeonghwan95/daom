@@ -16,7 +16,7 @@ import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { getContactInfo, getDirectConsultationChannels, getPhoneHref } from "@/lib/contact";
 import { getNapInfo } from "@/lib/business-info";
 import { homeClosing } from "@/lib/home-content";
-import { easeOutSoft } from "@/lib/motion";
+import { easeSmooth } from "@/lib/motion";
 
 /** children: 상담 패널 아래 붙일 서버 컴포넌트(홈에서는 협업 문의 띠) */
 export function HomeContactClosing({ children }: { children?: ReactNode }) {
@@ -36,7 +36,7 @@ export function HomeContactClosing({ children }: { children?: ReactNode }) {
               initial={reduced ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.9, ease: easeOutSoft }}
+              transition={{ duration: 0.8, ease: easeSmooth }}
             >
               <p className="home-section-label home-closing__eyebrow">
                 {homeClosing.eyebrow}
@@ -67,7 +67,7 @@ export function HomeContactClosing({ children }: { children?: ReactNode }) {
               initial={reduced ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.9, delay: reduced ? 0 : 0.08, ease: easeOutSoft }}
+              transition={{ duration: 0.8, delay: reduced ? 0 : 0.08, ease: easeSmooth }}
             >
               {phone ? (
                 <a href={getPhoneHref(phone)} className="home-closing__phone">

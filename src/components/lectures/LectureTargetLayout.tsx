@@ -281,7 +281,7 @@ export function LectureTargetLayout({ content, spec }: LectureTargetLayoutProps)
       {spec.path === "/법무사진로특강" ? (
         <ContentSection id="public-career" title="공공 진로 행사와 이 강연의 차이">
           <p className="text-sm leading-relaxed text-navy/80 md:text-base">
-            교육청·도서관·청소년기관 행사는 그 기관 공고가 일정과 신청의 기준입니다. 이 페이지는 학교나 기관이 현직 법무사를 직업인 특강 강사로 부를 때의 주제, 시간, 문의입니다. 확인된 학교 진로특강은 양산제일고등학교 1건입니다. 만덕고등학교(2026-12-18)와 부산중앙고등학교(2026-11-30)에서는 3학년 대상 부동산 기초역량 강화교육을 진행했으며, 진로특강과 구분해 적습니다.
+            교육청·도서관·청소년기관 행사는 그 기관 공고가 일정과 신청의 기준입니다. 이 페이지는 학교나 기관이 현직 법무사를 직업인 특강 강사로 부를 때의 주제, 시간, 문의입니다. 확인된 학교 진로특강은 양산제일고등학교 1건입니다. 남산고등학교(2026-12-22)에서는 3학년 대상 생활법률 특강을, 만덕고등학교(2026-12-18)와 부산중앙고등학교(2026-11-30)에서는 3학년 대상 부동산 기초역량 강화교육을 진행했으며, 진로특강과 구분해 적습니다.
           </p>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed">
             <li>
@@ -352,7 +352,7 @@ function CardMedia({ src, alt, sizes }: { src?: string; alt: string; sizes: stri
           alt={alt}
           fill
           quality={70}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-[450ms] group-hover:scale-[1.03]"
           sizes={sizes}
         />
       ) : (

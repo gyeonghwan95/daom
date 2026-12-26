@@ -11,6 +11,7 @@ import {
 } from "@/lib/case-file/kinds";
 import { readCaseFileStore, subscribeCaseFileStore, type CaseFileAnswers } from "@/lib/case-file/memory";
 import { computeCaseFileRows, type CaseFileRow } from "@/lib/case-file/rows";
+import { revealInPanel } from "@/lib/readability/body-dom";
 import { createPeekCard } from "@/lib/ux/peek-card";
 import {
   dateToYmd,
@@ -42,18 +43,87 @@ type Rule = {
   phrase: RegExp;
   /** 그 문단이 이 업무 기한 이야기인지(다른 '3개월'을 칠하지 않게) */
   context: RegExp;
+  /** 미리보기 카드 제목 — 계산기 줄 이름 대신 고객 말로(계산기 메모는 카드에 그대로 내보내지 않는다) */
+  title: string;
+  /** 미리보기 카드 바닥 안내 — 날짜가 어떤 기준으로 나왔는지 */
+  foot: string;
+};
+
+/** 휴일 안내: 계산기는 토·일만 반영한다(설·추석·대체공휴일 데이터 없음) — 카드에도 그대로 말해 준다 */
+const WEEKEND_FOOT = "토요일·일요일은 반영했고, 설·추석 같은 그 밖의 공휴일은 따로 확인해야 합니다.";
+
+/** 미리보기 카드 첫 줄 — 날짜 질문을 '오늘'로 두었다는 말(질문 이름을 그대로 쓰면 "돌아가신 날을 오늘로 두면"처럼 무겁다) */
+const PREVIEW_IF: Record<CaseFileKind, string> = {
+  inherit: "오늘을 사망일로 보면",
+  renounce: "오늘 상속 사실을 알았다면",
+  officer: "오늘 임원이 바뀌었다면",
+  headOffice: "오늘 본점을 옮겼다면",
+  sale: "오늘이 잔금일이라면",
+  lease: "오늘이 계약 만료일이라면",
 };
 
 const RULES: Partial<Record<CaseFileKind, Rule[]>> = {
   inherit: [
-    { row: /상속포기·한정승인/, phrase: /3개월|석 달/, context: /포기|한정승인|안 날/ },
-    { row: /취득세/, phrase: /6개월/, context: /취득세|상속개시|말일/ },
+    {
+      row: /상속포기·한정승인/,
+      phrase: /3개월|석 달/,
+      context: /포기|한정승인|안 날/,
+      title: "상속포기·한정승인 신고 마감",
+      foot: "사망 사실을 사망일에 알았다고 보고 셈한 날짜입니다. 알게 된 날이 다르면 달라집니다.",
+    },
+    {
+      row: /취득세/,
+      phrase: /6개월/,
+      context: /취득세|상속개시|말일/,
+      title: "상속 취득세 신고·납부 마감",
+      foot: "사망한 달의 말일부터 6개월째 되는 날입니다(해외 거주 상속인이 있으면 9개월).",
+    },
   ],
-  renounce: [{ row: /신고 기간 만료/, phrase: /3개월|석 달/, context: /포기|한정승인|숙려|안 날/ }],
-  officer: [{ row: /등기 신청 참고 기한/, phrase: /2주(?:일)?|14일/, context: /등기|변경|취임|중임|사임|퇴임/ }],
-  headOffice: [{ row: /등기 신청 참고 기한/, phrase: /2주(?:일)?|3주(?:일)?|14일|21일/, context: /본점|이전|등기/ }],
-  sale: [{ row: /소유권이전등기|취득세/, phrase: /60일/, context: /잔금|취득세|등기/ }],
-  lease: [{ row: /계약 만료일/, phrase: /계약 만료일|만료일/, context: /보증금|전세|임대차|만료/ }],
+  renounce: [
+    {
+      row: /신고 기간 만료/,
+      phrase: /3개월|석 달/,
+      context: /포기|한정승인|숙려|안 날/,
+      title: "상속포기·한정승인 신고 마감",
+      foot: `상속이 시작된 것을 안 날부터 3개월입니다. ${WEEKEND_FOOT}`,
+    },
+  ],
+  officer: [
+    {
+      row: /등기 신청 참고 기한/,
+      phrase: /2주(?:일)?|14일/,
+      context: /등기|변경|취임|중임|사임|퇴임/,
+      title: "임원변경 등기 신청 마감(참고)",
+      foot: "임원이 바뀐 날부터 2주로 셈한 참고 날짜입니다. 실제 기산일은 결의·취임 사정에 따라 달라집니다.",
+    },
+  ],
+  headOffice: [
+    {
+      row: /등기 신청 참고 기한/,
+      phrase: /2주(?:일)?|3주(?:일)?|14일|21일/,
+      context: /본점|이전|등기/,
+      title: "본점이전 등기 신청 마감(참고)",
+      foot: "본점을 옮긴 날부터 2주로 셈한 참고 날짜입니다. 실제 기한은 옮기는 곳과 사정에 따라 달라집니다.",
+    },
+  ],
+  sale: [
+    {
+      row: /소유권이전등기|취득세/,
+      phrase: /60일/,
+      context: /잔금|취득세|등기/,
+      title: "취득세 신고·소유권이전등기 신청 마감",
+      foot: "잔금일부터 60일로 셈한 날짜입니다. 마지막 날이 주말이면 다음 월요일로 봅니다.",
+    },
+  ],
+  lease: [
+    {
+      row: /계약 만료일/,
+      phrase: /계약 만료일|만료일/,
+      context: /보증금|전세|임대차|만료/,
+      title: "계약 만료일",
+      foot: "입력한 날짜가 그대로 만료일입니다.",
+    },
+  ],
 };
 
 /** 칩·형광펜을 붙이지 않는 곳: 정리표·가계도 자신, 누르는 요소, 머리글(첫 화면 요약은 허용)·바닥글·목차, 사진 글씨, 직접 꾸민 부품 */
@@ -149,13 +219,7 @@ function bodyBlocks(root: HTMLElement): HTMLElement[] {
   return [...out.filter((el) => !folded(el)), ...out.filter(folded)];
 }
 
-/** 받침이 있으면 "을", 없으면 "를" */
-function objectJosa(word: string): string {
-  const code = word.charCodeAt(word.length - 1) - 0xac00;
-  return code >= 0 && code <= 11171 && code % 28 !== 0 ? "을" : "를";
-}
-
-type Preview = { row: CaseFileRow; baseLabel: string };
+type Preview = { row: CaseFileRow; ifToday: string; title: string; foot: string };
 
 function makeChip(kicker: string, main: string, tail: string | null, title: string): HTMLButtonElement {
   const chip = document.createElement("button");
@@ -211,18 +275,16 @@ export function MyCaseReading() {
       className: "term-peek-card due-peek-card",
       build: (el) => {
         el.innerHTML =
-          '<span class="term-peek-card__kicker">오늘 기준으로 세어 보면</span><span class="due-peek-card__base"></span><strong class="due-peek-card__date"><span class="due-peek-card__ymd"></span><span class="due-peek-card__dday"></span></strong><span class="due-peek-card__row"></span><button type="button" class="due-peek-card__go">내 날짜로 계산하기</button>';
+          '<span class="term-peek-card__kicker">오늘 기준으로 세어 보면</span><span class="due-peek-card__base"></span><strong class="due-peek-card__date"><span class="due-peek-card__ymd"></span><span class="due-peek-card__dday"></span></strong><span class="due-peek-card__row"></span><span class="due-peek-card__foot"></span><button type="button" class="due-peek-card__go">내 날짜로 계산하기</button>';
       },
       fill: (button, el) => {
         const item = previews[Number(button.dataset.preview)];
         if (!item) return false;
-        const base = el.querySelector(".due-peek-card__base") as HTMLElement;
-        base.textContent = `${item.baseLabel}${objectJosa(item.baseLabel)} 오늘로 두면`;
+        (el.querySelector(".due-peek-card__base") as HTMLElement).textContent = item.ifToday;
         (el.querySelector(".due-peek-card__ymd") as HTMLElement).textContent = `${dotDate(item.row.date)}까지`;
         (el.querySelector(".due-peek-card__dday") as HTMLElement).textContent = ddayText(item.row.date);
-        (el.querySelector(".due-peek-card__row") as HTMLElement).textContent = item.row.note
-          ? `${item.row.label} · ${item.row.note}`
-          : item.row.label;
+        (el.querySelector(".due-peek-card__row") as HTMLElement).textContent = item.title;
+        (el.querySelector(".due-peek-card__foot") as HTMLElement).textContent = item.foot;
         return true;
       },
     });
@@ -273,7 +335,7 @@ export function MyCaseReading() {
             continue;
           }
           button.setAttribute("aria-label", `${button.textContent ?? ""} — 오늘 기준 날짜 보기`);
-          previews.push({ row, baseLabel: config.date.label });
+          previews.push({ row, ifToday: PREVIEW_IF[kind], title: rule.title, foot: rule.foot });
           break;
         }
       }
@@ -403,6 +465,7 @@ export function MyCaseReading() {
       const input = card.querySelector<HTMLInputElement>('input[type="date"]');
       const target = input && input.offsetParent !== null ? input : card;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      revealInPanel(target);
       target.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
       if (target === input) input.focus({ preventScroll: true });
       const paper = card.querySelector<HTMLElement>(".case-file__paper");

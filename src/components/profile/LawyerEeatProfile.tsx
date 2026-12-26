@@ -45,7 +45,7 @@ function isExternalHref(href: string): boolean {
 }
 
 const EEAT_CARD_HOVER =
-  "interactive-surface no-underline transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-lg hover:shadow-navy/5";
+  "interactive-surface no-underline transition-all duration-[260ms] hover:-translate-y-1 hover:border-navy/20 hover:shadow-lg hover:shadow-navy/5";
 
 function EeatFactCard({
   item,
@@ -626,7 +626,7 @@ function LawyerEeatCompact() {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-12 lg:gap-5">
+        <div className="m-swipe mt-6 grid gap-4 lg:grid-cols-12 lg:gap-5">
           <section
             id="credentials"
             aria-labelledby="credentials-heading"

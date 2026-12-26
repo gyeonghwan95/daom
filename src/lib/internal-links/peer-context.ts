@@ -5,7 +5,7 @@ import { cache } from "react";
  * 페이지 함수가 기록하고, 본문 끝의 MainContactPhone이 읽어 같은 유형 페이지 링크를 붙인다.
  * 페이지마다 PageContainer를 거치는 수십 개 뷰를 건드리지 않기 위한 장치다.
  */
-const store = cache(() => ({ path: "", toolCalloutShown: false, caseFileShown: false, heirTreeShown: false }));
+const store = cache(() => ({ path: "", toolCalloutShown: false, caseFileShown: false, heirTreeShown: false, docSceneShown: false }));
 
 export function setPeerPagePath(path: string): void {
   store().path = path.normalize("NFC");
@@ -38,5 +38,13 @@ export function claimHeirTreeSlot(): boolean {
   const s = store();
   if (s.heirTreeShown) return false;
   s.heirTreeShown = true;
+  return true;
+}
+
+/** 서류 3D 장면은 페이지에 한 번만(첫 '내 서류 체크' 아래) */
+export function claimDocSceneSlot(): boolean {
+  const s = store();
+  if (s.docSceneShown) return false;
+  s.docSceneShown = true;
   return true;
 }

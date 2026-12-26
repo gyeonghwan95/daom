@@ -156,21 +156,21 @@ export function LocalLandingInternalLinks({
         전국 의뢰·관할 특례 안내는{" "}
         <Link
           href="/업무사례/전국업무사례"
-          className="font-medium text-navy-light transition-colors duration-200 hover:text-navy hover:underline"
+          className="font-medium text-navy-light transition-colors duration-[160ms] hover:text-navy hover:underline"
         >
           전국 업무사례
         </Link>
         {" · "}
         <Link
           href="/전국업무"
-          className="font-medium text-navy-light transition-colors duration-200 hover:text-navy hover:underline"
+          className="font-medium text-navy-light transition-colors duration-[160ms] hover:text-navy hover:underline"
         >
           전국 업무 안내
         </Link>
         와{" "}
         <Link
           href={serviceLinkPath(serviceSlug)}
-          className="font-medium text-navy-light transition-colors duration-200 hover:text-navy hover:underline"
+          className="font-medium text-navy-light transition-colors duration-[160ms] hover:text-navy hover:underline"
         >
           {serviceLabels[serviceSlug] ?? serviceSlug} 업무 상세
         </Link>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
+import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -45,6 +46,7 @@ export function ResourceHubView() {
     <div className="content-stack break-keep">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, "/resources")} />
       <Breadcrumb items={breadcrumbs} />
+      <PageLeadThumbnail path="/resources" />
       <div>
         <h1 className="text-[1.6rem] font-bold leading-snug tracking-tight text-navy md:text-[2rem]">
           의뢰 전 준비자료 — 가족·회사 담당자와 함께 확인하세요

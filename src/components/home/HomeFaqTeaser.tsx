@@ -4,7 +4,10 @@ import { HomeSectionActionLink } from "@/components/home/HomeSectionActionLink";
 import { homeFaqIntro, homeFaqs } from "@/lib/home-content";
 import { ResourceCard } from "@/components/resources/ResourceHubView";
 import { getResourceGuide } from "@/data/resources/guides";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { animateOrder } from "@/lib/animate-style";
+
+const HOME_FAQ_VISIBLE = 4;
 
 /** 의뢰 전 준비자료 중 대표 3개(상속·법인·부동산). 파일·내용은 /resources 원본 그대로 */
 const FEATURED_RESOURCE_SLUGS = ["inheritance-family", "company-change", "property-closing"] as const;
@@ -37,6 +40,42 @@ const HOME_FAQ_LINKS: Record<string, { href: string; label: string }[]> = {
   ],
 };
 
+function HomeFaqItem({ faq }: { faq: (typeof homeFaqs)[number] }) {
+  const links = HOME_FAQ_LINKS[faq.question] ?? [];
+  return (
+    <details className="home-faq-teaser__item group">
+      <summary className="block cursor-pointer list-none py-4 font-semibold text-navy marker:content-none lg:py-3.5 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-start justify-between gap-3">
+          <span>{faq.question}</span>
+          <span
+            className="mt-0.5 shrink-0 text-navy/70 transition-transform duration-[260ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-open:rotate-180"
+            aria-hidden
+          >
+            ▾
+          </span>
+        </span>
+      </summary>
+      <p className="-mt-2 text-sm leading-relaxed text-navy/70 md:text-base">{faq.answer}</p>
+      {links.length > 0 ? (
+        <ul className="mt-3 flex flex-wrap gap-2 pb-4">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="interactive-surface inline-flex min-h-10 items-center rounded-full border border-beige-dark bg-white px-3 py-1.5 text-sm font-medium text-navy hover:bg-beige/50"
+              >
+                {link.label} →
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="pb-4" />
+      )}
+    </details>
+  );
+}
+
 /**
  * 홈 FAQ + 의뢰 전 준비자료 — 상담 전에 보는 두 가지를 한 화면에 둔다(2026-12-20, 예전 두 화면).
  * FAQ는 motion 없이 정적 HTML + details로 크롤·접근성 정렬.
@@ -62,44 +101,23 @@ export function HomeFaqTeaser() {
 
         {/* 위아래 여백을 details가 아니라 summary에 둬서 질문 줄 전체(약 72px)가 눌리게 한다(예전엔 글자 32px만) */}
         <div className="mt-4 divide-y divide-beige-dark border-y border-beige-dark">
-          {preview.map((faq) => {
-            const links = HOME_FAQ_LINKS[faq.question] ?? [];
-            return (
-              <details key={faq.question} className="home-faq-teaser__item group">
-                <summary className="block cursor-pointer list-none py-4 font-semibold text-navy marker:content-none lg:py-3.5 [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start justify-between gap-3">
-                    <span>{faq.question}</span>
-                    <span
-                      className="mt-0.5 shrink-0 text-navy/70 transition-transform group-open:rotate-180"
-                      aria-hidden
-                    >
-                      ▾
-                    </span>
-                  </span>
-                </summary>
-                <p className="-mt-2 text-sm leading-relaxed text-navy/70 md:text-base">
-                  {faq.answer}
-                </p>
-                {links.length > 0 ? (
-                  <ul className="mt-3 flex flex-wrap gap-2 pb-4">
-                    {links.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          href={link.href}
-                          className="interactive-surface inline-flex min-h-10 items-center rounded-full border border-beige-dark bg-white px-3 py-1.5 text-sm font-medium text-navy hover:bg-beige/50"
-                        >
-                          {link.label} →
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="pb-4" />
-                )}
-              </details>
-            );
-          })}
+          {preview.slice(0, HOME_FAQ_VISIBLE).map((faq) => (
+            <HomeFaqItem key={faq.question} faq={faq} />
+          ))}
         </div>
+        {preview.length > HOME_FAQ_VISIBLE ? (
+          <Disclosure
+            summary="나머지 질문 보기"
+            count={preview.length - HOME_FAQ_VISIBLE}
+            className="mt-3"
+          >
+            <div className="divide-y divide-beige-dark border-y border-beige-dark">
+              {preview.slice(HOME_FAQ_VISIBLE).map((faq) => (
+                <HomeFaqItem key={faq.question} faq={faq} />
+              ))}
+            </div>
+          </Disclosure>
+        ) : null}
         </div>
 
         <div className="lg:col-span-5">
@@ -113,7 +131,7 @@ export function HomeFaqTeaser() {
           <p className="mt-2 text-sm leading-relaxed text-navy/70" data-animate style={animateOrder(1)}>
             가족이나 회사 담당자와 같이 볼 수 있는 의뢰 전 준비자료입니다. 빈 정리표와 PNG·PDF로 바로 나눌 수 있습니다.
           </p>
-          <ul className="mt-4 grid gap-3">
+          <ul className="m-swipe mt-4 grid gap-3">
             {guides.map((g, index) => (
               <li key={g.slug} data-animate style={animateOrder(index + 2)}>
                 <ResourceCard guide={g} />

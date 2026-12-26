@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { easeOutSoft } from "@/lib/motion";
+import { easeSmooth } from "@/lib/motion";
 
 type HomeSectionHeaderProps = {
   label: string;
@@ -34,7 +34,7 @@ export function HomeSectionHeader({
           initial={reduced ? false : { opacity: 0, letterSpacing: "0.3em" }}
           whileInView={{ opacity: 1, letterSpacing: "0.22em" }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: easeOutSoft }}
+          transition={{ duration: 0.8, ease: easeSmooth }}
         >
           {label}
         </motion.p>

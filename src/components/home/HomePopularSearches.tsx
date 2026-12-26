@@ -4,19 +4,19 @@ import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { animateOrder } from "@/lib/animate-style";
 
-/** 처음부터 보여 줄 카드 수(상담·추천·사무소·상속·등기·법인 중심). 나머지는 접어 두되 HTML에는 남긴다 */
-const VISIBLE_CARD_COUNT = 12;
+/** 처음부터 보여 줄 카드 수. 나머지는 접어 두되 HTML에는 남긴다 */
+const VISIBLE_CARD_COUNT = 6;
 
 type PopularSearchCard = (typeof POPULAR_SEARCH_CARDS)[number];
 
 function PopularSearchList({ cards }: { cards: readonly PopularSearchCard[] }) {
   return (
-    <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="home-popular__grid grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-4">
       {cards.map((card, index) => (
         <li key={card.href} data-animate style={animateOrder(Math.min(index, 8))}>
           <Link
             href={card.href}
-            className="spotlight card-action flex h-full min-h-[4rem] flex-col justify-center px-4 py-2.5 no-underline"
+            className="spotlight card-action flex h-full min-h-[4rem] flex-col justify-center px-3 py-2.5 no-underline sm:px-4"
           >
             <span className="text-[0.95rem] font-semibold text-navy">{card.label}</span>
             <span className="mt-0.5 text-[0.8125rem] text-navy/70">{card.hint}</span>

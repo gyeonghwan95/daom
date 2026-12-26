@@ -26,7 +26,7 @@ export function HomeSlideFooter() {
           <li>
             <Link
               href={LEGAL_PATHS.privacy}
-              className="inline-flex min-h-10 items-center font-semibold text-white transition-colors duration-200 hover:underline"
+              className="inline-flex min-h-10 items-center font-semibold text-white transition-colors duration-[160ms] hover:underline"
             >
               개인정보처리방침
             </Link>
@@ -34,7 +34,7 @@ export function HomeSlideFooter() {
           <li>
             <Link
               href={LEGAL_PATHS.terms}
-              className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline"
+              className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white hover:underline"
             >
               이용약관
             </Link>

@@ -15,7 +15,7 @@ export function FooterBusinessInfo() {
         <li>
           <Link
             href={LEGAL_PATHS.privacy}
-            className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+            className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
           >
             개인정보처리방침
           </Link>
@@ -23,7 +23,7 @@ export function FooterBusinessInfo() {
         <li>
           <Link
             href={LEGAL_PATHS.terms}
-            className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+            className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
           >
             이용약관
           </Link>
@@ -35,7 +35,7 @@ export function FooterBusinessInfo() {
             tone="text"
             size="sm"
             label="네이버 플레이스"
-            className="inline-flex min-h-10 items-center text-white/70 transition-colors duration-200 hover:text-white"
+            className="inline-flex min-h-10 items-center text-white/70 transition-colors duration-[160ms] hover:text-white"
           />
         </li>
       </ul>

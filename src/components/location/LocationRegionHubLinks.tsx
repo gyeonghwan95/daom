@@ -18,7 +18,7 @@ export function LocationRegionHubLinks() {
           <li key={link.href}>
             <Link
               href={link.href}
-                  className="inline-flex min-h-10 items-center rounded-full border border-beige-dark bg-white px-4 py-2 text-sm font-medium text-navy transition-[color,background-color,border-color] duration-200 hover:border-navy/20 hover:bg-beige/50"
+                  className="inline-flex min-h-10 items-center rounded-full border border-beige-dark bg-white px-4 py-2 text-sm font-medium text-navy transition-[color,background-color,border-color] duration-[160ms] hover:border-navy/20 hover:bg-beige/50"
             >
               {link.label}
             </Link>

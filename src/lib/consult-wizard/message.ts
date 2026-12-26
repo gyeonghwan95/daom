@@ -26,6 +26,8 @@ export type ConsultWizardDraft = {
   checklistNote?: string;
   /** 본문에서 읽으며 그어진 핵심 밑줄 문장 — 고객이 보고 보내기로 한 내용 */
   highlightsNote?: string;
+  /** 본문에서 고른 '내 상황' — 고객이 보고 보내기로 한 내용 */
+  mySituationNote?: string;
 };
 
 function labelDocs(ids: string[]): string {
@@ -52,6 +54,10 @@ export function buildConsultMessage(draft: ConsultWizardDraft): string {
 
   if (draft.situationNote.trim()) {
     lines.push(`한 줄 메모: ${draft.situationNote.trim()}`);
+  }
+
+  if (draft.mySituationNote?.trim()) {
+    lines.push(`내 상황: ${draft.mySituationNote.trim()}`);
   }
 
   lines.push(
@@ -96,6 +102,7 @@ export function buildConsultSummaryLines(draft: ConsultWizardDraft): {
       label: "현재 상황",
       value: draft.situationNote.trim() || "(메모 없음)",
     },
+    ...(draft.mySituationNote?.trim() ? [{ label: "내 상황", value: draft.mySituationNote.trim() }] : []),
     {
       label: "준비된 자료",
       value: labelDocs(draft.documentIds),

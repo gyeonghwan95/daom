@@ -128,7 +128,7 @@ export function HomeBusanGuide() {
       <p className="mt-1 text-sm leading-relaxed text-navy/75">
         업무명을 몰라도 됩니다. 아래만 있어도 먼저 안내해 드릴 수 있습니다.
       </p>
-      <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+      <ul className="home-first-check mt-4 grid gap-2.5 sm:grid-cols-2">
         {FIRST_CHECK.map((row) => (
           <li key={row.work}>
             <Link href={row.href} className="spotlight card-action block h-full px-4 py-3 no-underline">
@@ -313,7 +313,7 @@ export function HomeBusanGuide() {
           description="짧은 질문은 법원·시청 무료 법률상담실로도 충분하고, 서류 작성과 등기소·법원 접수까지 맡길 때는 법무사 사무소가 필요합니다. 사무소는 부산 해운대구 센텀에 있습니다."
         />
 
-        <div className="mt-6 grid gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="home-busan__body mt-6 grid gap-5 lg:grid-cols-12 lg:gap-6">
           {/* 맡길 일을 먼저 보여 준다: 무료상담 안내가 앞에 있으면 방문자가 그 주소로 떠났다(2026-11-15 전환 점검) */}
           <section
             aria-labelledby="busan-guide-office-title"

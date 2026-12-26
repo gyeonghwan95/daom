@@ -1,0 +1,1065 @@
+/* ═══════════════ 강사소개 개편(2026-12-26): 인물 무대 · 네 자격 · 한 차시 · 다시 부른 기관 · 강사 카드 ═══════════════
+ * 강사소개(/강사소개)와 강의 이력 상세에서 불러온다 — SpeakerIntroPageView.tsx·SpeakerIdCard.tsx가 import한다.
+ * 자격 색: 법무사 금빛 · 교사 초록 · 교육학 석사 남보라 · 직업상담사 주홍. 밝은 바탕은 --k, 어두운 칠판은 --kl.
+ */
+@layer components {
+  :is(.speaker-stage, .speaker-equation, .speaker-classroom, .speaker-card) [data-k="lawyer"] {
+    --k: #9a7533;
+    --kl: #e7c98a;
+  }
+
+  :is(.speaker-stage, .speaker-equation, .speaker-classroom, .speaker-card) [data-k="teacher"] {
+    --k: #23725f;
+    --kl: #6fd0b3;
+  }
+
+  :is(.speaker-stage, .speaker-equation, .speaker-classroom, .speaker-card) [data-k="master"] {
+    --k: #4256a3;
+    --kl: #a3b3ff;
+  }
+
+  :is(.speaker-stage, .speaker-equation, .speaker-classroom, .speaker-card) [data-k="counselor"] {
+    --k: #b0563a;
+    --kl: #f4a184;
+  }
+
+  /* ─────────────── 첫 화면: 인물 무대 + 자격 더하기 ─────────────── */
+  .speaker-hero--stage .about-hero__gallery {
+    order: 0;
+    height: 15rem;
+    border-top: 1px solid var(--beige-dark);
+  }
+
+  .speaker-hero__layout {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.85rem 0.85rem 0;
+  }
+
+  .speaker-hero__copy {
+    padding-inline: 0.35rem;
+  }
+
+  .speaker-stage {
+    --px: 0;
+    --py: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto;
+    aspect-ratio: 4 / 4.5;
+    border-radius: 1.2rem;
+    background:
+      radial-gradient(120% 85% at 50% 0%, #26406a 0%, #172741 52%, #0f1a2b 100%);
+    box-shadow:
+      0 36px 60px -40px rgb(10 21 34 / 0.85),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+
+  .speaker-stage__board {
+    position: absolute;
+    inset: -4%;
+    z-index: 0;
+    translate: calc(var(--px) * -7px) calc(var(--py) * -5px);
+  }
+
+  .speaker-stage__glow {
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    width: 82%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    /* 인물 뒤 스튜디오 조명 — 금빛을 남색에 섞으면 탁한 회색이 되어 원래 배경이 남은 것처럼 보여 푸른 빛으로 둔다 */
+    background: radial-gradient(circle, rgb(150 180 240 / 0.42) 0%, rgb(96 128 200 / 0.18) 44%, transparent 70%);
+    animation: speaker-glow 8s ease-in-out infinite alternate;
+  }
+
+  /* 칠판 괘선 — 위아래로 흐려진다 */
+  .speaker-stage__lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 44px, rgb(255 255 255 / 0.05) 44px 45px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 30%, #000 72%, transparent 96%);
+    mask-image: linear-gradient(180deg, transparent 4%, #000 30%, #000 72%, transparent 96%);
+  }
+
+  .speaker-stage__person {
+    position: absolute;
+    inset: 7% 4% 0;
+    z-index: 1;
+    translate: calc(var(--px) * 7px) calc(var(--py) * 4px);
+    animation: speaker-rise 1s var(--m-out) both;
+  }
+
+  .speaker-stage__img {
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 26px 28px rgb(0 0 0 / 0.38));
+  }
+
+  .speaker-stage__badges {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .speaker-stage__badges li {
+    position: absolute;
+    display: grid;
+    gap: 0.05rem;
+    max-width: 31%;
+    padding: 0.42rem 0.6rem 0.4rem 0.55rem;
+    border-left: 3px solid var(--kl);
+    border-radius: 0.55rem;
+    background: rgb(15 26 43 / 0.62);
+    -webkit-backdrop-filter: blur(8px) saturate(1.2);
+    backdrop-filter: blur(8px) saturate(1.2);
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    color: #fff;
+    translate: calc(var(--px) * var(--depth, 12px)) calc(var(--py) * var(--depth, 12px) * 0.6);
+    animation: speaker-badge 0.7s var(--m-spring) both;
+    animation-delay: calc(0.45s + var(--i) * 0.13s);
+  }
+
+  .speaker-stage__badges li:nth-child(1) {
+    top: 9%;
+    left: 4%;
+    --depth: 16px;
+  }
+
+  .speaker-stage__badges li:nth-child(2) {
+    top: 21%;
+    right: 4%;
+    --depth: 12px;
+  }
+
+  .speaker-stage__badges li:nth-child(3) {
+    top: 47%;
+    left: 4%;
+    --depth: 20px;
+  }
+
+  .speaker-stage__badges li:nth-child(4) {
+    top: 60%;
+    right: 4%;
+    --depth: 14px;
+  }
+
+  .speaker-stage__badges strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .speaker-stage__badges span {
+    color: var(--kl);
+    font-size: 0.66rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .speaker-stage__name {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 3;
+    display: grid;
+    gap: 0.1rem;
+    padding: 2.6rem 1rem 0.9rem;
+    background: linear-gradient(180deg, transparent, rgb(13 22 37 / 0.88) 58%);
+    color: #fff;
+  }
+
+  .speaker-stage__name strong {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .speaker-stage__name span {
+    color: #e7c98a;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .speaker-stage__name em {
+    justify-self: start;
+    margin-top: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid rgb(231 201 138 / 0.45);
+    border-radius: 999px;
+    background: rgb(231 201 138 / 0.12);
+    color: #fff;
+    font-size: 0.74rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* 네 자격 더하기 */
+  .speaker-equation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .speaker-equation li {
+    position: relative;
+    padding: 0.7rem 0.75rem 0.65rem;
+    border: 1px solid rgb(21 42 69 / 0.1);
+    border-top: 3px solid var(--k);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 12px 22px -20px rgb(10 21 34 / 0.6);
+    animation: speaker-pop 0.6s var(--m-out) both;
+    animation-delay: calc(0.2s + var(--i) * 0.09s);
+  }
+
+  .speaker-equation strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+
+  .speaker-equation span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--k);
+    font-size: 0.74rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .speaker-equation small {
+    display: block;
+    color: var(--text-subtle);
+    font-size: 0.68rem;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+
+  .speaker-equation__sum {
+    position: relative;
+    margin: 0.75rem 0 0;
+    padding-left: 1.65rem;
+    color: #6f5420;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .speaker-equation__sum::before {
+    content: "=";
+    position: absolute;
+    top: 0.05rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: #b08d57;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .speaker-hero__year strong {
+    color: var(--text-primary);
+  }
+
+  @media (min-width: 40rem) {
+    .speaker-equation {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    /* 자격 사이 더하기 표 */
+    .speaker-equation li + li::before {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      left: calc(-0.425rem);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      line-height: 1;
+      translate: -50% -50%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .speaker-hero__layout {
+      grid-template-columns: minmax(19rem, 0.82fr) minmax(0, 1.18fr);
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.5rem 1.5rem 0.5rem;
+    }
+
+    .speaker-hero__copy {
+      padding: 0.25rem 0.5rem 1rem 0.25rem;
+    }
+
+    .speaker-stage {
+      aspect-ratio: 4 / 5.3;
+      max-width: none;
+    }
+
+    .speaker-hero--stage .about-hero__gallery {
+      height: 17rem;
+    }
+  }
+
+  /* ─────────────── 네 자격이 한 차시에서 하는 일 ─────────────── */
+  .speaker-classroom {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+  }
+
+  .speaker-classroom__keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .speaker-classroom__key {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.75rem 0.8rem;
+    border: 1px solid rgb(21 42 69 / 0.1);
+    border-left: 4px solid var(--k);
+    border-radius: 0.85rem;
+    background: #fff;
+    color: var(--text-body);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      translate 0.3s var(--m-spring);
+  }
+
+  .speaker-classroom__key:hover {
+    box-shadow: 0 14px 26px -22px rgb(10 21 34 / 0.7);
+  }
+
+  .speaker-classroom__key:focus-visible {
+    outline: 2px solid var(--k);
+    outline-offset: 2px;
+  }
+
+  .speaker-classroom__key[aria-pressed="true"] {
+    border-color: var(--k);
+    background: color-mix(in srgb, var(--k) 9%, #fff);
+    box-shadow: 0 16px 30px -22px color-mix(in srgb, var(--k) 80%, #000);
+    translate: 0 -2px;
+  }
+
+  .speaker-classroom__key-name strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .speaker-classroom__key-name small {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--text-subtle);
+    font-size: 0.7rem;
+  }
+
+  .speaker-classroom__key-role {
+    color: var(--k);
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+
+  /* 칠판 */
+  .speaker-classroom__board {
+    position: relative;
+    overflow: hidden;
+    padding: 1.05rem 1.05rem 0.9rem;
+    border-radius: 1.15rem;
+    background:
+      radial-gradient(90% 60% at 85% 0%, rgb(231 201 138 / 0.14), transparent 60%),
+      linear-gradient(160deg, #1b2e4c, #132238 55%, #0f1b2d);
+    color: #eef2f7;
+    box-shadow: 0 30px 50px -36px rgb(10 21 34 / 0.85), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+
+  .speaker-classroom__now {
+    min-height: 3.2em;
+    margin: 0 0 0.45rem;
+    color: rgb(255 255 255 / 0.86);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .speaker-classroom__now strong {
+    display: inline-block;
+    margin-right: 0.3rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 0.35rem;
+    background: color-mix(in srgb, var(--kl) 22%, transparent);
+    color: var(--kl);
+    font-weight: 800;
+  }
+
+  .speaker-classroom__steps {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .speaker-classroom__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.15rem 0.7rem 0.6rem;
+    border-top: 1px dashed rgb(255 255 255 / 0.13);
+    transition:
+      opacity 0.35s ease,
+      filter 0.35s ease,
+      translate 0.4s var(--m-out);
+  }
+
+  /* 밝아진 칸 왼쪽의 분필 선 */
+  .speaker-classroom__step::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    bottom: 0.55rem;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--ak, #e7c98a);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s var(--m-out);
+  }
+
+  .speaker-classroom[data-in] .speaker-classroom__step {
+    animation: speaker-step 0.55s var(--m-out) backwards;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+
+  .speaker-classroom[data-active="lawyer"] {
+    --ak: #e7c98a;
+  }
+
+  .speaker-classroom[data-active="teacher"] {
+    --ak: #6fd0b3;
+  }
+
+  .speaker-classroom[data-active="master"] {
+    --ak: #a3b3ff;
+  }
+
+  .speaker-classroom[data-active="counselor"] {
+    --ak: #f4a184;
+  }
+
+  .speaker-classroom[data-active] .speaker-classroom__step:not([data-lit]) {
+    opacity: 0.26;
+    filter: saturate(0.2);
+  }
+
+  .speaker-classroom[data-active] .speaker-classroom__step[data-lit] {
+    translate: 0.35rem 0;
+  }
+
+  .speaker-classroom[data-active] .speaker-classroom__step[data-lit]::before {
+    transform: scaleY(1);
+  }
+
+  .speaker-classroom__time {
+    color: #e7c98a;
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+
+  .speaker-classroom__body strong {
+    display: block;
+    color: #fff;
+    font-size: 0.93rem;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .speaker-classroom__body span {
+    display: block;
+    margin-top: 0.15rem;
+    color: rgb(255 255 255 / 0.66);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .speaker-classroom__by {
+    display: flex;
+    gap: 0.28rem;
+    padding-top: 0.3rem;
+  }
+
+  .speaker-classroom__by i {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+    background: var(--kl);
+    box-shadow: 0 0 0 2px #142238;
+  }
+
+  .speaker-classroom__source {
+    margin: 0.55rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.55);
+    font-size: 0.74rem;
+    line-height: 1.55;
+  }
+
+  .speaker-classroom__source a {
+    color: #e7c98a;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  @media (min-width: 64rem) {
+    .speaker-classroom {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .speaker-classroom__keys {
+      grid-template-columns: 1fr;
+      position: sticky;
+      top: calc(var(--header-height, 5rem) + 1rem);
+    }
+
+    .speaker-classroom__board {
+      padding: 1.3rem 1.4rem 1.05rem;
+    }
+
+    .speaker-classroom__step {
+      grid-template-columns: 5rem minmax(0, 1fr) auto;
+    }
+  }
+
+  /* ─────────────── 다시 부른 기관 ─────────────── */
+  .speaker-repeat__list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .speaker-repeat__card {
+    position: relative;
+    display: grid;
+    gap: 0.45rem;
+    height: 100%;
+    padding: 1.05rem 1.1rem 0.95rem;
+    overflow: hidden;
+    border: 1px solid rgb(21 42 69 / 0.1);
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--text-body);
+    text-decoration: none;
+    box-shadow: 0 14px 28px -26px rgb(10 21 34 / 0.7);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      translate 0.3s var(--m-spring);
+  }
+
+  .speaker-repeat__card:hover {
+    border-color: rgb(176 141 87 / 0.55);
+    box-shadow: 0 20px 34px -26px rgb(10 21 34 / 0.75);
+    translate: 0 -2px;
+  }
+
+  .speaker-repeat__card:focus-visible {
+    outline: 2px solid #b08d57;
+    outline-offset: 2px;
+  }
+
+  .speaker-repeat__count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.15rem;
+    color: var(--navy);
+  }
+
+  .speaker-repeat__count strong {
+    font-size: 2.9rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .speaker-repeat__count span {
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .speaker-repeat__name {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .speaker-repeat__stamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  /* 다녀온 달 — 인주 출석 도장 */
+  .speaker-repeat__stamps i {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.6rem;
+    padding: 0.14rem 0.45rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    color: #b3261e;
+    font-size: 0.74rem;
+    font-style: normal;
+    font-weight: 800;
+    opacity: 0.88;
+    rotate: -3deg;
+  }
+
+  .speaker-repeat__stamps i:nth-child(even) {
+    rotate: 2.5deg;
+  }
+
+  .speaker-repeat__note {
+    color: var(--text-body);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .speaker-repeat__more {
+    margin-top: auto;
+    color: #8a6a30;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .speaker-repeat__schools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    margin: 0.85rem 0 0;
+    padding: 0.75rem 0.95rem;
+    border: 1px dashed rgb(176 141 87 / 0.5);
+    border-radius: 0.8rem;
+    background: rgb(176 141 87 / 0.07);
+    font-size: 0.9rem;
+  }
+
+  .speaker-repeat__schools strong {
+    color: var(--text-primary);
+    font-weight: 800;
+  }
+
+  .speaker-repeat__schools span {
+    color: var(--text-body);
+  }
+
+  @media (min-width: 48rem) {
+    .speaker-repeat__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* 화면에 들어올 때 도장이 하나씩 찍힌다(지원하는 브라우저만 — 아니면 처음부터 찍혀 있다) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .speaker-repeat__stamps i {
+        animation: speaker-stamp linear both;
+        animation-timeline: view();
+        animation-range: entry calc(30% + var(--m) * 8%) entry calc(60% + var(--m) * 8%);
+      }
+    }
+  }
+
+  /* ─────────────── 강사 카드(프로필 패널) ─────────────── */
+  .speaker-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.7rem;
+  }
+
+  .speaker-card__tilt {
+    --rx: 0deg;
+    --ry: 0deg;
+    --gx: 50%;
+    --gy: 30%;
+    --glare: 0;
+    width: 100%;
+    max-width: 19rem;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .speaker-card__inner {
+    position: relative;
+    aspect-ratio: 5 / 7;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+  }
+
+  .speaker-card__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 34px 50px -34px rgb(10 21 34 / 0.8), 0 0 0 1px rgb(21 42 69 / 0.1);
+    transition: transform 0.8s cubic-bezier(0.3, 0.9, 0.25, 1);
+  }
+
+  .speaker-card__face--back {
+    transform: rotateY(180deg);
+  }
+
+  .speaker-card[data-flipped] .speaker-card__face--front {
+    transform: rotateY(-180deg);
+  }
+
+  .speaker-card[data-flipped] .speaker-card__face--back {
+    transform: rotateY(0deg);
+  }
+
+  .speaker-card__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70% 45% at 50% 30%, rgb(150 180 240 / 0.36), transparent 72%),
+      linear-gradient(165deg, #22385d, #152540 55%, #0e1828);
+  }
+
+  .speaker-card__photo {
+    position: absolute;
+    inset: 5% 4% 26%;
+  }
+
+  .speaker-card__img {
+    object-fit: cover;
+    object-position: 50% 0%;
+    filter: drop-shadow(0 16px 20px rgb(0 0 0 / 0.35));
+  }
+
+  /* 금박 빛 — 커서 자리에서 반짝이고 비스듬한 무지개 띠가 따라 흐른다 */
+  .speaker-card__foil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.32), transparent 42%),
+      linear-gradient(115deg, transparent 28%, rgb(231 201 138 / 0.22) 42%, rgb(255 255 255 / 0.14) 50%, rgb(163 179 255 / 0.16) 58%, transparent 72%);
+    background-size: 100% 100%, 240% 240%;
+    background-position: center, var(--gx) var(--gy);
+    mix-blend-mode: screen;
+    opacity: calc(0.35 + var(--glare) * 0.65);
+  }
+
+  .speaker-card__face--front::after {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    z-index: 3;
+    border: 1px solid rgb(231 201 138 / 0.38);
+    border-radius: 0.8rem;
+    pointer-events: none;
+  }
+
+  .speaker-card__label {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    display: grid;
+    gap: 0.15rem;
+    padding: 2.4rem 1.05rem 1.05rem;
+    background: linear-gradient(180deg, transparent, rgb(13 22 37 / 0.94) 38%);
+    color: #fff;
+  }
+
+  .speaker-card__org {
+    color: #e7c98a;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .speaker-card__name {
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .speaker-card__title {
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .speaker-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    margin-top: 0.45rem;
+  }
+
+  .speaker-card__chips i {
+    padding: 0.14rem 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--kl) 70%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--kl) 14%, transparent);
+    color: #fff;
+    font-size: 0.66rem;
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  /* 뒷면 — 결재 서류에 옮겨 적기 좋은 종이 */
+  .speaker-card__face--back {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.2rem 1.15rem 1.1rem;
+    background:
+      radial-gradient(80% 50% at 100% 0%, rgb(176 141 87 / 0.14), transparent 60%),
+      #fbf7ef;
+    color: var(--text-body);
+  }
+
+  .speaker-card__face--back .speaker-card__org {
+    color: #8a6a30;
+  }
+
+  .speaker-card__list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .speaker-card__list div {
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--k);
+  }
+
+  .speaker-card__list dt {
+    color: var(--text-primary);
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .speaker-card__list dd {
+    margin: 0.1rem 0 0;
+    color: var(--text-subtle);
+    font-size: 0.74rem;
+  }
+
+  .speaker-card__year {
+    display: grid;
+    gap: 0.15rem;
+    margin: auto 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px dashed rgb(176 141 87 / 0.5);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .speaker-card__year strong {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .speaker-card__stamp {
+    position: absolute;
+    right: 1rem;
+    bottom: 4.6rem;
+    display: grid;
+    place-items: center;
+    width: 3.3rem;
+    height: 3.3rem;
+    border: 2px solid #b3261e;
+    border-radius: 50%;
+    color: #b3261e;
+    font-size: 0.66rem;
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+    opacity: 0.72;
+    rotate: -14deg;
+  }
+
+  .speaker-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .speaker-card__flip,
+  .speaker-card__download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid rgb(21 42 69 / 0.16);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .speaker-card__download {
+    color: #6f5420;
+  }
+
+  .speaker-card__flip:hover,
+  .speaker-card__download:hover {
+    border-color: rgb(176 141 87 / 0.6);
+    background: #fffaf0;
+  }
+
+  .speaker-card__flip svg,
+  .speaker-card__download svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .speaker-profile-panel .speaker-card {
+    align-self: start;
+  }
+
+  /* ─────────────── 움직임 ─────────────── */
+  @keyframes speaker-glow {
+    to {
+      scale: 1.12;
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes speaker-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.2rem);
+    }
+  }
+
+  @keyframes speaker-badge {
+    from {
+      opacity: 0;
+      transform: translateY(-0.7rem) scale(0.92);
+    }
+  }
+
+  @keyframes speaker-pop {
+    from {
+      opacity: 0;
+      transform: translateY(0.45rem);
+    }
+  }
+
+  @keyframes speaker-step {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  @keyframes speaker-stamp {
+    from {
+      opacity: 0;
+      scale: 1.7;
+    }
+
+    70% {
+      opacity: 0.95;
+      scale: 0.94;
+    }
+
+    to {
+      opacity: 0.88;
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .speaker-stage__glow,
+    .speaker-stage__person,
+    .speaker-stage__badges li,
+    .speaker-equation li,
+    .speaker-classroom[data-in] .speaker-classroom__step {
+      animation: none;
+    }
+
+    .speaker-card__face {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .speaker-card__actions,
+    .speaker-card__foil {
+      display: none;
+    }
+  }
+}

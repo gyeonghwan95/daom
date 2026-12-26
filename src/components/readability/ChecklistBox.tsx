@@ -1,3 +1,4 @@
+import { DocSceneSlot } from "@/components/readability/DocSceneSlot";
 import { DocumentChecklist } from "@/components/readability/DocumentChecklist";
 import { getPeerPagePath } from "@/lib/internal-links/peer-context";
 import { HeirTreeSlot } from "@/components/case-file/HeirTreeSlot";
@@ -22,6 +23,8 @@ export function ChecklistBox({ items, note, documents = false }: ChecklistBoxPro
         {/* 상속 페이지면 첫 서류 체크 앞에 가계도(절차 레일보다 먼저 나오면 여기, 페이지에 한 번) */}
         <HeirTreeSlot />
         <DocumentChecklist items={items} note={note} storageKey={`${path}|${items[0]}`.slice(0, 160)} />
+        {/* 스크롤에 맞춰 서류가 쌓이고 접수 도장이 찍히는 장면(화면 가까이 왔을 때만 불러온다) */}
+        <DocSceneSlot items={items} />
       </>
     );
   }

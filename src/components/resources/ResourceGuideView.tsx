@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
+import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ResourceChecklist } from "@/components/resources/ResourceChecklist";
@@ -69,6 +70,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
     <article className="content-stack break-keep" data-resource={guide.slug}>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, path)} />
       <Breadcrumb items={breadcrumbs} />
+      <PageLeadThumbnail path={path} />
 
       {/* 사이트 인쇄 CSS가 header 태그를 숨기므로 div로 둔다 */}
       <div>

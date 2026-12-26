@@ -71,7 +71,7 @@ export function TrustInfographicViewer({
           setOpen(true);
           trackCtaEvent(trackKind);
         }}
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_18px_40px_-24px_rgba(30,58,95,0.45)] transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(30,58,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_18px_40px_-24px_rgba(30,58,95,0.45)] transition-shadow duration-[260ms] hover:shadow-[0_24px_48px_-20px_rgba(30,58,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
         aria-label={`${title} 크게 보기`}
         style={thumbAspect ? { aspectRatio: thumbAspect } : undefined}
       >
@@ -84,8 +84,8 @@ export function TrustInfographicViewer({
           sizes={sizes}
           className={
             thumbAspect
-              ? "h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
-              : "h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
+              ? "h-full w-full object-cover object-top transition-transform duration-[450ms] group-hover:scale-[1.015]"
+              : "h-auto w-full transition-transform duration-[450ms] group-hover:scale-[1.015]"
           }
         />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-navy/80 via-navy/30 to-transparent pb-3 pt-12">

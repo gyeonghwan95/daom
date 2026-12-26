@@ -34,7 +34,7 @@ export function HomeYoutube() {
             <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-white/70">{featured.description}</p>
           </div>
 
-          <ul className="grid content-start gap-3 lg:col-span-5">
+          <ul className="m-swipe grid content-start gap-3 lg:col-span-5">
             {others.map((video, index) => {
               const parsed = parseYoutubeUrl(video.youtubeUrl);
               if (!parsed) return null;

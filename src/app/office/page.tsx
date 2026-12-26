@@ -126,7 +126,7 @@ export default function OfficePage() {
                           src={aboutThumb.src}
                           alt={aboutThumb.alt}
                           fill
-                          className="object-cover object-[center_18%] transition-transform duration-300 group-hover:scale-105"
+                          className="object-cover object-[center_18%] transition-transform duration-[260ms] group-hover:scale-105"
                           sizes="56px"
                         />
                       </span>

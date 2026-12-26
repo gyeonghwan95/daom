@@ -90,6 +90,9 @@ const nextConfig: NextConfig = {
       "@/data/seo/page-og-thumbnails": {
         browser: "./src/data/seo/page-og-thumbnails.client.ts",
       },
+      "@/data/seo/page-lead-photos": {
+        browser: "./src/data/seo/page-lead-photos.client.ts",
+      },
     },
   },
   webpack(config, { isServer, webpack }) {
@@ -98,9 +101,9 @@ const nextConfig: NextConfig = {
     if (!isServer) {
       config.plugins.push(
         new webpack.NormalModuleReplacementPlugin(
-          /[\/]page-og-thumbnails$/,
+          /[\/]page-(og-thumbnails|lead-photos)$/,
           (resource: { request: string }) => {
-            resource.request = resource.request.replace(/page-og-thumbnails$/, "page-og-thumbnails.client");
+            resource.request = `${resource.request}.client`;
           },
         ),
       );

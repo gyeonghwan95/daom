@@ -69,6 +69,20 @@ export const targetPhotos = {
     width: 966,
     height: 725,
   },
+  namsanHigh: {
+    src: imagePaths.lectureNamsanHigh261222Lecture,
+    alt: "남산고등학교 도서관에서 3학년 학생들에게 스무 살 법률 첫걸음을 강의하는 안윤정 법무사",
+    caption: "남산고등학교 3학년 생활법률 특강 (2026.12.22) 실제 현장",
+    width: 1920,
+    height: 1021,
+  },
+  namsanRoom: {
+    src: imagePaths.lectureNamsanHigh261222Room,
+    alt: "남산고등학교 도서관에서 생활법률 특강을 듣는 3학년 학생들과 강의하는 안윤정 법무사",
+    caption: "남산고등학교 도서관 생활법률 특강 (2026.12.22)",
+    width: 1600,
+    height: 1200,
+  },
   mandukHigh: {
     src: imagePaths.lectureMandukHigh261218Lecture,
     alt: "만덕고등학교 중강당에서 3학년 학생들에게 첫 집 계약을 강의하는 안윤정 법무사",

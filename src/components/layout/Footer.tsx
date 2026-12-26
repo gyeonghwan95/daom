@@ -73,7 +73,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-10 min-w-9 items-center text-white/80 transition-colors duration-200 hover:text-white"
+                    className="inline-flex min-h-10 min-w-9 items-center text-white/80 transition-colors duration-[160ms] hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -89,7 +89,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+                    className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
                   >
                     {FOOTER_COLLAB_LABELS[link.href] ?? link.label}
                   </Link>
@@ -98,7 +98,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/부산시행사등기"
-                  className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+                  className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
                 >
                   건축·시행사 등기
                 </Link>
@@ -106,7 +106,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/partners#all-services"
-                  className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+                  className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
                 >
                   전체 협업업무 보기
                 </Link>
@@ -129,7 +129,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+                    className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -154,12 +154,12 @@ export function Footer() {
             </div>
             <ul className="mt-4 flex flex-wrap gap-x-5 text-sm text-white/70 sm:block sm:space-y-1">
               <li>
-                <Link href="/contact" className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white">
+                <Link href="/contact" className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white">
                   상담 문의 페이지
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white">
+                <Link href="/faq" className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white">
                   자주 묻는 질문
                 </Link>
               </li>
@@ -168,7 +168,7 @@ export function Footer() {
                   href={naverBlog}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white"
+                  className="inline-flex min-h-10 items-center transition-colors duration-[160ms] hover:text-white"
                 >
                   네이버 블로그
                 </a>

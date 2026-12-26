@@ -12,9 +12,9 @@
  */
 
 const EASE = "cubic-bezier(0.65, 0, 0.25, 1)";
-/** 영상 위쪽에 박힌 로고 띠·아래쪽 자막 띠는 떠 오지 않는다(첫 장면도 이 부분은 잘라 내거나 그늘로 가린다) */
-const CROP_TOP = 0.1;
-const CROP_BOTTOM = 0.82;
+/** 떠 오는 세로 범위 — 영상에 글자·로고가 없어 전부 쓴다(scripts/hero-video/build.mjs) */
+const CROP_TOP = 0;
+const CROP_BOTTOM = 1;
 /** 첫 장면 영상의 object-position(세로) — globals.css .scene-media__video와 같아야 한다 */
 const FRAME_FOCUS_Y = 0.38;
 /** 내려앉을 때 얼굴이 가운데 오게(세로 기준점) */

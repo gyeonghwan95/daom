@@ -7,6 +7,16 @@ import type { ActivityPhoto } from "@/lib/activity-orbit";
 type AboutJourneyProps = {
   photos: ActivityPhoto[];
   total: number;
+  /** 다른 페이지에서 같은 무대를 쓸 때 — 없으면 소개 페이지 문구 */
+  id?: string;
+  kicker?: string;
+  title?: string;
+  lead?: string;
+  /** 마지막 카드: 전체 기록으로 가는 곳과 숫자 뒤 글자 */
+  endHref?: string;
+  endLabel?: string;
+  /** 눈금 묶음 이름(연도별·월별) */
+  tickLabel?: string;
 };
 
 /** 저절로 넘어가는 간격 — 화면 안에 있고, 올리거나 만지거나 초점이 없을 때만 */
@@ -51,7 +61,17 @@ function poseVars(d: number, spread = 1): React.CSSProperties {
  * - 처음 화면에 들어오면 카드가 가운데에서 부채처럼 펼쳐지고, 화면 안에 있는 동안 저절로 넘어간다(멈춤 단추, 움직임 줄이기는 없음).
  * - 옆 카드를 누르면 가운데로 오고, 가운데 카드를 누르면 그날의 기록으로 간다.
  */
-export function AboutJourney({ photos, total }: AboutJourneyProps) {
+export function AboutJourney({
+  photos,
+  total,
+  id = "journey",
+  kicker,
+  title = "현장에서 쌓아 온 시간",
+  lead = "강의실·위원회·방송 현장에서 남은 사진입니다. 넘겨 보시고, 가운데 사진을 누르면 그날의 기록으로 이어집니다.",
+  endHref = "#timeline",
+  endLabel = "건의 활동 기록 전체 보기",
+  tickLabel = "연도별로 넘기기",
+}: AboutJourneyProps) {
   const count = photos.length + 1; // 마지막은 '전체 기록 보기' 카드
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -341,8 +361,8 @@ export function AboutJourney({ photos, total }: AboutJourneyProps) {
   return (
     <section
       ref={sectionRef}
-      id="journey"
-      aria-labelledby="journey-heading"
+      id={id}
+      aria-labelledby={`${id}-heading`}
       aria-roledescription="사진 넘기기"
       className={`journey${ready ? " is-ready" : ""}`}
     >
@@ -359,14 +379,12 @@ export function AboutJourney({ photos, total }: AboutJourneyProps) {
 
         <div className="journey__head">
           <p className="journey__kicker">
-            현장 기록 {firstYear}–{lastYear}
+            {kicker ?? `현장 기록 ${firstYear}–${lastYear}`}
           </p>
-          <h2 id="journey-heading" className="journey__title">
-            현장에서 쌓아 온 시간
+          <h2 id={`${id}-heading`} className="journey__title">
+            {title}
           </h2>
-          <p className="journey__lead">
-            강의실·위원회·방송 현장에서 남은 사진입니다. 넘겨 보시고, 가운데 사진을 누르면 그날의 기록으로 이어집니다.
-          </p>
+          <p className="journey__lead">{lead}</p>
         </div>
 
         <div
@@ -429,7 +447,7 @@ export function AboutJourney({ photos, total }: AboutJourneyProps) {
               style={poseVars(photos.length)}
             >
               <Link
-                href="#timeline"
+                href={endHref}
                 className="journey__end"
                 onFocus={() => go(photos.length)}
                 onClick={(event) => {
@@ -440,7 +458,7 @@ export function AboutJourney({ photos, total }: AboutJourneyProps) {
                 }}
               >
                 <strong>{total}</strong>
-                <span>건의 활동 기록 전체 보기</span>
+                <span>{endLabel}</span>
                 <em aria-hidden="true">→</em>
               </Link>
             </li>
@@ -460,7 +478,7 @@ export function AboutJourney({ photos, total }: AboutJourneyProps) {
             </svg>
           </button>
 
-          <div className="journey__ticks" role="group" aria-label="연도별로 넘기기">
+          <div className="journey__ticks" role="group" aria-label={tickLabel}>
             <span className="journey__tick-rail" aria-hidden="true">
               <span className="journey__tick-fill" style={{ transform: `scaleX(${active / (count - 1)})` }} />
             </span>

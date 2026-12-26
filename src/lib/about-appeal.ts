@@ -118,8 +118,8 @@ export function getAboutHeroSlides(): AboutHeroSlideRows {
   ];
 
   const appeal = [
-    toHeroSlide(imagePaths.activityYouthBudgetUnboxing, "청년예산 언박싱 2027"),
-    toHeroSlide(imagePaths.activityYouthBudgetUnboxing2, "청년예산 질의"),
+    toHeroSlide("/image/언론-청년예산-질의.jpg", "청년예산 언박싱 2027", "50% 28%"),
+    toHeroSlide(imagePaths.activityYouthBudgetAdvisory, "청년자문단 위촉"),
     toHeroSlide(imagePaths.activityMou, "명례일반산업단지 법률지원"),
     toHeroSlide(imagePaths.activityLhCollab, "LH·부산창경 협업"),
     toHeroSlide(imagePaths.activityNagasaki, "나가사키 사법서사회 자매결연"),
@@ -129,10 +129,10 @@ export function getAboutHeroSlides(): AboutHeroSlideRows {
     toHeroSlide(imagePaths.activityHaeundaePolicy, "해운대구 정책자문"),
     toHeroSlide(imagePaths.activityPeaceUnification, "민주평화통일자문회의"),
     toHeroSlide(imagePaths.activityCitizenJury, "부산시민배심원단"),
-    toHeroSlide(imagePaths.pressWeeklyPeople20260804, "주간인물 소개"),
+    toHeroSlide(imagePaths.pressWeeklyPeople20260804, "주간인물 소개", "50% 30%"),
     toHeroSlide(imagePaths.pressViva100HaeundaeYouthSpace, "브릿지경제 보도"),
-    toHeroSlide(imagePaths.activityTrendHotIssue, "서울경제TV 출연"),
-    toHeroSlide(imagePaths.pressMbcInterview, "부산 MBC NEWS 출연"),
+    toHeroSlide(imagePaths.pressTrendHotIssue, "서울경제TV 출연", "42% 40%"),
+    toHeroSlide(imagePaths.pressMbcInterview, "부산 MBC NEWS 출연", "50% 28%"),
     toHeroSlide(imagePaths.lectureCitizenLibraryWeek1, "시민도서관 생활법률 특강"),
   ];
 

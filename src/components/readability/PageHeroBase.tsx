@@ -185,7 +185,7 @@ export function PageHeroBase({
             >
               {ctaLabel}
               <span
-                className="text-navy/70 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="text-navy/70 transition-transform duration-[160ms] group-hover:translate-x-0.5"
                 aria-hidden
               >
                 →

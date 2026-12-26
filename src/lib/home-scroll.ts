@@ -3,12 +3,13 @@ import type { Swiper as SwiperInstance } from "swiper";
 /**
  * 홈 화면 순서. page.tsx의 HomeFullpageSwiper 자식 순서와 반드시 같아야 한다.
  * 2026-12-20: 16화면 → 12화면으로 압축(언론+대외활동, 사례+칼럼, 자주 묻는 질문+준비자료, 상담+협업을 한 화면씩).
+ * 2026-12-25: 실제 사례를 세 번째로 올렸다(누가 맡나 → 어떻게 진행했나 → 어떤 업무·후기).
  */
 export const HOME_SECTIONS = [
   { id: "home-hero", label: "처음" },
   { id: "home-trust", label: "안윤정 법무사" },
-  { id: "home-services", label: "업무별 안내" },
   { id: "home-cases", label: "사례·칼럼" },
+  { id: "home-services", label: "업무·후기" },
   { id: "home-busan-guide", label: "부산 상담 안내" },
   { id: "home-media", label: "언론·대외활동" },
   { id: "home-lawyer-eeat", label: "자격·위촉" },

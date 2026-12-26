@@ -24,8 +24,8 @@ export function NapInfoBlock({
   // 예전에는 높이 20px이라 전화번호를 누르기 어려웠다(2026-11-15 화면 점검).
   const tapClass = "inline-flex min-h-11 items-center max-w-full";
   const linkClass = isFooter
-    ? `${tapClass} font-medium text-white/90 transition-colors duration-200 hover:text-white`
-    : `${tapClass} font-medium text-navy-light underline-offset-2 transition-colors duration-200 hover:text-navy hover:underline`;
+    ? `${tapClass} font-medium text-white/90 transition-colors duration-[160ms] hover:text-white`
+    : `${tapClass} font-medium text-navy-light underline-offset-2 transition-colors duration-[160ms] hover:text-navy hover:underline`;
 
   return (
     <dl

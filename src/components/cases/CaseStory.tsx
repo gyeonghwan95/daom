@@ -18,14 +18,6 @@ function sitePhoto(src: string, alt: string, caption: string): Photo {
   return { src: optimizedImageSrc(encoded, 960), srcSet: optimizedSrcSet(encoded), alt, caption };
 }
 
-function cardPhoto(record: WorkRecord): Photo {
-  return {
-    src: encodePublicSrc(workRecordSrc(record.file)),
-    alt: `${record.caption}(다옴법무사사무소 실제 업무, 개인정보 가림)`,
-    caption: record.caption,
-  };
-}
-
 function PhotoScene({ photo, kicker, big }: { photo: Photo; kicker: string; big?: string }) {
   return (
     <figure className="case-scene case-scene--photo">
@@ -158,9 +150,9 @@ function resultStamp(outcome: string): string {
 }
 
 /**
- * 업무사례 이야기(2026-12-22) — 사건 배경부터 결과까지를 장(章)으로 나눠, 데스크톱은 왼쪽 고정 무대의 장면이
- * 읽는 장에 맞춰 바뀐다: 사건 지역 구청 → 사무실 서류 검토 → 검토 메모 → 서류 묶음 → 접수한 등기소·법원 → 결과 서류와 도장.
- * 휴대폰은 장마다 작은 장면이 글 위에 붙는다. 글은 원래 사례 본문 그대로이고(제목·id도 그대로), 장면만 더한다.
+ * 업무사례 사건 안내 — 사건 배경부터 결과까지를 한 칸에 담아 단계별로 넘겨 본다(2026-12-25, 세로로 길게 펼치던 것을 바꿈).
+ * 단계마다 장면이 하나씩 붙는다: 사건 지역 구청 → 사무실 서류 검토 → 검토 메모 → 서류 묶음 → 접수한 등기소·법원 → 결과 서류와 도장.
+ * 넓은 화면은 장면이 글 왼쪽, 휴대폰은 글 위. 글은 원래 사례 본문 그대로이고 단계 id(#case-outcome 등)도 그대로다.
  * 사진은 모두 사무소가 직접 찍은 것이고, 서류 사진은 개인정보를 가린 게시용이다.
  */
 export function CaseStory({ record }: { record: CaseRecord }) {
@@ -202,7 +194,14 @@ export function CaseStory({ record }: { record: CaseRecord }) {
       label: "처음 걱정",
       title: "의뢰인이 처음 걱정한 점",
       body: <ChecklistBox items={sections.concerns} />,
-      scene: <PhotoScene photo={cardPhoto(WORK_RECORDS.officeReview)} kicker="첫 상담" big="걱정부터 듣고" />,
+      // 글자가 찍힌 업무 카드는 장면 설명과 겹친다 — 글자 없는 상담 사진을 쓴다
+      scene: (
+        <PhotoScene
+          photo={sitePhoto("/image/상담-메인.jpg", "상담 중 설명하는 안윤정 법무사", "상담 중 설명하는 안윤정 법무사")}
+          kicker="첫 상담"
+          big="걱정부터 듣고"
+        />
+      ),
     });
   }
 
@@ -279,22 +278,17 @@ export function CaseStory({ record }: { record: CaseRecord }) {
   if (chapters.length === 0) return null;
 
   return (
-    <CaseStoryStage scenes={chapters.map((c) => c.scene)} labels={chapters.map((c) => c.label)}>
+    <CaseStoryStage labels={chapters.map((c) => c.label)}>
       {chapters.map((chapter, index) => (
-        <section
-          key={chapter.id}
-          id={chapter.id}
-          data-chapter={index}
-          className="case-story__chapter readability-section section-anchor scroll-mt-[calc(var(--header-height)+1rem)]"
-        >
-          <p className="case-story__chapter-no" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-            <span>/ {String(chapters.length).padStart(2, "0")}</span>
-          </p>
-          <h2 className="section-heading">{chapter.title}</h2>
-          <div className="case-story__inline">{chapter.scene}</div>
-          <div className="readability-section__body mt-5 md:mt-6">{chapter.body}</div>
-        </section>
+        <div key={chapter.id} id={chapter.id} data-chapter={index} data-on={index === 0 ? "" : undefined} className="case-story__chapter">
+          <div className="case-story__scene">{chapter.scene}</div>
+          <div className="case-story__text">
+            <h3 className="case-story__title" data-section-head>
+              {chapter.title}
+            </h3>
+            <div className="readability-section__body">{chapter.body}</div>
+          </div>
+        </div>
       ))}
     </CaseStoryStage>
   );

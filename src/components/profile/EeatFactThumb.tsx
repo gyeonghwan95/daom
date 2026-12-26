@@ -39,7 +39,7 @@ function EeatFactThumbInner({ image, layout }: { image: EeatThumbImage; layout: 
           src={src}
           alt={image.alt}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-transform duration-[450ms] group-hover:scale-105"
           sizes={layout === "banner" ? "(max-width: 768px) 100vw, 480px" : "96px"}
           onError={() => setSrc(image.fallbackSrc && image.fallbackSrc !== src ? image.fallbackSrc : undefined)}
         />

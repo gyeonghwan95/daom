@@ -69,7 +69,7 @@ export function HomeFeaturedCases() {
                   fill
                   variant="thumbnail"
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full transition-transform duration-[450ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105"
                 />
                 <span className="case-feature__badge">실제 처리 사례 · {lead.category}</span>
               </div>
@@ -82,7 +82,7 @@ export function HomeFeaturedCases() {
           </div>
 
           {/* 다른 대표 사례 — 가로형 */}
-          <ul className="grid gap-4 lg:col-span-4">
+          <ul className="home-cases__side grid gap-4 lg:col-span-4">
             {rest.map((c, index) => (
               <li key={c.slug} data-animate style={animateOrder(index + 2)}>
                 <Link
@@ -96,7 +96,7 @@ export function HomeFeaturedCases() {
                       fill
                       variant="thumbnail"
                       sizes="(max-width: 1024px) 40vw, 14vw"
-                      className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full transition-transform duration-[450ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105"
                     />
                   </div>
                   <div className="flex flex-col py-3.5 pl-4 pr-8">

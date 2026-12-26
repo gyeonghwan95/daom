@@ -45,7 +45,7 @@ export function HomeServicesSection({ reviews, reviewCount }: HomeServicesSectio
         />
 
         <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6">
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid grid-cols-2 gap-2.5 sm:gap-4">
             {services.map((service, index) => (
               <li key={service.slug} data-animate style={animateOrder(index + 1)}>
                 <Link
@@ -57,16 +57,16 @@ export function HomeServicesSection({ reviews, reviewCount }: HomeServicesSectio
                       {...getServiceImage(service.slug)}
                       fill
                       variant="thumbnail"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-                      className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      sizes="(max-width: 1024px) 50vw, 30vw"
+                      className="h-full w-full transition-transform duration-[450ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.06]"
                     />
                     <span className="service-tile__index" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col px-4 py-3.5">
-                    <h3 className="text-lg font-bold text-navy">{service.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-navy/70">
+                  <div className="flex flex-1 flex-col px-3 py-2.5 sm:px-4 sm:py-3.5">
+                    <h3 className="text-base font-bold text-navy sm:text-lg">{service.title}</h3>
+                    <p className="mt-0.5 text-[0.8125rem] sm:mt-1 sm:text-sm leading-relaxed text-navy/70">
                       {service.description.split("—")[0]?.trim() ?? service.description}
                     </p>
                   </div>

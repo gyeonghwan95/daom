@@ -66,6 +66,7 @@ const baseTopicCards: LecturePageContent["topicCards"] = [
 ];
 
 const baseHistoryIds: string[] = [
+  "namsan-high-school-life-law-2026-12-22",
   "citizen-library-life-law",
   "self-support-jeonse-prevention",
   "haeundae-youth-job-growth-cafe",
@@ -205,6 +206,7 @@ const youth: LecturePageContent = {
     "haeundae-youth-job-growth-cafe",
     "self-support-housing-disputes-2026-09-30",
     "self-support-housing-law-2026-09-16",
+    "namsan-high-school-life-law-2026-12-22",
     "self-support-daily-dispute-survival",
     "self-support-jeonse-prevention",
     "youth-mistake-crime-lecture",
@@ -577,7 +579,7 @@ const digital: LecturePageContent = {
     { href: "/situations/중고거래-분쟁", label: "중고거래 분쟁 상황 안내" },
     { href: "/부산청소년법률교육", label: "청소년 법률 교육" },
   ],
-  historyIds: ["youth-digital-law-guide"],
+  historyIds: ["namsan-high-school-life-law-2026-12-22", "youth-digital-law-guide"],
   ctaTitle: "디지털 법률교육을 문의하세요",
   ctaText: "연락처와 원하시는 내용만 적어도 됩니다. 대상 연령과 강조하고 싶은 주제가 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,

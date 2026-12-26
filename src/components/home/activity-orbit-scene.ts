@@ -195,8 +195,8 @@ const REEL_FRAGMENT = /* glsl */ `
 `;
 
 /** 영상에서 쓰는 세로 범위(위에서부터) — lib/home-hero-morph의 CROP_TOP·CROP_BOTTOM과 같아야 이어짐이 맞는다 */
-const REEL_CROP_TOP = 0.1;
-const REEL_CROP_BOTTOM = 0.82;
+const REEL_CROP_TOP = 0;
+const REEL_CROP_BOTTOM = 1;
 /** 다음 영상과 겹쳐 바꾸는 시간 — 첫 장면(HeroSceneVideo)과 같다 */
 const REEL_FADE_MS = 700;
 

@@ -8,6 +8,109 @@ import type { LectureHistoryEntry } from "@/lib/lectures/types";
  */
 export const lectureHistory: LectureHistoryEntry[] = [
   {
+    id: "namsan-high-school-life-law-2026-12-22",
+    slug: "namsan-high-school-life-law-2026-12-22",
+    title: "남산고등학교 3학년 생활법률 특강 — 스무 살, 법률 첫걸음",
+    shortTitle: "남산고 생활법률 특강",
+    institution: "남산고등학교",
+    institutionType: "school",
+    date: "2026-12-22",
+    year: 2026,
+    city: "부산",
+    district: "금정구",
+    venue: "남산고등학교 도서관",
+    audience: "고등학교 3학년·예비 대학생",
+    audiences: ["고등학생", "고3", "예비 대학생"],
+    topics: [
+      "성년과 계약",
+      "첫 알바 계약",
+      "친구 사이 돈거래",
+      "SNS·단톡방",
+      "고액 알바 함정",
+      "명의·통장 빌려주기",
+    ],
+    lectureCategory: ["학교·진로", "생활법률", "디지털 법률", "청년"],
+    format: "고등학교 3학년 대상 오프라인 특강 (도서관)",
+    formatKind: "special-lecture",
+    summary:
+      "남산고등학교 3학년을 대상으로 도서관에서 진행한 생활법률 특강입니다. 졸업을 앞두고 성년이 된 뒤 처음 마주칠 계약, 아르바이트, 친구 사이 돈거래, SNS·단톡방, 고액 알바 제안을 사례와 퀴즈로 풀었습니다. 서명 전에 조건을 읽는 일, 말보다 기록을 남기는 일, 명의와 통장을 넘기지 않는 일을 중심으로 안내했습니다.",
+    objectives: [
+      "성년이 된 뒤 계약과 서명의 책임이 본인에게 있다는 점을 이해한다.",
+      "첫 알바, 돈거래, SNS에서 남겨야 할 기록과 확인 순서를 익힌다.",
+      "쉽고 돈이 많이 되는 제안과 명의·통장 대여 부탁을 구별한다.",
+    ],
+    curriculum: [
+      "OX 퀴즈로 시작하는 성년 이후의 계약·SNS·통장 대여 위험 진단",
+      "성년과 계약, 서명 전에 볼 조건, 명의·신분증·인증번호를 넘기는 위험",
+      "첫 알바에서 근로계약서, 시급, 주휴수당, 임금을 받지 못했을 때 확인할 순서",
+      "친구 사이 돈거래에서 차용 기록, 돌려받는 절차, 돈을 받으려다 문제가 되는 말",
+      "SNS·단톡방의 명예훼손·모욕, 녹음, 딥페이크와 게시 전 확인",
+      "현금 전달·통장 대여·휴대폰 개통처럼 알바로 포장된 제안과, 문제가 생겼을 때 도움받을 곳",
+    ],
+    highlights: [
+      "도서관 수업에서 표지 화면 ‘스무 살, 법률 첫걸음’으로 시작해 사례와 퀴즈로 진행",
+      "‘말보다 기록’, ‘서명 전 조건’, ‘쉬운 돈은 없다’ 세 문장으로 정리",
+      "계약서·대화·송금 메모를 남기고, 명의·통장·얼굴은 빌려주지 않는다는 점을 반복",
+    ],
+    frequentlyAskedQuestions: [
+      {
+        question: "성인이 되면 계약에서 무엇이 달라지나요?",
+        answer:
+          "교육에서는 성년이 되면 계약과 서명의 책임이 본인에게 넘어간다는 점을 안내했습니다. 그래서 서명하기 전에 총액, 기간, 해지 방법을 읽고, 읽지 않은 계약에는 서명하지 말라고 설명했습니다.",
+      },
+      {
+        question: "친구에게 돈을 빌려줄 때 무엇을 남겨야 하나요?",
+        answer:
+          "말보다 기록을 남기라고 안내했습니다. 송금 메모와 대화로 약속한 내용을 남겨 두고, 보증을 서거나 이름을 빌려주는 일은 하지 말라고 설명했습니다. 돈을 돌려받으려다 단톡방에 폭로하거나 겁을 주는 말을 하면 오히려 문제가 될 수 있다는 점도 다뤘습니다.",
+      },
+      {
+        question: "통장이나 체크카드를 빌려 달라는 부탁은 어떻게 보나요?",
+        answer:
+          "내 통장과 체크카드, 유심, 신분증은 빌려주는 것이 아니라 넘기는 것에 가깝다고 설명했습니다. 쉽고 짧게 끝나며 돈을 많이 준다는 제안은 알바가 아니라 범죄에 쓰일 수 있으니, 문제가 생기면 혼자 해결하지 말고 도움을 요청하라고 안내했습니다.",
+      },
+    ],
+    imageSrc: imagePaths.lectureNamsanHigh261222Lecture,
+    images: [
+      {
+        src: imagePaths.lectureNamsanHigh261222Lecture,
+        alt: "남산고등학교 도서관에서 3학년 학생들에게 스무 살 법률 첫걸음을 강의하는 안윤정 법무사",
+        caption: "2026년 12월 22일 남산고등학교 도서관",
+      },
+      {
+        src: imagePaths.lectureNamsanHigh261222Room,
+        alt: "남산고등학교 도서관에서 생활법률 특강을 듣는 3학년 학생들과 강의하는 안윤정 법무사",
+        caption: "도서관에서 이어진 생활법률 특강",
+      },
+      {
+        src: imagePaths.lectureNamsanHigh261222Portrait,
+        alt: "남산고등학교 운동장에서 학교 건물 앞에 선 안윤정 법무사",
+        caption: "남산고등학교 운동장",
+      },
+      {
+        src: imagePaths.lectureNamsanHigh261222Gate,
+        alt: "남산고등학교 정문과 교명이 보이는 학교 입구",
+        caption: "남산고등학교 정문",
+      },
+      {
+        src: imagePaths.lectureNamsanHigh261222Court,
+        alt: "남산고등학교 교명이 보이는 운동장과 본관",
+        caption: "남산고등학교 운동장과 본관",
+      },
+    ],
+    relatedLecturePages: [
+      "/학교법률교육",
+      "/부산청소년법률교육",
+      "/디지털법률교육",
+      "/청년생활법률특강",
+      "/법률강의",
+    ],
+    featured: true,
+    verified: true,
+    verificationNote: "발표자료·현장 사진·2026년 12월 22일 촬영 기록 확인",
+    sourceNote:
+      "윤정강의/261222_남산고등학교_기초법률교육 발표자료·현장 사진. 정문·운동장 사진 촬영 기록 2026-12-22. 인원·강의 시간은 확인 자료가 없어 비움.",
+  },
+  {
     id: "manduk-high-school-real-estate-2026-12-18",
     slug: "manduk-high-school-real-estate-2026-12-18",
     title: "만덕고등학교 3학년 부동산 기초역량 강화교육 — 미리 맞는 부동산 예방접종",
@@ -309,7 +412,10 @@ export const lectureHistory: LectureHistoryEntry[] = [
       "전입신고·확정일자와 보증금 보호 절차",
     ],
     imageSrc: imagePaths.lectureYouthSpace261002,
-    images: [{ src: imagePaths.lectureYouthSpace261002, alt: "해운대청년채움공간 2026년 10월 2일 전·월세 계약 강의 현장" }],
+    images: [
+      { src: imagePaths.lectureYouthSpace261002, alt: "해운대청년채움공간 2026년 10월 2일 전·월세 계약 강의 현장" },
+      { src: imagePaths.lectureYouthSpace261002Second, alt: "해운대청년채움공간에서 청년 전·월세 계약 강의를 진행하는 현장" },
+    ],
     relatedLecturePages: ["/전세사기예방교육", "/청년생활법률특강", "/법률강의"],
     featured: false,
     verified: true,
@@ -340,7 +446,11 @@ export const lectureHistory: LectureHistoryEntry[] = [
       "분쟁이 생겼을 때 계약서·송금 내역 등 자료 정리",
     ],
     imageSrc: imagePaths.lectureSelfSupport260930,
-    images: [{ src: imagePaths.lectureSelfSupport260930, alt: "부산광역시 자립지원전담기관 2026년 9월 30일 주거 분쟁 교육 현장" }],
+    images: [
+      { src: imagePaths.lectureSelfSupport260930, alt: "부산광역시 자립지원전담기관 2026년 9월 30일 주거 분쟁 교육 현장" },
+      { src: imagePaths.lectureSelfSupport260930Second, alt: "자립지원전담기관 주거 분쟁 교육에서 사례를 설명하는 강의실 전경" },
+      { src: imagePaths.lectureSelfSupport260930Third, alt: "자립지원전담기관 주거 분쟁 교육을 듣는 참석자와 강사" },
+    ],
     relatedLecturePages: ["/청년생활법률특강", "/전세사기예방교육", "/법률강의"],
     featured: false,
     verified: true,
@@ -371,7 +481,11 @@ export const lectureHistory: LectureHistoryEntry[] = [
       "초기 창업팀의 계약·권한·기록 점검",
     ],
     imageSrc: imagePaths.lectureBSquare260929,
-    images: [{ src: imagePaths.lectureBSquare260929, alt: "비스퀘어 2026년 9월 29일 임팩트 스케일업 마스터 클래스 강의 현장" }],
+    images: [
+      { src: imagePaths.lectureBSquare260929, alt: "비스퀘어 2026년 9월 29일 임팩트 스케일업 마스터 클래스 강의 현장" },
+      { src: imagePaths.lectureBSquare260929Second, alt: "비스퀘어 법인설립·등기 실무 강의를 진행하는 소셜라운지 강의실" },
+      { src: imagePaths.lectureBSquare260929Third, alt: "비스퀘어 마스터 클래스에서 법인설립 유의사항을 설명하는 강의 현장" },
+    ],
     relatedLecturePages: ["/창업법률교육", "/기업법률교육", "/법률강의"],
     featured: false,
     verified: true,
@@ -402,7 +516,11 @@ export const lectureHistory: LectureHistoryEntry[] = [
       "전입신고·확정일자와 하자·보증금 반환 대응",
     ],
     imageSrc: imagePaths.lectureSelfSupport260916,
-    images: [{ src: imagePaths.lectureSelfSupport260916, alt: "부산광역시 자립지원전담기관 2026년 9월 16일 주거생활 법률 기초 교육 현장" }],
+    images: [
+      { src: imagePaths.lectureSelfSupport260916, alt: "부산광역시 자립지원전담기관 2026년 9월 16일 주거생활 법률 기초 교육 현장" },
+      { src: imagePaths.lectureSelfSupport260916Second, alt: "자립지원전담기관 주거생활 법률 기초 교육에서 등기부등본 확인을 설명하는 현장" },
+      { src: imagePaths.lectureSelfSupport260916Third, alt: "자립지원전담기관 주거생활 법률 기초 교육 강의실 전경" },
+    ],
     relatedLecturePages: ["/전세사기예방교육", "/청년생활법률특강", "/법률강의"],
     featured: false,
     verified: true,
@@ -546,7 +664,11 @@ export const lectureHistory: LectureHistoryEntry[] = [
       "분쟁 예방을 위한 문자·확인서·송금 기록 정리",
     ],
     imageSrc: imagePaths.lectureSelfSupport260724,
-    images: [{ src: imagePaths.lectureSelfSupport260724, alt: "부산광역시 자립지원전담기관 2026년 7월 24일 일상분쟁 생존법 특강 현장" }],
+    images: [
+      { src: imagePaths.lectureSelfSupport260724, alt: "부산광역시 자립지원전담기관 2026년 7월 24일 일상분쟁 생존법 특강 현장" },
+      { src: imagePaths.lectureSelfSupport260724Second, alt: "자립지원전담기관 일상분쟁 생존법 특강에서 사례 문제를 설명하는 현장" },
+      { src: imagePaths.lectureSelfSupport260724Third, alt: "자립지원전담기관 일상분쟁 생존법 특강 도입 화면과 참석자" },
+    ],
     relatedLecturePages: ["/청년생활법률특강", "/전세사기예방교육", "/법률강의"],
     featured: true,
     verified: true,
@@ -573,11 +695,17 @@ export const lectureHistory: LectureHistoryEntry[] = [
     summary:
       "해운대청년채움공간에서 창업 과정에서 확인해야 할 계약·법인·분쟁 예방 포인트를 안내한 특강입니다.",
     imageSrc: imagePaths.activityYouthSpace,
+    images: [
+      { src: imagePaths.activityYouthSpace, alt: "해운대청년채움공간 강의 현장" },
+      { src: imagePaths.lectureStartupLaw260716Room, alt: "2026년 7월 16일 창업 경영관리 법률 강의를 듣는 참석자와 강의실" },
+      { src: imagePaths.lectureStartupLaw260716Lecturer, alt: "2026년 7월 16일 자금계획·자금조달 내용을 설명하는 강의 현장" },
+      { src: imagePaths.lectureStartupLaw260716Side, alt: "2026년 7월 16일 창업법률 특강에서 사례를 설명하는 강사와 참석자" },
+    ],
     relatedLecturePages: ["/창업법률교육", "/청년생활법률특강", "/법률강의"],
     featured: true,
     verified: true,
-    verificationNote: "공식 프로필(2026.07.16) 확인",
-    sourceNote: "프로필 PDF 2026.07.16; lawyer-track-record",
+    verificationNote: "공식 프로필(2026.07.16)·현장 사진 확인",
+    sourceNote: "프로필 PDF 2026.07.16; lawyer-track-record; 윤정강의/260716_경영관리법률프로그램 현장 사진",
   },
   {
     id: "changwon-youth-vision-center",
@@ -609,6 +737,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
       {
         src: imagePaths.lectureChangwonYouthVision,
         alt: "창원청년비전센터 청년 생활법률 교육 현장",
+      },
+      {
+        src: imagePaths.lectureChangwonYouthVisionSecond,
+        alt: "창원청년비전센터에서 생활법률 사례를 설명하는 강의 현장",
+      },
+      {
+        src: imagePaths.lectureChangwonYouthVisionThird,
+        alt: "창원청년비전센터 청년 생활법률 특강 강의실 전경",
       },
     ],
     relatedLecturePages: [
@@ -810,7 +946,16 @@ export const lectureHistory: LectureHistoryEntry[] = [
         src: imagePaths.lectureOnlineSurvival,
         alt: "청년 대상 디지털·온라인 법률 가이드 강의 현장",
       },
+      {
+        src: imagePaths.lectureOnlineSurvivalSecond,
+        alt: "청년 디지털 법률 가이드 강의에서 사이버 명예훼손을 설명하는 현장",
+      },
+      {
+        src: imagePaths.lectureOnlineSurvivalThird,
+        alt: "청년 디지털 법률 가이드 강의를 진행하는 강사와 강의 화면",
+      },
     ],
+    sourceNote: "lawyer-lectures 2025-08-31; 윤정강의/250826_해운대청년채움공간_디지털법률가이드",
     relatedLecturePages: [
       "/디지털법률교육",
       "/청년생활법률특강",
@@ -819,7 +964,6 @@ export const lectureHistory: LectureHistoryEntry[] = [
     featured: false,
     verified: true,
     verificationNote: "현장 사진·프로젝트 이력 확인",
-    sourceNote: "lawyer-lectures 2025-08-31",
   },
   {
     id: "youth-mistake-crime-lecture",
@@ -851,6 +995,10 @@ export const lectureHistory: LectureHistoryEntry[] = [
       {
         src: imagePaths.lectureMistakeCrime,
         alt: "청년 대상 생활 속 형사 리스크 예방 강의 현장",
+      },
+      {
+        src: imagePaths.lectureMistakeCrimeSecond,
+        alt: "실수로 범죄가 되는 순간들 강의에서 실수 방지 3원칙을 설명하는 현장",
       },
     ],
     relatedLecturePages: [
@@ -887,6 +1035,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
         src: imagePaths.lectureLawEssential,
         alt: "청년 대상 생활법률 기초 강의 현장",
       },
+      {
+        src: imagePaths.lectureLawEssentialSecond,
+        alt: "법 없이도 살 수 없어요 강의에서 생활법률 사례를 설명하는 현장",
+      },
+      {
+        src: imagePaths.lectureLawEssentialThird,
+        alt: "법 없이도 살 수 없어요 강의 제목 화면 앞에서 진행하는 강의 현장",
+      },
     ],
     relatedLecturePages: ["/청년생활법률특강", "/전세사기예방교육", "/법률강의"],
     featured: false,
@@ -917,6 +1073,18 @@ export const lectureHistory: LectureHistoryEntry[] = [
       {
         src: imagePaths.lectureHousingContractGuide,
         alt: "청년 주거계약 실전 가이드 강의 현장",
+      },
+      {
+        src: imagePaths.lectureHousingContractGuideSecond,
+        alt: "주거계약 실전 가이드 강의를 듣는 참석자와 강의실 전경",
+      },
+      {
+        src: imagePaths.lectureHousingContractGuideThird,
+        alt: "주거계약 실전 가이드 강의에서 참석자에게 설명하는 강사",
+      },
+      {
+        src: imagePaths.lectureHousingContractGuideFourth,
+        alt: "주거계약 실전 가이드 강의 제목 화면과 함께 진행하는 강의 현장",
       },
     ],
     relatedLecturePages: [
@@ -953,6 +1121,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
         src: imagePaths.lectureCitizenLibraryWeek1,
         alt: "부산광역시립시민도서관 생활법률 특강 1회차 현장",
       },
+      {
+        src: imagePaths.lectureCitizenLibraryWeek1Second,
+        alt: "시민도서관 1회차에서 등기부등본 보는 법을 설명하는 강의 현장",
+      },
+      {
+        src: imagePaths.lectureCitizenLibraryWeek1Third,
+        alt: "시민도서관 1회차 전·월세계약 특강을 듣는 참석자와 강사",
+      },
     ],
     relatedLecturePages: ["/부산도서관법률특강", "/법률강의", "/전세사기예방교육"],
     featured: false,
@@ -983,6 +1159,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
       {
         src: imagePaths.lectureCitizenLibraryWeek2,
         alt: "부산광역시립시민도서관 생활법률 특강 2회차 현장",
+      },
+      {
+        src: imagePaths.lectureCitizenLibraryWeek2Second,
+        alt: "시민도서관 2회차에서 가족끼리 금전 문제를 설명하는 강의 현장",
+      },
+      {
+        src: imagePaths.lectureCitizenLibraryWeek2Third,
+        alt: "시민도서관 2회차 생활 분쟁 예방 특강 강의실 전경",
       },
     ],
     relatedLecturePages: ["/부산도서관법률특강", "/법률강의", "/청년생활법률특강"],
@@ -1046,6 +1230,10 @@ export const lectureHistory: LectureHistoryEntry[] = [
         src: imagePaths.lectureCitizenLibraryWeek4,
         alt: "부산광역시립시민도서관 생활법률 특강 4회차 현장",
       },
+      {
+        src: imagePaths.lectureCitizenLibraryWeek4Second,
+        alt: "시민도서관 4회차 종합 정리 특강을 진행하는 강의실 전경",
+      },
     ],
     relatedLecturePages: ["/부산도서관법률특강", "/법률강의", "/전세사기예방교육"],
     featured: false,
@@ -1077,6 +1265,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
       {
         src: imagePaths.lectureMoneyPropertyDispute,
         alt: "청년 대상 돈·부동산·관계 분쟁 예방 강의 현장",
+      },
+      {
+        src: imagePaths.lectureMoneyPropertyDisputeSecond,
+        alt: "돈·부동산·관계 분쟁 예방 특강에서 사례 문제를 함께 푸는 현장",
+      },
+      {
+        src: imagePaths.lectureMoneyPropertyDisputeThird,
+        alt: "청년 분쟁 예방 특강 자료를 작성하는 참석자 현장",
       },
     ],
     relatedLecturePages: ["/청년생활법률특강", "/전세사기예방교육", "/법률강의"],
@@ -1140,6 +1336,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
         src: imagePaths.lectureYouthMostSoughtJeonse,
         alt: "청년 전세사기 예방 강의 현장",
       },
+      {
+        src: imagePaths.lectureYouthMostSoughtJeonseSecond,
+        alt: "청년 전세사기 예방 강의를 듣는 참석자와 강의실 전경",
+      },
+      {
+        src: imagePaths.lectureYouthMostSoughtJeonseThird,
+        alt: "청년 전세사기 예방 강의에서 보증금 확인 순서를 설명하는 현장",
+      },
     ],
     relatedLecturePages: ["/전세사기예방교육", "/청년생활법률특강"],
     featured: false,
@@ -1170,6 +1374,14 @@ export const lectureHistory: LectureHistoryEntry[] = [
       {
         src: imagePaths.lectureYouthJeonsePrevention,
         alt: "부산 청년 전세사기 예방특강 현장",
+      },
+      {
+        src: imagePaths.lectureYouthJeonsePreventionSecond,
+        alt: "청년 전세사기 예방특강에서 계약 시 자주 발생하는 실수를 설명하는 현장",
+      },
+      {
+        src: imagePaths.lectureYouthJeonsePreventionThird,
+        alt: "청년 전세사기 예방특강 제목 화면 앞에서 진행하는 강의 현장",
       },
     ],
     relatedLecturePages: ["/전세사기예방교육", "/청년생활법률특강", "/법률강의"],

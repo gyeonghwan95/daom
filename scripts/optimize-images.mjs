@@ -80,6 +80,9 @@ const isPageThumb = (key) => key.startsWith("/image/og-pages/") || key.startsWit
  */
 const HERO_PREFIX = "/image/hero/";
 const HERO_WIDTHS = [640, 960];
+/** 본문 첫 사진(글자 없는 3:2, 1600px) — 휴대폰·PC·고해상도 PC 세 폭이면 된다. og:image로는 쓰지 않아 공유용 JPEG도 만들지 않는다. */
+const LEAD_PREFIX = "/image/lead/";
+const LEAD_WIDTHS = [640, 960, 1600];
 
 /**
  * 2026-12-06: og-pages 대표 썸네일(본문 첫 화면 이미지 = LCP)은 같은 해상도(1280px) WebP 한 장만 만든다.
@@ -170,17 +173,20 @@ async function processFile(file) {
     return { key, widths: HERO_WIDTHS, written: heroWritten, dims: {} };
   }
   const size = await displaySize(file);
-  const referenced = EXTRA_SOURCES.has(file) || isReferencedInSource(key);
+  const lead = key.startsWith(LEAD_PREFIX);
+  const referenced = lead || EXTRA_SOURCES.has(file) || isReferencedInSource(key);
   const widths = !referenced || isSquareThumbnail(key)
     ? []
     : key.startsWith(GALLERY_PREFIX)
       ? GALLERY_WIDTHS
-      : targetWidths(size.width);
+      : lead
+        ? LEAD_WIDTHS
+        : targetWidths(size.width);
   const srcStat = fs.statSync(file);
   const srcMtime = srcStat.mtimeMs;
   let written = 0;
   const dims = { width: size.width, height: size.height, format: size.format, bytes: srcStat.size };
-  if (referenced && (size.width > OG_MAX_WIDTH || srcStat.size > OG_MAX_SOURCE_BYTES)) {
+  if (referenced && !lead && (size.width > OG_MAX_WIDTH || srcStat.size > OG_MAX_SOURCE_BYTES)) {
     const dest = ogFile(key);
     const ogWidth = Math.min(OG_MAX_WIDTH, size.width);
     if (force || !fs.existsSync(dest) || fs.statSync(dest).mtimeMs < srcMtime) {

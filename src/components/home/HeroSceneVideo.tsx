@@ -3,10 +3,21 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { HERO_SCENE_CLIPS } from "@/lib/home-hero-scene";
 
-type Poster = { src: string; srcSet?: string };
+type Poster = { src: string; srcSet?: string; mobileSrc: string; mobileSrcSet?: string };
+
+/** 이보다 좁으면 휴대폰용으로 따로 자른 영상·사진을 쓴다(globals.css 첫 장면 데스크톱 배치와 같은 기준) */
+const NARROW = "(max-width: 63.999rem)";
+
+function subscribeNarrow(onChange: () => void) {
+  const media = window.matchMedia(NARROW);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
 
 /** 다음 영상과 겹쳐 바꾸는 시간(초). CSS .scene-media__video 전환 시간과 같다 */
 const CROSSFADE_S = 0.7;
+/** 장면이 바뀔 때 사진 띠가 넘어가는 장수 */
+const STRIP_STEP = 2;
 
 function subscribeMotion(onChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,7 +51,7 @@ function PlayGlyph() {
 }
 
 /**
- * 첫 장면 배경 — 법무사 인사 → 강의 현장 → 부산MBC 인터뷰 영상을 겹쳐 바꾸며 이어 튼다.
+ * 첫 장면 배경 — 상담 → 법원 업무 → 강의 → 부산MBC 인터뷰 영상을 겹쳐 바꾸며 이어 튼다.
  *
  * - 서버 HTML에는 첫 영상의 첫 프레임 사진만 있다(가장 큰 그림 LCP). 영상 파일은 브라우저에서 재생할 수 있을 때만 받는다.
  * - 다음 영상은 지금 영상이 절반쯤 지나면 미리 받고, 끝나기 0.7초 전에 함께 틀어 겹쳐 바꾼다.
@@ -58,8 +69,10 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
   const switchingRef = useRef(false);
+  const sceneRef = useRef(0);
 
   const allowed = useSyncExternalStore(subscribeMotion, readAutoplayAllowed, () => false);
+  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
   const wantPlay = userChoice ?? allowed;
   const playing = wantPlay && inView && pageVisible;
   const count = HERO_SCENE_CLIPS.length;
@@ -87,13 +100,26 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
     return () => observer.disconnect();
   }, []);
 
-  // 사진 띠·최근 기록 줄도 같은 멈춤 상태를 따른다
+  // 최근 기록 줄도 같은 멈춤 상태를 따른다
   useEffect(() => {
     const scene = rootRef.current?.closest<HTMLElement>(".hero-scene");
     if (!scene) return;
     if (wantPlay) scene.removeAttribute("data-paused");
     else scene.setAttribute("data-paused", "");
   }, [wantPlay]);
+
+  // 장면이 바뀌면 아래 활동 사진 띠도 같은 박자로 넘어간다(데스크톱). 마우스를 올려 보고 있을 때는 두고, 끝에 닿으면 처음으로
+  useEffect(() => {
+    if (sceneRef.current === index) return;
+    sceneRef.current = index;
+    if (narrow) return;
+    const strip = rootRef.current?.closest(".hero-scene")?.querySelector<HTMLElement>(".scene-strip__viewport");
+    const item = strip?.querySelector<HTMLElement>(".scene-strip__item");
+    if (!strip || !item || strip.matches(":hover")) return;
+    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 8;
+    const step = (item.offsetWidth + parseFloat(getComputedStyle(item).marginRight)) * STRIP_STEP;
+    strip.scrollTo({ left: atEnd ? 0 : strip.scrollLeft + step, behavior: "smooth" });
+  }, [index, narrow]);
 
   // 지금 영상 재생·멈춤
   useEffect(() => {
@@ -167,21 +193,24 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
   const poster = posters[0];
 
   return (
+    <>
     <div ref={rootRef} className={`scene-media${playing ? " is-playing" : ""}`}>
       <div className="scene-media__frame" aria-hidden="true">
         {poster ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="scene-media__poster"
-            src={poster.src}
-            srcSet={poster.srcSet}
-            sizes="(min-width: 64rem) 72vw, 100vw"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            width={1280}
-            height={720}
-          />
+          <picture>
+            <source media={NARROW} srcSet={poster.mobileSrcSet ?? poster.mobileSrc} sizes="100vw" />
+            <img
+              className="scene-media__poster"
+              src={poster.src}
+              srcSet={poster.srcSet}
+              sizes="72vw"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              width={1440}
+              height={960}
+            />
+          </picture>
         ) : null}
         {HERO_SCENE_CLIPS.map((clip, i) => (
           <video
@@ -190,8 +219,8 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
               videoRefs.current[i] = node;
             }}
             className={`scene-media__video${i === index ? " is-active" : ""}${ready.has(i) ? " is-ready" : ""}`}
-            src={isLoaded(i) ? clip.src : undefined}
-            poster={posters[i]?.src}
+            src={isLoaded(i) ? (narrow ? clip.mobileSrc : clip.src) : undefined}
+            poster={isLoaded(i) ? (narrow ? posters[i]?.mobileSrc : posters[i]?.src) : undefined}
             muted
             playsInline
             preload={isLoaded(i) ? "auto" : "none"}
@@ -202,7 +231,9 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
           />
         ))}
       </div>
+    </div>
 
+      {/* 그늘(.hero-scene__shade) 위에 있어야 글자가 흐려지지 않는다 — 영상 칸 밖에 둔다 */}
       <div className="scene-reel">
         <button
           type="button"
@@ -229,6 +260,6 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
           ))}
         </ol>
       </div>
-    </div>
+    </>
   );
 }

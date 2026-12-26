@@ -78,7 +78,7 @@ function toneClass(tone: VisualTone, fullWidth: boolean, size: Size): string {
   const width = fullWidth ? "w-full" : "";
   const radius = size === "sm" ? "rounded-lg" : "rounded-xl";
   const base =
-    "interactive-surface inline-flex items-center justify-center font-semibold transition-[filter,background-color,border-color,transform] duration-200";
+    "interactive-surface inline-flex items-center justify-center font-semibold transition-[filter,background-color,border-color,transform] duration-[160ms]";
 
   switch (tone) {
     case "brand":

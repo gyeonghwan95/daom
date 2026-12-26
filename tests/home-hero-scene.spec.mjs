@@ -1,6 +1,6 @@
 /**
  * 홈 첫 장면(영상 + 상황 선택판) 회귀 검사.
- * - 배경 영상·첫 프레임 포스터 파일이 있는지, 법무사 인사 영상이 맨 앞인지
+ * - 배경 영상·첫 프레임 포스터 파일이 있는지, 상담 장면이 맨 앞인지
  * - 상황 선택판 데이터가 상담 신청 단계·계산기와 어긋나지 않는지(계산기 결과 줄 이름이 바뀌면 여기서 잡힌다)
  * - 매매 60일 기한(초일 불산입, 주말이면 다음 월요일)
  */
@@ -21,12 +21,14 @@ const ROOT = process.cwd();
 const ymd = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-test("배경 영상: 파일과 첫 프레임 포스터가 있고 법무사 인사가 맨 앞", () => {
+test("배경 영상: 파일과 첫 프레임 포스터가 있고 상담 장면이 맨 앞", () => {
   assert.ok(HERO_SCENE_CLIPS.length >= 2);
-  assert.equal(HERO_SCENE_CLIPS[0].src, "/video/법무사소개.mp4");
+  assert.equal(HERO_SCENE_CLIPS[0].src, "/video/홈-상담.mp4");
   for (const clip of HERO_SCENE_CLIPS) {
     assert.ok(existsSync(join(ROOT, "public", clip.src)), `영상 없음: ${clip.src}`);
     assert.ok(existsSync(join(ROOT, "public", clip.poster)), `포스터 없음: ${clip.poster}`);
+    assert.ok(existsSync(join(ROOT, "public", clip.mobileSrc)), `휴대폰 영상 없음: ${clip.mobileSrc}`);
+    assert.ok(existsSync(join(ROOT, "public", clip.mobilePoster)), `휴대폰 포스터 없음: ${clip.mobilePoster}`);
     assert.ok(clip.label.trim(), "장면 이름이 비었음");
   }
 });

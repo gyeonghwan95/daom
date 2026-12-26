@@ -75,7 +75,7 @@ export function DiagnosisHubView({ page, topics }: DiagnosisHubViewProps) {
                       >
                         <span>{diagnosisLabel(topics, slug)}</span>
                         <span
-                          className="shrink-0 text-navy/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-navy"
+                          className="shrink-0 text-navy/70 transition-transform duration-[160ms] group-hover:translate-x-0.5 group-hover:text-navy"
                           aria-hidden
                         >
                           →

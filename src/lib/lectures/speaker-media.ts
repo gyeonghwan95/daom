@@ -32,6 +32,14 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     href: "/강의이력/busan-self-support-jeonse-prevention",
   },
   {
+    id: "namsan-high",
+    src: imagePaths.lectureNamsanHigh261222Lecture,
+    title: "생활법률 특강 · 스무 살, 법률 첫걸음",
+    institution: "남산고등학교",
+    alt: "남산고등학교 3학년 대상 생활법률 특강 현장",
+    href: "/강의이력/namsan-high-school-life-law-2026-12-22",
+  },
+  {
     id: "manduk-high",
     src: imagePaths.lectureMandukHigh261218Lecture,
     title: "부동산 기초역량 강화교육",

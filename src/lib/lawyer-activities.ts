@@ -145,9 +145,9 @@ const externalActivityEntries: ExternalActivityItem[] = [
     href: "/media/sentv-trend-hot-issue-ahn-yoonjung",
     image: activityImage(
       imagePaths.activityTrendHotIssue,
-      "서울경제TV 조영구의 트렌드 핫이슈 출연 — 다옴법무사사무소 안윤정 법무사",
-      1200,
-      675,
+      "서울경제TV 촬영 중 의뢰인과 상담하는 안윤정 법무사",
+      1440,
+      810,
     ),
   },
   {

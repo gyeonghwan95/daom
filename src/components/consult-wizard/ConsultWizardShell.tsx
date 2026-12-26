@@ -85,6 +85,7 @@ export function ConsultWizardShell() {
     note: presetNote,
     checklist: presetChecklist,
     highlights: presetHighlights,
+    mySituation,
   } = useQuickInquiry();
   const reducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -106,7 +107,7 @@ export function ConsultWizardShell() {
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
   const resetKey = open
-    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}\0${presetHighlights}`
+    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}\0${presetHighlights}\0${mySituation}`
     : "";
   const [appliedResetKey, setAppliedResetKey] = useState("");
 
@@ -126,8 +127,10 @@ export function ConsultWizardShell() {
         entryNote: presetNote || "",
         checklistNote: presetChecklist || "",
         highlightsNote: presetHighlights || "",
+        mySituationNote: mySituation,
         step:
-          presetSituationIds.length || presetNote || presetChecklist || presetHighlights
+          // 새로 실린 내 상황도 고객이 보고 뺄 수 있게 첫 단계부터 연다
+          presetSituationIds.length || presetNote || presetChecklist || presetHighlights || (mySituation && mySituation !== saved?.mySituationNote)
             ? 1
             : migrateWizardStep(saved?.step),
       }),
@@ -583,6 +586,19 @@ export function ConsultWizardShell() {
                   {copy.step1NoteHint}
                 </span>
               </label>
+              {draft.mySituationNote ? (
+                <div className="consult-wizard__checklist">
+                  <p className="consult-wizard__checklist-title">글에서 고른 내 상황이 함께 전달됩니다</p>
+                  <p className="consult-wizard__checklist-body">{draft.mySituationNote}</p>
+                  <button
+                    type="button"
+                    className="consult-wizard__checklist-remove"
+                    onClick={() => update({ mySituationNote: "" })}
+                  >
+                    빼고 보내기
+                  </button>
+                </div>
+              ) : null}
               {draft.checklistNote ? (
                 <div className="consult-wizard__checklist">
                   <p className="consult-wizard__checklist-title">본문에서 표시한 서류가 함께 전달됩니다</p>

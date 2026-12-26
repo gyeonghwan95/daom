@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DiagnosisFAQ } from "@/components/diagnosis/DiagnosisFAQ";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
+import { hasPageLeadThumbnail, PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { PageCoverBanner } from "@/components/sections/PageCoverBanner";
 import {
   ChecklistBox,
@@ -62,7 +63,8 @@ export function GlossaryTermView({ page, slug }: GlossaryTermViewProps) {
     <article className="content-stack">
       <Breadcrumb items={page.breadcrumbs} />
 
-      <PageCoverBanner image={cover} />
+      <PageLeadThumbnail path={page.path} />
+      {hasPageLeadThumbnail(page.path) ? null : <PageCoverBanner image={cover} />}
 
       <PageHero
         h1={page.h1}

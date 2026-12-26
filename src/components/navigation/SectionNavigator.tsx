@@ -287,7 +287,7 @@ export function SectionNavigator({ sections }: SectionNavigatorProps) {
         <nav
           ref={tocRef}
           aria-label="페이지 목차"
-          className={`scroll-quiet scroll-fade-y fixed z-30 hidden overflow-y-auto pr-1 transition-opacity duration-200 lg:block ${
+          className={`scroll-quiet scroll-fade-y fixed z-30 hidden overflow-y-auto pr-1 transition-opacity duration-[160ms] lg:block ${
             showTocNav ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
           style={{

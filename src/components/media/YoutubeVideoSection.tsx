@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { easeOutSoft } from "@/lib/motion";
+import { easeSmooth } from "@/lib/motion";
 import type { YoutubeVideo } from "@/lib/youtube-videos";
 import { getYoutubeEmbedUrl, parseYoutubeUrl } from "@/lib/youtube";
 
@@ -38,7 +38,7 @@ export function YoutubeEmbed({
       initial={reduced ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-8%" }}
-      transition={{ duration: 0.85, ease: easeOutSoft }}
+      transition={{ duration: 0.8, ease: easeSmooth }}
     >
       <div className="relative aspect-video">
         {playing ? (

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CopyAddressButton } from "@/components/contact/CopyAddressButton";
 import { VisitNoticeBanner } from "@/components/contact/VisitNoticeBanner";
@@ -8,7 +9,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getNapInfo } from "@/lib/business-info";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
 import { officeHours, officeLocation } from "@/lib/office-location";
-import { PageTextCardFigure } from "@/components/media/PageTextCard";
 import { PageGallery } from "@/components/media/PageGallery";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { animateOrder } from "@/lib/animate-style";
@@ -31,7 +31,19 @@ export function HomePlaceGuide() {
         {/* 사진 카드는 왼쪽 좁은 칸, 지도·정보는 오른쪽 — 한 화면 안에 들어가게(예전 2,110px) */}
         <div className="home-place__layout">
         <div className="home-place__figure" data-animate style={animateOrder(1)}>
-          <PageTextCardFigure path="/" className="!my-0" />
+          <figure className="home-place__photo">
+            <Image
+              src="/image/home-office-visit.jpg"
+              alt="사무실 책상에서 서류를 앞에 두고 앉아 있는 안윤정 법무사"
+              width={1600}
+              height={1199}
+              sizes="(max-width: 64rem) 100vw, 28rem"
+              className="home-place__photo-img"
+            />
+            <figcaption>
+              {officeLocation.shortAddress} {officeLocation.room}. {officeHours.weekday}, 방문은 예약 후 이용해 주세요.
+            </figcaption>
+          </figure>
         </div>
 
         <div className="home-place__panel" data-animate style={animateOrder(2)}>
@@ -49,14 +61,14 @@ export function HomePlaceGuide() {
               </div>
 
               {nap.representative ? (
-                <div className="home-place__fact">
+                <div className="home-place__fact home-place__fact--footer">
                   <p className="home-place__fact-label">대표자</p>
                   <p className="home-place__fact-value">{nap.representative}</p>
                 </div>
               ) : null}
 
               {nap.businessRegistrationNumber ? (
-                <div className="home-place__fact">
+                <div className="home-place__fact home-place__fact--footer">
                   <p className="home-place__fact-label">사업자등록번호</p>
                   <p className="home-place__fact-value">
                     {nap.businessRegistrationNumber}

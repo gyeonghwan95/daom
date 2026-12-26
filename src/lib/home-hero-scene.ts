@@ -15,13 +15,28 @@ export type HeroSceneClip = {
   src: string;
   poster: string;
   /** 장면 표시줄 이름 */
+  /** 휴대폰용(4:5) — 사람이 가운데 오게 따로 자른 작은 파일 */
+  mobileSrc: string;
+  mobilePoster: string;
   label: string;
 };
 
+/** 글자·로고가 없는 자리만 잘라 만든 영상(scripts/hero-video/build.mjs). 사진 경로는 optimize-images가 찾을 수 있게 통째로 적는다 */
+function sceneClip(name: string, poster: string, mobilePoster: string, label: string): HeroSceneClip {
+  return {
+    src: `/video/${name}.mp4`,
+    poster,
+    mobileSrc: `/video/${name}-휴대폰.mp4`,
+    mobilePoster,
+    label,
+  };
+}
+
 export const HERO_SCENE_CLIPS: readonly HeroSceneClip[] = [
-  { src: "/video/법무사소개.mp4", poster: "/image/영상-법무사소개-첫장면.jpg", label: "법무사 인사" },
-  { src: "/video/강의진행.mp4", poster: "/image/영상-강의진행-첫장면.jpg", label: "강의 현장" },
-  { src: "/video/MBC뉴스인터뷰.mp4", poster: "/image/영상-MBC뉴스인터뷰-첫장면.jpg", label: "부산MBC 인터뷰" },
+  sceneClip("홈-상담", "/image/영상-홈-상담-첫장면.jpg", "/image/영상-홈-상담-휴대폰-첫장면.jpg", "상담"),
+  sceneClip("홈-법원현장", "/image/영상-홈-법원현장-첫장면.jpg", "/image/영상-홈-법원현장-휴대폰-첫장면.jpg", "법원 업무"),
+  sceneClip("홈-강의", "/image/영상-홈-강의-첫장면.jpg", "/image/영상-홈-강의-휴대폰-첫장면.jpg", "강의 현장"),
+  sceneClip("홈-부산MBC인터뷰", "/image/영상-홈-부산MBC인터뷰-첫장면.jpg", "/image/영상-홈-부산MBC인터뷰-휴대폰-첫장면.jpg", "MBC 인터뷰"),
 ];
 
 /** 날짜 하나로 기한을 보여 주는 도구 */

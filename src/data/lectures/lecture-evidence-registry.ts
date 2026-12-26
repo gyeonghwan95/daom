@@ -269,6 +269,17 @@ export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
     publicNote: "3학년 171명 대상 110분 중강당 교육 — 첫 자취·첫 집 계약, 등기부등본 읽기, 미성년자 계약, 전입신고·확정일자, 청년 주거 지원.",
     sourceNote: "history.ts verified · 학교 강의 일정표·발표자료·현장 사진 확인",
   },
+  {
+    id: "ev-namsan-high-school",
+    historyId: "namsan-high-school-life-law-2026-12-22",
+    label: "생활법률 특강 — 스무 살, 법률 첫걸음",
+    institution: "남산고등학교",
+    date: "2026-12-22",
+    status: "COMPLETED_VERIFIED",
+    groups: { "high-school": "DIRECT", "life-law": "DIRECT", "busan-hub": "DIRECT", generic: "DIRECT", university: "RELATED" },
+    publicNote: "3학년 대상 도서관 생활법률 특강 — 성년과 계약, 첫 알바, 친구 사이 돈거래, SNS·단톡방, 고액 알바 함정.",
+    sourceNote: "history.ts verified · 발표자료·현장 사진·2026-12-22 촬영 기록 확인",
+  },
 ];
 
 export function getPublicEvidenceForGroup(

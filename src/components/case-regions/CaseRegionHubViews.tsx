@@ -134,6 +134,7 @@ export function CaseRegionsByAreaView({ page }: { page: PageData }) {
     <article className="content-stack">
       <Breadcrumb items={page.breadcrumbs} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
+      <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />
 
       <header className="space-y-3">
@@ -173,6 +174,7 @@ export function CaseRegionsByServiceView({ page }: { page: PageData }) {
     <article className="content-stack">
       <Breadcrumb items={page.breadcrumbs} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
+      <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />
 
       <header className="space-y-3">

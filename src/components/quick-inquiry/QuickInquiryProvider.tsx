@@ -19,6 +19,7 @@ import { trackEvent } from "@/lib/admin-ops/beacon";
 import { trackCtaEvent } from "@/lib/admin-ops/track-client";
 import { trackConsultEvent } from "@/lib/consult-wizard/analytics";
 import { CONTACT_INQUIRY_PATH } from "@/lib/consultation-inquiry";
+import { mySituationNote, readMySituations } from "@/lib/my-situation/memory";
 import { isAdminPath } from "@/components/layout/PublicOnly";
 
 export type QuickInquiryOpenOptions = {
@@ -44,6 +45,8 @@ type QuickInquiryContextValue = {
   note: string;
   checklist: string;
   highlights: string;
+  /** 본문에서 고른 '내 상황'(이 기기에 기억된 것) — 창을 열 때 읽는다 */
+  mySituation: string;
   openInquiry: (options?: QuickInquiryOpenOptions) => void;
   closeInquiry: () => void;
 };
@@ -90,6 +93,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
   const [note, setNote] = useState("");
   const [checklist, setChecklist] = useState("");
   const [highlights, setHighlights] = useState("");
+  const [mySituation, setMySituation] = useState("");
 
   const openInquiry = useCallback((options?: QuickInquiryOpenOptions) => {
     const meta = resolvePageMeta(options);
@@ -105,6 +109,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
     setNote(options?.note?.trim() ?? "");
     setChecklist(options?.checklist?.trim() ?? "");
     setHighlights(options?.highlights?.trim() ?? "");
+    setMySituation(mySituationNote(readMySituations()));
     setOpen(true);
 
     trackConsultEvent({
@@ -191,6 +196,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       note,
       checklist,
       highlights,
+      mySituation,
       openInquiry,
       closeInquiry,
     }),
@@ -203,6 +209,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       note,
       checklist,
       highlights,
+      mySituation,
       openInquiry,
       closeInquiry,
     ],

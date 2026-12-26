@@ -202,7 +202,7 @@ export function LawyerTrustShowcase() {
                 안윤정 법무사는 누구일까?
                 {/* 좁은 폰(카드 폭 384px 미만)에서는 화살표를 빼야 글자가 한 줄에 들어간다 */}
                 <span
-                  className="hidden text-navy/70 transition-transform duration-200 group-hover:translate-x-0.5 @sm:inline"
+                  className="hidden text-navy/70 transition-transform duration-[160ms] group-hover:translate-x-0.5 @sm:inline"
                   aria-hidden
                 >
                   →

@@ -89,7 +89,7 @@ export function SidebarConsultationPanelFixed({
   return (
     <div
       ref={panelRef}
-      className={`scroll-quiet fixed z-30 hidden transition-opacity duration-200 lg:block ${
+      className={`scroll-quiet fixed z-30 hidden transition-opacity duration-[160ms] lg:block ${
         show ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       style={{

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { isLinkHeavy, readBlock, revealInPanel, textRange } from "@/lib/readability/body-dom";
 import { askGroups, bestSentence, isGoodMatch, scoreText } from "@/lib/readability/page-ask";
 
 /**
@@ -9,6 +11,8 @@ import { askGroups, bestSentence, isGoodMatch, scoreText } from "@/lib/readabili
  * 서버로 아무것도 보내지 않는다(이 페이지 글만 브라우저에서 본다).
  *
  * - variant="toc": 데스크톱 왼쪽 목차 맨 위(목차는 브라우저에서만 그려지는 고정 패널이라 본문이 밀리지 않는다).
+ *   카드는 body로 내보낸다(portal) — 목차에는 끝 흐림 마스크(.scroll-fade-y)가 걸려 있어, 안에 두면 position: fixed라도
+ *   목차 밖으로 나간 부분이 통째로 잘려 "눌러도 아무 일이 없는" 단추가 된다(2026-12-25 수리).
  * - variant="inline": 휴대폰 첫 화면 요약 아래. 서버 HTML에는 높이만 잡아 둔 빈 자리(글자 없음)라 그린 뒤에도 밀리지 않는다.
  */
 
@@ -35,6 +39,7 @@ function sectionTitle(block: HTMLElement): string {
   return heading?.textContent?.trim().slice(0, 24) ?? "";
 }
 
+/** 문단 글자는 덧붙인 단추(근거·요약·공유·내 기준 칩)를 빼고 읽는다 — 답 조각에 "요약" 같은 단추 글자가 섞이지 않게 */
 function candidates(root: HTMLElement): { block: HTMLElement; text: string; scoreText: string }[] {
   const out: { block: HTMLElement; text: string; scoreText: string }[] = [];
   for (const el of root.querySelectorAll<HTMLElement>(BLOCKS)) {
@@ -44,43 +49,25 @@ function candidates(root: HTMLElement): { block: HTMLElement; text: string; scor
       const body = el.querySelector<HTMLElement>(".faq-accordion__body") ?? el.querySelector<HTMLElement>(":scope > :not(summary)");
       const question = el.querySelector("summary")?.textContent ?? "";
       if (!body) continue;
-      const answer = body.textContent ?? "";
+      const answer = readBlock(body).text;
       out.push({ block: body, text: answer, scoreText: `${question} ${question} ${answer}` });
       continue;
     }
     if (el.closest("details") || el.matches(".faq-accordion__body")) continue;
     if (el.querySelector("p, li, ul, ol, table")) continue;
-    const text = el.textContent ?? "";
+    // 화면에 없는 문단(다른 폭에서만 보이는 것)으로는 데려갈 수 없다
+    if (el.offsetParent === null) continue;
+    const { text } = readBlock(el);
     if (text.trim().length < 12) continue;
     // 링크 목록(관련 글·FAQ 바로가기)은 답이 아니다 — 글자 절반 이상이 링크면 뺀다
-    let linkChars = 0;
-    el.querySelectorAll("a").forEach((anchor) => {
-      linkChars += anchor.textContent?.length ?? 0;
-    });
-    if (el.closest("a") || linkChars > text.length * 0.5) continue;
+    if (el.closest("a") || isLinkHeavy(el)) continue;
     out.push({ block: el, text, scoreText: text });
   }
   return out;
 }
 
 function rangeFor(block: HTMLElement, start: number, end: number): Range | null {
-  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-  let offset = 0;
-  const range = document.createRange();
-  let started = false;
-  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
-    const len = node.length;
-    if (!started && start < offset + len) {
-      range.setStart(node, Math.max(0, start - offset));
-      started = true;
-    }
-    if (started && end <= offset + len) {
-      range.setEnd(node, Math.max(0, end - offset));
-      return range;
-    }
-    offset += len;
-  }
-  return started ? range : null;
+  return textRange(readBlock(block).pieces, start, end);
 }
 
 export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
@@ -93,22 +80,29 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const popRef = useRef<HTMLDivElement>(null);
+  const typing = useRef(0);
 
   // 목차 단추로 연 카드 — 단추 오른쪽에 붙고, 바깥을 누르거나 Esc면 닫는다
   useEffect(() => {
     if (variant !== "toc" || !open) return;
     const place = () => {
       const opener = openerRef.current?.getBoundingClientRect();
-      const box = boxRef.current;
-      if (!opener || !box) return;
-      box.style.setProperty("--ask-top", `${Math.round(opener.top)}px`);
-      box.style.setProperty("--ask-left", `${Math.round(opener.right + 14)}px`);
+      const pop = popRef.current;
+      if (!opener || !pop) return;
+      // 창이 낮으면 카드 아래가 잘리지 않게 위로 올린다
+      const top = Math.max(headerOffset() + 8, Math.min(opener.top, window.innerHeight - pop.offsetHeight - 16));
+      pop.style.setProperty("--ask-top", `${Math.round(top)}px`);
+      pop.style.setProperty("--ask-left", `${Math.round(opener.right + 14)}px`);
     };
     place();
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
+    // 결과가 늘면 카드 키가 바뀐다
+    const sized = popRef.current && typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+    if (sized && popRef.current) sized.observe(popRef.current);
     const onDown = (event: PointerEvent) => {
-      if (!boxRef.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (!popRef.current?.contains(target) && !openerRef.current?.contains(target)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -116,12 +110,13 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
       openerRef.current?.focus();
     };
     window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("scroll", place, { passive: true, capture: true });
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
+      sized?.disconnect();
       window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place);
+      window.removeEventListener("scroll", place, { capture: true });
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
@@ -131,6 +126,7 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
     const list = timers.current;
     return () => {
       list.forEach((t) => window.clearTimeout(t));
+      window.clearTimeout(typing.current);
       document.getElementById("main-content")?.classList.remove("is-asking", "ask-settle");
       if (typeof CSS !== "undefined" && "highlights" in CSS) CSS.highlights.delete(HIGHLIGHT);
     };
@@ -163,6 +159,7 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
     timers.current = [];
     const details = hit.block.closest("details");
     if (details && !details.open) details.open = true;
+    revealInPanel(hit.block);
     const rect = hit.block.getBoundingClientRect();
     const top = rect.top + window.scrollY - Math.max(headerOffset() + 24, window.innerHeight * 0.32 - rect.height / 2);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -200,6 +197,7 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
       className="page-ask__form"
       onSubmit={(event) => {
         event.preventDefault();
+        window.clearTimeout(typing.current);
         search(query);
       }}
     >
@@ -218,8 +216,12 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
           placeholder="예: 아버지 집에 대출이 있으면?"
           value={query}
           onChange={(event) => {
-            setQuery(event.target.value);
-            if (!event.target.value.trim()) setHits(null);
+            const value = event.target.value;
+            setQuery(value);
+            window.clearTimeout(typing.current);
+            if (!value.trim()) setHits(null);
+            // 쓰다가 잠깐 멈추면 바로 찾아 준다(엔터·돋보기를 몰라도 되게)
+            else typing.current = window.setTimeout(() => search(value), 320);
           }}
           aria-describedby={hits ? `${uid}-r` : undefined}
         />
@@ -256,30 +258,34 @@ export function PageAsk({ variant }: { variant: "toc" | "inline" }) {
 
   if (variant === "toc") {
     return (
-      <div ref={boxRef} className="page-ask page-ask--toc">
+      <div className="page-ask page-ask--toc">
         <button
           ref={openerRef}
           type="button"
           className="page-ask__opener"
           aria-expanded={open}
-          aria-controls={`${uid}-pop`}
+          aria-haspopup="dialog"
+          aria-controls={open ? `${uid}-pop` : undefined}
           onClick={() => setOpen((v) => !v)}
         >
           <span className="page-ask__mark" aria-hidden="true" />
           이 글에서 묻기
         </button>
-        {open ? (
-          <div id={`${uid}-pop`} className="page-ask__pop">
-            {form}
-            {results}
-          </div>
-        ) : null}
+        {open
+          ? createPortal(
+              <div ref={popRef} id={`${uid}-pop`} role="dialog" aria-label="이 글에서 묻기" className="page-ask page-ask__pop">
+                {form}
+                {results}
+              </div>,
+              document.body,
+            )
+          : null}
       </div>
     );
   }
 
   return (
-    <div ref={boxRef} className="page-ask page-ask--inline">
+    <div className="page-ask page-ask--inline">
       {form}
       {results}
     </div>

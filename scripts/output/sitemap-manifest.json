@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T03:36:12.342Z",
+  "generatedAt": "2026-12-25T13:38:28.951Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
-  "totalUrls": 1645,
+  "totalUrls": 1646,
   "format": "urlset",
   "tierCounts": {
     "1": 62,
@@ -11,7 +11,7 @@
     "5": 200,
     "6": 552,
     "7": 53,
-    "8": 40
+    "8": 41
   },
   "excluded": [
     {
@@ -1280,7 +1280,7 @@
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-8-media.xml",
       "lastmod": "2026-11-01",
       "filename": "tier-8-media.xml",
-      "count": 40
+      "count": 41
     }
   ],
   "entries": [
@@ -11038,6 +11038,12 @@
       "path": "/강의이력/manduk-high-school-real-estate-2026-12-18",
       "tier": 8,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/manduk-high-school-real-estate-2026-12-18",
+      "lastmod": null
+    },
+    {
+      "path": "/강의이력/namsan-high-school-life-law-2026-12-22",
+      "tier": 8,
+      "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/namsan-high-school-life-law-2026-12-22",
       "lastmod": null
     },
     {

@@ -1,4 +1,5 @@
 import { Footer } from "@/components/layout/Footer";
+import { PrintFoot } from "@/components/layout/PrintFoot";
 import { PublicOnly } from "@/components/layout/PublicOnly";
 import { InflowIntentRail } from "@/components/seo/InflowIntentRail";
 import { SpeculationRules } from "@/components/seo/SpeculationRules";
@@ -14,6 +15,8 @@ export function SiteChromeAfterMain() {
       <InflowIntentRail />
       <Footer />
       <SpeculationRules />
+      {/* 인쇄·PDF에만 나오는 마지막 줄: 이 페이지 주소와 연락처 */}
+      <PrintFoot />
     </PublicOnly>
   );
 }

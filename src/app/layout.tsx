@@ -10,7 +10,6 @@ import { SharedArrivalNotice } from "@/components/share/SharedArrivalNotice";
 import { INTRO_HEAD_SCRIPT } from "@/lib/site-intro";
 import { PageMorphTracker } from "@/components/motion/PageMorphTracker";
 import { SituationResume } from "@/components/consultation/SituationResume";
-import { LuxuryCursor } from "@/components/motion/LuxuryCursor";
 import { PaperSheen } from "@/components/motion/PaperSheen";
 import { HoverTip } from "@/components/ux/HoverTip";
 import { DateFieldOpener } from "@/components/ux/DateFieldOpener";
@@ -99,8 +98,6 @@ export default function RootLayout({
           <PublicOnly>
             {/* 홈에서 고른 상황 이어 보기(관련 업무 페이지에서만, 화면 위에 뜸) — 본문 뒤에 두어 키보드 순서도 본문 다음 */}
             <SituationResume />
-            {/* 데스크톱 마우스 커서 장식(마우스·움직임 허용일 때만) */}
-            <LuxuryCursor />
             <PaperSheen />
             {/* 사이트 말풍선(data-tip) · 날짜 칸 어디를 눌러도 달력 */}
             <HoverTip />

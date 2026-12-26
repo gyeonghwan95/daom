@@ -27,7 +27,7 @@ export function ServiceCard({
             fill
             variant="thumbnail"
             sizes="(max-width: 640px) 100vw, 360px"
-            className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full transition-transform duration-[450ms] group-hover:scale-105"
           />
         </div>
       )}

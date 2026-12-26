@@ -2,32 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { LAWYER_MARGIN_NOTES, type LawyerMarginNote } from "@/data/lawyer-margin-notes";
+import type { LawyerMarginNote } from "@/data/lawyer-margin-notes";
 
 /**
- * 법무사 여백 메모 — 본문 소제목 아래에 안윤정 법무사가 직접 쓴 한마디를 쪽지처럼 붙인다.
+ * 여백 메모 — 업무마다 자주 막히는 지점 한두 줄을 본문 소제목 아래에 쪽지처럼 붙인다. 근거 조문을 함께 적는다.
  * 화면에 들어오면 글씨가 왼쪽부터 써지듯 나타나고 밑줄이 그어진다(움직임 줄이기면 바로 보인다).
- * 문장은 src/data/lawyer-margin-notes.ts에만 둔다 — 메모가 없는 페이지에서는 아무 일도 하지 않는다.
+ * 문장은 src/data/lawyer-margin-notes.ts에만 두고, 그 쪽 메모만 서버(PageContainer)가 넘긴다 — 메모가 없는 페이지에는 아무것도 실리지 않는다.
+ * 법무사 이름과 확인한 날은 법무사가 직접 확인한 메모(signed)에만 나온다.
  */
 
 type Slot = { note: LawyerMarginNote; host: HTMLElement };
 
-function currentPath() {
-  try {
-    const path = decodeURIComponent(window.location.pathname).replace(/\/+$/, "");
-    return path || "/";
-  } catch {
-    return window.location.pathname;
-  }
-}
-
-export function MarginNotes() {
+export function MarginNotes({ notes }: { notes: readonly LawyerMarginNote[] }) {
   const [slots, setSlots] = useState<Slot[]>([]);
 
   useEffect(() => {
-    const notes = LAWYER_MARGIN_NOTES[currentPath()];
     const main = document.getElementById("main-content");
-    if (!notes?.length || !main) return;
+    if (!notes.length || !main) return;
     const headings = [...main.querySelectorAll<HTMLElement>("h2, h3")].filter((h) => !h.closest(".fixed, nav, aside"));
     const made: Slot[] = [];
     for (const note of notes) {
@@ -70,22 +61,25 @@ export function MarginNotes() {
       io?.disconnect();
       for (const slot of made) slot.host.remove();
     };
-  }, []);
+  }, [notes]);
 
   return (
     <>
       {slots.map(({ note, host }, index) =>
         createPortal(
-          <aside className="margin-note" aria-label="안윤정 법무사 메모">
-            <span className="margin-note__kicker">법무사 메모</span>
+          <aside className="margin-note" aria-label="자주 막히는 지점">
+            <span className="margin-note__kicker">자주 막히는 지점</span>
             <p className="margin-note__text">{note.text}</p>
             <svg className="margin-note__rule" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path d="M2 5.2c30-2.6 62-3.4 96-2.2 32 1.1 66 1.6 100-.8" pathLength={1} />
             </svg>
-            <span className="margin-note__sign">
-              안윤정 법무사
-              <time dateTime={note.checked}>{note.checked.replaceAll("-", ".")} 확인</time>
-            </span>
+            <span className="margin-note__basis">근거: {note.basis}</span>
+            {note.signed ? (
+              <span className="margin-note__sign">
+                안윤정 법무사
+                <time dateTime={note.signed}>{note.signed.replaceAll("-", ".")} 확인</time>
+              </span>
+            ) : null}
           </aside>,
           host,
           `margin-note-${index}`,

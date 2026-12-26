@@ -58,8 +58,8 @@ export default function Home() {
         <HomeFullpageSwiper>
           <HomeHero />
           <HomeTrust />
-          <HomeServices />
           <HomeFeaturedCases />
+          <HomeServices />
           <HomeBusanGuide />
           <HomeMediaShowcase />
           <HomeLawyerEeat />

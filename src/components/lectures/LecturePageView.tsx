@@ -40,6 +40,7 @@ import { getLectureContent } from "@/lib/lectures/content";
 import { lectureAudienceHref } from "@/lib/lectures/audience-links";
 import { getLectureTargetSpec } from "@/lib/lectures/target-specs";
 import { LectureTargetLayout } from "@/components/lectures/LectureTargetLayout";
+import { SpeakerIntroPageView } from "@/components/lectures/SpeakerIntroPageView";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { buildLectureTrackRecordSummary } from "@/lib/lectures/history-helpers";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
@@ -59,11 +60,18 @@ export function LecturePageView({ page }: LecturePageViewProps) {
 
   const targetSpec = getLectureTargetSpec(page.slug);
   if (targetSpec) {
+    const isSpeakerIntro = page.slug === "강사소개";
     return (
-      <article className="lecture-page content-stack">
+      <article
+        className={
+          isSpeakerIntro
+            ? "lecture-page about-page speaker-page content-stack"
+            : "lecture-page content-stack"
+        }
+      >
         <Breadcrumb items={page.breadcrumbs} />
         <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
-        <PageLeadThumbnail path={page.path} />
+        {isSpeakerIntro ? null : <PageLeadThumbnail path={page.path} />}
         <JsonLd
           data={buildJsonLdForPageData({
             ...page,
@@ -71,7 +79,11 @@ export function LecturePageView({ page }: LecturePageViewProps) {
             includeFaqSchema: true,
           })}
         />
-        <LectureTargetLayout content={content} spec={targetSpec} />
+        {isSpeakerIntro ? (
+          <SpeakerIntroPageView content={content} spec={targetSpec} />
+        ) : (
+          <LectureTargetLayout content={content} spec={targetSpec} />
+        )}
       </article>
     );
   }
@@ -91,6 +103,7 @@ export function LecturePageView({ page }: LecturePageViewProps) {
     <article className="lecture-page content-stack">
       <Breadcrumb items={page.breadcrumbs} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
+      <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />
 
       <BusinessCredentialSlot path={page.path} slug={page.slug} />
@@ -260,7 +273,7 @@ function ExpertLayout({
         secondaryCta={{ href: "/강사소개", label: "강사 프로필 보기" }}
         showDiagnosisCta={false}
         showAboutLawyerCta={false}
-        sideImage={siteImages.about.portrait}
+        sideImage={hasPageLeadThumbnail(page.path) ? undefined : siteImages.about.portrait}
       />
 
       <LectureTrackRecordSummaryView summary={trackSummary} compact />

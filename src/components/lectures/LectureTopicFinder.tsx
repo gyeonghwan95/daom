@@ -177,7 +177,7 @@ function buildResult(
       ],
       format: `${durationLabel} · 학년·연령에 맞춰 조정`,
       prepare: ["학교급·학년", "진로특강 포함 여부"],
-      relatedHistoryHref: "/강의이력/yangsan-jeil-high-career-talk",
+      relatedHistoryHref: "/강의이력/namsan-high-school-life-law-2026-12-22",
     };
   }
 

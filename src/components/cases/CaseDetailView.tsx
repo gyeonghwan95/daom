@@ -57,18 +57,7 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
   ].filter((item): item is string => Boolean(item)).slice(0, 5);
 
   const tocItems = [
-    ...(sections.background ? [{ id: "case-background", label: "사건 배경" }] : []),
-    ...(sections.concerns.length > 0
-      ? [{ id: "case-concerns", label: "의뢰인이 처음 걱정한 점" }]
-      : []),
-    ...(sections.issues.length > 0 ? [{ id: "case-issues", label: "쟁점" }] : []),
-    ...(sections.documents.length > 0
-      ? [{ id: "case-documents", label: "준비서류" }]
-      : []),
-    ...(sections.procedures.length > 0
-      ? [{ id: "case-procedures", label: "진행 절차" }]
-      : []),
-    ...(sections.outcome ? [{ id: "case-outcome", label: "결과" }] : []),
+    { id: "case-story", label: "사건 안내" },
     ...(sections.cautions.length > 0
       ? [{ id: "case-cautions", label: "비슷한 상황에서 주의할 점" }]
       : []),
@@ -122,7 +111,7 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
 
       <PageTableOfContents items={tocItems} />
 
-      {/* 사건 배경 → 결과까지 장(章)으로 — 데스크톱은 고정 무대의 장면이 읽는 장에 맞춰 바뀐다(2026-12-22) */}
+      {/* 사건 배경 → 결과까지 한 칸에서 단계별로 넘겨 본다. 접어 둘 수도 있다(2026-12-25) */}
       <CaseStory record={record} />
 
       {sections.cautions.length > 0 ? (
