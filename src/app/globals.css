@@ -14354,7 +14354,8 @@ html[data-intro="done"] .scene-strip {
         position-anchor: --credential;
         inset: auto;
         position-area: bottom span-right;
-        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+        /* 단추가 화면 중간·아래에 있어 위아래 어디에도 자리가 없으면 구석에 밀리지 않고 화면 가운데에 연다(2026-12-27) */
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --credential-center;
         max-height: min(40rem, calc(100dvh - 2rem));
         margin: 0.55rem 0;
       }
@@ -14363,6 +14364,12 @@ html[data-intro="done"] .scene-strip {
         background: rgba(10, 21, 34, 0.08);
       }
     }
+  }
+
+  @position-try --credential-center {
+    position-area: none;
+    inset: 0;
+    margin: auto;
   }
 
   .credential__card {
@@ -15685,12 +15692,45 @@ html[data-intro="done"] .scene-strip {
     list-style: none;
   }
 
+  /* 장면 이름 단추 — 막대는 얇아도 누르는 자리는 위아래로 넓게(44px 이상), 자리는 그대로 */
+  .scene-reel__pick {
+    display: block;
+    width: 100%;
+    margin: -0.7rem 0 -0.75rem;
+    padding: 0.7rem 0 0.75rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .scene-reel__pick:focus-visible {
+    outline: 2px solid var(--scene-gold);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .scene-reel__pick:hover .scene-reel__bar {
+      background: rgb(216 184 120 / 0.75);
+    }
+
+    .scene-reel__pick:hover .scene-reel__label {
+      color: #fff;
+    }
+  }
+
   .scene-reel__bar {
     display: block;
     height: 3px;
     overflow: hidden;
     border-radius: 3px;
     background: rgb(255 255 255 / 0.3);
+    transition: background-color var(--t-fast) ease;
   }
 
   .scene-reel__fill {
@@ -16285,6 +16325,23 @@ html[data-intro="done"] .scene-strip {
     text-underline-offset: 3px;
   }
 
+  .hero-pick__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin: 0;
+  }
+
+  .hero-pick__more-link {
+    padding: 0.4rem 0;
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(21 42 69 / 0.35);
+    text-underline-offset: 3px;
+  }
+
   /* 칩 ↔ 카드 바꿈(View Transition) — 나머지 화면은 그대로 두고 이 둘만 움직인다 */
   html.vt-hero-pick::view-transition-old(root),
   html.vt-hero-pick::view-transition-new(root) {
@@ -16720,7 +16777,7 @@ html[data-intro="done"] .scene-strip {
       right: var(--scene-gutter);
       bottom: calc(var(--strip-h) + 1.1rem);
       left: auto;
-      width: min(22rem, 28vw);
+      width: min(27rem, 34vw);
     }
 
     .scene-reel__toggle {
@@ -16964,15 +17021,6 @@ html[data-intro="done"] .scene-strip {
 
     .scene-media__video {
       transition: none;
-    }
-  }
-
-  @keyframes scene-push {
-    from {
-      transform: scale(1.07);
-    }
-    to {
-      transform: scale(1);
     }
   }
 
@@ -17738,16 +17786,9 @@ html[data-intro="done"] .scene-strip {
 
   @media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
-      /* 영상 칸은 제자리에 두고, 안쪽 화면만 다가가며 어두워진다(칸 밖으로 틈이 생기지 않게) */
+      /* 영상 칸은 제자리에 두고 어두워지기만 한다(확대 효과는 인물이 지나치게 커 보여 뺐다, 2026-12-27) */
       .hero-scene .scene-media {
         animation: scene-dim linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 75svh;
-      }
-
-      .hero-scene .scene-media__frame {
-        transform-origin: 50% 40%;
-        animation: scene-dolly linear both;
         animation-timeline: scroll(root);
         animation-range: 0 75svh;
       }
@@ -17763,12 +17804,6 @@ html[data-intro="done"] .scene-strip {
   @keyframes scene-dim {
     to {
       filter: brightness(0.5) saturate(0.85);
-    }
-  }
-
-  @keyframes scene-dolly {
-    to {
-      scale: 1.14;
     }
   }
 
@@ -23186,12 +23221,12 @@ img[data-ink="go"] {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* 연혁: 회색 선 위로 금빛 선이 그어진다 */
+    /* 연혁: 회색 선 위로 금빛 선이 그어진다. ::after면 점 위를 덮으므로 점보다 먼저 그려지는 ::before에 둔다 */
     .about-page .tl-list {
       position: relative;
     }
 
-    .about-page .tl-list::after {
+    .about-page .tl-list::before {
       content: "";
       position: absolute;
       top: 0;

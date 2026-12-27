@@ -4,7 +4,7 @@ import type { InlineDeadlineCalculator } from "@/lib/tools/page-tool-callout";
 /**
  * 홈 첫 장면(2026-12-21) 데이터.
  *
- * - 배경 영상: 법무사 인사 → 강의 현장 → 부산MBC 인터뷰를 차례로 이어 튼다(조작 막대 없이 장면 표시만).
+ * - 배경 영상: 상담 → 서류 작성 → 법원 업무 → 강의 → MBC 출연을 차례로 이어 틀고, 장면 이름을 누르면 그 영상으로 바뀐다.
  *   포스터는 각 영상의 첫 프레임이라 영상이 시작될 때 화면이 튀지 않는다.
  * - 상황 선택판: 업무명을 몰라도 겪고 있는 일을 고르면 먼저 할 일 3가지·기한·준비 서류가 그 자리에서 열린다.
  *   기한은 계산기 페이지와 같은 함수(runToolCalculator)로 계산하고, 문장은 계산기·상담 신청 단계의 문구를 따른다.
@@ -33,10 +33,11 @@ function sceneClip(name: string, poster: string, mobilePoster: string, label: st
 }
 
 export const HERO_SCENE_CLIPS: readonly HeroSceneClip[] = [
-  sceneClip("홈-상담", "/image/영상-홈-상담-첫장면.jpg", "/image/영상-홈-상담-휴대폰-첫장면.jpg", "상담"),
-  sceneClip("홈-법원현장", "/image/영상-홈-법원현장-첫장면.jpg", "/image/영상-홈-법원현장-휴대폰-첫장면.jpg", "법원 업무"),
-  sceneClip("홈-강의", "/image/영상-홈-강의-첫장면.jpg", "/image/영상-홈-강의-휴대폰-첫장면.jpg", "강의 현장"),
-  sceneClip("홈-부산MBC인터뷰", "/image/영상-홈-부산MBC인터뷰-첫장면.jpg", "/image/영상-홈-부산MBC인터뷰-휴대폰-첫장면.jpg", "MBC 인터뷰"),
+  sceneClip("홈-상담장면", "/image/영상-홈-상담장면-첫장면.jpg", "/image/영상-홈-상담장면-휴대폰-첫장면.jpg", "상담"),
+  sceneClip("홈-서류작성", "/image/영상-홈-서류작성-첫장면.jpg", "/image/영상-홈-서류작성-휴대폰-첫장면.jpg", "서류 작성"),
+  sceneClip("홈-법원업무", "/image/영상-홈-법원업무-첫장면.jpg", "/image/영상-홈-법원업무-휴대폰-첫장면.jpg", "법원 업무"),
+  sceneClip("홈-강의현장", "/image/영상-홈-강의현장-첫장면.jpg", "/image/영상-홈-강의현장-휴대폰-첫장면.jpg", "강의"),
+  sceneClip("홈-MBC출연", "/image/영상-홈-MBC출연-첫장면.jpg", "/image/영상-홈-MBC출연-휴대폰-첫장면.jpg", "MBC 출연"),
 ];
 
 /** 날짜 하나로 기한을 보여 주는 도구 */
@@ -75,6 +76,8 @@ export type HeroSituation = {
   docGroup: ConsultDocGroup;
   preset: ConsultSituationId;
   guide: { href: string; label: string };
+  /** 같은 상황에서 바로 갈 다른 담당 페이지(안내 링크 옆에 작게) */
+  moreGuides?: readonly { href: string; label: string }[];
   /** 이 상황을 고른 방문자에게 "이어 보기" 카드를 보여 줄 업무 페이지(주소를 풀어 쓴 경로에 대해 검사) */
   resumeOn: RegExp;
 };
@@ -84,7 +87,7 @@ export const HERO_SITUATIONS: readonly HeroSituation[] = [
     id: "inherit",
     chip: "가족이 돌아가셨어요",
     service: "상속등기·상속포기·한정승인",
-    title: "가족이 돌아가셨다면, 먼저 이 순서입니다",
+    title: "가족이 돌아가셨다면, 상속은 이 순서로 시작합니다",
     steps: [
       "가족관계증명서·등기부등본으로 상속인과 재산을 확인합니다.",
       "빚이 있는지 조회한 뒤 상속포기·한정승인·상속등기 가운데 방향을 정합니다.",
@@ -103,6 +106,12 @@ export const HERO_SITUATIONS: readonly HeroSituation[] = [
     docGroup: "inheritance",
     preset: "family-passed",
     guide: { href: "/부산상속법무사", label: "부산 상속 법무사 안내 보기" },
+    // 2026-12-27: 네이버가 상속 검색어 두 개에 홈을 고른다 — 홈에서 상속 담당 페이지로 바로 갈 수 있게 한다.
+    moreGuides: [
+      { href: "/부산상속포기", label: "상속포기" },
+      { href: "/부산한정승인", label: "한정승인" },
+      { href: "/부산상속등기", label: "상속등기" },
+    ],
     resumeOn: /상속|한정승인|inheritance/,
   },
   {

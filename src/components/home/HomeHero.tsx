@@ -13,7 +13,7 @@ import { optimizedImageSrc, optimizedSrcSet } from "@/lib/image-variants";
 /**
  * 메인 첫 장면(2026-12-21 개편) — 한 장면, 한 문장, 한 버튼.
  *
- * - 배경: 상담·법원 업무·강의·인터뷰 영상이 이어지는 화면(HeroSceneVideo). 데스크톱은 오른쪽 넓게, 휴대폰은 위.
+ * - 배경: 상담·서류 작성·법원 업무·강의·MBC 출연 영상이 이어지는 화면(HeroSceneVideo). 장면 이름을 누르면 바뀐다. 데스크톱은 오른쪽 넓게, 휴대폰은 위.
  * - 글: 머리말 · H1 · 헤드라인 · 상황 선택판(HeroSituationPicker) · 간편 문의와 전화.
  * - 활동: 올해 활동 기록 판(HeroActivityPulse)과 아래 활동 사진 띠(HeroActivityStrip) — 누를 곳은 각각 하나.
  * - 휴대폰은 첫 화면 아래에 소개 문단과 위치를 이어 둔다(업무 바로가기는 상황 선택판·업무 카드와 겹쳐 뺐다, 2026-12-25).

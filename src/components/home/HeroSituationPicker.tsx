@@ -569,6 +569,15 @@ export function HeroSituationPicker() {
                 <Link href={situation.guide.href} className="hero-pick__guide">
                   {situation.guide.label} →
                 </Link>
+                {situation.moreGuides ? (
+                  <p className="hero-pick__more">
+                    {situation.moreGuides.map((more) => (
+                      <Link key={more.href} href={more.href} className="hero-pick__more-link">
+                        {more.label}
+                      </Link>
+                    ))}
+                  </p>
+                ) : null}
               </div>
             </section>
           );

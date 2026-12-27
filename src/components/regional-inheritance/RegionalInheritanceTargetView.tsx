@@ -59,8 +59,6 @@ export function RegionalInheritanceTargetView({
         <header>
           <p className="readability-hero__eyebrow">{target.eyebrow}</p>
           <h1 className="page-title">{target.h1}</h1>
-          <HeroTrustLine />
-          <ConsultEmpathyLead />
           <div className="readability-prose mt-4 space-y-3 md:mt-5">
             {target.lead.map((text) => (
               <p key={text.slice(0, 40)} className="body-text">
@@ -68,6 +66,8 @@ export function RegionalInheritanceTargetView({
               </p>
             ))}
           </div>
+          <HeroTrustLine />
+          <ConsultEmpathyLead />
           <CaseFileHero path={target.path} title={target.h1} />
           {/* 서두 비용 문의 안내 */}
           <CostInquiryNote variant="intro" className="mt-5" />

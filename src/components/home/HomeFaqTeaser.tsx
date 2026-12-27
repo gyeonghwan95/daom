@@ -17,6 +17,10 @@ const HOME_FAQ_LINKS: Record<string, { href: string; label: string }[]> = {
     { href: "/services", label: "업무안내" },
     { href: "/부산법무사", label: "부산 법무사 업무 안내" },
   ],
+  "부산에서 부모님이 돌아가셨을 때, 상속 법무사에게 무엇부터 맡기나요?": [
+    { href: "/부산상속법무사", label: "부산 상속 법무사 안내" },
+    { href: "/부산상속포기", label: "부산 상속포기" },
+  ],
   "법원·시청 무료 법률상담과 법무사 사무소 상담은 무엇이 다른가요?": [
     { href: "/#busan-guide", label: "부산 상담 창구 안내" },
   ],

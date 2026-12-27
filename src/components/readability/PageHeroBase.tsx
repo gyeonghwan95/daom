@@ -44,7 +44,7 @@ export type PageHeroProps = {
   /** 핵심 답변 바로 뒤 '내 사건 정리표' 자리(서버 PageHero가 CaseFileHero를 넣는다 — 해당 업무가 아니면 비어 있다) */
   caseSlot?: ReactNode;
   /**
-   * true면 도입 문단을 신뢰 배지 뒤가 아니라 H1 바로 다음(정리표 앞)에 둔다.
+   * true면 도입 문단을 H1 바로 다음(정리표 앞)에 둔다. false면 정리표 뒤, 신뢰 띠 앞이다.
    * 핵심 답변 카드가 없는 페이지에 정리표가 들어가면 H1 다음이 도구·구 이름 목록이 되어 답변 문장이 뒤로 밀린다(2026-12-25).
    */
   leadFirst?: boolean;
@@ -123,9 +123,10 @@ export function PageHeroBase({
 
   const copyBlock = (
     <>
+      {/* 도입 문단(답)이 먼저, 모든 페이지에 똑같이 들어가는 신뢰 띠·공감 문장은 그다음(2026-12-27) */}
+      {leadFirst ? null : leadBlock}
       <HeroTrustLine />
       <ConsultEmpathyLead />
-      {leadFirst ? null : leadBlock}
       {/* 업체 추천형 검색 페이지에만: 도입 문단 뒤에 사무소 사실 묶음(OfficeProfileCard) */}
       {profileSlot}
       {children}

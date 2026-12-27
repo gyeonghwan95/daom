@@ -279,6 +279,7 @@ export function buildKeywordHubPage(
             links: [
               { href: "/사망자재산채무조회", label: "재산·채무 조회" },
               { href: "/부모님사망후해야할일", label: "장례 후 해야 할 일 순서" },
+              { href: "/고인계좌장례비사용", label: "고인 통장에서 장례비를 썼다면" },
             ],
           },
           {
@@ -393,6 +394,7 @@ export function buildKeywordHubPage(
             links: [
               { href: "/미성년상속인", label: "미성년 상속인" },
               { href: "/해외거주상속인", label: "해외 거주 상속인" },
+              { href: "/부산외국인상속등기", label: "외국 국적 상속인" },
               { href: "/연락두절상속인", label: "연락두절 상속인" },
               { href: "/부산상속전문법무사", label: "맡길 법무사 선택 기준" },
             ],

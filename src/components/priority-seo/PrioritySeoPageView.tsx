@@ -84,8 +84,6 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
         <header>
           <p className="readability-hero__eyebrow">{spec.eyebrow}</p>
           <h1 className="page-title">{spec.h1}</h1>
-          <HeroTrustLine />
-          <ConsultEmpathyLead />
           <div className="readability-prose mt-4 space-y-3 md:mt-5">
             {spec.lead.map((text) => (
               <p key={text.slice(0, 40)} className="body-text">
@@ -93,6 +91,8 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
               </p>
             ))}
           </div>
+          <HeroTrustLine />
+          <ConsultEmpathyLead />
           <CaseFileHero path={spec.path} title={spec.h1} />
           <OfficeProfileCard path={spec.path} />
           {/* 서두 비용 문의 안내 */}

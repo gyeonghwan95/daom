@@ -51,10 +51,11 @@ function PlayGlyph() {
 }
 
 /**
- * 첫 장면 배경 — 상담 → 법원 업무 → 강의 → 부산MBC 인터뷰 영상을 겹쳐 바꾸며 이어 튼다.
+ * 첫 장면 배경 — 상담 → 서류 작성 → 법원 업무 → 강의 → MBC 출연 영상을 겹쳐 바꾸며 이어 튼다.
  *
  * - 서버 HTML에는 첫 영상의 첫 프레임 사진만 있다(가장 큰 그림 LCP). 영상 파일은 브라우저에서 재생할 수 있을 때만 받는다.
  * - 다음 영상은 지금 영상이 절반쯤 지나면 미리 받고, 끝나기 0.7초 전에 함께 틀어 겹쳐 바꾼다.
+ * - 장면 이름은 단추다 — 누르면 그 영상을 처음부터 틀고, 끝나면 다음 장면으로 이어진다(멈춘 상태였으면 다시 움직인다).
  * - 멈춤 단추 하나가 영상과 아래 사진 띠(.hero-scene[data-paused])를 함께 멈춘다(움직이는 내용 5초 넘으면 멈출 수 있어야 함).
  * - 화면 밖으로 나가거나 탭이 숨으면 멈춘다.
  */
@@ -68,7 +69,8 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
   const [userChoice, setUserChoice] = useState<boolean | null>(null);
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
-  const switchingRef = useRef(false);
+  /** 겹쳐 바꾸는 중이면 정리 예약 번호, 아니면 0 */
+  const switchTimerRef = useRef(0);
   const sceneRef = useRef(0);
 
   const allowed = useSyncExternalStore(subscribeMotion, readAutoplayAllowed, () => false);
@@ -132,29 +134,43 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
     }
   }, [index, loaded, playing, wantPlay]);
 
-  const goNext = useCallback(() => {
-    if (switchingRef.current) return;
-    switchingRef.current = true;
-    const next = (index + 1) % count;
-    const nextVideo = videoRefs.current[next];
-    load(next);
-    if (nextVideo) {
-      nextVideo.currentTime = 0;
-      void nextVideo.play().catch(() => undefined);
-    }
-    const prev = index;
-    setIndex(next);
-    window.setTimeout(() => {
-      const old = videoRefs.current[prev];
-      if (old && prev !== next) {
-        old.pause();
-        old.currentTime = 0;
+  const goTo = useCallback(
+    (next: number) => {
+      const nextVideo = videoRefs.current[next];
+      load(next);
+      if (nextVideo) {
+        nextVideo.currentTime = 0;
+        void nextVideo.play().catch(() => undefined);
       }
-      const fill = fillRefs.current[prev];
-      if (fill) fill.style.transform = "scaleX(0)";
-      switchingRef.current = false;
-    }, CROSSFADE_S * 1000 + 80);
-  }, [count, index, load]);
+      setIndex(next);
+      // 겹치는 시간이 지나면 보이지 않는 영상은 모두 멈추고 처음으로 — 연달아 눌러도 마지막에 고른 것만 남는다
+      window.clearTimeout(switchTimerRef.current);
+      switchTimerRef.current = window.setTimeout(() => {
+        switchTimerRef.current = 0;
+        videoRefs.current.forEach((video, i) => {
+          if (!video || i === next) return;
+          video.pause();
+          if (video.currentTime > 0) video.currentTime = 0;
+        });
+      }, CROSSFADE_S * 1000 + 80);
+      fillRefs.current.forEach((fill) => {
+        if (fill) fill.style.transform = "scaleX(0)";
+      });
+    },
+    [load],
+  );
+
+  useEffect(() => () => window.clearTimeout(switchTimerRef.current), []);
+
+  const goNext = useCallback(() => {
+    if (switchTimerRef.current) return;
+    goTo((index + 1) % count);
+  }, [count, goTo, index]);
+
+  const pickScene = (i: number) => {
+    setUserChoice(true);
+    goTo(i);
+  };
 
   // 진행 막대·다음 영상 미리 받기·겹쳐 바꾸기
   useEffect(() => {
@@ -244,18 +260,26 @@ export function HeroSceneVideo({ posters }: { posters: Poster[] }) {
         >
           {wantPlay ? <PauseGlyph /> : <PlayGlyph />}
         </button>
-        <ol className="scene-reel__list" aria-hidden="true">
+        <ol className="scene-reel__list" aria-label="배경 영상 고르기">
           {HERO_SCENE_CLIPS.map((clip, i) => (
             <li key={clip.src} className={`scene-reel__item${i === index ? " is-on" : ""}`}>
-              <span className="scene-reel__bar">
-                <span
-                  className="scene-reel__fill"
-                  ref={(node) => {
-                    fillRefs.current[i] = node;
-                  }}
-                />
-              </span>
-              <span className="scene-reel__label">{clip.label}</span>
+              <button
+                type="button"
+                className="scene-reel__pick"
+                aria-label={`${clip.label} 영상 보기`}
+                aria-current={i === index ? "true" : undefined}
+                onClick={() => pickScene(i)}
+              >
+                <span className="scene-reel__bar">
+                  <span
+                    className="scene-reel__fill"
+                    ref={(node) => {
+                      fillRefs.current[i] = node;
+                    }}
+                  />
+                </span>
+                <span className="scene-reel__label">{clip.label}</span>
+              </button>
             </li>
           ))}
         </ol>

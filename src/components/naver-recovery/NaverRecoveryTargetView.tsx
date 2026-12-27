@@ -98,8 +98,6 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
         <header>
           <p className="readability-hero__eyebrow">{spec.eyebrow}</p>
           <h1 className="page-title">{owner.h1}</h1>
-          <HeroTrustLine />
-          <ConsultEmpathyLead />
           <div className="readability-prose mt-4 space-y-3 md:mt-5">
             {spec.lead.map((text) => (
               <p key={text.slice(0, 40)} className="body-text">
@@ -107,6 +105,8 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
               </p>
             ))}
           </div>
+          <HeroTrustLine />
+          <ConsultEmpathyLead />
           <CaseFileHero path={page.path} title={owner.h1} />
           <OfficeProfileCard path={page.path} />
           {/* 서두 비용 문의 안내 */}

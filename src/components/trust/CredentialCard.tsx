@@ -12,7 +12,7 @@ export const CREDENTIAL_CARD_ID = "credential-card";
  * "자격 확인" 카드 — 법무사 자격·소속·사업자 정보를 한 장에 모으고, 방문자가 공식 기관에서 직접 확인하는 길을 알려 준다(2026-12-20).
  *
  * 왜: 처음 보는 사무소를 믿지 못하는 이유는 "진짜 법무사인가"다. 기록에 있는 값만 보여 주고 확인은 공식 기관에 맡긴다.
- * HTML popover라 자바스크립트 없이 열리고 Esc·바깥 누르기로 닫힌다. 여는 단추는 HeroTrustLine에 있다.
+ * HTML popover라 자바스크립트 없이 열리고 Esc·바깥 누르기로 닫힌다. 여는 단추는 HeroTrustLine에 있고, 카드는 SiteChromeAfterMain이 그린다.
  */
 export function CredentialCard() {
   const nap = getNapInfo();
@@ -31,7 +31,7 @@ export function CredentialCard() {
     {
       href: BUSAN_SCRIVENER_ASSOCIATION_URL,
       name: "부산지방법무사회 누리집",
-      how: "소속 법무사 단체입니다. 등록 법무사인지 이곳에 확인할 수 있습니다.",
+      how: "소속 법무사 단체입니다. 등록 법무사인지 이곳에서 확인할 수 있습니다.",
     },
     {
       href: HOMETAX_URL,

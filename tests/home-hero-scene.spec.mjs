@@ -22,14 +22,15 @@ const ymd = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 test("배경 영상: 파일과 첫 프레임 포스터가 있고 상담 장면이 맨 앞", () => {
-  assert.ok(HERO_SCENE_CLIPS.length >= 2);
-  assert.equal(HERO_SCENE_CLIPS[0].src, "/video/홈-상담.mp4");
+  assert.equal(HERO_SCENE_CLIPS.length, 5);
+  assert.equal(HERO_SCENE_CLIPS[0].src, "/video/홈-상담장면.mp4");
   for (const clip of HERO_SCENE_CLIPS) {
     assert.ok(existsSync(join(ROOT, "public", clip.src)), `영상 없음: ${clip.src}`);
     assert.ok(existsSync(join(ROOT, "public", clip.poster)), `포스터 없음: ${clip.poster}`);
     assert.ok(existsSync(join(ROOT, "public", clip.mobileSrc)), `휴대폰 영상 없음: ${clip.mobileSrc}`);
     assert.ok(existsSync(join(ROOT, "public", clip.mobilePoster)), `휴대폰 포스터 없음: ${clip.mobilePoster}`);
-    assert.ok(clip.label.trim(), "장면 이름이 비었음");
+    // 휴대폰 360px에서 다섯 칸에 잘리지 않는 길이
+    assert.ok(clip.label.trim() && [...clip.label].length <= 6, `장면 이름이 비었거나 김: ${clip.label}`);
   }
 });
 

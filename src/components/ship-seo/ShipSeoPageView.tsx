@@ -59,7 +59,6 @@ export function ShipSeoPageView({ spec }: ShipSeoPageViewProps) {
         <header>
           <p className="readability-hero__eyebrow">{spec.eyebrow}</p>
           <h1 className="page-title">{spec.h1}</h1>
-          <HeroTrustLine />
           <div className="readability-prose mt-4 space-y-3 md:mt-5">
             {spec.lead.map((text) => (
               <p key={text.slice(0, 40)} className="body-text">
@@ -67,6 +66,7 @@ export function ShipSeoPageView({ spec }: ShipSeoPageViewProps) {
               </p>
             ))}
           </div>
+          <HeroTrustLine />
           {/* 서두 비용 문의 안내 */}
           <CostInquiryNote variant="intro" className="mt-5" />
           <div className="mt-5 rounded-xl border border-navy/10 bg-cream/50 px-4 py-3">
