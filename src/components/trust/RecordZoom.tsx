@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { trackCtaEvent } from "@/lib/admin-ops/track-client";
+import { optimizedSrcSet } from "@/lib/image-variants";
 
 type RecordZoomProps = {
   src: string;
@@ -19,6 +20,8 @@ type RecordZoomProps = {
 /** 돋보기 배율 — 1200px 원본을 270px 안팎으로 보여 주므로 2.6배면 원본 해상도 안에서 또렷하다 */
 const LENS_ZOOM = 2.6;
 const VIEW_ZOOM = 2.4;
+/** 화면에 보이는 폭 — card: 휴대폰은 화면 폭, 넓은 화면은 17rem 칸 / thumb: 절차·사례의 작은 사진 */
+const DISPLAY_SIZES = { card: "(min-width: 640px) 17rem, 90vw", thumb: "16rem" } as const;
 
 function ZoomIcon() {
   return (
@@ -82,6 +85,8 @@ export function RecordZoom({
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || !fine.matches) return;
       last = event;
+      // 돋보기용 원본은 마우스를 올린 뒤에만 받는다(미리 넣어 두면 휴대폰도 원본을 받는다)
+      if (!lens.style.backgroundImage) lens.style.backgroundImage = `url("${src}")`;
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const onLeave = () => {
@@ -95,7 +100,7 @@ export function RecordZoom({
       frame.removeEventListener("pointermove", onMove);
       frame.removeEventListener("pointerleave", onLeave);
     };
-  }, [variant]);
+  }, [variant, src]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -135,11 +140,21 @@ export function RecordZoom({
         }}
         aria-label={`${label} 크게 보기`}
       >
-        {/* /image/cards/ 1:1 카드는 파생본 없이 원본 JPG 하나만 배포한다(파일 수 한도) — next/image 대신 img */}
+        {/* src는 원본 JPG 그대로(이미지 색인 주소 유지), 화면에는 폭에 맞는 WebP를 고른다 — next/image 대신 img */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className={imgClassName} />
+        <img
+          src={src}
+          srcSet={optimizedSrcSet(src)}
+          sizes={DISPLAY_SIZES[variant]}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+          className={imgClassName}
+        />
         {variant === "card" ? (
-          <span ref={lensRef} className="record-zoom__lens" style={{ backgroundImage: `url("${src}")` }} aria-hidden />
+          <span ref={lensRef} className="record-zoom__lens" aria-hidden />
         ) : null}
         <span className="record-zoom__hint" aria-hidden>
           <ZoomIcon />

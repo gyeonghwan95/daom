@@ -2,6 +2,7 @@ import { AdminTableWrap } from "@/components/admin/AdminActionGrid";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminSection } from "@/components/admin/MetricCard";
 import { PageIdentity } from "@/components/admin/PageIdentity";
+import { SearchPerformancePanel } from "@/components/admin/SearchPerformancePanel";
 import summary from "@/generated/admin-seo-summary.json";
 import {
   ADMIN_EXTRA_INFLOW_CHAMPIONS,
@@ -12,7 +13,6 @@ import {
 
 type SeoSummary = {
   generatedAt: string;
-  searchConsoleConnected: boolean;
   kpis: {
     publicUrls: number | null;
     sitemapUrls: number | null;
@@ -54,8 +54,8 @@ export default function AdminSeoPage() {
     <div>
       <AdminPageHeader title="SEO 상태" />
       <p className="admin-prose">
-        대표 URL은 코드 기준입니다. Search Console은 연결되어 있지 않아 순위·클릭을
-        추정하지 않습니다. 빌드 audit은 참고용입니다.
+        대표 URL은 코드 기준입니다. Google 클릭·순위는 아래 검색 실적 칸에서만
+        보여 주고, 빌드 audit은 참고용입니다.
       </p>
       <p className="admin-page-header__meta">
         audit 보고서:{" "}
@@ -63,6 +63,8 @@ export default function AdminSeoPage() {
           timeZone: "Asia/Seoul",
         })}
       </p>
+
+      <SearchPerformancePanel />
 
       <div className="admin-metric-grid">
         {ADMIN_SEO_PROGRAMS.map((program) => (

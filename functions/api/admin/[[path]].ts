@@ -33,6 +33,7 @@ import {
   resolveNoticeStatus,
   saveNotices,
 } from "../../_lib/admin-ops/store";
+import { buildSearchConsoleReport, SearchConsoleError } from "../../_lib/admin-ops/search-console";
 import { deleteUndelivered, listUndelivered } from "../../_lib/quick-inquiry/undelivered";
 
 const loginAttempts = new Map();
@@ -256,6 +257,17 @@ async function handleAdminRequest(context) {
     const days = Number(new URL(request.url).searchParams.get("days") || "30");
     const data = await buildPagesReport(env, days);
     return json({ ok: true, data });
+  }
+
+  // Google 검색·AI 실적(읽기 전용) — 연결 전이면 { connected: false }
+  if (key === "search-console" && method === "GET") {
+    try {
+      const data = await buildSearchConsoleReport(env, new URL(request.url).searchParams.get("days"));
+      return json({ ok: true, data });
+    } catch (err) {
+      if (!(err instanceof SearchConsoleError)) throw err;
+      return json({ ok: false, code: err.code, message: err.message }, 503);
+    }
   }
 
   if (key === "conversions" && method === "GET") {

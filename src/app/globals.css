@@ -8567,7 +8567,7 @@ details.readability-toc .readability-toc__list {
   margin-top: 0.5rem;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: color-mix(in srgb, var(--navy) 62%, transparent);
+  color: color-mix(in srgb, var(--navy) 74%, transparent);
 }
 
 .scroll-table__hint svg {

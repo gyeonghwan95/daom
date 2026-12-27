@@ -157,7 +157,6 @@ const info = issues.filter((i) => i.severity === "info").length;
 const summary = {
   generatedAt: new Date().toISOString(),
   source: "build-time reports/seo/* + config/seo-protected-assets.json",
-  searchConsoleConnected: false,
   kpis: {
     publicUrls: reg?.existingUrls?.after ?? null,
     sitemapUrls: reg?.sitemapUrlsInFile ?? null,
@@ -171,7 +170,6 @@ const summary = {
   protectedPages: protectedPages.slice(0, 40),
   indexabilitySample: (indexability?.rows || []).slice(0, 10),
   notes: [
-    "Search Console API 미연결 — impressions/clicks/순위는 표시하지 않습니다.",
     "이 요약은 빌드 시점 audit 보고서 기준입니다. 실시간 크롤 결과가 아닙니다.",
   ],
 };

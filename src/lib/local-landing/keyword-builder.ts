@@ -11,6 +11,11 @@ import {
   championExtraSummaryParagraphs,
   championExtraWhenNeeded,
 } from "./inheritance-champion-modules";
+import {
+  busanInheritanceDeskSection,
+  inheritanceConsultGuideSection,
+  inheritanceLawChanges2026Section,
+} from "./inheritance-owner-sections";
 import { getKeywordTopic } from "./keyword-topics";
 import { keywordDepthSections } from "./keyword-depth-sections";
 import { corporateLegalExtraFaqs } from "./corporate-legal-operations-modules";
@@ -382,14 +387,16 @@ export function buildKeywordHubPage(
               { href: "/한정승인필요서류", label: "한정승인 필요서류" },
             ],
           },
+          busanInheritanceDeskSection(),
+          inheritanceLawChanges2026Section,
           {
             title: "가족관계가 복잡한 경우",
-            body: "미성년·해외·연락두절·대습은 준비와 일정이 달라질 수 있습니다. 상세는 각 안내로 연결합니다.",
+            body: "상속인 가운데 아래에 해당하는 분이 있으면 준비할 서류와 일정이 달라집니다. 상담 첫머리에 알려 주시면 순서를 맞춰 드립니다.",
             items: [
-              "미성년 — 특별대리 검토",
-              "해외 — 위임·인증",
-              "연락두절 — 등기·승인 전 확인",
-              "대습·재혼 — 상속인 범위 재확인",
+              "미성년 자녀: 협의서를 쓰기 전에 가정법원에서 자녀마다 특별대리인을 선임받습니다(민법 제921조).",
+              "해외에 사는 상속인: 협의서와 위임장에 재외공관이나 현지 공증인의 인증을 받아 보냅니다.",
+              "연락이 끊긴 상속인: 협의로는 나눌 수 없어, 법정상속분대로 등기하거나 부재자 재산관리인 선임을 검토합니다.",
+              "먼저 돌아가신 자녀가 있으면: 그 자녀의 배우자와 손주가 몫을 이어받아 함께 서명합니다(민법 제1001조·제1003조 제2항).",
             ],
             links: [
               { href: "/미성년상속인", label: "미성년 상속인" },
@@ -424,6 +431,7 @@ export function buildKeywordHubPage(
               ],
             },
           },
+          inheritanceConsultGuideSection,
           {
             title: "진행에 필요한 기본정보와 비용 변수",
             body: `상담 전에는 사망일·상속인·부동산·채무 여부만 있으면 됩니다. 수임료는 상속인·부동산·포기·한정 병행·해외·미성년에 따라 달라지며 등록면허세·취득세·법원 수수료는 별도입니다. 사무소: ${officeLocation.fullAddress}.`,

@@ -5,6 +5,8 @@ import {
   type LectureInstitutionType,
 } from "@/lib/lectures/types";
 import { getVerifiedLectureHistory, isUmbrellaLectureEntry } from "@/data/lectures/history";
+import { isRankFrozen } from "@/data/seo/rank-frozen-paths";
+import { josa } from "@/lib/korean/josa";
 
 export type LectureHistoryFilters = {
   query?: string;
@@ -311,7 +313,7 @@ export function getLectureHistoryFaqs(entry: LectureHistoryEntry): {
     items: [
       {
         question: `${entry.institution} 강의는 누구를 대상으로 진행했나요?`,
-        answer: `${date}에 ${entry.institution}에서 ${audience}을(를) 대상으로 진행한 ${entry.format} 기록입니다.${time}`,
+        answer: `${date}에 ${entry.institution}에서 ${isRankFrozen(`/강의이력/${entry.slug}`) ? `${audience}을(를)` : josa(audience, "을/를")} 대상으로 진행한 ${entry.format} 기록입니다.${time}`,
       },
       {
         question: "이 강의에서는 어떤 주제를 다뤘나요?",

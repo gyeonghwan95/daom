@@ -39,6 +39,8 @@ export type PageHeroProps = {
   path?: string;
   /** H1 바로 아래 핵심 답변 자리(서버 PageHero가 ServiceAnswerCard를 넣는다) */
   answerSlot?: ReactNode;
+  /** 도입 문단 바로 뒤 '함께 보는 업무' 링크 줄 자리(핵심 답변 카드가 없는 페이지) */
+  relatedSlot?: ReactNode;
   /** 도입 문단 뒤 사무소 정보 자리(서버 PageHero가 OfficeProfileCard를 넣는다) */
   profileSlot?: ReactNode;
   /** 핵심 답변 바로 뒤 '내 사건 정리표' 자리(서버 PageHero가 CaseFileHero를 넣는다 — 해당 업무가 아니면 비어 있다) */
@@ -84,6 +86,7 @@ export function PageHeroBase({
   showNaverReservation,
   sideImage,
   answerSlot,
+  relatedSlot,
   profileSlot,
   caseSlot,
   leadFirst = false,
@@ -112,6 +115,7 @@ export function PageHeroBase({
       {/* 검색 AI가 H1 다음 문장을 답으로 읽으므로 결론·한눈 표를 신뢰 배지보다 먼저 둔다(2026-11-19) */}
       {answerSlot}
       {leadFirst ? leadBlock : null}
+      {leadFirst ? relatedSlot : null}
       {/* 질문 세 개로 기한·접수처·준비를 정리하는 첫 화면 도구(2026-12-22) — 업무 페이지에서만 그려진다 */}
       {caseSlot}
       {/* 휴대폰: 이 글에서 묻기(넓은 화면은 왼쪽 목차 맨 위) — 서버 HTML에는 높이만 잡은 빈 자리 */}
@@ -125,6 +129,7 @@ export function PageHeroBase({
     <>
       {/* 도입 문단(답)이 먼저, 모든 페이지에 똑같이 들어가는 신뢰 띠·공감 문장은 그다음(2026-12-27) */}
       {leadFirst ? null : leadBlock}
+      {leadFirst ? null : relatedSlot}
       <HeroTrustLine />
       <ConsultEmpathyLead />
       {/* 업체 추천형 검색 페이지에만: 도입 문단 뒤에 사무소 사실 묶음(OfficeProfileCard) */}

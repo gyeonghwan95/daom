@@ -33,6 +33,14 @@ type PublicAgencyRegistrationPageViewProps = {
   page: PageData;
 };
 
+/** 업무 범위 구분 — 내부 분류값 대신 화면에 보일 말 */
+const SCOPE_LABEL = {
+  DIRECT: "맡는 일",
+  SUPPORT: "함께 준비하는 일",
+  INFORMATION_ONLY: "설명해 드리는 일",
+  OUT_OF_SCOPE: "맡지 않는 일",
+} as const;
+
 function TaskCard({ task }: { task: AgencyTaskCard }) {
   return (
     <InfoCard variant="highlight">
@@ -272,7 +280,7 @@ export function PublicAgencyRegistrationPageView({
                     {row.topic}
                   </th>
                   <td className="px-4 py-3 font-medium text-navy/85 md:px-6">
-                    {row.classification}
+                    {SCOPE_LABEL[row.classification]}
                   </td>
                   <td className="px-4 py-3 leading-relaxed text-navy/85 md:px-6">
                     {row.note}

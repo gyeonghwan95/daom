@@ -71,6 +71,12 @@ const GALLERY_PREFIX = "/image/cards/gallery/";
 // 2026-11-16: 384 폭을 뺐다 — 표시 폭이 최대 약 270px라 고해상도 화면에서도 640 하나로 충분하고, 장당 파일 1개(84개)를
 // 아껴 본문 실제 업무 기록 이미지(배포 파일 수 한도 20,000) 자리를 만든다.
 const GALLERY_WIDTHS = [640];
+/**
+ * 본문 실제 업무 서류 사진(RecordZoom) — 화면에는 270~360px로 보이는데 1200px 원본 JPG(장당 100~250KB)를 받고 있었다(2026-12-27).
+ * img src와 크게 보기·돋보기는 원본 그대로 두고, 작은 화면 표시에만 두 폭을 쓴다(35장 × 2개).
+ */
+const WORK_PREFIX = "/image/cards/work/";
+const WORK_WIDTHS = [640, 960];
 /** 페이지별 4:3 대표 썸네일 — 크기는 src/lib/seo/page-thumbnail-size.ts 고정값 */
 const isPageThumb = (key) => key.startsWith("/image/og-pages/") || key.startsWith("/image/hero/");
 /**
@@ -103,7 +109,7 @@ const pageThumbWebpFile = (key) => path.join(OUT, `${key.replace(SOURCE_EXT, "")
 function isSquareThumbnail(key) {
   if (key.startsWith("/image/og-pages/") || key.startsWith("/generated/serp/") || key.startsWith("/resources/og/")) return true;
   if (key.startsWith("/image/og/")) return !/-4x3\.jpe?g$/i.test(key); // 4:3은 본문 기록 사진
-  if (key.startsWith("/image/cards/")) return !key.startsWith(GALLERY_PREFIX);
+  if (key.startsWith("/image/cards/")) return !key.startsWith(GALLERY_PREFIX) && !key.startsWith(WORK_PREFIX);
   return false;
 }
 
@@ -179,6 +185,8 @@ async function processFile(file) {
     ? []
     : key.startsWith(GALLERY_PREFIX)
       ? GALLERY_WIDTHS
+      : key.startsWith(WORK_PREFIX)
+      ? WORK_WIDTHS
       : lead
         ? LEAD_WIDTHS
         : targetWidths(size.width);

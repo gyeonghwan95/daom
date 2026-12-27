@@ -98,7 +98,7 @@ export const COST_LANDING_OVERLAYS: Record<string, SeoLandingSlugOverlay> = {
           "송달료: 기본 10회분 + 채권자 수 × 8회분",
           SERVICE_FEE_NOTE,
           "계산 예시(이해를 위한 예시): 채권자 5곳이면 송달료 50회분 282,000원 + 인지대 30,000원 = 312,000원",
-          "외부 회생위원이 선임되는 사건은 회생위원 보수가 별도로 생길 수 있습니다.",
+          "사업소득자: 외부회생위원에게 지급될 비용 150,000원을 추가로 납부(부산회생법원 안내, 확인일 2026-12-27)",
         ],
         links: [
           { href: "https://www.scourt.go.kr/nm/min_2/min_2_2/min_2_2_2/index.html", label: "대법원 전자민원센터 개인회생 신청 안내" },

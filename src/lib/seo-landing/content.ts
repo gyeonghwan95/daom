@@ -9,6 +9,7 @@ import { getSeoLandingSlugOverlay } from "@/data/seo/region-service-overlays";
 import type { SeoLandingSpec } from "./types";
 import { withRegionLabel } from "@/lib/local-landing/region-label";
 import { josa } from "@/lib/glossary/josa";
+import { isRankFrozen } from "@/data/seo/rank-frozen-paths";
 
 function hashSeed(seed: string): number {
   let h = 0;
@@ -105,7 +106,7 @@ function introForSpec(spec: SeoLandingSpec): string {
       return `${pick(openings, seed, 0)} ${institutionContext(spec.institutionId)} 방문 전 신청서·위임장·인감증명서를 정리해 두면 접수가 수월합니다.`;
     }
     case "institution-service":
-      return `${spec.institutionShortName}와(과) 관련된 ${spec.serviceName} 사건은 관할과 제출 서류를 먼저 맞추는 것이 중요합니다. ${institutionContext(spec.institutionId)} ${serviceContext(spec.serviceId)}`;
+      return `${isRankFrozen(spec.path) ? `${spec.institutionShortName}와(과)` : josa(spec.institutionShortName ?? "", "과/와")} 관련된 ${spec.serviceName} 사건은 관할과 제출 서류를 먼저 맞추는 것이 중요합니다. ${institutionContext(spec.institutionId)} ${serviceContext(spec.serviceId)}`;
     case "special":
       return `${spec.title} 관련 문의는 업무 이름만으로 절차가 결정되지 않는 경우가 많습니다. ${serviceContext(spec.serviceId)} ${regionContext(spec.regionId)} 다옴법무사사무소는 상황을 듣고 다음 단계부터 정리합니다.`;
     default:

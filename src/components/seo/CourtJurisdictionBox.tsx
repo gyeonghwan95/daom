@@ -2,12 +2,12 @@ import type { CourtKind } from "@/lib/seo/keyword-headings";
 
 /**
  * 부산 법원 관할 안내 — 법원에 내는 서류를 다루는 담당 페이지 상단에 둔다.
- * 부산지방법원 본원·동부지원·서부지원의 구·군 관할(서부지원 2020년 개원 이후 기준).
+ * 부산지방법원 본원·동부지원·서부지원의 구·군 관할(대법원 관할구역 안내 기준, 확인 2026-12-27).
  */
 const CIVIL_ROWS = [
-  { court: "부산지방법원 본원", area: "중구·서구·동구·영도구·부산진구·동래구·연제구·금정구" },
+  { court: "부산지방법원 본원", area: "중구·동구·영도구·부산진구·동래구·연제구·금정구" },
   { court: "부산지방법원 동부지원", area: "해운대구·남구·수영구·기장군" },
-  { court: "부산지방법원 서부지원", area: "강서구·사하구·사상구·북구" },
+  { court: "부산지방법원 서부지원", area: "서구·강서구·사하구·사상구·북구" },
 ];
 
 const COPY: Record<CourtKind, { title: string; lead: string; rows: { court: string; area: string }[] }> = {

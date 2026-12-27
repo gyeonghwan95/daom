@@ -2,6 +2,7 @@ import { getSeoEntityById } from "@/data/seo";
 import { getLocalChampionOverlay } from "@/data/seo/local-champion-overlays";
 import { getSeoLandingSlugOverlay } from "@/data/seo/region-service-overlays";
 import { getSeoLandingFactSheet } from "@/data/seo/seo-landing-fact-sheets";
+import { getDistrictInheritanceSheet } from "./district-inheritance";
 import { buildMetaDescription, buildMetaTitle } from "@/lib/pageData/seo";
 import { createPageData, ensureMinContent } from "@/lib/pageData/template-helpers";
 import type { PageData, PageRelatedLink } from "@/lib/pageData/types";
@@ -254,7 +255,8 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
     ? buildRegionOfficeSection(officeTarget.regionKey, officeTarget.label, false)
     : null;
   // 업무×의도 자동 생성 문구가 모든 페이지에서 같아 구체적 서류·기한·조문이 없던 페이지에 사실 정리 블록을 앞쪽에 더한다
-  const factSheet = getSeoLandingFactSheet(spec.slug);
+  const districtSheet = getDistrictInheritanceSheet(spec.slug);
+  const factSheet = getSeoLandingFactSheet(spec.slug) ?? districtSheet;
   const sections = [
     ...(factSheet ? [factSheet.section] : []),
     ...stationSections.map((s) => ({
@@ -263,7 +265,8 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
       items: s.items,
       links: s.links,
     })),
-    ...(regionJurisdiction ? [regionJurisdiction] : []),
+    // 구별 '가는 곳' 표가 접수처를 이미 답하므로 같은 내용을 되풀이하는 관할 단락은 뺀다
+    ...(regionJurisdiction && !districtSheet ? [regionJurisdiction] : []),
     ...(officeSection ? [{ id: "region-office", ...officeSection, body: officeSection.body }] : []),
     ...content.sections,
   ];
@@ -317,12 +320,15 @@ export function buildPageDataFromSeoLanding(spec: SeoLandingSpec): PageData {
           : spec.slug === "부산가정법원상속포기"
             ? "부산가정법원 상속포기, 관할과 접수 창구부터 확인"
             : spec.h1),
-    intro: content.intro,
+    // 결론 우선 페이지는 결론 → 요점 → 자동 생성 도입 문장 순서로 둔다(앞의 세 문단만 화면에 나온다)
+    intro: factSheet?.leadFirst ? factSheet.lead : content.intro,
     breadcrumbs: [
       { label: "홈", href: "/" },
       { label: spec.title },
     ],
-    introParagraphs: factSheet ? [factSheet.lead, ...content.introParagraphs] : content.introParagraphs,
+    introParagraphs: factSheet
+      ? [...(factSheet.leadFirst ? [factSheet.leadFirst.summary, content.intro] : [factSheet.lead]), ...content.introParagraphs]
+      : content.introParagraphs,
     procedures: factSheet?.procedures ?? content.procedures,
     documents: factSheet?.documents ?? content.documents,
     ...(!factSheet?.documents && "documentsTitle" in content && content.documentsTitle
