@@ -2297,6 +2297,24 @@
    "format": "jpeg"
   }
  },
+ "/image/영상-홈-마주앉은상담-첫장면.jpg": {
+  "width": 1440,
+  "height": 960,
+  "format": "jpeg",
+  "bytes": 98397,
+  "og": {
+   "src": "/_img/image/영상-홈-마주앉은상담-첫장면.og.jpg",
+   "width": 1200,
+   "height": 800,
+   "format": "jpeg"
+  }
+ },
+ "/image/영상-홈-마주앉은상담-휴대폰-첫장면.jpg": {
+  "width": 640,
+  "height": 800,
+  "format": "jpeg",
+  "bytes": 39952
+ },
  "/image/영상-홈-법원업무-첫장면.jpg": {
   "width": 1440,
   "height": 960,
@@ -2350,24 +2368,6 @@
   "height": 800,
   "format": "jpeg",
   "bytes": 50077
- },
- "/image/영상-홈-상담장면-첫장면.jpg": {
-  "width": 1440,
-  "height": 960,
-  "format": "jpeg",
-  "bytes": 103011,
-  "og": {
-   "src": "/_img/image/영상-홈-상담장면-첫장면.og.jpg",
-   "width": 1200,
-   "height": 800,
-   "format": "jpeg"
-  }
- },
- "/image/영상-홈-상담장면-휴대폰-첫장면.jpg": {
-  "width": 640,
-  "height": 800,
-  "format": "jpeg",
-  "bytes": 41723
  },
  "/image/영상-홈-서류작성-첫장면.jpg": {
   "width": 1440,

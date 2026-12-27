@@ -23,7 +23,7 @@ const ymd = (d) =>
 
 test("배경 영상: 파일과 첫 프레임 포스터가 있고 상담 장면이 맨 앞", () => {
   assert.equal(HERO_SCENE_CLIPS.length, 5);
-  assert.equal(HERO_SCENE_CLIPS[0].src, "/video/홈-상담장면.mp4");
+  assert.equal(HERO_SCENE_CLIPS[0].src, "/video/홈-마주앉은상담.mp4");
   for (const clip of HERO_SCENE_CLIPS) {
     assert.ok(existsSync(join(ROOT, "public", clip.src)), `영상 없음: ${clip.src}`);
     assert.ok(existsSync(join(ROOT, "public", clip.poster)), `포스터 없음: ${clip.poster}`);

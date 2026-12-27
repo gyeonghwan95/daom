@@ -33,7 +33,7 @@ function sceneClip(name: string, poster: string, mobilePoster: string, label: st
 }
 
 export const HERO_SCENE_CLIPS: readonly HeroSceneClip[] = [
-  sceneClip("홈-상담장면", "/image/영상-홈-상담장면-첫장면.jpg", "/image/영상-홈-상담장면-휴대폰-첫장면.jpg", "상담"),
+  sceneClip("홈-마주앉은상담", "/image/영상-홈-마주앉은상담-첫장면.jpg", "/image/영상-홈-마주앉은상담-휴대폰-첫장면.jpg", "상담"),
   sceneClip("홈-서류작성", "/image/영상-홈-서류작성-첫장면.jpg", "/image/영상-홈-서류작성-휴대폰-첫장면.jpg", "서류 작성"),
   sceneClip("홈-법원업무", "/image/영상-홈-법원업무-첫장면.jpg", "/image/영상-홈-법원업무-휴대폰-첫장면.jpg", "법원 업무"),
   sceneClip("홈-강의현장", "/image/영상-홈-강의현장-첫장면.jpg", "/image/영상-홈-강의현장-휴대폰-첫장면.jpg", "강의"),
