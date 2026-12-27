@@ -170,8 +170,8 @@ export function PageConversionCTA({
           <p
             className={
               theme === "dark"
-                ? "mt-2 text-center text-xs text-white/70"
-                : "mt-2 text-center text-xs text-navy/70"
+                ? "mt-2 text-xs text-white/70"
+                : "mt-2 text-xs text-navy/70"
             }
           >
             {proofLine}

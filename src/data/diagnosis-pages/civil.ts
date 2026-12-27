@@ -117,8 +117,8 @@ export const paymentOrderDiagnosis: Diagnosis = {
     "이의신청 시 본안 소송",
   ],
   caseExample: {
-    title: "부산 지급명령 상담 예시",
-    body: "대여금 미변제 의뢰인께 차용증 검토 후 지급명령 신청 가능 여부를 안내했습니다.",
+    title: "지급명령 예시",
+    body: "빌려준 돈을 못 받은 경우를 예로 들면, 차용증과 이체 내역을 확인한 뒤 지급명령을 신청할 수 있는지 봅니다.",
   },
   faqs: standardFaqs("지급명령"),
   relatedLinks: standardRelatedLinks("지급명령", [
@@ -199,8 +199,8 @@ export const certifiedMailDiagnosis: Diagnosis = {
     "송달 불능 시 대체 방법",
   ],
   caseExample: {
-    title: "부산 내용증명 상담 예시",
-    body: "임대차 해지 통보용 내용증명 문안을 검토해 드리고 발송 후 임차권등기명령 일정을 잡았습니다.",
+    title: "내용증명 예시",
+    body: "임대차 해지를 알리는 내용증명을 보내는 경우를 예로 들면, 발송 뒤에 임차권등기명령 신청 시기까지 함께 확인합니다.",
   },
   faqs: standardFaqs("내용증명"),
   relatedLinks: standardRelatedLinks("내용증명", [

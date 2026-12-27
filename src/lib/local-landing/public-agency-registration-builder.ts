@@ -31,9 +31,9 @@ export function buildPublicAgencyRegistrationPage(
     whenNeeded: content.institutionTypes.map((t) => t.title),
     jurisdictionGuide: getJurisdictionGuide(config),
     consultationCase: {
-      title: "부산 공기업 임원변경·본점이전 등기 검토",
+      title: "임원변경과 본점이전을 함께 하는 경우",
       summary:
-        "부산 소재 출자·출연기관 담당자가 이사회 결의 후 임원변경등기와 본점이전등기를 함께 검토하며 상담한 사례입니다. 내부 결재문서와 정관을 대조해 첨부서류 목록과 접수 일정을 정리했습니다.",
+        "상황을 단순화한 예시입니다. 출자·출연기관이 이사회 결의 후 임원변경과 본점이전을 함께 등기한다면, 내부 결재문서와 정관을 대조해 첨부서류 목록과 접수 일정을 정리합니다.",
       href: "/services/cases/suyeong-company-establishment-case",
     },
     consultationCases: [],

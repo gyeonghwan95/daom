@@ -273,7 +273,7 @@ function faqFor(entry: CaseRegionEntry, seed: number) {
     },
     {
       question: `${place}에서는 어떤 일을 많이 맡기시나요?`,
-      answer: `${place}에서 자주 맡기시는 업무 사례와 상담 순서를 위에 정리했습니다. 구·군 전체 안내와 업무별 안내도 함께 보시면 좋습니다.`,
+      answer: `${place}에서 자주 물으시는 업무와 상담 순서를 위에 정리했습니다. 구·군 전체 안내와 업무별 안내도 함께 보시면 좋습니다.`,
     },
   ];
   return [0, 1, 2, 3, 4].map((i) => pick(faqs, seed, i));
@@ -322,8 +322,8 @@ export function buildCaseRegionPageData(entry: CaseRegionEntry): PageData {
   const intro = isBusanCityCase
     ? "부산 전역에서 자주 맡기시는 상속등기·부동산등기·법인등기·개인회생 상담 유형을 정리했습니다. 사무소 소개와 맡는 업무는 홈과 업무 안내에서 확인하실 수 있습니다."
     : isSubArea && districtName
-      ? `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${josa(place, "은/는")} 부산 ${districtName}에 속하며, ${districtName} 전체에서 자주 맡기시는 업무는 ${districtName} 안내에 따로 정리했습니다.`
-      : `${place}에서 법무사 업무 사례와 상담 절차를 찾으시는 분을 위한 안내입니다. ${entry.context}`;
+      ? `${place}에서 법무사 업무와 상담 절차를 안내합니다. 처리 실적 모음은 아닙니다. ${josa(place, "은/는")} 부산 ${districtName}에 속하며, ${districtName} 전체에서 자주 맡기시는 업무는 ${districtName} 안내에 따로 정리했습니다.`
+      : `${place}에서 법무사 업무와 상담 절차를 안내합니다. 처리 실적 모음은 아닙니다. ${entry.context}`;
 
   const p1 = `${place} 일대에서는 ${inquiries[0]}, ${inquiries[1]} 문의가 이어집니다. 다옴법무사사무소 안윤정 법무사는 부산 해운대·센텀에서 ${place} 의뢰인의 상속등기·부동산등기·법인등기·개인회생 상담을 진행합니다. 서류와 일정을 먼저 확인한 뒤, 가능한 범위와 진행 순서를 구체적으로 안내합니다.`;
 

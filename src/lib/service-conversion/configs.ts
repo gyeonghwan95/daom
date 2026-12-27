@@ -80,16 +80,16 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "등기 비용은 부동산 가액, 상속인 수, 협의 여부, 서류 준비 상태에 따라 달라질 수 있습니다. 정확한 금액은 서류 확인 후 안내드리는 것이 가장 안전합니다.",
       caseExamples: [
         {
-          title: "상속인 중 일부가 해외에 있는 사례",
-          body: "해외 거주 상속인의 위임·인증 절차를 먼저 정리한 뒤 국내 부동산 상속등기를 진행했습니다.",
+          title: "상속인 중 일부가 해외에 있는 경우",
+          body: "해외 거주 상속인의 위임·인증 절차를 먼저 정리한 뒤 국내 부동산 상속등기를 진행합니다.",
         },
         {
-          title: "등기부에 근저당이 남아 있는 사례",
-          body: "상속등기 전 채무 구조를 확인하고, 말소·승계 순서를 함께 검토했습니다.",
+          title: "등기부에 근저당이 남아 있는 경우",
+          body: "상속등기 전 채무 구조를 확인하고, 말소·승계 순서를 함께 검토합니다.",
         },
         {
-          title: "형제 간 분할 협의가 지연된 사례",
-          body: "협의서 초안과 필요 서류를 먼저 정리해 등기 일정을 맞췄습니다.",
+          title: "형제 간 분할 협의가 지연된 경우",
+          body: "협의서 초안과 필요 서류를 먼저 정리해 등기 일정을 맞춥니다.",
         },
       ],
       relatedServices: [
@@ -145,12 +145,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "상속포기·한정승인 비용은 상속인 수, 채무 조사 범위, 관할 법원에 따라 달라질 수 있습니다. 기한 전에 먼저 검토만 받으셔도 됩니다.",
       caseExamples: [
         {
-          title: "채무 규모를 먼저 확인한 사례",
-          body: "재산보다 채무가 많다고 판단되어 상속포기 기한 내 신고를 진행했습니다.",
+          title: "채무 규모를 먼저 확인한 경우",
+          body: "재산보다 채무가 많으면 상속포기 신고서를 기한 안에 냅니다.",
         },
         {
-          title: "한정승인과 비교 검토한 사례",
-          body: "채무 목록을 정리한 뒤 상속포기와 한정승인 중 적합한 절차를 선택했습니다.",
+          title: "한정승인과 비교 검토한 경우",
+          body: "채무 목록을 정리한 뒤 상속포기와 한정승인 중 맞는 절차를 상속인이 고르도록 돕습니다.",
         },
       ],
       relatedServices: [
@@ -201,12 +201,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "한정승인 비용은 채무 조사 범위와 상속인 수에 따라 달라질 수 있습니다. 기한 전 첫 상담만으로도 방향을 정하는 데 도움이 됩니다.",
       caseExamples: [
         {
-          title: "채무 목록 정리 후 한정승인한 사례",
-          body: "알려진 채무를 정리한 뒤 한정승인 범위를 검토하고 신고했습니다.",
+          title: "채무 목록 정리 후 한정승인한 경우",
+          body: "알려진 채무를 정리한 뒤 한정승인 범위를 검토하고 신고합니다.",
         },
         {
-          title: "상속등기와 순서를 맞춘 사례",
-          body: "한정승인 신고 후 상속등기 일정을 함께 계획했습니다.",
+          title: "상속등기와 순서를 맞춘 경우",
+          body: "한정승인 신고 후 상속등기 일정을 함께 계획합니다.",
         },
       ],
       relatedServices: [
@@ -258,12 +258,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "부동산등기 비용은 가액, 권리 정리 범위, 세금에 따라 달라집니다. 계약서와 등기부를 함께 보면 범위를 빠르게 잡을 수 있습니다.",
       caseExamples: [
         {
-          title: "잔금일 직전 근저당 말소가 필요한 사례",
-          body: "말소와 소유권이전 순서를 맞춰 일정을 조율했습니다.",
+          title: "잔금일 직전 근저당 말소가 필요한 경우",
+          body: "말소와 소유권이전 순서를 맞춰 일정을 조율합니다.",
         },
         {
-          title: "매도인 서류 협조가 늦어진 사례",
-          body: "필요 서류 목록을 정리해 쌍방 일정에 맞췄습니다.",
+          title: "매도인 서류 협조가 늦어진 경우",
+          body: "필요 서류 목록을 정리해 쌍방 일정에 맞춥니다.",
         },
       ],
       relatedServices: [
@@ -319,12 +319,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "소유권이전등기 비용은 가액, 지분 구조, 말소 등기 병행 여부에 따라 달라집니다. 잔금일 전에 먼저 검토를 권합니다.",
       caseExamples: [
         {
-          title: "잔금일 직전 근저당 말소가 필요한 사례",
-          body: "말소 접수와 이전등기 일정을 맞춰 진행했습니다.",
+          title: "잔금일 직전 근저당 말소가 필요한 경우",
+          body: "말소 접수와 이전등기 일정을 맞춰 진행합니다.",
         },
         {
-          title: "신축 아파트 첫 소유권이전 사례",
-          body: "분양계약·사용승인·대지권 관계를 함께 확인했습니다.",
+          title: "신축 아파트를 처음 이전하는 경우",
+          body: "분양계약·사용승인·대지권 관계를 함께 확인합니다.",
         },
       ],
       relatedServices: [
@@ -376,12 +376,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "법인등기 비용은 변경 종류, 본점 이동 범위, 과태료 여부에 따라 달라집니다. 변경일자만 알려주셔도 먼저 검토가 가능합니다.",
       caseExamples: [
         {
-          title: "법인 임원변경 기한을 놓친 사례",
-          body: "과태료 범위를 확인한 뒤 변경등기 순서를 정리했습니다.",
+          title: "법인 임원변경 기한을 놓친 경우",
+          body: "과태료 범위를 확인한 뒤 변경등기 순서를 정리합니다.",
         },
         {
-          title: "본점이전과 임원변경이 겹친 사례",
-          body: "접수 순서와 필요 결의서를 함께 정리했습니다.",
+          title: "본점이전과 임원변경이 겹친 경우",
+          body: "접수 순서와 필요 결의서를 함께 정리합니다.",
         },
       ],
       relatedServices: [
@@ -433,12 +433,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "설립등기 비용은 법인 형태, 자본금, 임원 구성에 따라 달라집니다. 사업 계획만 있어도 첫 상담이 가능합니다.",
       caseExamples: [
         {
-          title: "1인 주식회사 설립을 검토한 사례",
-          body: "정관·임원 구성을 정리한 뒤 설립등기를 진행했습니다.",
+          title: "1인 주식회사 설립을 검토한 경우",
+          body: "정관·임원 구성을 정리한 뒤 설립등기를 진행합니다.",
         },
         {
-          title: "센텀 소재 법인 설립 사례",
-          body: "본점 소재지와 사업자등록 순서를 함께 안내했습니다.",
+          title: "센텀에 법인을 세우는 경우",
+          body: "본점 소재지와 사업자등록 순서를 함께 안내합니다.",
         },
       ],
       relatedServices: [
@@ -490,12 +490,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "임원변경등기 비용은 변경 인원, 과태료, 정관 개정 필요 여부에 따라 달라집니다. 변경일자만으로도 먼저 검토가 가능합니다.",
       caseExamples: [
         {
-          title: "법인 임원변경 기한을 놓친 사례",
-          body: "과태료와 변경등기 순서를 함께 정리했습니다.",
+          title: "법인 임원변경 기한을 놓친 경우",
+          body: "과태료와 변경등기 순서를 함께 정리합니다.",
         },
         {
-          title: "대표이사 교체와 본점이전이 겹친 사례",
-          body: "결의서·접수 순서를 맞춰 진행했습니다.",
+          title: "대표이사 교체와 본점이전이 겹친 경우",
+          body: "결의서·접수 순서를 맞춰 진행합니다.",
         },
       ],
       relatedServices: [
@@ -547,12 +547,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "개인회생 비용은 채무 규모, 소득·재산 구조, 절차 유형에 따라 달라집니다. 서류가 완벽하지 않아도 첫 상담이 가능합니다.",
       caseExamples: [
         {
-          title: "영업소득자 회생 가능 여부를 검토한 사례",
-          body: "소득·채무 구조를 정리한 뒤 회생 신청 가능성을 검토했습니다.",
+          title: "영업소득자 회생 가능 여부를 검토한 경우",
+          body: "소득·채무 구조를 정리한 뒤 회생 신청 가능성을 검토합니다.",
         },
         {
-          title: "추심 진행 중 긴급 상담한 사례",
-          body: "현재 절차와 신청 일정을 함께 정리했습니다.",
+          title: "추심 진행 중 긴급 상담한 경우",
+          body: "현재 절차와 신청 일정을 함께 정리합니다.",
         },
       ],
       relatedServices: [
@@ -604,12 +604,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "개인파산 비용은 채무·재산 구조와 사건 복잡도에 따라 달라집니다. 회생과 비교 검토도 함께 가능합니다.",
       caseExamples: [
         {
-          title: "회생과 파산을 비교 검토한 사례",
-          body: "소득이 없어 파산이 적합하다고 판단되어 절차를 안내했습니다.",
+          title: "회생과 파산을 비교 검토한 경우",
+          body: "소득이 없으면 파산 요건부터 확인합니다.",
         },
         {
-          title: "재산 목록 정리가 필요했던 사례",
-          body: "재산·채무를 분류한 뒤 신청 준비 순서를 정리했습니다.",
+          title: "재산 목록 정리가 필요했던 경우",
+          body: "재산·채무를 분류한 뒤 신청 준비 순서를 정리합니다.",
         },
       ],
       relatedServices: [
@@ -661,12 +661,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "보존등기 비용은 건물 유형, 호수, 대지권 구조에 따라 달라집니다. 건축물대장과 사용승인 서류만으로도 먼저 검토가 가능합니다.",
       caseExamples: [
         {
-          title: "신축 오피스텔 보존등기를 준비한 사례",
-          body: "대지권·전유부분 구조를 확인한 뒤 첨부서류를 정리했습니다.",
+          title: "신축 오피스텔 보존등기를 준비한 경우",
+          body: "대지권·전유부분 구조를 확인한 뒤 첨부서류를 정리합니다.",
         },
         {
-          title: "건축사무소와 역할을 나눈 사례",
-          body: "건축주 측 준비 서류와 법무사 검토 범위를 구분해 진행했습니다.",
+          title: "건축사무소와 역할을 나눈 경우",
+          body: "건축주 측 준비 서류와 법무사 검토 범위를 구분해 진행합니다.",
         },
       ],
       relatedServices: [
@@ -717,12 +717,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "근저당 설정 비용은 채권최고액, 담보 수, 순위 구조에 따라 달라집니다. 계약서와 등기부를 함께 보면 빠르게 범위를 잡을 수 있습니다.",
       caseExamples: [
         {
-          title: "대출 실행일에 맞춘 설정등기 사례",
-          body: "은행 제출 기한에 맞춰 접수 일정을 조율했습니다.",
+          title: "대출 실행일에 맞춰 설정등기를 하는 경우",
+          body: "은행 제출 기한에 맞춰 접수 일정을 조율합니다.",
         },
         {
-          title: "복수 담보 설정 사례",
-          body: "담보 목록과 순위를 정리한 뒤 설정등기를 진행했습니다.",
+          title: "담보를 여러 건 설정하는 경우",
+          body: "담보 목록과 순위를 정리한 뒤 설정등기를 진행합니다.",
         },
       ],
       relatedServices: [
@@ -773,12 +773,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "말소등기 비용은 말소 건수, 채권자 협조, 병행 등기 여부에 따라 달라집니다. 잔금일이 있다면 먼저 일정을 확인하는 것이 좋습니다.",
       caseExamples: [
         {
-          title: "잔금일 직전 근저당 말소가 필요한 사례",
-          body: "금융기관 서류 수령 일정에 맞춰 말소 접수를 진행했습니다.",
+          title: "잔금일 직전 근저당 말소가 필요한 경우",
+          body: "금융기관 서류 수령 일정에 맞춰 말소 접수를 진행합니다.",
         },
         {
-          title: "말소 후 소유권이전을 연속 진행한 사례",
-          body: "순서와 일정을 맞춰 매수인 잔금일에 대응했습니다.",
+          title: "말소 후 소유권이전을 연속 진행한 경우",
+          body: "순서와 일정을 맞춰 매수인 잔금일에 대응합니다.",
         },
       ],
       relatedServices: [
@@ -829,12 +829,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "본점이전등기 비용은 이동 범위, 정관 개정, 과태료 여부에 따라 달라집니다. 이전일자만으로도 먼저 검토가 가능합니다.",
       caseExamples: [
         {
-          title: "센텀으로 본점을 옮긴 사례",
-          body: "관할 변경과 사업자등록 순서를 함께 안내했습니다.",
+          title: "센텀으로 본점을 옮긴 경우",
+          body: "관할 변경과 사업자등록 순서를 함께 안내합니다.",
         },
         {
-          title: "본점이전과 임원변경이 겹친 사례",
-          body: "결의서와 접수 순서를 맞춰 진행했습니다.",
+          title: "본점이전과 임원변경이 겹친 경우",
+          body: "결의서와 접수 순서를 맞춰 진행합니다.",
         },
       ],
       relatedServices: [
@@ -886,12 +886,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "채권 회수 비용은 금액, 증거 상태, 선택하는 절차에 따라 달라집니다. 증거 목록만 정리해도 먼저 검토가 가능합니다.",
       caseExamples: [
         {
-          title: "내용증명 후 지급명령을 검토한 사례",
-          body: "시효와 증거를 정리한 뒤 지급명령 신청 가능성을 검토했습니다.",
+          title: "내용증명 후 지급명령을 검토한 경우",
+          body: "시효와 증거를 정리한 뒤 지급명령 신청 가능성을 검토합니다.",
         },
         {
-          title: "증거가 부족해 사실관계 정리가 필요했던 사례",
-          body: "채권 발생 경위를 정리한 뒤 다음 절차를 안내했습니다.",
+          title: "증거가 부족해 사실관계 정리가 필요했던 경우",
+          body: "채권 발생 경위를 정리한 뒤 다음 절차를 안내합니다.",
         },
       ],
       relatedServices: [
@@ -942,12 +942,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "법무사 보수와 취득세·등록면허세를 나눠 안내합니다. 증여세액은 세무사 확인이 필요하며 이 사이트에서 단정하지 않습니다.",
       caseExamples: [
         {
-          title: "부모·자녀 아파트 증여를 검토한 사례",
-          body: "등기부와 지분만으로 등기 순서와 준비서류를 먼저 안내했습니다.",
+          title: "부모·자녀 아파트 증여를 검토한 경우",
+          body: "등기부와 지분만으로 등기 순서와 준비서류를 먼저 안내합니다.",
         },
         {
-          title: "전세가 남은 부담부 증여를 나눈 사례",
-          body: "등기 범위와 세무 확인이 필요한 항목을 구분해 설명했습니다.",
+          title: "전세가 남은 부담부 증여를 나눈 경우",
+          body: "등기 범위와 세무 확인이 필요한 항목을 구분해 설명합니다.",
         },
       ],
       relatedServices: [
@@ -996,12 +996,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "촉탁·이전 보수와 취득세를 나눠 안내합니다. 낙찰이나 일정을 보장하지 않습니다.",
       caseExamples: [
         {
-          title: "대금 기한에 맞춰 이전 순서를 짠 사례",
-          body: "사건번호와 대금일만으로 촉탁·취득세 순서를 먼저 정리했습니다.",
+          title: "대금 기한에 맞춰 이전 순서를 짠 경우",
+          body: "사건번호와 대금일만으로 촉탁·취득세 순서를 먼저 정리합니다.",
         },
         {
-          title: "낙찰 후 대출 근저당을 맞춘 사례",
-          body: "이전과 설정 순서를 같은 일정으로 안내했습니다.",
+          title: "낙찰 후 대출 근저당을 맞춘 경우",
+          body: "이전과 설정 순서를 같은 일정으로 안내합니다.",
         },
       ],
       relatedServices: [
@@ -1050,12 +1050,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "가정법원 신청 비용과 법무사 보수를 나눠 안내합니다. 소송 대리는 하지 않습니다.",
       caseExamples: [
         {
-          title: "소견서 없이 사실관계부터 정리한 사례",
-          body: "일상 사무와 부동산 관리 필요 여부만으로 신청 서류 범위를 안내했습니다.",
+          title: "소견서 없이 사실관계부터 정리한 경우",
+          body: "일상 사무와 부동산 관리 필요 여부만으로 신청 서류 범위를 안내합니다.",
         },
         {
-          title: "가족 의견이 갈린 후견 문의를 가른 사례",
-          body: "협의로 진행할 수 있는 범위와 법원 절차를 구분해 설명했습니다.",
+          title: "가족 의견이 갈린 후견 문의를 가른 경우",
+          body: "협의로 진행할 수 있는 범위와 법원 절차를 구분해 설명합니다.",
         },
       ],
       relatedServices: [
@@ -1102,12 +1102,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "검인 신청 실비와 법무사 보수를 나눠 안내합니다. 효력 다툼은 변호사 영역입니다.",
       caseExamples: [
         {
-          title: "자필 유언 사진으로 검인 여부를 가른 사례",
-          body: "원본 보관과 검인 필요 여부만 먼저 안내했습니다.",
+          title: "자필 유언 사진으로 검인 여부를 가른 경우",
+          body: "원본 보관과 검인 필요 여부만 먼저 안내합니다.",
         },
         {
-          title: "검인 후 상속등기 순서를 나눈 사례",
-          body: "검인과 등기를 한 흐름으로 설명하고 소송 범위는 제외했습니다.",
+          title: "검인 후 상속등기 순서를 나눈 경우",
+          body: "검인과 등기를 한 흐름으로 설명하고 소송 범위는 제외합니다.",
         },
       ],
       relatedServices: [
@@ -1155,12 +1155,12 @@ export const serviceConversionConfigs: Record<string, ServiceConversionConfig> =
         "국내 등기 보수와 현지 공증·번역 비용을 나눠 안내합니다. 완전 비대면을 보장하지 않습니다.",
       caseExamples: [
         {
-          title: "해외 상속인에게 오늘 시킬 일을 남긴 사례",
-          body: "거주국 기준으로 공증·아포스티유 순서를 먼저 안내했습니다.",
+          title: "해외 상속인에게 오늘 시킬 일을 남긴 경우",
+          body: "거주국 기준으로 공증·아포스티유 순서를 먼저 안내합니다.",
         },
         {
-          title: "입국 없이 위임 서류를 맞춘 사례",
-          body: "가능한 범위와 추가로 확인이 필요한 국가 요건을 구분해 설명했습니다.",
+          title: "입국 없이 위임 서류를 맞춘 경우",
+          body: "가능한 범위와 추가로 확인이 필요한 국가 요건을 구분해 설명합니다.",
         },
       ],
       relatedServices: [

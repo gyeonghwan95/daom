@@ -37,7 +37,7 @@ export function B2BHero({
       </p>
       <p className="max-w-3xl text-xs leading-relaxed text-navy/70 md:text-sm" role="note">
         이 페이지는 법무사·법무법인·변호사사무실·중개사·건설·기업 담당자를 위한 <strong className="font-semibold">협업 안내</strong>입니다.
-        협업 범위는 등기와 법원 제출 서류의 작성·접수이며, 소송대리와 법률자문은 포함하지 않습니다.
+        맡는 범위는 등기와 법원 제출 서류의 작성·접수이며, 소송대리와 법률자문은 포함하지 않습니다.
         개인 의뢰인의 상속·등기 상담은{" "}
         <Link href="/contact/inquiry" className="font-semibold text-navy underline underline-offset-2">
           일반 상담 문의

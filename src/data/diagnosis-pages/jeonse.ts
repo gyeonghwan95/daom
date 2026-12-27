@@ -128,8 +128,8 @@ export const jeonseDepositDiagnosis: Diagnosis = {
     "등기부 선순위 권리 확인",
   ],
   caseExample: {
-    title: "수영구 전세보증금 상담 예시",
-    body: "만료 후 보증금 미반환 임차인께 등기부 확인 후 임차권등기명령 방향을 안내했습니다.",
+    title: "전세보증금 예시",
+    body: "계약이 끝났는데 보증금을 못 받은 경우를 예로 들면, 등기부를 확인한 뒤 임차권등기명령 신청 요건을 봅니다.",
   },
   faqs: standardFaqs("전세보증금"),
   relatedLinks: standardRelatedLinks("전세보증금", [
@@ -198,8 +198,8 @@ export const leaseRegistrationOrderDiagnosis: Diagnosis = {
     "신청 지연 시 우선변제 리스크",
   ],
   caseExample: {
-    title: "해운대 임차권등기명령 상담 예시",
-    body: "이사 전 요건 확인 후 신청서 작성을 도와 드리고 명령 후 등기까지 일정을 안내했습니다.",
+    title: "임차권등기명령 예시",
+    body: "보증금을 못 받은 채 이사해야 하는 경우를 예로 들면, 요건을 확인해 신청서를 내고 등기가 기입된 것을 확인한 뒤 이사합니다.",
   },
   faqs: standardFaqs("임차권등기명령"),
   relatedLinks: standardRelatedLinks("임차권등기명령", [

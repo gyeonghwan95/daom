@@ -181,16 +181,16 @@ export function buildBusanCompanyEstablishmentPage(
       ],
     },
     consultationCase: {
-      title: "센텀 스타트업 설립",
+      title: "수영구 1인 주식회사 설립",
       summary:
-        "센텀 소재 2인 창업팀이 정관·임원·자본금을 맞춰 법인설립등기를 진행한 사례입니다.",
+        "수영구에서 개인사업을 하던 분이 대표이사 1인 주식회사를 세운 사건입니다. 정관·임원·자본금을 정해 법인설립등기를 마쳤습니다.",
       href: "/services/cases/suyeong-company-establishment-case",
     },
     consultationCases: [
       {
-        title: "센텀 스타트업 설립",
+        title: "수영구 1인 주식회사 설립",
         summary:
-          "센텀 소재 2인 창업팀이 정관·임원·자본금을 맞춰 법인설립등기를 진행한 사례입니다.",
+          "수영구에서 개인사업을 하던 분이 대표이사 1인 주식회사를 세운 사건입니다. 정관·임원·자본금을 정해 법인설립등기를 마쳤습니다.",
         href: "/services/cases/suyeong-company-establishment-case",
       },
     ],

@@ -369,7 +369,7 @@ export function buildLocalLandingPage(
       },
       consultationCase: {
         title: `${withRegionLabel(config.regionLabel, procedureLabel)} 상담`,
-        summary: `${config.caseAngle ?? `${procedureLabel} 상담`}. 소득·채무·재산을 표로 나눈 뒤 준비 순서를 안내한 사례입니다. 인가 여부는 법원이 판단합니다.`,
+        summary: `${config.caseAngle ?? `${procedureLabel} 상담`}. 소득·채무·재산을 표로 나눈 뒤 준비 순서를 안내합니다. 인가 여부는 법원이 판단합니다.`,
         href: config.relatedCaseSlug
           ? `/services/cases/${config.relatedCaseSlug}`
           : undefined,
@@ -377,7 +377,7 @@ export function buildLocalLandingPage(
       consultationCases: [
         {
           title: `${withRegionLabel(config.regionLabel, procedureLabel)} 상담`,
-          summary: `${config.caseAngle ?? `${procedureLabel} 상담`}. 소득·채무·재산을 표로 나눈 뒤 준비 순서를 안내했습니다.`,
+          summary: `${config.caseAngle ?? `${procedureLabel} 상담`}. 소득·채무·재산을 표로 나눈 뒤 준비 순서를 안내합니다.`,
           href: config.relatedCaseSlug
             ? `/services/cases/${config.relatedCaseSlug}`
             : undefined,
@@ -779,15 +779,15 @@ function enrichBusinessCrossLinks(page: LocalLandingPage): LocalLandingPage {
       { href: "/blog/delayed-ownership-transfer-after-balance", label: "잔금 후 이전 지연" },
     ],
     상담: [
-      { href: "/부산법률상담", label: "부산 법률상담 — 절차 분류" },
+      { href: "/부산법률상담", label: "부산 공공 법률상담 창구 안내" },
       { href: "/부산법무사상담", label: "부산 전역 상담 안내" },
     ],
     부산법무사상담: [
-      { href: "/부산법률상담", label: "부산 법률상담 — 절차 분류" },
+      { href: "/부산법률상담", label: "부산 공공 법률상담 창구 안내" },
       { href: "/상담", label: "상황 선택형 상담" },
     ],
     부산법무사: [
-      { href: "/부산법률상담", label: "부산 법률상담 — 절차 분류" },
+      { href: "/부산법률상담", label: "부산 공공 법률상담 창구 안내" },
       { href: "/부산기업법률자문", label: "기업 법률실무 지원" },
     ],
     부산법인법무사: [

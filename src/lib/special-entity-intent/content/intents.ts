@@ -73,7 +73,7 @@ export const specialEntityIntentPages: SpecialEntityPageContent[] = [
       "회원 2명으로 설립 가능 여부(정관·목적별 검토)",
     ],
     anonymousCase:
-      "부산 수영구 소재 체육단체가 협회 법인화를 위해 사단법인 설립을 진행했으나, 허가 전 창립총회 일정과 정관 초안이 맞지 않아 보정이 반복되었습니다. 허가 확정 후 등기 서류를 정리해 설립등기를 완료했습니다.",
+      "부산 수영구 소재 체육단체가 협회 법인화를 위해 사단법인 설립을 진행했으나, 허가 전 창립총회 일정과 정관 초안이 맞지 않아 보정이 반복되었습니다. 이럴 때는 허가 확정 후 등기 서류를 정리해 설립등기를 완료합니다.",
     diyErrors: ["허가 없이 등기", "정관 필수 조항 누락", "임원 자격 미충족"],
     faqs: [
       {
@@ -114,7 +114,7 @@ export const specialEntityIntentPages: SpecialEntityPageContent[] = [
       registrationDeadline: "설립허가 후 3주 이내",
       registrableMatters: ["목적·명칭·주사무소·임원·대표권"],
       lawyerScope: ["허가 후 설립등기", "정관·등기부 정합성 검토"],
-      excludedScope: ["설립허가 대리 보장", "세무·기부금 지정"],
+      excludedScope: ["설립허가 신청 대리", "세무·기부금 지정"],
       lastLegalReview: "2026-07-28",
       regionalNotes: ["부산 소재 주사무소 → 부산지방법원 등기국 등"],
     },
@@ -178,7 +178,7 @@ export const specialEntityIntentPages: SpecialEntityPageContent[] = [
       "출연과 기부금 공제 혼동(세무 별도)",
     ],
     anonymousCase:
-      "부산 해운대 소재 가족 출연 장학재단이 기본재산 증빙과 이사 구성에서 지연되었으나, 허가 후 등기 서류를 정리해 설립등기를 마쳤습니다.",
+      "부산 해운대 소재 가족 출연 장학재단이 기본재산 증빙과 이사 구성에서 지연되었으나, 허가를 받은 뒤 등기 서류를 갖춰 설립등기를 신청하는 상황을 예로 들 수 있습니다.",
     diyErrors: ["기본재산 목록 누락", "감사 미선임", "출연 재산 권리 미정리"],
     faqs: [
       {
@@ -299,7 +299,7 @@ export const specialEntityIntentPages: SpecialEntityPageContent[] = [
       registrationDeadline: "인가일부터 1월 이내(제15조)",
       registrableMatters: ["명칭·주사무소·임원·출자"],
       lawyerScope: ["인가 후 설립등기", "등기 서류"],
-      excludedScope: ["설립 인가 대리 보장", "사회적기업 인증"],
+      excludedScope: ["설립 인가 신청 대리", "사회적기업 인증"],
       lastLegalReview: "2026-07-28",
       regionalNotes: ["부산 소재 주사무소 관할 등기소에 설립등기"],
     },
@@ -744,7 +744,7 @@ export const specialEntityIntentPages: SpecialEntityPageContent[] = [
     ],
     diyErrors: ["사임만 등기", "승인 전 접수"],
     anonymousCase:
-      "부산 소재 복지 사단법인이 이사장 교체 후 6개월간 등기를 미뤄 입찰 서류에서 등기부 불일치가 발생했습니다. 결의 서류 정리 후 취임·사임 등기를 완료했습니다.",
+      "부산 소재 복지 사단법인이 이사장 교체 후 6개월간 등기를 미뤄 입찰 서류에서 등기부 불일치가 발생했습니다. 이럴 때는 결의 서류 정리 후 취임·사임 등기를 완료합니다.",
     faqs: [
       {
         question: "임기 만료만으로 퇴임되나요?",

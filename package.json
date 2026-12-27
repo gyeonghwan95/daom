@@ -133,6 +133,7 @@
     "content-upgrade:audit": "npx --yes tsx scripts/content-upgrade-audit.ts",
     "audit:attorney-photos": "npx --yes tsx scripts/audit-attorney-photos.ts",
     "check:profession-misrepresentation": "npx --yes tsx scripts/check-profession-misrepresentation.ts",
+    "check:profession-claims": "node scripts/check-other-profession-claims.mjs",
     "audit:inheritance-query-owner": "npx --yes tsx scripts/inheritance-query-owner-audit.ts",
     "verify:inheritance-owner-export": "npx --yes tsx scripts/verify-inheritance-owner-export.ts",
     "test:quick-inquiry": "npx --yes tsx scripts/test-quick-inquiry.mjs",

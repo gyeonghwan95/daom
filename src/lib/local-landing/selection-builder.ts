@@ -34,7 +34,7 @@ export function buildSelectionHubPage(
 
   const consultationCase = {
     title: caseTitle,
-    summary: `유사 사건 상담 시 필요 서류·예상 기간·비용을 단계별로 안내한 사례입니다.`,
+    summary: `비슷한 업무를 진행한 순서와 서류를 참고하실 수 있습니다.`,
     href: config.relatedCaseSlug
       ? `/services/cases/${config.relatedCaseSlug}`
       : content.relatedLinks.find((l) => l.href.includes("/cases/"))?.href,

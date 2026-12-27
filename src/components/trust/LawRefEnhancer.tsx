@@ -60,7 +60,7 @@ export function LawRefEnhancer() {
         if (added.length >= MAX_REFS) break;
         if (el.closest(SKIP)) continue;
         // 안에 문단·목록이 또 있으면 그 안쪽에서 붙인다
-        if (el.querySelector("p, li, ul, ol, table")) continue;
+        if (el.querySelector("p, li, ul, ol, table, dl, dd")) continue;
         if (el.offsetParent === null && !el.closest("details")) continue;
         // 링크 목록 항목("… 사례 →")처럼 글자 대부분이 링크인 줄은 본문 문장이 아니다
         if (isLinkHeavy(el)) continue;

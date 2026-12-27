@@ -8,7 +8,7 @@ export const consultationCopy = {
   inquiryNotice:
     "상황만 간단히 남기셔도 상담 신청이 완료됩니다. 사무소 방문 예약은 네이버 예약으로 신청하실 수 있습니다. 남겨 주신 내용은 사무소 담당자에게 메시지·이메일로 전달되며, 사이트 데이터베이스에는 따로 저장하지 않습니다(전달 장애 때만 암호화해 최대 30일 보관).",
   feeNotice:
-    "※ 자세한 사건 검토 및 법률 자문은 별도 비용이 발생할 수 있으며, 필요 시 상담 중 안내드립니다.",
+    "※ 자세한 서류 검토는 별도 비용이 발생할 수 있으며, 필요 시 상담 중 안내드립니다.",
 } as const;
 
 export type InquiryFormProvider = "google" | "tally" | "naver";

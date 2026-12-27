@@ -157,7 +157,7 @@ export const HOME_HUB_SECTIONS: HomeHubSection[] = [
       { href: "/services/cases/haeundae-inheritance-registration-case", label: "해운대 상속등기 사례" },
       { href: "/services/cases/busan-personal-rehabilitation-consultation", label: "부산 개인회생 사례" },
       { href: "/services/cases/centum-ownership-transfer-case", label: "센텀 매매 등기 사례" },
-      { href: "/services/cases/suyeong-company-establishment-case", label: "센텀 법인 설립 사례" },
+      { href: "/services/cases/suyeong-company-establishment-case", label: "수영구 법인 설립 사례" },
       { href: "/업무사례/지역별", label: "지역별 업무사례" },
     ],
   },

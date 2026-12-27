@@ -465,6 +465,11 @@
     list-style: none;
   }
 
+  /* 위 margin: 0이 소제목과의 간격까지 지우지 않게 */
+  .lecture-record__sec > * + :is(.lecture-gallery, .lecture-trail) {
+    margin-top: 1rem;
+  }
+
   .lecture-gallery[data-layout="1"] {
     grid-template-columns: 1fr;
   }
@@ -505,8 +510,10 @@
     right: 0;
     bottom: 0;
     left: 0;
-    padding: 1.6rem 0.75rem 0.55rem;
-    background: linear-gradient(transparent, rgb(10 21 34 / 0.72));
+    padding: 1.6rem 0.75rem 0;
+    /* 아래 여백을 padding으로 두면 잘린 셋째 줄이 그 자리에 비쳐 투명 테두리로 둔다 */
+    border-bottom: 0.55rem solid transparent;
+    background: linear-gradient(transparent, rgb(10 21 34 / 0.72)) border-box;
     color: #fff;
     font-size: 0.78rem;
     line-height: 1.4;

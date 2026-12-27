@@ -84,7 +84,7 @@ export function ResourceInquiry({ slug, button, intent, message, facts, topic, k
           <span className="sr-only"> (새 창)</span>
         </a>
       </div>
-      <p className="mt-1 min-h-5 text-sm text-navy" role="status" aria-live="polite">
+      <p className="mt-2 text-sm text-navy empty:mt-0" role="status" aria-live="polite">
         {copied}
       </p>
     </aside>

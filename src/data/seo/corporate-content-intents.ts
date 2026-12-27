@@ -279,7 +279,7 @@ export const corporateContentIntents: CorporateContentIntent[] = [
     primaryIntent: "기업 법무실무 지원",
     primaryKeyword: "부산 기업 법무",
     secondaryKeywords: [
-      "부산 기업 법무지원",
+      "부산 기업 법인등기",
       "부산 중소기업 법무지원",
       "부산 회사 법무",
     ],

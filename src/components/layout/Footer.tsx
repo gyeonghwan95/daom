@@ -53,7 +53,7 @@ export function Footer() {
   const collabLinks = footerCollaborationLinks();
 
   return (
-    <footer className="border-t border-beige-dark bg-navy text-white">
+    <footer className="site-footer border-t border-beige-dark bg-navy text-white">
       <Container className="py-10 md:py-12">
         <div className="grid gap-8 lg:grid-cols-3">
           <div>
@@ -73,7 +73,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-10 min-w-9 items-center text-white/80 transition-colors duration-[160ms] hover:text-white"
+                    className="inline-flex min-h-10 items-center text-white/80 transition-colors duration-[160ms] hover:text-white"
                   >
                     {item.label}
                   </Link>

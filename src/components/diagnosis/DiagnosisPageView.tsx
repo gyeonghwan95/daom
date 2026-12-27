@@ -73,7 +73,7 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
     { id: "procedures", label: "절차 안내" },
     { id: "cost-factors", label: "비용이 달라지는 이유" },
     { id: "deadlines", label: "기간·기한·과태료 주의사항" },
-    { id: "consultation-example", label: "실제 부산 상담 예시" },
+    { id: "consultation-example", label: "이해를 돕는 예시" },
     { id: "faq", label: "자주 묻는 질문" },
     { id: "related", label: "관련 페이지" },
     { id: "consultation", label: "상담 문의" },
@@ -179,7 +179,7 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
         </WarningBox>
       </ContentSection>
 
-      <ContentSection id="consultation-example" title="실제 부산 상담 예시">
+      <ContentSection id="consultation-example" title="이해를 돕는 예시">
         <InfoCard variant="highlight">
           <h3 className="text-lg font-semibold text-navy">
             {diagnosis.caseExample.title}

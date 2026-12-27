@@ -40,7 +40,7 @@ export function buildConsultLandingPage(
     legalIssues: content.bullets,
     precautions: [
       "주민등록번호·계좌 비밀번호 등 민감정보는 남기지 마세요.",
-      "이 안내는 일반 정보이며 개별 법률 자문·수임 확정이 아닙니다.",
+      "이 안내는 일반 정보이며 개별 사건에 대한 법률 자문이나 수임 확정이 아닙니다.",
     ],
     procedures: content.prepItems,
     documents: content.prepItems,

@@ -123,8 +123,8 @@ export const directorChangeDiagnosis: Diagnosis = {
     "과태료 별도 발생 가능",
   ],
   caseExample: {
-    title: "문현 임원변경 상담 예시",
-    body: "대표이사 교체 법인에 정관 확인 후 이사회·주총 의사록을 작성하고 기한 내 등기 접수를 완료했습니다.",
+    title: "임원변경 예시",
+    body: "대표이사가 바뀐 회사를 예로 들면, 정관을 확인하고 이사회·주주총회 의사록을 갖춰 기한 안에 등기를 접수합니다.",
   },
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [

@@ -43,9 +43,9 @@ export const eeatExperienceThumbs: Record<string, EeatThumbImage> = {
     "다옴법무사사무소 대표 법무사",
     imagePaths.officeNameBadge,
   ),
-  "지역 기업 법률지원": thumb(
+  "산업단지 업무협약": thumb(
     "소개-경력-기업법률지원.jpg",
-    "명례일반산업단지 기업 법률지원 MOU",
+    "명례일반산업단지 업무협약(MOU)",
     imagePaths.activityMou,
   ),
   "공공·청년 법률 지원": thumb(

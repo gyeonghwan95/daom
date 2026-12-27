@@ -404,7 +404,7 @@ export const enterpriseSpec: LectureTargetSpec = {
   profileGuide: [
     "교육 결재용 강사 프로필과 강의계획서를 먼저 보내 드립니다.",
     "사내 교육 양식(교육 목적·기대 효과 항목)이 있으면 그 양식에 맞춰 작성합니다.",
-    "명례일반산업단지 기업 법률지원 협약처럼 확인 가능한 협업만 프로필에 적습니다.",
+    "명례일반산업단지 업무협약처럼 확인 가능한 협업만 프로필에 적습니다.",
   ],
   photos: [targetPhotos.youthSpace],
   related: [

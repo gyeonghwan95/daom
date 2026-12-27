@@ -52,12 +52,12 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
           },
           {
             href: "/업무사례/지역별",
-            title: "지역별 업무 사례",
+            title: "지역별 업무 안내",
             body: "부산 구·군·동·생활권·법원 인근의 지역 안내입니다(처리 사례와는 별도).",
           },
           {
             href: "/업무사례/업무별",
-            title: "업무별 업무 사례",
+            title: "업무별 안내",
             body: "상속·부동산·법인·회생 등 업무 유형으로 연결합니다.",
           },
         ].map((card) => (
@@ -87,8 +87,8 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
           items={handled}
         />
         <CaseList
-          title="상담 사례"
-          note="상담에서 자주 나오는 상황을 개인정보를 빼고 일반화한 사례입니다."
+          title="상황별 예시"
+          note="상담에서 자주 나오는 상황을 일반화한 설명용 예시입니다."
           items={consulted}
         />
       </section>
@@ -193,7 +193,7 @@ export function CaseRegionsByServiceView({ page }: { page: PageData }) {
         <p className="mt-6 text-sm text-navy/70">
           지역까지 함께 보려면{" "}
           <Link href="/업무사례/지역별" className="underline">
-            지역별 업무 사례
+            지역별 업무 안내
           </Link>
           에서 구·군·동을 검색하세요.
         </p>

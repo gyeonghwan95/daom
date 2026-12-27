@@ -99,7 +99,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
         </div>
       </div>
 
-      <div className="mt-6 space-y-2">
+      <div className="mt-6 space-y-8 md:space-y-10">
         <Section id="checks" title="먼저 확인할 것">
           <ResourceChecklist checks={guide.checks} />
         </Section>
@@ -164,7 +164,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
         <Section id="review" title="개별 검토가 필요한 조건">
           <ul className="space-y-3">
             {guide.reviewConditions.map((c) => (
-              <li key={c.condition} className="rounded-xl border-l-4 border-navy/60 bg-[var(--surface-muted)] py-1 pl-4">
+              <li key={c.condition} className="rounded-xl border-l-4 border-navy/60 bg-[var(--surface-muted)] py-2.5 pl-4 pr-3">
                 <p className="font-semibold text-navy">{c.condition}</p>
                 <p className="mt-1 text-[0.95rem] leading-relaxed text-navy/80">{c.why}</p>
               </li>
@@ -195,7 +195,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
 
         <Section id="share" title="가족·담당자와 공유할 자료">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,13rem)_1fr] sm:items-start print:block">
-            <a href={assets.png} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-beige-dark print:hidden card-action card-action--media">
+            <a href={assets.png} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-beige-dark print:hidden card-action card-action--media card-action--cued">
               <Image src={assets.png} alt={`${guide.h1} 공유 이미지 미리보기`} width={1080} height={1440} className="h-auto w-full" sizes="(min-width: 640px) 13rem, 100vw" unoptimized />
             </a>
             <div className="text-[0.95rem] leading-relaxed text-navy/85">
@@ -250,7 +250,7 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
           </ul>
         </Section>
 
-        <div className="pt-6">
+        <div>
           <ResourceInquiry {...inquiryProps} placement="end" />
         </div>
       </div>

@@ -134,7 +134,7 @@ export const nationwideServiceCards: NationwideServiceCard[] = [
     typeLabel: NATIONWIDE_TYPE_LABELS["jurisdiction-exception"],
     visitNeed: "case-by-case",
     visitLabel: "부동산 수·지역에 따라 안내",
-    jurisdictionNote: "부동산별 등기부·시가·취득세 신고를 묶어 진행합니다.",
+    jurisdictionNote: "부동산별 등기부와 취득세 기한을 한 번에 확인해 등기를 진행합니다.",
     documents: ["부동산 목록", "협의분할서", "지역별 시가·대장"],
     href: "/여러지역상속부동산등기",
     summary: "서울·부산·경기·제주 등에 흩어진 상속부동산을 한 곳에서 정리합니다.",

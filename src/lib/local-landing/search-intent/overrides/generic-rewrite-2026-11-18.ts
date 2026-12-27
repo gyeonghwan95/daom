@@ -388,7 +388,7 @@ export const 부산개인회생법무사추천Override: SearchIntentContent = {
   ],
   documents: [
     "채무·소득·재산 개요 메모(상담 비교용)",
-    "각 사무소에서 받은 견적(보수·법원 비용 구분 여부 확인)",
+    "이미 받은 비용 안내가 있다면 그 항목표(보수·법원 비용 구분 확인용)",
   ],
   documentsNote: "같은 기준으로 비교할 수 있게 상담마다 같은 질문을 하고 답을 적어 두세요.",
   procedures: [
@@ -415,7 +415,7 @@ export const 부산개인회생법무사추천Override: SearchIntentContent = {
   ],
   relatedGuideLinks: [{ href: "/contact/inquiry?field=personal-rehabilitation&from=부산개인회생법무사추천", label: "개인회생 상담 남기기" }],
   breadcrumbParent: rehabHub,
-  bottomCtaText: "다른 곳에서 받은 견적이 있다면 함께 보내 주세요. 같은 기준으로 항목을 나눠 설명드립니다.",
+  bottomCtaText: "필요한 등기와 부동산 정보를 보내 주시면 보수와 공과금을 항목별로 나눠 설명드립니다.",
   serviceSlug: "personal-rehabilitation",
 };
 
@@ -446,7 +446,7 @@ export const 부산개인파산법무사추천Override: SearchIntentContent = {
     "결과를 장담하는 안내는 조심하세요.",
   ],
   primaryKeywords: ["부산 개인파산 법무사 추천", "부산 파산 잘하는 곳", "개인파산 법무사 고르는 법"],
-  searchIntents: ["개인파산을 맡길 사무소를 고르는 경우", "면책까지 책임지고 봐 줄 곳을 찾는 경우"],
+  searchIntents: ["개인파산을 맡길 사무소를 고르는 경우", "면책 심사까지 서류를 준비해야 하는 경우"],
   whenNeeded: ["상담마다 파산 가능 여부 설명이 다를 때", "재산 처분 이력이 있어 면책이 걱정될 때"],
   faqs: [
     { question: "관재인 비용은 따로 드나요?", answer: "재산 조사가 필요하면 법원이 파산관재인을 선임하고, 그 보수를 예납하도록 할 수 있습니다. 선임 가능성과 그 경우의 비용을 상담 때 미리 들어 두세요." },
@@ -775,7 +775,7 @@ export const 신축보존등기Override: SearchIntentContent = {
   h1: "신축 보존등기 — 사용승인이 나오면 이 순서로 진행합니다",
   eyebrow: "보존등기 · 신축 순서",
   heroParagraphs: [
-    "새로 지은 건물은 사용승인을 받으면 건축물대장이 만들어지고, 그 대장을 근거로 건축주가 소유권보존등기를 신청합니다. 신축의 취득일은 보통 사용승인일 무렵이어서 취득세 신고 기한(취득일부터 60일, 지방세법 제20조)부터 챙깁니다.",
+    "새로 지은 건물은 사용승인을 받으면 건축물대장이 만들어지고, 그 대장을 근거로 건축주가 소유권보존등기를 신청합니다. 신축의 취득일은 보통 사용승인일 무렵이어서 취득세 신고 기한(취득일부터 60일, 지방세법 제20조)부터 확인합니다.",
     "단독주택·근린생활시설처럼 한 채짜리 건물은 건물 하나를 등기하지만, 다세대·오피스텔·상가처럼 호실이 나뉘면 집합건물 보존등기로 동 전체를 함께 신청합니다. 분양 건물이면 보존등기 뒤에 수분양자 소유권이전등기가 이어집니다.",
     registryScope,
     reviewed,
@@ -825,7 +825,7 @@ export const 신축보존등기Override: SearchIntentContent = {
     { href: "/부산분양등기", label: "분양 후 수분양자 등기" },
   ],
   relatedGuideLinks: [{ href: "/contact/inquiry?field=ownership-transfer&from=신축보존등기", label: "신축 등기 일정 문의" }],
-  bottomCtaText: "사용승인서나 예정일, 건물 형태(단독·호실 구분)를 알려 주시면 취득세부터 보존등기까지 일정을 정리해 드립니다.",
+  bottomCtaText: "사용승인서나 예정일, 건물 형태(단독·호실 구분)를 알려 주시면 취득세 기한과 보존등기 일정을 정리해 드립니다.",
 };
 
 export const 집합건물보존등기Override: SearchIntentContent = {

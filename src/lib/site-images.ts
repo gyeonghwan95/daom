@@ -282,7 +282,7 @@ export const siteImages = {
         1440,
         966,
       ),
-      img(imagePaths.activityMou, "기업 MOU 법률지원", 800, 600),
+      img(imagePaths.activityMou, "산업단지 업무협약(MOU)", 800, 600),
       img(imagePaths.activityLhCollab, "공공기관 협업", 800, 600),
       img(imagePaths.activityYouthSpace, "청년 법률 지원", 800, 600),
       img(imagePaths.activityBarAssociationAward, "협회장 표창", 800, 600),

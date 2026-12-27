@@ -8,7 +8,7 @@ type CaseExampleCardsProps = {
 
 export function CaseExampleCards({ examples }: CaseExampleCardsProps) {
   return (
-    <ContentSection id="conversion-cases" title="실제 상담 유형 예시">
+    <ContentSection id="conversion-cases" title="상담에서 자주 다루는 상황">
       <p className="body-text max-w-3xl text-navy/70">
         {CASE_EXAMPLES_INTRO}
       </p>

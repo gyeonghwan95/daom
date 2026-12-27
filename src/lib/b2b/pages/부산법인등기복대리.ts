@@ -111,7 +111,7 @@ export const corporateDelegationPageContent: B2BPageContent = {
         "목적·상호·발행주식 등 정관·등기사항 변경",
         "접수·보정 연락·완료 확인의 현지 지원",
       ],
-      note: "특수 조직변경·소송 연계 등은 별도 검토가 필요합니다.",
+      note: "특수 조직변경은 서류를 보고 가능 여부를 먼저 말씀드리며, 소송대리는 하지 않습니다.",
     },
     {
       id: "checklist",

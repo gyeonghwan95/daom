@@ -476,7 +476,7 @@ export function buildPageDataFromLocalLanding(
   if (page.slug === "부산등기법무사") {
     extraSections.unshift({
       title: "부산에서 등기 법무사를 찾을 때 업무부터 구분해야 하는 이유",
-      body: "부동산·상속·법인·보상 등기는 등기부와 원인 서류가 다릅니다. 지금 바꾸려는 등기부부터 고른 뒤 해당 안내로 이어가면 됩니다. 원인별 부동산등기는 부동산등기전문 안내, 이미 있는 회사의 임원·본점 변경은 법인등기 안내에서 이어집니다.",
+      body: "부동산·상속·법인·보상 등기는 등기부와 원인 서류가 다릅니다. 지금 바꾸려는 등기부부터 고른 뒤 해당 안내로 이어가면 됩니다. 원인별 부동산등기는 부동산등기전문 담당 안내, 이미 있는 회사의 임원·본점 변경은 법인등기 안내에서 이어집니다.",
       links: [
         { href: "/부산부동산등기", label: "부동산등기" },
         { href: "/부산부동산등기전문법무사", label: "부동산등기 원인별 선택" },
@@ -963,7 +963,7 @@ export function buildPageDataFromService(service: ServiceDetail): PageData {
     consultationExample: service.relatedCase
       ? {
           title: service.relatedCase.label,
-          body: `${service.title} 사건과 유사한 상담이 있었습니다. 의뢰인 상황에 맞춰 절차·서류·비용을 단계별로 안내한 뒤 진행했습니다. 자세한 경과는 사례 페이지에서 확인하실 수 있습니다.`,
+          body: `${service.title} 업무를 어떤 순서로 진행했는지 사례 페이지에 정리해 두었습니다.`,
           href: service.relatedCase.href,
         }
       : undefined,

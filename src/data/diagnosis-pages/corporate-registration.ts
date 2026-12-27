@@ -117,8 +117,8 @@ export const corporateRegistrationDiagnosis: Diagnosis = {
     "정관 불일치 시 보정 지연",
   ],
   caseExample: {
-    title: "센텀 법인등기 상담 예시",
-    body: "투자 후 임원 변경이 필요한 스타트업에 정관 확인 후 2주 기한 내 임원변경등기를 접수했습니다.",
+    title: "법인등기 예시",
+    body: "투자를 받은 뒤 임원이 바뀐 회사를 예로 들면, 정관을 먼저 확인하고 2주 기한 안에 임원변경등기를 접수합니다.",
   },
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [

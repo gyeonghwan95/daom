@@ -378,7 +378,7 @@ export const BUSAN_LOCAL_INTENT_REGISTRY: LocalIntent[] = [
     relatedServices: ["inheritance", "real-estate", "corporate"],
     userSituations: ["비용 비교", "견적 문의"],
     candidateQueries: [
-      "부산 저렴한 법무사",
+      "부산 법무사 보수",
       "부산 법무사 비용",
       "부산 법무사 수수료",
     ],

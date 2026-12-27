@@ -50,7 +50,7 @@ export const GLOSSARY_GUIDES: Record<string, GlossaryGuide> = {
       "채무 조사 없이 등기만 진행한 경우",
     ],
     scrivenerScope:
-      "법무사는 상속등기 신청, 협의서 등 등기 서류, 취득세·등록면허세 납부 연계를 맡습니다.",
+      "법무사는 상속등기 신청, 협의서 등 등기 서류, 취득세·등록면허세 납부 절차 안내를 맡습니다.",
     outOfScope: "유류분 반환청구 소송 대리는 변호사 업무입니다.",
     consultPrep: ["등기부 주소와 부동산 종류", "알고 있는 상속인 명단", "대출 잔액 유무"],
     ctaTitle: "상속인·부동산 상황을 확인합니다",

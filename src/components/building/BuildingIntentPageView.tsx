@@ -88,7 +88,7 @@ function buildBuildingBody(
   }
 
   if (content.anonymousCase) {
-    paragraphs.push(`실제 상담에서는 이런 흐름이 있었습니다. ${content.anonymousCase}`);
+    paragraphs.push(`특정 의뢰인의 사건이 아닌 설명용 예시입니다. ${content.anonymousCase}`);
   }
 
   if (content.faqs.length > 0) {
@@ -127,7 +127,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
     { id: "documents", label: "준비서류" },
     { id: "process", label: "진행 절차" },
     { id: "cost", label: "비용 요인" },
-    ...(content.anonymousCase ? [{ id: "case", label: "상담 사례" }] : []),
+    ...(content.anonymousCase ? [{ id: "case", label: "예시" }] : []),
     { id: "related", label: "관련 페이지" },
     { id: "faq", label: "FAQ" },
   ];
@@ -255,7 +255,7 @@ export function BuildingIntentPageView({ page }: BuildingIntentPageViewProps) {
       </ContentSection>
 
       {content.anonymousCase ? (
-        <ContentSection id="case" title="익명 상담 사례(요약)">
+        <ContentSection id="case" title="이해를 돕는 예시">
           <p className="text-[1.015rem] leading-[1.85] text-navy/80">
             {content.anonymousCase}
           </p>

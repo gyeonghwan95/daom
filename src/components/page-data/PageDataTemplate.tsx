@@ -471,7 +471,7 @@ export function PageDataTemplate({
 
       <ContentSection
         id="consultation-example"
-        title={page.consultationExamples ? "익명 상담 사례" : "상담이 필요한 대표 상황"}
+        title={page.consultationExamples ? "이해를 돕는 예시" : "상담이 필요한 대표 상황"}
       >
         {page.consultationExamples ? (
           <p className="body-text mb-4 max-w-3xl">

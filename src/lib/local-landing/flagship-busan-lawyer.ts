@@ -60,28 +60,28 @@ export function buildBusanLawyerFlagshipPage(
       ],
     },
     consultationCase: {
-      title: "상속·등기 복합 상담",
+      title: "해외 거주 상속인이 있는 상속등기",
       summary:
-        "해운대 거주 의뢰인이 부모님 아파트 상속과 근저당 정리를 함께 문의하셨습니다. 채무 조사 후 단순승인 가능 여부를 확인하고 상속등기·말소 순서를 잡아 진행했습니다.",
+        "배우자와 자녀 2명이 함께 상속한 해운대구 아파트입니다. 해외에 사는 자녀의 위임·인감 서류 일정을 맞춰 배우자 명의로 상속등기를 마쳤습니다.",
       href: "/services/cases/haeundae-inheritance-registration-case",
     },
     consultationCases: [
       {
-        title: "상속·등기 복합 상담",
+        title: "해외 거주 상속인이 있는 상속등기",
         summary:
-          "해운대 거주 의뢰인이 부모님 아파트 상속과 근저당 정리를 함께 문의하셨습니다. 채무 조사 후 단순승인 가능 여부를 확인하고 상속등기·말소 순서를 잡아 진행했습니다.",
+          "배우자와 자녀 2명이 함께 상속한 해운대구 아파트입니다. 해외에 사는 자녀의 위임·인감 서류 일정을 맞춰 배우자 명의로 상속등기를 마쳤습니다.",
         href: "/services/cases/haeundae-inheritance-registration-case",
       },
       {
-        title: "법인 임원변경·과태료 예방",
+        title: "법인 임원변경등기",
         summary:
-          "센텀 소재 법인이 대표이사 변경 후 등기 기한이 임박해 상담하셨습니다. 의사록·취임승낙서를 점검해 기한 내 접수했습니다.",
+          "연제구에 본점을 둔 제조업 법인의 대표이사 변경 사건입니다. 의사록과 취임승낙서를 보완해 임원변경등기를 마쳤습니다.",
         href: "/services/cases/yeonje-director-change-case",
       },
       {
         title: "매매 잔금일 소유권이전",
         summary:
-          "수영구 아파트 매매에서 잔금일과 근저당 말소·이전등기 일정을 맞춰 당일 연속 처리를 준비한 사례입니다.",
+          "센텀 일대 오피스텔 매매에서 잔금일에 맞춰 취득세 납부와 소유권이전등기 접수 일정을 조율한 사례입니다.",
         href: "/services/cases/centum-ownership-transfer-case",
       },
     ],

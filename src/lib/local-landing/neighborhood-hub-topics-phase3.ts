@@ -479,7 +479,7 @@ export const neighborhoodTopicsPhase3: Record<string, NeighborhoodTopic> = {
       {
         question: "하단법무사와 겹치지 않나요?",
         answer:
-          "하단 페이지는 하단동 중심의 넓은 안내이고, 괴정·당리·신평은 환승 역세권 실거래·전세 일정에 특화했습니다.",
+          "하단 페이지는 하단동 중심의 넓은 안내이고, 괴정·당리·신평은 환승 역세권 실거래·전세 일정을 중심으로 안내합니다.",
       },
       {
         question: "공동명의 변경은 매매만 가능한가요?",

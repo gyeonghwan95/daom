@@ -83,12 +83,12 @@ const externalActivityEntries: ExternalActivityItem[] = [
     id: "mou",
     category: "기업 협력",
     title: "명례일반산업단지 MOU",
-    subtitle: "법률지원 협약 체결",
+    subtitle: "산업단지 업무협약 체결",
     period: "2025.06.26",
     href: "/명례산업단지법인등기",
     image: activityImage(
       imagePaths.activityMou,
-      "명례일반산업단지 MOU 법률지원 협약",
+      "명례일반산업단지 업무협약(MOU)",
     ),
   },
   {
@@ -316,7 +316,7 @@ export const lawyerActivitySections: LawyerActivitySection[] = [
     highlights: [
       {
         title: "기업 등기·법원 서류 지원",
-        body: "기장 명례일반산업단지와 법률지원 협약(MOU, 2025.06.26)을 체결했으며, 기업의 등기·법원 제출 서류 업무와 관련한 상담을 하고 있습니다.",
+        body: "기장 명례일반산업단지와 업무협약(MOU, 2025.06.26)을 체결했으며, 기업의 등기·법원 제출 서류 업무와 관련한 상담을 하고 있습니다.",
       },
       {
         title: "공공기관 협업",

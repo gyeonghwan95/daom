@@ -127,14 +127,14 @@ export function buildBusanQualifiedAcceptancePage(
     consultationCase: {
       title: "채무 불명확 한정승인 상담",
       summary:
-        "동래 거주 의뢰인이 부모님 채무를 정확히 모르는 상태에서 상담하셨습니다. 재산·채무 조사 범위를 정한 뒤 한정승인 신고와 이후 상속등기 순서를 안내한 사례입니다.",
+        "부동산과 예금이 있지만 고인의 대출과 사업 채무도 있던 상속입니다. 재산·채무를 정리해 한정승인 신고서를 내고, 이후 상속등기까지 이어진 사례입니다.",
       href: "/services/cases/dongnae-qualified-acceptance-consultation",
     },
     consultationCases: [
       {
         title: "채무 불명확 한정승인 상담",
         summary:
-          "동래 거주 의뢰인이 부모님 채무를 정확히 모르는 상태에서 상담하셨습니다. 재산·채무 조사 범위를 정한 뒤 한정승인 신고와 이후 상속등기 순서를 안내한 사례입니다.",
+          "부동산과 예금이 있지만 고인의 대출과 사업 채무도 있던 상속입니다. 재산·채무를 정리해 한정승인 신고서를 내고, 이후 상속등기까지 이어진 사례입니다.",
         href: "/services/cases/dongnae-qualified-acceptance-consultation",
       },
     ],

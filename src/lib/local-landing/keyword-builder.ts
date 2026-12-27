@@ -95,7 +95,7 @@ export function buildKeywordHubPage(
         {
           title: "채무 불명확 한정승인 상담",
           summary:
-            "동래 거주 의뢰인이 부모님 채무를 정확히 모르는 상태에서 상담하셨습니다. 재산·채무 조사 범위를 정한 뒤 한정승인 신고와 이후 상속등기 순서를 안내한 사례입니다.",
+            "부동산과 예금이 있지만 고인의 대출과 사업 채무도 있던 상속입니다. 재산·채무를 정리해 한정승인 신고서를 내고, 이후 상속등기까지 이어진 사례입니다.",
           href: "/services/cases/dongnae-qualified-acceptance-consultation",
         },
         {
@@ -132,7 +132,7 @@ export function buildKeywordHubPage(
             {
               title: "연제구 임원변경등기 사례",
               summary:
-                "연제구 소재 법인이 대표이사 변경 후 등기 기한이 임박해 상담하셨습니다. 의사록·취임승낙서를 점검해 기한 내 접수를 준비한 사례입니다.",
+                "연제구에 본점을 둔 제조업 법인의 대표이사 변경 사건입니다. 의사록과 취임승낙서를 보완해 임원변경등기를 마친 사례입니다.",
               href: "/services/cases/yeonje-director-change-case",
             },
           ]

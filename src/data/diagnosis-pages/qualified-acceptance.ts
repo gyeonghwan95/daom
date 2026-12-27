@@ -114,8 +114,8 @@ export const qualifiedAcceptanceDiagnosis: Diagnosis = {
     "단순승인 시 무한 책임 위험",
   ],
   caseExample: {
-    title: "센텀 한정승인 상담 예시",
-    body: "부동산 상속은 필요하나 사업 채무가 걱정이던 의뢰인께 재산·채무 표를 작성해 드리고 한정승인 신고 후 상속등기 일정을 잡았습니다.",
+    title: "한정승인 예시",
+    body: "부동산은 상속받아야 하는데 사업 채무가 걱정되는 경우를 예로 들면, 재산·채무 목록을 만들어 한정승인 신고를 한 뒤 상속등기로 이어집니다.",
   },
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [

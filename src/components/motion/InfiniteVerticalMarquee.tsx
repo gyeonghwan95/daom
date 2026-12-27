@@ -28,7 +28,9 @@ export function InfiniteVerticalMarquee({
   if (reduced) {
     return (
       <div
-        className={`flex flex-col gap-4 overflow-y-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
+        // 부모(relative) 안에 가둬 후기 전체 길이만큼 칸이 늘어나지 않게 하고, 키보드로도 굴릴 수 있게 한다
+        tabIndex={0}
+        className={`absolute inset-0 flex flex-col gap-4 overflow-y-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
         aria-label={ariaLabel}
       >
         {children}

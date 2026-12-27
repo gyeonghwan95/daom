@@ -114,14 +114,14 @@ export function buildBusanRealEstateRegistrationPage(
     consultationCase: {
       title: "잔금일 소유권이전",
       summary:
-        "수영구 아파트 매매에서 잔금일과 근저당 말소·이전등기 일정을 맞춰 당일 연속 처리를 준비한 사례입니다.",
+        "센텀 일대 오피스텔 매매에서 잔금일에 맞춰 취득세 납부와 소유권이전등기 접수 일정을 조율한 사례입니다.",
       href: "/services/cases/centum-ownership-transfer-case",
     },
     consultationCases: [
       {
         title: "잔금일 소유권이전",
         summary:
-          "수영구 아파트 매매에서 잔금일과 근저당 말소·이전등기 일정을 맞춰 당일 연속 처리를 준비한 사례입니다.",
+          "센텀 일대 오피스텔 매매에서 잔금일에 맞춰 취득세 납부와 소유권이전등기 접수 일정을 조율한 사례입니다.",
         href: "/services/cases/centum-ownership-transfer-case",
       },
     ],

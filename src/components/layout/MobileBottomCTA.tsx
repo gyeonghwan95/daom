@@ -217,7 +217,10 @@ export function MobileBottomCTA() {
             {consultChatHint(status)}
           </p>
         ) : null}
-        <div className="grid grid-cols-3 divide-x divide-beige-dark">
+        <div
+          className="grid divide-x divide-beige-dark"
+          style={{ gridTemplateColumns: `repeat(${pair.length + 1}, minmax(0, 1fr))` }}
+        >
           {pair[0] ? chatBtn(pair[0]) : null}
           <div className="mobile-bottom-cta__cell">
             <Link

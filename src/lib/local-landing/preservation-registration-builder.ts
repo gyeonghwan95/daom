@@ -31,9 +31,9 @@ export function buildPreservationRegistrationPage(
     whenNeeded: content.buildingTypes.map((b) => b.title),
     jurisdictionGuide: getJurisdictionGuide(config),
     consultationCase: {
-      title: `${config.regionLabel} 신축 상가 보존등기 상담`,
+      title: `${config.regionLabel} 신축 상가 보존등기 예시`,
       summary:
-        "수영구 근린생활시설 신축 후 사용승인을 받은 건축주가 보존등기 서류를 정리하며 상담한 사례입니다. 건축물대장과 토지 등기를 대조해 일반건물 보존등기 순서와 예상 비용을 안내했습니다.",
+        "상황을 단순화한 예시입니다. 근린생활시설을 새로 지어 사용승인을 받았다면, 건축물대장과 토지 등기를 대조해 일반건물 보존등기 순서와 비용 항목을 안내합니다.",
       href: "/services/cases/centum-ownership-transfer-case",
     },
     consultationCases: [],

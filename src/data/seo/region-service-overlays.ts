@@ -259,7 +259,7 @@ export const SEO_LANDING_SLUG_OVERLAYS: Record<string, SeoLandingSlugOverlay> = 
       {
         question: "동구 재개발 구역도 상담하나요?",
         answer:
-          "등기·명의 관련 범위에서 안내합니다. 조합·수용 절차 전체 대리는 사안별로 범위를 말씀드립니다.",
+          "등기·명의 관련 범위에서 안내합니다. 조합 업무나 수용·보상 절차의 대리는 하지 않습니다.",
       },
       {
         question: "부산역·초량 일대 부동산등기는 어디에 신청하나요?",

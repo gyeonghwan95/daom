@@ -71,7 +71,7 @@ export const phase2SpecialLawPages: SpecialEntityPageContent[] = [
       "시설 인허가=설립 완료로 오인",
     ],
     anonymousCase:
-      "부산 소재 노인복지시설 설립 단체가 인가 후 정관·기본재산 증빙 정리가 지연되어 등기 기한이 임박했습니다. 인가서·정관 대조 후 설립등기를 완료했습니다.",
+      "부산 소재 노인복지시설 설립 단체가 인가 후 정관·기본재산 증빙 정리가 지연되어 등기 기한이 임박했습니다. 이럴 때는 인가서·정관 대조 후 설립등기를 완료합니다.",
     diyErrors: ["인가 전 등기", "기본재산 목록 누락", "시설 주소 불일치"],
     faqs: [
       {
@@ -103,7 +103,7 @@ export const phase2SpecialLawPages: SpecialEntityPageContent[] = [
       registrationDeadline: "설립인가일부터 1월 이내(제12조)",
       registrableMatters: ["목적·명칭·주사무소·기본재산·임원"],
       lawyerScope: ["인가 후 설립·변경·해산 등기"],
-      excludedScope: ["설립인가 대리 보장", "시설 인허가", "세무"],
+      excludedScope: ["설립인가 신청 대리", "시설 인허가", "세무"],
       lastLegalReview: "2026-07-29",
       regionalNotes: ["부산 소재 → 부산광역시장 인가, 부산지방법원 등기국 등"],
     },
@@ -684,7 +684,7 @@ export const phase2SpecialLawPages: SpecialEntityPageContent[] = [
       registrationDeadline: "인가·허가 후 법정 기한(시행령 확인)",
       registrableMatters: ["목적·기본재산·임원·주사무소"],
       lawyerScope: ["인가 후 설립·변경 등기"],
-      excludedScope: ["기부금·세제", "인가 대리 보장"],
+      excludedScope: ["기부금·세제", "인가 신청 대리"],
       lastLegalReview: "2026-07-29",
     },
   },

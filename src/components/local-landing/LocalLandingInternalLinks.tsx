@@ -158,7 +158,7 @@ export function LocalLandingInternalLinks({
           href="/업무사례/전국업무사례"
           className="font-medium text-navy-light transition-colors duration-[160ms] hover:text-navy hover:underline"
         >
-          전국 업무사례
+          전국 비대면 업무 안내
         </Link>
         {" · "}
         <Link

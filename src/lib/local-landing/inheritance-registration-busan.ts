@@ -128,14 +128,14 @@ export function buildBusanInheritanceRegistrationPage(
     consultationCase: {
       title: "해운대 아파트 상속등기",
       summary:
-        "해운대 거주 의뢰인이 부모님 아파트 상속과 근저당 정리를 함께 문의하셨습니다. 채무 조사 후 상속등기·말소 순서를 잡아 진행한 사례입니다.",
+        "배우자와 자녀 2명이 함께 상속한 해운대구 아파트입니다. 해외에 사는 자녀의 위임·인감 서류 일정을 맞춰 배우자 명의로 상속등기를 마친 사례입니다.",
       href: "/services/cases/haeundae-inheritance-registration-case",
     },
     consultationCases: [
       {
         title: "해운대 아파트 상속등기",
         summary:
-          "해운대 거주 의뢰인이 부모님 아파트 상속과 근저당 정리를 함께 문의하셨습니다. 채무 조사 후 상속등기·말소 순서를 잡아 진행한 사례입니다.",
+          "배우자와 자녀 2명이 함께 상속한 해운대구 아파트입니다. 해외에 사는 자녀의 위임·인감 서류 일정을 맞춰 배우자 명의로 상속등기를 마친 사례입니다.",
         href: "/services/cases/haeundae-inheritance-registration-case",
       },
     ],

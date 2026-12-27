@@ -700,7 +700,7 @@ export const 경매낙찰후전세권확인Override: SearchIntentContent = {
   summaryBullets: [
     "등기부·매각서류의 전세권 기재를 먼저 대조합니다.",
     "낙찰등기 일반 안내와 전세권 쟁점을 분리합니다.",
-    "복잡한 다툼은 변호사 협업이 필요할 수 있습니다.",
+    "다툼이 있으면 변호사와 상담하셔야 합니다.",
   ],
   primaryKeywords: [
     "경매 낙찰 전세권",

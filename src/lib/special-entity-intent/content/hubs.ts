@@ -432,7 +432,7 @@ export const specialEntityHubPages: SpecialEntityPageContent[] = [
         "정관과 등기부 정합성 검토",
       ],
       excludedScope: [
-        "주무관청 설립허가 신청 대리(사안별 협의)",
+        "주무관청 설립허가 신청 대리",
         "세무·기부금 단체 지정",
         "운영·사업 인허가",
       ],

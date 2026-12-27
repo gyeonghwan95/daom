@@ -162,7 +162,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
       },
       {
         question: "중구와 수성·달서구 부동산이 같이 있으면 한 번에 상담되나요?",
-        answer: "네. 대구 여러 구 부동산을 목록으로 받아 일괄 검토하고, 수성·달서구는 기존 페이지 링크로 연계합니다.",
+        answer: "네. 대구 여러 구 부동산을 목록으로 받아 일괄 검토하고, 수성구·달서구도 함께 확인합니다.",
       },
       {
         question: "중구 상속등기 방문 상담은 어디로 가야 하나요?",
@@ -248,7 +248,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
       "일반적인 상담 유형: 서구 토지만 먼저 등기하고 아파트는 보류",
     ],
     scenarioBodies: [
-      "서구·달서구 부동산을 목록화해 협의·취득세를 묶어 검토합니다. 달서구는 기존 페이지 링크로 연계합니다.",
+      "서구·달서구 부동산을 목록화해 협의·취득세를 묶어 검토합니다. 달서구도 함께 확인합니다.",
       "우선 등기 필지와 보류 필지를 구분해 취득세·일정을 안내합니다.",
     ],
     uniqueFaqs: [
@@ -296,7 +296,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
       "일반적인 상담 유형: 남구 상가 임차인이 있는 경우",
     ],
     scenarioBodies: [
-      "남구·수성구 부동산을 목록화해 협의분할·취득세를 검토합니다. 수성구는 기존 nationwide 페이지 링크로 연계합니다.",
+      "남구·수성구 부동산을 목록화해 협의분할·취득세를 검토합니다. 수성구도 함께 확인합니다.",
       "상가 임대차·보증금 확인 후 상속등기 순서를 정합니다. 비대면으로 등기부·임대차 사본 개요 상담이 가능한지 안내합니다.",
     ],
     uniqueFaqs: [
@@ -481,7 +481,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
     officeDisclosure:
       "다옴법무사사무소는 부산 해운대구에 있으며 대구·범어에 별도 지점이 있는 것은 아닙니다.",
     legalScopeNotice:
-      "범어 수성구 상속부동산은 관할 특례로 부산 해운대 사무소 상담부터 신청까지 진행합니다. 수성구 전용 페이지는 nationwide 링크로 연계합니다.",
+      "범어 수성구 상속부동산은 관할 특례로 부산 해운대 사무소 상담부터 신청까지 진행합니다. ",
     propertyTypes: ["아파트", "상가", "오피스텔"],
     scenarioTitles: [
       "일반적인 상담 유형: 범어 아파트와 만촌·시지 부동산이 함께 상속",
@@ -577,7 +577,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
     officeDisclosure:
       "다옴법무사사무소는 부산 해운대구에 있으며 대구·시지에 별도 지점이 있는 것은 아닙니다.",
     legalScopeNotice:
-      "시지 수성구 상속부동산은 관할 특례로 부산 해운대 사무소 상담부터 신청까지 진행합니다. 수성구는 nationwide 페이지 링크로 연계합니다.",
+      "시지 수성구 상속부동산은 관할 특례로 부산 해운대 사무소 상담부터 신청까지 진행합니다. ",
     propertyTypes: ["아파트", "상가"],
     scenarioTitles: [
       "일반적인 상담 유형: 시지 신축 아파트 단독 등기",
@@ -625,7 +625,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
     officeDisclosure:
       "다옴법무사사무소는 부산 해운대구에 있으며 대구·월성에 별도 지점이 있는 것은 아닙니다.",
     legalScopeNotice:
-      "월성 달서구 상속등기는 관할 특례 검토 대상입니다. 달서구 전용 페이지는 nationwide 링크로 연계합니다.",
+      "월성 달서구 상속등기는 관할 특례 검토 대상입니다. ",
     propertyTypes: ["아파트", "주택"],
     scenarioTitles: [
       "일반적인 상담 유형: 월성 아파트와 상인동 부동산이 함께 상속",
@@ -1162,7 +1162,7 @@ export const daeguPhase1Defs: SoutheastLandingDef[] = [
       },
       {
         question: "부산→대구 본점이전 세무 신고는 언제 하나요?",
-        answer: "등기·사업장 변경 시점에 맞춰 세무 포인트를 안내합니다.",
+        answer: "등기·사업장 변경 시점에 맞춰 등기 순서를 안내합니다. 세무 신고와 세액은 세무사에게 확인하셔야 합니다.",
       },
       {
         question: "대구→부산 반대 방향도 상담되나요?",

@@ -126,8 +126,8 @@ export const personalRehabilitationDiagnosis: Diagnosis = {
     "변제계획 불이행 시 폐지",
   ],
   caseExample: {
-    title: "부산 개인회생 상담 예시",
-    body: "급여소득자 채무 조정 희망 의뢰인께 회생 가능성과 변제계획 방향을 설명하고 서류 목록을 드렸습니다.",
+    title: "개인회생 예시",
+    body: "월급을 받는 분이 채무를 조정하려는 경우를 예로 들면, 개인회생 신청 요건을 확인하고 변제계획에 필요한 서류 목록부터 정리합니다.",
   },
   faqs: standardFaqs("개인회생"),
   relatedLinks: standardRelatedLinks("개인회생", [
@@ -254,8 +254,8 @@ export const personalBankruptcyDiagnosis: Diagnosis = {
     "회생과 절차 선택 비교",
   ],
   caseExample: {
-    title: "부산 개인파산 상담 예시",
-    body: "다중 채무 의뢰인께 회생 대비 파산 요건을 설명하고 급한 압류 대응 순서를 정리했습니다.",
+    title: "개인파산 예시",
+    body: "채권자가 여러 곳인 경우를 예로 들면, 개인회생과 파산의 요건 차이를 확인하고 압류 여부와 기한부터 정리합니다.",
   },
   faqs: standardFaqs("개인파산"),
   relatedLinks: standardRelatedLinks("개인파산", [

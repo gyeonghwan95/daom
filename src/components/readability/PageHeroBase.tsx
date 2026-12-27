@@ -161,7 +161,7 @@ export function PageHeroBase({
   const costIntro = consultHero ? null : <CostInquiryNote variant="intro" className="mt-5 md:mt-6" />;
 
   const ctaBlock = consultCtaBlock ?? (ctaLabel ? (
-    <div className="mt-5 flex flex-col gap-3 md:mt-6">
+    <div className="page-hero-cta mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-6">
       <InquiryNaverCtaPair
         placement="page_hero"
         layout="row"

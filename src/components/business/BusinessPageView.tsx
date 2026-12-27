@@ -148,7 +148,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       ) : null}
 
       {content.stageCards.length ? (
-        <ContentSection id="stages" title="기업 운영 단계별 법률실무">
+        <ContentSection id="stages" title="기업 운영 단계별 등기·서류">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {content.stageCards.map((card) => {
               const body = (
@@ -299,7 +299,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
       {content.lectureLinks?.length ? (
         <ContentSection id="lectures" title="관련 기업 법률교육">
           <p className="mb-3 text-sm text-navy/70">
-            사건별 업무 의뢰뿐 아니라 임직원 대상 법률실무 교육이 필요한 경우
+            사건별 업무 의뢰뿐 아니라 임직원 대상 법률 교육이 필요한 경우
             관련 강의 내용을 확인할 수 있습니다.
           </p>
           <RelatedContentGrid links={content.lectureLinks} />

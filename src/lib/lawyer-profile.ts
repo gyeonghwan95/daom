@@ -52,9 +52,9 @@ export const lawyerExperience: LawyerExperience[] = [
   },
   {
     period: "2025.06 ~",
-    title: "지역 기업 법률지원",
+    title: "산업단지 업무협약",
     description:
-      "명례일반산업단지와 법률지원 MOU를 체결했습니다.",
+      "명례일반산업단지와 업무협약(MOU)을 체결했습니다.",
   },
   {
     period: "2025 ~",
@@ -197,18 +197,18 @@ export const lawyerActivities: LawyerActivity[] = [
     summary: "협약 행사에서 대표 일본어 통역 및 사회를 담당했습니다.",
   },
   {
-    title: "기업 법률지원 MOU",
+    title: "산업단지 업무협약(MOU)",
     organization: "명례일반산업단지",
     category: "기업·공공 협력",
     period: "2025.06.26",
-    summary: "산업단지 법률지원 협약 체결.",
+    summary: "산업단지 업무협약 체결.",
   },
   {
     title: "청년·시민 법률 지원",
     organization: "LH · 부산창조경제혁신센터",
     category: "기업·공공 협력",
     period: "2025.07 ~ 09",
-    summary: "공공기관과 협업한 청년·시민 법률 지원·자문 프로그램.",
+    summary: "공공기관과 함께한 청년·시민 생활법률 교육·상담 프로그램.",
   },
   {
     title: "민사소송·민사집행학술회",
@@ -301,7 +301,7 @@ export const lawyerLectures: LawyerLecture[] = [
   },
   {
     venue: "LH · 부산창조경제혁신센터",
-    topic: "청년·시민 생활 법률 자문·강의",
+    topic: "청년·시민 생활법률 강의·상담",
     period: "2025",
     audience: "청년·시민",
     summary: "공공기관 협업 프로그램 내 법률 강의·상담.",

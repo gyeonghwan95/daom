@@ -233,7 +233,7 @@ export const trackRecordActivities: TrackRecordActivity[] = [
   },
   {
     date: "2025.07 ~ 09",
-    title: "법률 자문",
+    title: "창업지원 프로그램 자문 참여",
     organization: "부산창조경제혁신센터",
     kind: "자문",
   },
@@ -263,7 +263,7 @@ export const trackRecordActivities: TrackRecordActivity[] = [
   },
   {
     date: "2025.06.26",
-    title: "법률 지원 협약(MOU)",
+    title: "업무협약(MOU)",
     organization: "명례일반산업단지",
     kind: "협력",
   },

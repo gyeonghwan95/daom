@@ -53,8 +53,8 @@ function simplifiedDiagnosis(
     costFactors: ["사건 복잡도", "관할", "서류·인원"],
     deadlineWarnings: ["업무별 법정·약정 기한 확인", "지연 시 과태료·권리 제한 가능"],
     caseExample: {
-      title: `부산 ${service} 상담 예시`,
-      body: `최근 ${service} 관련 문의 의뢰인께 서류 목록과 예상 일정·비용 범위를 단계별로 안내드렸습니다.`,
+      title: `${service} 예시`,
+      body: `${service} 상담에서는 필요한 서류 목록과 진행 순서, 비용 항목을 차례로 안내합니다.`,
     },
     faqs: standardFaqs(service),
     relatedLinks: standardRelatedLinks(service, extraLinks),

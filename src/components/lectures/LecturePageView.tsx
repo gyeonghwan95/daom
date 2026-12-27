@@ -743,7 +743,7 @@ function TopicLayout({
           <SpeakerProfile
             compact
             showPrint={false}
-            focusNote="법무사 국가자격과 명례일반산업단지 법률지원 MOU 등 확인된 기업 협업을 바탕으로 구성합니다."
+            focusNote="법무사 국가자격과 명례일반산업단지 업무협약(MOU) 등 확인된 기업 협업을 바탕으로 구성합니다."
           />
         </ContentSection>
       ) : null}

@@ -155,8 +155,8 @@ export const inheritanceRegistrationDiagnosis: Diagnosis = {
     "채무 초과 시 단순승인만 하면 개인 채무 부담 위험",
   ],
   caseExample: {
-    title: "부산 해운대 상속등기 상담 예시",
-    body: "재송동 거주 상속인 3명이 부모 아파트 상속등기를 문의하셨습니다. 대출 잔액 확인 후 한정승인은 불필요하다고 판단했고, 협의분할 협의서 작성 → 취득세 → 센텀 관할 등기소 접수 순으로 3주 내 완료 일정을 안내드렸습니다.",
+    title: "상속등기 예시",
+    body: "상속인 3명이 부모님 아파트를 상속하는 경우를 예로 들면, 대출 잔액부터 확인하고 상속을 받기로 정한 뒤 협의분할협의서 작성 → 취득세 신고·납부 → 관할 등기소 접수 순서로 이어집니다.",
   },
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [

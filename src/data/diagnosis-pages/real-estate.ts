@@ -48,8 +48,8 @@ function baseRealEstate(service: string, slug: string, id: string, serviceSlug: 
       "선순위 권리 미확인 시 거래 지연",
     ],
     caseExample: {
-      title: `부산 ${service} 상담 예시`,
-      body: "잔금 직후 연락 주신 의뢰인께 저당 말소 확인 → 취득세 → 등기 접수 일정을 당일 안내했습니다.",
+      title: `${service} 예시`,
+      body: "잔금을 치른 직후를 예로 들면, 저당 말소 확인 → 취득세 신고·납부 → 등기 접수 순서로 일정을 확인합니다.",
     },
     faqs: standardFaqs(service),
     ctaTitle: DIAGNOSIS_CTA_TITLE,

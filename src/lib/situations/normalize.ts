@@ -80,8 +80,8 @@ export function normalizeSituationPage(page: SituationPage): SituationPage {
       "등기부등본·계약서 최신본 없이 판단하는 경우",
     ],
     caseExample: page.caseExample ?? {
-      title: `${page.cardTitle} — 상담 사례`,
-      body: `전화 상담으로 상황을 듣고 필요 서류 목록과 다음 단계(자가진단·등기·법원 절차)를 정리해 드린 뒤, 진행 범위와 예상 비용을 구분해 안내한 사례가 있습니다. 사건마다 달라질 수 있어 참고용으로 확인해 주세요.`,
+      title: `${page.cardTitle} — 이해를 위한 예시`,
+      body: `이해를 위한 예시입니다. 전화로 상황을 말씀해 주시면 필요 서류 목록과 다음 단계(자가진단·등기·법원 절차)를 정리하고, 진행 범위와 예상 비용을 나눠 안내합니다. 실제 절차는 사건마다 달라질 수 있습니다.`,
     },
     relatedSituationSlugs,
     relatedSituations: relatedSituationSlugs,

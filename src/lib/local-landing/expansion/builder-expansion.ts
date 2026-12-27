@@ -830,8 +830,8 @@ function buildBusinessZonePage(config: LocalLandingConfig): LocalLandingPage | n
   );
 
   const consultationCases = zone.commonCases.slice(0, 3).map((c, i) => ({
-    title: `${zone.zoneName} ${serviceLabel} 사례 ${i + 1}`,
-    summary: `${zone.zoneName} 소재 의뢰인이 ${josa(c, "을/를")} 진행하셨습니다. ${config.caseAngle ?? "정관·결의서를 확인한 뒤"} 관할 등기소에 접수했습니다.`,
+    title: `${zone.zoneName} ${serviceLabel} 예시 ${i + 1}`,
+    summary: `상황을 단순화한 예시입니다. ${zone.zoneName} 일대 회사가 ${josa(c, "을/를")} 준비한다면, 정관과 결의서를 먼저 확인한 뒤 본점 관할 등기소에 접수합니다.`,
   }));
 
   const faqs: ServiceFaq[] = [
@@ -928,19 +928,19 @@ function buildRealEstateDevPage(config: LocalLandingConfig): LocalLandingPage | 
 
   const consultationCases = [
     {
-      title: `${topic.title} 상담 사례`,
+      title: `${topic.title} 상담 흐름`,
       summary: `${config.regionLabel}에서 ${josa(topic.title, "을/를")} 검토할 때는 ${config.caseAngle ?? "관련 자료와 당사자 구성을 확인한 뒤"} 법무사 보수와 사건별 실비를 항목별로 구분해 안내하는 흐름이 일반적입니다.`,
       href: config.relatedCaseSlug
         ? `/services/cases/${config.relatedCaseSlug}`
         : undefined,
     },
     {
-      title: `상속·매매 병행 사례`,
-      summary: `상속등기 완료 후 매매까지 일정을 맞춘 사례입니다.`,
+      title: `상속과 매매를 함께 하는 경우`,
+      summary: `상속등기를 마친 뒤 매매로 이어지도록 일정을 맞춥니다.`,
     },
     {
-      title: `저당권 정리 후 등기 사례`,
-      summary: `대출·근저당 말소를 선행한 뒤 소유권이전등기를 진행한 사례입니다.`,
+      title: `저당권을 먼저 정리하는 경우`,
+      summary: `대출과 근저당을 먼저 말소한 뒤 소유권이전등기를 신청합니다.`,
     },
   ];
 

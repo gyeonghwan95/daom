@@ -67,7 +67,7 @@ export const corporateLegalIntents: CorporateLegalIntent[] = [
       "부산 법인 법률",
       "부산 기업 법률",
       "부산 회사 법률",
-      "부산 기업 법률실무",
+      "부산 기업 등기 상담",
       "부산 회사 법률실무",
       "부산 법인 운영 법률",
       "부산 회사 운영 법률",

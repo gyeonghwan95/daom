@@ -1588,7 +1588,7 @@ export const phase1GyeongnamDefs: GyeongnamLandingDef[] = [
       },
       {
         question: "부산→김해 본점이전 세무 신고는 언제 하나요?",
-        answer: "등기·사업장 변경 시점에 맞춰 세무 포인트를 안내합니다.",
+        answer: "등기·사업장 변경 시점에 맞춰 등기 순서를 안내합니다. 세무 신고와 세액은 세무사에게 확인하셔야 합니다.",
       },
       {
         question: "김해→부산 반대 방향도 상담되나요?",
@@ -1776,7 +1776,7 @@ export const phase1GyeongnamDefs: GyeongnamLandingDef[] = [
       },
       {
         question: "부산→창원 본점이전 세무 신고는요?",
-        answer: "등기·사업장 변경 시점에 맞춰 세무 포인트를 안내합니다.",
+        answer: "등기·사업장 변경 시점에 맞춰 등기 순서를 안내합니다. 세무 신고와 세액은 세무사에게 확인하셔야 합니다.",
       },
       {
         question: "창원→부산 반대 방향은요?",

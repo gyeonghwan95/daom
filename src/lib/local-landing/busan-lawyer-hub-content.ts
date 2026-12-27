@@ -173,25 +173,25 @@ export const busanLawyerHubIntake: BusanLawyerHubIntake[] = [
 
 export const busanLawyerHubCases: BusanLawyerHubCase[] = [
   {
-    title: "상속·등기 복합 상담",
+    title: "해외 거주 상속인이 있는 상속등기",
     situation:
-      "해운대 거주 의뢰인이 부모님 아파트 상속과 근저당 정리를 함께 문의하셨습니다.",
-    checked: "채무 조사 후 단순승인 가능 여부를 확인했습니다.",
-    next: "상속등기와 말소 순서를 잡아 진행했습니다.",
+      "배우자와 자녀 2명이 함께 상속한 해운대구 아파트로, 자녀 한 명이 해외에 살고 있었습니다.",
+    checked: "가족관계 서류와 등기부로 상속인을 확인하고, 해외 거주 상속인의 위임·인감 서류 일정을 맞췄습니다.",
+    next: "협의한 대로 배우자 명의 상속등기를 마쳤습니다.",
     href: "/services/cases/haeundae-inheritance-registration-case",
   },
   {
-    title: "법인 임원변경·과태료 예방",
+    title: "법인 임원변경등기",
     situation:
-      "센텀 소재 법인이 대표이사 변경 후 등기 기한이 임박해 상담하셨습니다.",
-    checked: "의사록·취임승낙서를 점검했습니다.",
-    next: "기한 내 접수를 준비했습니다.",
+      "연제구에 본점을 둔 제조업 법인의 대표이사 변경 사건입니다.",
+    checked: "의사록·정관을 검토하고 취임승낙서·사임서를 보완했습니다.",
+    next: "임원변경등기와 대표이사 주소 변경등기를 마쳤습니다.",
     href: "/services/cases/yeonje-director-change-case",
   },
   {
     title: "매매 잔금일 소유권이전",
     situation:
-      "수영구 아파트 매매에서 잔금일과 근저당 말소·이전등기 일정을 맞춰야 했습니다.",
+      "센텀 일대 오피스텔 매매로, 잔금일과 등기 접수 일정을 맞춰야 했습니다.",
     checked: "등기부와 잔금 일정을 함께 확인했습니다.",
     next: "당일 연속 처리를 준비했습니다.",
     href: "/services/cases/centum-ownership-transfer-case",

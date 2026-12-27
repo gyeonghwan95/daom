@@ -120,7 +120,7 @@ export function getAboutHeroSlides(): AboutHeroSlideRows {
   const appeal = [
     toHeroSlide("/image/언론-청년예산-질의.jpg", "청년예산 언박싱 2027", "50% 28%"),
     toHeroSlide(imagePaths.activityYouthBudgetAdvisory, "청년자문단 위촉"),
-    toHeroSlide(imagePaths.activityMou, "명례일반산업단지 법률지원"),
+    toHeroSlide(imagePaths.activityMou, "명례일반산업단지 업무협약"),
     toHeroSlide(imagePaths.activityLhCollab, "LH·부산창경 협업"),
     toHeroSlide(imagePaths.activityNagasaki, "나가사키 사법서사회 자매결연"),
     toHeroSlide(imagePaths.activityYouthSpace, "해운대청년채움공간 강의"),

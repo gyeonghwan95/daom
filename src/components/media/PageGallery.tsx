@@ -21,7 +21,7 @@ export function PageGallery({ path, className = "" }: { path: string; className?
           const srcSet = optimizedSrcSet(galleryImageSrc(item.file));
           return (
             <li key={item.file}>
-              <figure className="overflow-hidden rounded-xl border border-beige-dark bg-white shadow-sm">
+              <figure className="flex h-full flex-col overflow-hidden rounded-xl border border-beige-dark bg-white shadow-sm">
                 <picture>
                   {srcSet ? (
                     <source type="image/webp" srcSet={srcSet} sizes="(max-width: 768px) 50vw, 270px" />
@@ -36,7 +36,7 @@ export function PageGallery({ path, className = "" }: { path: string; className?
                     className="block aspect-square h-auto w-full"
                   />
                 </picture>
-                <figcaption className="border-t border-beige-dark bg-cream/80 px-3 py-2 text-xs leading-snug text-navy/80 md:text-sm">
+                <figcaption className="flex-1 border-t border-beige-dark bg-cream/80 px-3 py-2 text-xs leading-snug text-navy/80 md:text-sm">
                   <strong className="block whitespace-pre-line font-semibold text-navy">{item.title}</strong>
                   {item.sub}
                 </figcaption>

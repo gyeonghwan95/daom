@@ -128,8 +128,8 @@ export const inheritanceRenunciationDiagnosis: Diagnosis = {
     "재산 처분 후에는 절차 선택이 제한될 수 있음",
   ],
   caseExample: {
-    title: "부산 반여동 상속포기 상담 예시",
-    body: "채무가 많은 부모 상속을 앞두고 연락 주신 상속인께 채무조회를 정리해 드리고, 3개월 기한 전 가정법원 상속포기 신고를 진행했습니다.",
+    title: "상속포기 예시",
+    body: "부모님의 빚이 많은 경우를 예로 들면, 상속인이 조회한 채무 자료를 정리하고 3개월 기한 전에 가정법원에 상속포기 신고서를 냅니다.",
   },
   faqs: standardFaqs(service),
   relatedLinks: standardRelatedLinks(service, [

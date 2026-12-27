@@ -221,7 +221,7 @@ export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
   },
   {
     id: "ev-myeongrye-mou",
-    label: "명례일반산업단지 기업 법률지원 MOU",
+    label: "명례일반산업단지 업무협약(MOU)",
     institution: "명례일반산업단지",
     href: "/명례산업단지법인등기",
     status: "PARTIAL",

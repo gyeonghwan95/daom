@@ -71,7 +71,7 @@ export const practiceHubDefs: Record<
       { href: "/신축보존등기", title: "신축 입주·보존", description: "보존·이전 연계" },
       { href: "/오피스텔집단등기", title: "오피스텔 집단등기", description: "분양 오피스텔 입주 등기를 한꺼번에 진행하는 집단등기" },
       { href: "/공공기관등기업무", title: "공공기관 등기업무", description: "촉탁·공공" },
-      { href: "/법무사협업", title: "건축사·세무사 협업", description: "제휴·아웃소싱" },
+      { href: "/법무사협업", title: "업무 협업 안내", description: "등기 접수·일정 조율" },
       { href: "/법무사협업", title: "중개사 잔금일 협업", description: "잔금·말소 조율" },
       { href: "/부산등기복대리", title: "타지역 법무사 부산 접수", description: "복대리 문의" },
       { href: "/부산등기접수협업", title: "등기접수 협업", description: "접수·진행 공유" },
@@ -82,12 +82,12 @@ export const practiceHubDefs: Record<
   },
   법무사협업: {
     intro:
-      "세무사·공인중개사·건축사·금융기관·시행사·입주예정자협의회·공공기관 등과의 등기 업무 협업 안내입니다. 초기 문의에서 과도한 개인정보는 받지 않습니다.",
-    note: "협업 가능 범위는 건수·관할·일정에 따라 달라질 수 있습니다.",
+      "세무사·공인중개사·건축사·금융기관·시행사·입주예정자협의회·공공기관 담당자가 등기를 의뢰할 때 참고하는 안내입니다. 다른 직역과 사건을 공동으로 수임하거나 소개비를 주고받지 않으며, 다옴법무사사무소는 등기 신청만 맡습니다. 초기 문의에서 과도한 개인정보는 받지 않습니다.",
+    note: "맡을 수 있는 범위는 건수·관할·일정에 따라 달라질 수 있습니다.",
     cards: [
       { href: "/부산등기복대리", title: "등기 복대리", description: "부산 접수 지원" },
       { href: "/부산집단등기", title: "집단등기 제안", description: "단지·세대 일정" },
-      { href: "/부산법인등기", title: "법인등기 제휴", description: "설립·변경 대량" },
+      { href: "/부산법인등기", title: "법인등기 여러 건", description: "설립·변경 다수 접수" },
       { href: "/공공기관등기업무", title: "공공기관 등기", description: "촉탁·용역" },
       { href: "/부산신축건물보존등기", title: "건축사 보존등기 협업", description: "사용승인 후" },
       { href: "/부산잔금일법무사", title: "잔금일 등기 협업", description: "중개·대출 연동" },

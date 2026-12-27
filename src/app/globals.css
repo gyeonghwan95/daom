@@ -326,6 +326,12 @@ body {
    * 본문이 "아 / 래"처럼 갈라졌다(2026-11-15 화면 점검, 360~1440px 전 페이지).
    * 한 낱말이 칸보다 길 때만 글자 단위로 넘긴다(overflow-wrap). 클래스(break-all 등)가 있으면 그쪽이 우선한다.
    */
+  /* 버튼·span·div 글자도 낱말 단위로 — 아래 목록에 없는 태그에서 "톡톡 / 만 가능", "넣 / 으면"처럼 갈라졌다 */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
   h1,
   h2,
   h3,
@@ -430,6 +436,13 @@ body {
 /* 모바일 하단 고정 CTA 여백 */
 body.has-mobile-cta {
   padding-bottom: calc(var(--mobile-cta-reserve) + env(safe-area-inset-bottom, 0px));
+}
+
+/* 푸터 아래 하단 상담바 자리에 크림색 빈 띠가 보이지 않게 푸터 색을 이어 칠한다 */
+@media (max-width: 63.999rem) {
+  body.has-mobile-cta .site-footer {
+    box-shadow: 0 calc(var(--mobile-cta-reserve) + env(safe-area-inset-bottom, 0px)) 0 0 var(--navy);
+  }
 }
 
 /* 모바일 메뉴 열림 시 하단 CTA 숨김 */
@@ -718,6 +731,10 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   .inquiry-naver-pair--lg .inquiry-naver-pair__naver-btn {
     min-height: 3.25rem !important;
+  }
+
+  .inquiry-naver-pair--lg .inquiry-naver-pair__inquiry > :is(a, button) {
+    min-height: 3.25rem;
   }
 
   @media (min-width: 640px) {
@@ -1627,6 +1644,7 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   .sidebar-consult-panel__status-label {
     @apply block text-xs font-semibold leading-tight text-navy;
+    text-wrap: balance;
   }
 
   .sidebar-consult-panel__status-hint {
@@ -1803,7 +1821,7 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   .header-consult-status--compact {
     flex: 0 1 auto;
-    max-width: 12.75rem;
+    max-width: 14.5rem;
     min-height: 2.5rem;
     padding: 0.35rem 0.7rem;
     border-radius: 0.75rem;
@@ -1814,6 +1832,8 @@ body.mobile-menu-open .mobile-bottom-cta {
   }
 
   .header-consult-status--compact .header-consult-status__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
@@ -1912,7 +1932,7 @@ body.mobile-menu-open .mobile-bottom-cta {
   }
 
   .sidebar-consult-panel__channel-hint {
-    @apply mt-0.5 block truncate text-xs leading-tight opacity-75;
+    @apply mt-0.5 block text-xs leading-tight opacity-75;
   }
 
   .sidebar-consult-panel__channel--phone {
@@ -4607,8 +4627,14 @@ body.mobile-menu-open .mobile-bottom-cta {
     @apply mt-2 text-[0.82rem] leading-snug;
   }
 
+  /* 버튼 바로 아래 첫 안내문은 버튼에 붙지 않게 */
+  .decision-card__actions + :is(.decision-card__hint, .decision-card__process, .decision-card__photo-hint) {
+    margin-top: 0.85rem;
+  }
+
+  /* 링크가 44px 높이라 위아래 여백을 그만큼 줄여 카드 아래가 비어 보이지 않게 한다 */
   .decision-card__places {
-    @apply mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-beige-dark/60 pt-3;
+    @apply -mb-2 mt-3 flex flex-wrap items-center gap-x-3 gap-y-0 border-t border-beige-dark/60 pt-1;
   }
 
   .decision-card__places .naver-place-btn {
@@ -4655,6 +4681,25 @@ body.mobile-menu-open .mobile-bottom-cta {
   .hero-trust-line {
     color: var(--text-secondary);
     @apply mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] leading-snug md:text-sm;
+  }
+
+  /* 상담 패널이 붙은 PC 본문 폭에서 '자격 확인'만 다음 줄로 밀리지 않게 */
+  @media (min-width: 64rem) {
+    .hero-trust-line {
+      column-gap: 0.35rem;
+      font-size: 0.84rem;
+    }
+
+    .hero-trust-line > * + *::before {
+      margin-right: 0.35rem !important;
+    }
+  }
+
+  /* 상담형이 아닌 머리말 버튼 묶음 — 넓은 화면에서는 한 줄로 */
+  @media (min-width: 40rem) {
+    .page-hero-cta > .inquiry-naver-pair--row {
+      width: auto;
+    }
   }
 
   .hero-trust-line > * + *::before {
@@ -4856,8 +4901,10 @@ body.mobile-menu-open .mobile-bottom-cta {
     @apply mt-4 text-sm leading-relaxed;
   }
 
+  /* 번호 동그라미의 반지름만큼 들여 본문 왼쪽 선 밖으로 나가지 않게 */
   .readability-timeline {
     @apply space-y-0;
+    margin-left: 1rem;
   }
 
   .readability-timeline__step {
@@ -5180,6 +5227,12 @@ body.mobile-menu-open .mobile-bottom-cta {
 
   .comparison-table-wrap {
     @apply -mx-1 overflow-x-auto rounded-lg border border-beige-dark;
+  }
+
+  /* 행 제목이 "등기 / 부 / 구성"처럼 쪼개지지 않게 */
+  .comparison-table-wrap :is(th, td):first-child {
+    min-width: 7rem;
+    overflow-wrap: break-word;
   }
 
   .comparison-table-wrap table {
@@ -5539,7 +5592,7 @@ body.mobile-menu-open .mobile-bottom-cta {
 }
 
 /* 사진을 감싼 자식에는 여백을 주지 않는다 — 사진이 카드보다 좁아져 왼쪽에 붙던 문제(2026-12-20, 구·군·업무별 안내 카드) */
-.card-action--media:not(.card-action--cued) > :last-child:not(:has(img, picture, video, iframe)) {
+.card-action--media:not(.card-action--cued) > :last-child:not(img, picture, video, iframe):not(:has(img, picture, video, iframe)) {
   padding-inline-end: 1.85rem;
 }
 
@@ -8096,6 +8149,25 @@ ol.grid > li:only-child {
   grid-column: 1 / -1;
 }
 
+/* 같은 줄의 카드는 글 길이가 달라도 높이를 맞춘다 */
+:is(ul, ol).grid > li > .card-action:only-child,
+.listing-card-grid > li > .card-action:only-child {
+  height: 100%;
+}
+
+/* 한 줄을 혼자 쓰는 사진 카드는 사진이 지나치게 커지지 않게 사진·글을 나란히 */
+@media (min-width: 640px) {
+  .listing-card-grid > li:only-child > .card-action--media:has(> :nth-child(2):last-child) {
+    flex-direction: row;
+  }
+
+  .listing-card-grid > li:only-child > .card-action--media:has(> :nth-child(2):last-child) > :first-child {
+    flex: 0 0 40%;
+    align-self: stretch;
+    border-bottom: 0;
+  }
+}
+
 /*
  * 모바일 버튼 묶음 — 줄바꿈되며 폭이 들쭉날쭉하거나 마지막 하나만 홀로 남지 않도록 한 줄에 하나씩 꽉 채운다.
  * (CTA 크기 버튼 min-h-11·12만 대상. 알약형 칩·필터 버튼은 그대로 줄바꿈한다)
@@ -8103,8 +8175,8 @@ ol.grid > li:only-child {
 @media (max-width: 639px) {
   .flex.flex-wrap > :is(a, button).btn-primary,
   .flex.flex-wrap > :is(a, button).btn-secondary,
-  .flex.flex-wrap > :is(a, button)[class*="min-h-11"]:not([class*="rounded-full"]),
-  .flex.flex-wrap > :is(a, button)[class*="min-h-12"]:not([class*="rounded-full"]) {
+  .flex.flex-wrap > :is(a, button)[class*="min-h-11"]:not([class*="rounded-full"], [class*="underline-offset"]),
+  .flex.flex-wrap > :is(a, button)[class*="min-h-12"]:not([class*="rounded-full"], [class*="underline-offset"]) {
     flex: 1 1 100%;
     justify-content: center;
     text-align: center;
@@ -8302,6 +8374,13 @@ ol.grid > li:only-child {
     width: 1.75rem;
     height: 1.75rem;
   }
+  /* 상태 칩의 남는 자리를 상호에 넘긴다 — "다옴법무사사…"로 잘리던 것 */
+  .header-bar .header-bar__status {
+    min-width: 4.9rem;
+  }
+  .header-bar .header-consult-status__dot-wrap {
+    width: 0.75rem;
+  }
 }
 
 /* 누르는 영역이 36px 미만이던 요소들 — 글자 크기는 그대로 두고 눌리는 높이만 키운다 */
@@ -8327,6 +8406,34 @@ ol.grid > li:only-child {
   display: flex;
   min-height: 2.75rem;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+/* 접힌 목차 — 펼칠 수 있다는 표시와, 누르는 높이(44px)만큼 줄인 위아래 여백 */
+.readability-toc__summary::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0.25rem 0 0;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  opacity: 0.72;
+  transform: rotate(45deg);
+  transition: transform var(--t-fast) ease;
+}
+details.readability-toc[open] > .readability-toc__summary::after {
+  margin-top: 0.25rem;
+  transform: rotate(225deg);
+}
+details.readability-toc {
+  padding-block: 0.3rem;
+}
+details.readability-toc[open] {
+  padding-bottom: 0.9rem;
+}
+details.readability-toc .readability-toc__list {
+  margin-top: 0.25rem;
 }
 .about-hero__jumps a {
   min-height: 2.5rem;
@@ -15707,26 +15814,25 @@ html[data-intro="done"] .scene-strip {
   }
 
   /* 휴대폰: 두 칸에 상황 이름이 한 줄로 들어가게 화살표는 오른쪽 위 작은 원으로 */
+  /* 아래 기본 규칙보다 먼저 나와 여백이 덮이던 것을 부모 선택자로 이기게 한다(글자와 화살표가 겹쳤다) */
   @media (max-width: 63.999rem) {
-    .hero-pick__chip {
+    .hero-pick__chips .hero-pick__chip {
       position: relative;
       min-height: 3.35rem;
-      padding: 0.55rem 1.7rem 0.55rem 0.72rem;
+      padding: 0.55rem 1.75rem 0.55rem 0.65rem;
     }
 
-    .hero-pick__chip-title {
+    .hero-pick__chips .hero-pick__chip-title {
       font-size: 0.86rem;
       letter-spacing: -0.035em;
     }
 
-    .hero-pick__chip-service {
-      overflow: hidden;
+    .hero-pick__chips .hero-pick__chip-service {
       font-size: 0.68rem;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      letter-spacing: -0.04em;
     }
 
-    .hero-pick__chip-icon {
+    .hero-pick__chips .hero-pick__chip-icon {
       position: absolute;
       top: 50%;
       right: 0.4rem;
@@ -15735,7 +15841,7 @@ html[data-intro="done"] .scene-strip {
       margin: -0.575rem 0 0;
     }
 
-    .hero-pick__chip-icon svg {
+    .hero-pick__chips .hero-pick__chip-icon svg {
       width: 0.7rem;
       height: 0.7rem;
     }

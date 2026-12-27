@@ -148,7 +148,7 @@ export const 부산집단등기Override: SearchIntentContent = {
     { href: "/특수등기의뢰", label: "특수 등기 의뢰 안내" },
     { href: "/partners", label: "전문직·기업 협업 안내" },
     { href: "/협업문의?partner=developer&service=bulk", label: "여러 건의 등기업무 문의" },
-    { href: "/법무사협업", label: "협업·제휴 문의" },
+    { href: "/법무사협업", label: "협업 문의" },
     { href: "/tools/real-estate-documents-check", label: "부동산 서류 체크" },
   ],
   relatedGuideLinks: [

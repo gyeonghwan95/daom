@@ -12,7 +12,7 @@ export function OfficeHoursDetail({ variant = "default" }: OfficeHoursDetailProp
     : "mt-1 text-navy/80";
 
   return (
-    <dl className={isFooter ? "space-y-3 text-sm" : "grid gap-4 sm:grid-cols-2"}>
+    <dl className={isFooter ? "grid grid-cols-2 gap-x-4 gap-y-3 text-sm lg:grid-cols-3" : "grid gap-4 sm:grid-cols-2"}>
       <div>
         <dt className={labelClass}>평일</dt>
         {/* 제목이 이미 "평일"이라 값에서는 빼야 "평일 평일 09:00–18:00"으로 겹치지 않는다 */}

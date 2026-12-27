@@ -26,7 +26,7 @@ export function buildStationSectionsForHost(
   sections.push({
     id: "station-rail-intro",
     title: "이 지역의 도시철도·전철에서 찾는 경우",
-    body: "가까운 지하철역을 기준으로 찾으신다면 아래 역 안내를 눌러 보세요. 역 주변 생활권에서 자주 맡기시는 등기와 상담 전에 준비할 것을 함께 정리했습니다.",
+    body: "가까운 지하철역을 기준으로 찾으신다면 아래 역 안내를 눌러 보세요. 역 주변 생활권에서 자주 물으시는 등기와 상담 전에 준비할 것을 함께 정리했습니다.",
   });
 
   for (const station of stations) {
