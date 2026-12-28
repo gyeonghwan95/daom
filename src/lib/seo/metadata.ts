@@ -36,13 +36,20 @@ const DEFAULT_OG_IMAGE = siteImages.seo.defaultOg.src;
  * (브랜드만 두면 exact query 신호가 약해짐 — 2026-08-20 복구)
  * 2026-12-19: 상속 머리 검색어(부산 상속 법무사 등)의 웹 결과 자리는 제목에 업무 분야가 있는 사무소 홈이 가져간다
  * (허성엽·오병욱 홈). 앞부분 「부산 법무사 안윤정」과 사무소명은 그대로 두고 「상속·등기」를 넣는다(대표 결정).
+ * 2026-12-28: 「상속·등기」를 뺀 원래 제목으로 되돌렸다. 바꾼 뒤 '부산 법무사'에서 홈이 5→6→8번째→1쪽 밖으로 내려가
+ * 미리 정해 둔 되돌리는 기준에 해당했다(docs/seo/NAVER_HEAD_KEYWORDS_2026-12-28.md).
+ *
+ * 네이버 공식 가이드(searchadvisor.naver.com/guide/markup-content): "검색 노출만을 위하여 제목을 자주 변경하는 경우 …
+ * 검색 노출에 불이익을 받을 수 있습니다." 2026-06~12에 이미 여러 번 바꿨으므로 seo/home-head-lock.json의 날짜까지 바꾸지 않는다
+ * (빌드의 check-naver-official이 막는다).
  */
-export const HOME_METADATA_TITLE = "부산 법무사 안윤정｜상속·등기 다옴법무사사무소";
+export const HOME_METADATA_TITLE = "부산 법무사 안윤정 | 다옴법무사사무소";
 
 export const HOME_H1 = "부산 법무사 안윤정";
 
+/** 같은 가이드의 설명문 기준: 1~2문장, 같은 낱말 반복 없음, 자주 바꾸지 않음 */
 export const HOME_METADATA_DESCRIPTION =
-  "부산 법무사 다옴법무사사무소(해운대 센텀)입니다. 안윤정 법무사가 상속등기·상속포기·한정승인, 부동산·법인등기, 개인회생을 직접 진행합니다. 법원 무료상담과 사무소 의뢰를 구분해 안내합니다.";
+  "부산 해운대 센텀의 다옴법무사사무소입니다. 안윤정 법무사가 상속·부동산·법인등기와 개인회생을 상담부터 서류 작성, 등기소·법원 접수까지 직접 맡습니다.";
 
 const INDEX_ROBOTS: Metadata["robots"] = {
   index: true,
@@ -161,9 +168,6 @@ export const homeMetadata = createPageMetadata({
   path: "/",
   keywords: [
     "부산 법무사",
-    "부산법무사",
-    "부산 법무사 사무소",
-    "부산 법인 법무사",
     seoBrand.siteName,
     seoBrand.representative,
     "상속등기",

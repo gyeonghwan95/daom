@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:38:10.150Z",
+  "generatedAt": "2026-12-28T13:40:39.972Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1646,
   "format": "urlset",
@@ -1019,10 +1019,6 @@
       "reason": "noindex"
     },
     {
-      "path": "/blog/external/224509350418",
-      "reason": "redirect"
-    },
-    {
       "path": "/blog/external/224511944508",
       "reason": "redirect"
     },
@@ -1048,6 +1044,10 @@
     },
     {
       "path": "/blog/external/224530063115",
+      "reason": "redirect"
+    },
+    {
+      "path": "/blog/external/224533259380",
       "reason": "redirect"
     },
     {
@@ -1248,7 +1248,7 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-3-tools.xml",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-28",
       "filename": "tier-3-tools.xml",
       "count": 180
     },
@@ -1288,7 +1288,7 @@
       "path": "/",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/대습상속등기",
@@ -1324,7 +1324,7 @@
       "path": "/부산강제집행법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B0%95%EC%A0%9C%EC%A7%91%ED%96%89%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-11-12"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/부산개인회생",
@@ -1342,7 +1342,7 @@
       "path": "/부산고소장작성",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B3%A0%EC%86%8C%EC%9E%A5%EC%9E%91%EC%84%B1",
-      "lastmod": null
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/부산등기법무사",
@@ -1414,7 +1414,7 @@
       "path": "/부산부동산등기전문법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B6%80%EB%8F%99%EC%82%B0%EB%93%B1%EA%B8%B0%EC%A0%84%EB%AC%B8%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/부산상속등기",
@@ -1516,7 +1516,7 @@
       "path": "/업무사례",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/업무사례/부산법무사",
@@ -2506,7 +2506,7 @@
       "path": "/services/cases/busanjin-salary-rehabilitation-case",
       "tier": 3,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/services/cases/busanjin-salary-rehabilitation-case",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/services/cases/centum-ownership-transfer-case",
@@ -2542,7 +2542,7 @@
       "path": "/services/cases/namgu-lease-registration-order-case",
       "tier": 3,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/services/cases/namgu-lease-registration-order-case",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/services/cases/suyeong-company-establishment-case",
@@ -2554,7 +2554,7 @@
       "path": "/services/cases/suyeong-mortgage-cancellation-case",
       "tier": 3,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/services/cases/suyeong-mortgage-cancellation-case",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/services/cases/yeonje-director-change-case",
@@ -2566,7 +2566,7 @@
       "path": "/services/cases/yeonje-family-inheritance-renunciation-case",
       "tier": 3,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/services/cases/yeonje-family-inheritance-renunciation-case",
-      "lastmod": "2026-11-15"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/services/company-establishment",
@@ -3292,7 +3292,7 @@
       "path": "/부산경매낙찰등기",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EA%B2%BD%EB%A7%A4%EB%82%99%EC%B0%B0%EB%93%B1%EA%B8%B0",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-28"
     },
     {
       "path": "/부산고등학교부동산특강",

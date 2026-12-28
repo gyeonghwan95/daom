@@ -37,6 +37,14 @@ test("첫 문단이 '함께 보는 업무' 링크 줄이면 잡고, 도입 문�
   assert.deepEqual(checkHtmlOrder(page({ afterH1: `${related}<p>답</p>` }), { ignore: ["answer-before-related-links"] }), []);
 });
 
+test("홈: 소개 문단이 상황 선택판 뒤로 밀리거나 빠지면 잡는다(2026-12-21~28 사고)", () => {
+  const intro = '<p class="hero-scene__about-text">소개</p>';
+  const picker = '<p class="hero-pick__ask">고르기</p>';
+  assert.deepEqual(rules(page({ afterH1: `<p>한 문장</p>${picker}${intro}` })), ["home-intro-before-picker"]);
+  assert.deepEqual(rules(page({ afterH1: `<p>한 문장</p>${picker}` })), ["home-intro-before-picker"]);
+  assert.deepEqual(rules(page({ afterH1: `<p>한 문장</p>${intro}${picker}` })), []);
+});
+
 test("바닥글 먼저·H1 두 개·H1 없음·불러오는 중 문구를 잡는다", () => {
   assert.ok(rules(page({ before: "<footer>주소</footer>" })).includes("footer-after-main"));
   assert.ok(rules(page({ h1: "<h1>하나</h1><h1>둘</h1>" })).includes("single-h1"));

@@ -9,6 +9,7 @@ import { RelatedLinks } from "@/components/page/RelatedLinks";
 import { getAllServiceLinks, getAllTopicHubLinks, getMainLandingHubLinks, serviceHubLinks } from "@/lib/seo/internal-links";
 import { SERVICE_HUB_SECTIONS } from "@/lib/hub/home-sections";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { isHandledCase } from "@/lib/cases/handled";
 import { getAllContent } from "@/lib/content/loader";
 import { createPageMetadata } from "@/lib/metadata";
 import { buildSeoTitle } from "@/lib/seo/metadata";
@@ -263,7 +264,7 @@ export function ServicesIndexTemplate() {
             </Link>
           </div>
           <ul className="listing-card-grid mt-4">
-            {cases.slice(0, 4).map((item) => (
+            {cases.filter(isHandledCase).slice(0, 4).map((item) => (
               <li key={item.slug}>
                 <CaseCard
                   title={item.title}

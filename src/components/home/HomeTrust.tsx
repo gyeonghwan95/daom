@@ -5,7 +5,7 @@ import { ActivityFilm } from "@/components/home/ActivityFilm";
 import { ActivityOrbit } from "@/components/home/ActivityOrbit";
 import { TrustStatBand } from "@/components/trust/TrustStatBand";
 import { getHomeTrustStats } from "@/lib/about-appeal";
-import { getActivityPhotos, getActivityPulse } from "@/lib/activity-orbit";
+import { ACTIVITY_FILM_COUNT, getActivityPhotos, getActivityPulse } from "@/lib/activity-orbit";
 import { animateOrder } from "@/lib/animate-style";
 import { siteImages } from "@/lib/site-images";
 import { homeTrust } from "@/lib/home-content";
@@ -49,7 +49,7 @@ export function HomeTrust() {
             </ActivityOrbit>
           </div>
 
-          <ActivityFilm photos={photos.slice(0, 16)} total={pulse.yearCount} />
+          <ActivityFilm photos={photos.slice(0, ACTIVITY_FILM_COUNT)} total={pulse.yearCount} />
 
           <div className="home-trust__copy">
             <p className="home-section-label text-navy-light" data-animate style={animateOrder(1)}>

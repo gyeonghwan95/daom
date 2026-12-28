@@ -1,4 +1,5 @@
 import type { SearchIntentContent } from "../types";
+import type { ContentTable } from "@/lib/pageData/types";
 
 type Link = { href: string; label: string };
 
@@ -19,7 +20,7 @@ export type SpecialistPage = {
   documentsNote: string;
   procedures: string[];
   mistakes: string[];
-  sections: Array<{ title: string; paragraphs: [string, string, string?] }>;
+  sections: Array<{ title: string; paragraphs: [string, string, string?]; table?: ContentTable }>;
   faqs: Array<{ question: string; answer: string }>;
   relatedServiceLinks: Link[];
   bottomCtaText: string;
@@ -55,6 +56,7 @@ export function createSpecialistPage(page: SpecialistPage): SearchIntentContent 
       id: section.title.replace(/\s+/g, "-"),
       title: section.title,
       paragraphs: section.paragraphs.filter(Boolean) as string[],
+      table: section.table,
     })),
     faqs: page.faqs,
     relatedCaseLinks: [],
@@ -331,6 +333,65 @@ export const 부산부동산등기전문법무사Override = createSpecialistPage
       paragraphs: [
         "잔금일에는 매도인 기존 근저당의 말소, 매수인 잔금대출 실행, 소유권이전 접수, 취득세·채권 관련 업무가 한날에 맞물리는 경우가 많습니다. 은행의 실행 시간과 서류 원본 준비가 맞지 않으면 당일 절차가 달라질 수 있으므로, 계약서 특약과 대출 조건, 말소 대상 권리를 미리 공유해 일정표를 세우는 편이 좋습니다.",
         "안윤정 법무사가 말소 서류, 대출 실행 시간, 취득세 납부 일정을 한눈에 정리한 뒤 잔금일 접수를 준비합니다. 매도인 쪽 서류가 늦어질 것 같으면 잔금일 전에 미리 말씀드립니다.",
+      ],
+    },
+    // 2026-12-28: 원인마다 누가·무엇을·언제까지가 다른데 줄글뿐이라 비교표를 더했다. 제목·H1·첫 문단은 그대로 둔다.
+    // 조문 원문 대조 2026-12-28(부동산등기 특별조치법 제2조, 지방세법 제20조, 상법 제183조).
+    {
+      title: "등기 종류별로 누가, 무엇을, 언제까지 내나요?",
+      paragraphs: [
+        "같은 등기라도 함께 움직여야 하는 사람과 기한이 다릅니다. 내 상황과 맞는 줄에서 기한부터 확인해 보세요.",
+        "기한이 있는 매매·증여·법인 변경은 날짜를 거꾸로 세어 서류를 모읍니다. 상속등기와 근저당 말소는 마감일이 없지만, 취득세나 매도 일정이 있으면 그 날짜가 사실상 기한이 됩니다.",
+      ],
+      table: {
+        caption: "등기 종류별 기한·신청하는 사람·서류",
+        columns: [
+          { key: "kind", header: "등기" },
+          { key: "due", header: "기한" },
+          { key: "who", header: "함께 준비할 사람" },
+          { key: "docs", header: "먼저 챙길 서류" },
+        ],
+        rows: [
+          {
+            kind: "매매",
+            who: "파는 분과 사는 분, 대출이 있으면 은행",
+            docs: "매매계약서, 파는 분의 인감증명서와 등기필정보",
+            due: "잔금을 다 치른 날부터 60일 안에 등기 신청, 취득세도 취득일부터 60일 안",
+          },
+          {
+            kind: "증여",
+            who: "주는 분과 받는 분",
+            docs: "구청 검인을 받은 증여계약서, 주는 분의 인감증명서와 등기필정보",
+            due: "증여계약의 효력이 생긴 날부터 60일 안에 등기 신청, 취득세는 취득한 달의 말일부터 3개월",
+          },
+          {
+            kind: "상속",
+            who: "상속인. 나누기로 합의했다면 전원",
+            docs: "고인과 상속인의 가족관계 서류, 상속재산분할협의서",
+            due: "등기 마감일은 없음, 취득세는 돌아가신 달의 말일부터 6개월(외국에 주소를 둔 상속인이 있으면 9개월)",
+          },
+          {
+            kind: "근저당 말소",
+            who: "소유자와 은행",
+            docs: "대출을 갚은 뒤 은행이 주는 해지증서와 위임장",
+            due: "마감일은 없음, 집을 판다면 잔금일에 함께 접수",
+          },
+          {
+            kind: "법인 임원·주소 변경",
+            who: "법인 대표자",
+            docs: "의사록, 취임승낙서처럼 바뀐 사실을 보여 주는 서류",
+            due: "바뀐 날부터 2주 안",
+          },
+        ],
+        note: "부동산등기 특별조치법 제2조, 지방세법 제20조 제1항, 상법 제183조 기준. 조문 확인 2026-12-28.",
+      },
+    },
+    {
+      title: "직접 해도 되는 등기와 맡기는 편이 나은 등기",
+      paragraphs: [
+        "대출을 모두 갚은 뒤 은행 한 곳의 근저당만 지우는 말소등기는 서류가 적어 직접 하시는 분도 많습니다. 은행에서 받은 서류를 순서대로 챙기고 등기소에 한 번 다녀올 수 있다면 맡기지 않으셔도 됩니다.",
+        "반대로 잔금일에 기존 대출 말소와 새 대출이 함께 있는 매매, 상속인이 여러 명이거나 해외에 계신 상속, 등기필정보를 잃어버린 경우는 맡기시는 편이 안전합니다. 한 서류가 빠지면 그날 끝나야 할 다른 접수까지 밀리기 때문입니다.",
+        "어느 쪽인지 애매하면 등기부와 계약서 사진을 먼저 보내 주세요. 직접 하셔도 되는 등기라면 그렇게 말씀드립니다.",
       ],
     },
   ],

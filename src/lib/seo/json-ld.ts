@@ -12,7 +12,7 @@ import { busanInheritanceHubReviewedOn } from "@/lib/local-landing/inheritance-c
 import { busanRenunciationHubReviewedOn } from "@/lib/local-landing/renunciation-hub-identity";
 import { getCanonicalUrl } from "@/lib/seo/metadata";
 import { resolveCanonicalPath } from "@/lib/seo/index-policy";
-import { getSocialProfileUrls, getPersonProfileUrls, getAbsoluteAssetUrl } from "@/lib/seo/social";
+import { getSocialProfileUrls, getPersonProfileUrls, getSiteChannelUrls, getAbsoluteAssetUrl } from "@/lib/seo/social";
 import { resolveShareImage } from "@/lib/seo/share-image";
 import { getPageOgThumbnail } from "@/data/seo/page-og-thumbnails";
 import { formatPhoneForDisplay, getBusinessEmail } from "@/lib/business-info";
@@ -239,6 +239,18 @@ export function buildOrganizationSchema(): SchemaObject {
     knowsAbout: KNOWS_ABOUT,
     sameAs: getSocialProfileUrls(),
   });
+}
+
+/** 홈 전용: 네이버 '사이트 연관채널' 형식(Organization · name · url · sameAs) */
+export function buildSiteChannelSchema(): SchemaObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": schemaIds.organization,
+    name: seoBrand.siteName,
+    url: siteConfig.url,
+    sameAs: getSiteChannelUrls(),
+  };
 }
 
 export function buildPersonSchema(): SchemaObject {

@@ -8,18 +8,19 @@ import { RelatedContentGrid } from "@/components/readability";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { HubChildLinks } from "@/components/seo/HubChildLinks";
+import { isHandledCase } from "@/lib/cases/handled";
 import { getAllContent } from "@/lib/content/loader";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { cardSummary } from "@/lib/text/card-summary";
 import { consultationReplySla } from "@/lib/consultation-copy";
 
-/** 공개 사례: slug가 -case면 실제 처리 사례, -consultation이면 개인정보를 빼고 일반화한 상담 사례 */
+/** 공개 사례: 실제 처리 사례와, 상담에서 자주 나오는 상황을 일반화한 예시(-consultation·illustrative)를 나눈다 */
 function getPublishedCases() {
   const all = getAllContent("cases").filter((c) => c.slug !== "_template");
   const sortByDate = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
   return {
-    handled: all.filter((c) => c.slug.endsWith("-case")).sort(sortByDate),
-    consulted: all.filter((c) => c.slug.endsWith("-consultation")).sort(sortByDate),
+    handled: all.filter(isHandledCase).sort(sortByDate),
+    consulted: all.filter((c) => !isHandledCase(c)).sort(sortByDate),
   };
 }
 

@@ -510,7 +510,8 @@ export function HeroSituationPicker() {
                   {situation.service}
                 </span>
               </p>
-              <h2
+              {/* 문서 목차(H2)에는 넣지 않는다 — 홈의 첫 소제목은 사무소 소개여야 한다(2026-12-28) */}
+              <p
                 id={headingId}
                 className="hero-pick__title"
                 tabIndex={-1}
@@ -519,7 +520,7 @@ export function HeroSituationPicker() {
                 }}
               >
                 {situation.title}
-              </h2>
+              </p>
               <ol className="hero-pick__steps">
                 {situation.steps.map((step, i) => (
                   <li

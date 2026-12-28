@@ -264,6 +264,12 @@ try {
     cwd: ROOT,
   });
 
+  // 홈 제목·설명·이미지 설명·연관채널이 네이버 공식 가이드 기준에 맞는지
+  execSync("node scripts/check-naver-official.mjs", {
+    stdio: "inherit",
+    cwd: ROOT,
+  });
+
   // 받침과 맞지 않는 조사("상속등기을", "지급명령를")가 템플릿에서 다시 나오지 않는지 알린다(빌드는 막지 않음)
   execSync("node scripts/check-korean-particles.mjs", {
     stdio: "inherit",

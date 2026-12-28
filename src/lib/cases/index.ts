@@ -46,6 +46,7 @@ function toCaseRecord(meta: ContentMeta): CaseRecord | null {
     relatedDiagnosis: meta.relatedDiagnosis,
     relatedBlogs: meta.relatedBlogs,
     area: meta.area,
+    illustrative: meta.illustrative,
     sections,
   };
 }
@@ -68,4 +69,4 @@ export function getCaseSlugs(): string[] {
 
 export { filterCaseRecords } from "./filter";
 export type { CaseFilters, CaseRecord } from "./types";
-export { CASE_DISCLAIMER, CASE_CATEGORIES, CASE_REGIONS, CASE_SITUATION_TAGS } from "./types";
+export { CASE_DISCLAIMER, CASE_ILLUSTRATIVE_NOTICE, CASE_CATEGORIES, CASE_REGIONS, CASE_SITUATION_TAGS } from "./types";

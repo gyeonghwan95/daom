@@ -51,6 +51,7 @@ function normalizeFrontmatter(
     seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
     seoDescription: data.seoDescription ? String(data.seoDescription) : undefined,
     searchIntent: data.searchIntent ? String(data.searchIntent) : undefined,
+    illustrative: data.illustrative === true,
   };
 }
 

@@ -1,3 +1,4 @@
+import { isHandledCase } from "@/lib/cases/handled";
 import { getAllContent } from "@/lib/content/loader";
 import { getNaverPlaceReviewsFeed } from "@/lib/naver-place-reviews";
 import { officeLocation } from "@/lib/office-location";
@@ -149,7 +150,7 @@ export function getAboutAppeal(): AboutAppeal {
   const appointments = getLawyerAppointments();
   const lectures = buildLectureTrackRecordSummary();
   const press = getAllPressArticles();
-  const cases = getAllContent("cases").filter((item) => item.slug.endsWith("-case"));
+  const cases = getAllContent("cases").filter(isHandledCase);
   const reviews = getNaverPlaceReviewsFeed();
   const civic = lawyerActivities.filter((item) => item.category === "시민 참여");
 

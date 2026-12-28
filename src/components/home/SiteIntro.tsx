@@ -9,6 +9,7 @@ import { getActivityPhotos } from "@/lib/activity-orbit";
  * 켜고 끄는 일은 layout의 head 스크립트(INTRO_HEAD_SCRIPT)가 그리기 전에 html[data-intro]로 정한다.
  * 그래서 이 막은 자바스크립트가 없거나, 움직임 줄이기 설정이거나, 주소에 #이 붙어 들어오면 아예 보이지 않는다.
  * 사진은 loading="lazy"라 막이 보이지 않는 방문(display: none)에서는 받지 않는다.
+ * 글자는 data-text로 넣고 globals.css가 그린다 — 한 글자씩 쪼갠 이름이 본문 H1보다 먼저 읽히지 않게 한다(2026-12-28).
  * 누르기·키·휠·터치 한 번이면 바로 걷힌다. 글은 모두 aria-hidden(본문 H1은 그대로 첫 화면에 있다).
  */
 const NAME = "부산 법무사 안윤정";
@@ -44,16 +45,14 @@ export function SiteIntro() {
           <path className="site-intro__mark-outer" d="M32 3 61 32 32 61 3 32Z" pathLength={1} />
           <path className="site-intro__mark-inner" d="M32 17 47 32 32 47 17 32Z" pathLength={1} />
         </svg>
-        <p className="site-intro__kicker">다옴법무사사무소</p>
+        <p className="site-intro__kicker" data-text="다옴법무사사무소" />
         <p className="site-intro__name">
           {Array.from(NAME).map((char, index) => (
-            <span key={index} className="site-intro__char" style={{ ["--i" as string]: index }}>
-              {char === " " ? "\u00a0" : char}
-            </span>
+            <span key={index} className="site-intro__char" data-text={char === " " ? "\u00a0" : char} style={{ ["--i" as string]: index }} />
           ))}
         </p>
         <span className="site-intro__line" />
-        <p className="site-intro__tag">상담부터 등기·신청까지 대표가 직접</p>
+        <p className="site-intro__tag" data-text="상담부터 등기·신청까지 대표가 직접" />
       </div>
     </div>
   );

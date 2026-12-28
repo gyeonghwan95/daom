@@ -1,4 +1,4 @@
-import { getNaverBlogUrl } from "@/lib/contact";
+import { getContactInfo, getNaverBlogUrl } from "@/lib/contact";
 import { getBusinessProfileUrls } from "@/lib/seo/business-profiles";
 import { siteConfig } from "@/lib/site";
 import { withAssetVersion } from "@/lib/seo/asset-version";
@@ -38,6 +38,15 @@ export function getSocialProfileUrls(): string[] {
     TISTORY_BLOG_URL,
     // 자기 사이트 경로(/contact·/location)는 넣지 않는다.
   ].filter(Boolean);
+}
+
+/**
+ * 네이버 '사이트 연관채널' 마크업에 넣을 채널 — 공식 지원 목록에 있는 것만(블로그·티스토리·카카오톡 채널).
+ * https://searchadvisor.naver.com/guide/structured-data-channel (2026-12-28 확인). 홈(루트)에만 넣는다.
+ */
+export function getSiteChannelUrls(): string[] {
+  const kakaoChannel = getContactInfo().kakao.match(/^https:\/\/pf\.kakao\.com\/_[A-Za-z0-9]+/)?.[0];
+  return [getNaverBlogUrl(), TISTORY_BLOG_URL, kakaoChannel ?? ""].filter(Boolean);
 }
 
 export function getAbsoluteAssetUrl(path: string): string {

@@ -10681,6 +10681,11 @@ html[data-intro-vt][data-intro="play"] .site-intro__inner {
   animation: intro-pop 0.7s var(--m-spring) 1.8s forwards;
 }
 
+/* 오프닝 글자는 HTML 글이 아니라 속성에서 그린다(SiteIntro) */
+.site-intro [data-text]::before {
+  content: attr(data-text);
+}
+
 .site-intro__kicker {
   margin: 0.25rem 0 0;
   color: rgb(255 255 255 / 0.66);
@@ -16964,8 +16969,22 @@ html[data-intro="done"] .scene-strip {
       --strip-item-w: 8.4rem;
     }
 
+    /* 헤드라인 바로 아래 소개 두세 줄 */
     .hero-scene__about {
-      display: none;
+      grid-area: auto;
+      max-width: 38rem;
+      margin-top: 0.75rem;
+      padding: 0;
+      border-top: 0;
+    }
+
+    .hero-scene__about-text {
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .hero-scene__location {
+      margin-top: 0.2rem;
     }
 
     /* 화면 넘김 안내: 첫 장면에서는 영상 위가 아니라 사진 띠 바로 위 가운데 */
@@ -16978,6 +16997,29 @@ html[data-intro="done"] .scene-strip {
   @media (min-width: 64rem) and (max-height: 50rem) {
     body:has(.home-fullpage-swiper) .home-slide-nav--hero {
       bottom: calc(6.2rem + 0.7rem);
+    }
+  }
+
+  /* 소개 문단: 낮은 화면은 글자를 줄이고 주소는 뺀다(머리말·오시는 길에 있다). 좁고 낮은 화면(1024×768)은 첫 장면이 넘쳐 접는다 */
+  @media (min-width: 64rem) and (max-height: 56rem) {
+    .hero-scene__about {
+      max-width: 42rem;
+      margin-top: 0.45rem;
+    }
+
+    .hero-scene__about-text {
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .hero-scene .hero-scene__location {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) and (max-width: 79.99rem) and (max-height: 56rem) {
+    .hero-scene__about {
+      display: none;
     }
   }
 

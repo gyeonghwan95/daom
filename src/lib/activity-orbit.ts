@@ -50,6 +50,9 @@ function metaLine(entry: TimelineEntry): string {
   return [entry.dateLabel, entry.detail].filter(Boolean).join(" · ");
 }
 
+/** 휴대폰 '활동 필름'에 보이는 사진 수(HomeTrust) */
+export const ACTIVITY_FILM_COUNT = 16;
+
 /** 사진이 있는 활동 기록(최근 순, 같은 사진은 한 번만) */
 export function getActivityPhotos(limit = 36): ActivityPhoto[] {
   const seen = new Set<string>();

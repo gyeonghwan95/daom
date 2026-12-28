@@ -63,6 +63,17 @@ const RULES = [
     (d) => /\bdata-related-tasks\b/.test(firstParagraphTag(d)),
     "H1 다음 첫 문단이 '함께 보는 업무' 링크 줄입니다. 도입 문단을 먼저 두세요(PageHero relatedSlot)",
   ],
+  [
+    // 2026-12-21~28: 홈 소개 문단이 상황 선택판 뒤로 밀려 H1에서 62자 → 1,885자 떨어졌던 일
+    "home-intro-before-picker",
+    (d) => {
+      const picker = d.body.indexOf('class="hero-pick__');
+      if (picker < 0) return false;
+      const intro = d.body.indexOf('class="hero-scene__about-text"');
+      return intro < 0 || intro < d.h1End || intro > picker;
+    },
+    "홈 소개 문단이 H1과 상황 선택판 사이에 없습니다(HomeHero)",
+  ],
 ];
 
 /** 본문 없이 다른 주소로 넘기는 페이지·소유확인 파일은 검사하지 않는다 */

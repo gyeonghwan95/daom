@@ -106,7 +106,7 @@ export function buildKeywordHubPage(
         {
           title: "연제구 가족 전체 상속포기",
           summary:
-            "사업 채무를 남기고 돌아가신 부친의 상속을 배우자·자녀 2명이 포기하고, 다음 순위인 고인의 형제 2명까지 순서대로 포기를 마친 사건입니다.",
+            "사업 채무를 남기고 돌아가신 부친의 상속을 배우자·자녀 2명이 포기하고, 다음 순위인 고인의 형제 2명까지 순서대로 포기하는 과정을 정리한 예시입니다.",
           href: "/services/cases/yeonje-family-inheritance-renunciation-case",
         },
       ]

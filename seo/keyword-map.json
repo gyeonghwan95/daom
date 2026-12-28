@@ -35,7 +35,7 @@
         "/office",
         "/location"
       ],
-      "note": "HOME title starts with 부산 법무사 안윤정 (keep that prefix and the brand). 2026-12-19 owner decision: add 상속·등기 → 「부산 법무사 안윤정｜상속·등기 다옴법무사사무소」, because office homes with the practice area in the title take the web slots for Busan inheritance head queries. NAP/visit is /부산법무사무소."
+      "note": "HOME title starts with 부산 법무사 안윤정 (keep that prefix and the brand). Current title: 「부산 법무사 안윤정 | 다옴법무사사무소」. 2026-12-19 to 2026-12-28 it carried 상속·등기 (owner decision, for Busan inheritance head queries); it was rolled back on 2026-12-28 because the home left page 1 for 부산 법무사, which was the agreed rollback condition. NAP/visit is /부산법무사무소."
     },
     "부산법무사사무소": {
       "owner": "/",
@@ -4138,7 +4138,7 @@
         "/부산배당요구신청",
         "/경매낙찰후전세권확인"
       ],
-      "note": "2026-10-28 PC·MO #10 /전세사기피해대응절차(의도 불일치), 낙찰등기·권리분석 미노출. 상위는 경매전문 법무사 유튜브·경매 변호사·강제경매 블로그. 담당은 낙찰 후 등기(법무사 업무 범위). /전세사기피해대응절차 title·H1에 경매 문구 넣지 말 것('부산 전세사기 법무사' owner). /부산경매법무사 새 URL 만들지 말 것. 매수신청대리·명도·배당이의 소송을 사이트 근거 없이 쓰지 말 것."
+      "note": "2026-10-28 PC·MO #10 /전세사기피해대응절차(의도 불일치), 낙찰등기·권리분석 미노출. 상위는 경매전문 법무사 유튜브·경매 변호사·강제경매 블로그. 담당은 낙찰 후 등기(법무사 업무 범위). /전세사기피해대응절차 title·H1에 경매 문구 넣지 말 것('부산 전세사기 법무사' owner). /부산경매법무사 새 URL 만들지 말 것. 매수신청대리·명도·배당이의 소송을 사이트 근거 없이 쓰지 말 것. 2026-12-28 재측정에서도 1쪽 밖(11-18·11-29·12-13 포함) → 아래쪽에 처지별 서류·구별 법원 표만 추가."
     },
     "부산 경락잔금대출 법무사": {
       "owner": "/부산경매낙찰등기",
@@ -6792,6 +6792,16 @@
     "부산 개인회생 비용": {
       "owner": "/개인회생비용",
       "intent": "hire-inflow"
+    },
+    "부산 개인회생 법무사 비용": {
+      "owner": "/개인회생비용",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 개인회생 비용"
+    },
+    "부산 개인회생 법무사 수임료": {
+      "owner": "/개인회생비용",
+      "intent": "hire-inflow",
+      "aliasOf": "부산 개인회생 비용"
     },
     "부산 파산 상담": {
       "owner": "/부산개인파산상담",

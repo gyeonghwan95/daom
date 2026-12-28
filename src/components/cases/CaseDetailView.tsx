@@ -17,7 +17,7 @@ import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { recommendationFromCaseRecord } from "@/lib/internal-links";
 import { getCaseLandingLinks } from "@/lib/internal-links/content-landings";
 import { formatContentDate, getServiceLabel } from "@/lib/content/loader";
-import { CASE_DISCLAIMER } from "@/lib/cases/types";
+import { CASE_DISCLAIMER, CASE_ILLUSTRATIVE_NOTICE } from "@/lib/cases/types";
 import type { CaseRecord } from "@/lib/cases/types";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import { NationwideRemoteBanner } from "@/components/nationwide/NationwideRemoteBanner";
@@ -104,7 +104,7 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
       </PageHero>
 
       <WarningBox title="사례 안내">
-        <p>{CASE_DISCLAIMER}</p>
+        <p>{record.illustrative ? CASE_ILLUSTRATIVE_NOTICE : CASE_DISCLAIMER}</p>
       </WarningBox>
 
       <SummaryBox items={summaryBullets} />

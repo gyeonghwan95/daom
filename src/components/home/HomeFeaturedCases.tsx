@@ -7,6 +7,7 @@ import { animateOrder } from "@/lib/animate-style";
 import { formatContentDate, getAllContent, getContentMeta } from "@/lib/content/loader";
 import { getNaverBlogUrl } from "@/lib/contact";
 import { homeInsightsIntro } from "@/lib/home-content";
+import { isHandledCase } from "@/lib/cases/handled";
 import { getCaseImage } from "@/lib/site-images";
 import { cardSummary } from "@/lib/text/card-summary";
 
@@ -29,7 +30,7 @@ export function HomeFeaturedCases() {
 
   const featuredSlugs = new Set<string>(FEATURED_CASE_SLUGS);
   const recentCases = getAllContent("cases")
-    .filter((c) => !featuredSlugs.has(c.slug))
+    .filter((c) => isHandledCase(c) && !featuredSlugs.has(c.slug))
     .slice(0, 2)
     .map((c) => ({ type: "사례", title: c.title, href: c.href, meta: c.category }));
   const recentPosts = getAllContent("blog")
@@ -66,6 +67,8 @@ export function HomeFeaturedCases() {
               <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[15rem] lg:flex-1">
                 <SiteImage
                   {...getCaseImage(lead.slug)}
+                  /* 카드 제목이 링크 이름이다('업무 사례 썸네일'이 되풀이되던 것을 뺌) */
+                  alt=""
                   fill
                   variant="thumbnail"
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -93,6 +96,7 @@ export function HomeFeaturedCases() {
                   <div className="relative min-h-[8.5rem] overflow-hidden">
                     <SiteImage
                       {...getCaseImage(c.slug)}
+                      alt=""
                       fill
                       variant="thumbnail"
                       sizes="(max-width: 1024px) 40vw, 14vw"

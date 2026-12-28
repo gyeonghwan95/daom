@@ -3,6 +3,7 @@ import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { getVerifiedLectureHistory } from "@/data/lectures/history";
+import { isHandledCase } from "@/lib/cases/handled";
 import { getAllContent } from "@/lib/content/loader";
 import { getLawyerAwards, getLawyerQualifications } from "@/lib/lawyer-profile";
 import {
@@ -94,7 +95,7 @@ export function LawyerAtAGlance() {
     (q) => q.category === "국가자격" || q.category === "국가공인 민간자격",
   );
   const awards = getLawyerAwards();
-  const handledCases = getAllContent("cases").filter((c) => c.slug.endsWith("-case"));
+  const handledCases = getAllContent("cases").filter(isHandledCase);
   const press = getAllPressArticles();
   const lectures = getVerifiedLectureHistory();
   const lectureInstitutions = new Set(lectures.map((l) => l.institution));

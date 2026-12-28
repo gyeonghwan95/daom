@@ -15,6 +15,8 @@ type ShowcaseImageCardProps = {
   variant?: "activity" | "press";
   /** compact: 홈 언론·대외활동 두 줄 흐름용(폭 260px, 설명 한 줄) */
   size?: "default" | "compact";
+  /** 같은 화면에 이미 나온 사진이면 설명(alt)을 비운다 — 카드 제목이 링크 이름이 된다 */
+  repeated?: boolean;
 };
 
 export function ShowcaseImageCard({
@@ -26,6 +28,7 @@ export function ShowcaseImageCard({
   href,
   variant = "activity",
   size = "default",
+  repeated = false,
 }: ShowcaseImageCardProps) {
   const compact = size === "compact";
   const width = variant === "press" ? 340 : 300;
@@ -47,7 +50,7 @@ export function ShowcaseImageCard({
       <div className={`relative overflow-hidden bg-beige ${compact ? "aspect-[2/1]" : "aspect-[16/10]"}`}>
         <Image
           src={image.src}
-          alt={image.alt}
+          alt={repeated ? "" : image.alt}
           fill
           className={`object-cover transition-transform duration-[450ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${clickable ? "group-hover:scale-105" : ""}`}
           sizes={`${width}px`}

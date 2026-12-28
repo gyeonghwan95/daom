@@ -18,8 +18,13 @@ import { HomeTrust } from "@/components/home/HomeTrust";
 import { HomeYoutube } from "@/components/home/HomeYoutube";
 import { SiteChromeAfterMain } from "@/components/layout/SiteChromeAfterMain";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildFullServiceCatalogSchema } from "@/lib/seo/json-ld";
-import { buildFaqPageSchema, buildWebPageSchema } from "@/lib/seo/json-ld";
+import {
+  buildFaqPageSchema,
+  buildFullServiceCatalogSchema,
+  buildSiteChannelSchema,
+  buildWebPageSchema,
+} from "@/lib/seo/json-ld";
+import { ACTIVITY_FILM_COUNT, getActivityPhotos } from "@/lib/activity-orbit";
 import { homeFaqs, homeModifiedOn } from "@/lib/home-content";
 import {
   HOME_H1,
@@ -30,6 +35,9 @@ import {
 import { siteImages } from "@/lib/site-images";
 
 export const metadata: Metadata = homeMetadata;
+
+/** 앞 화면 '활동 필름'에 이미 나온 사진 설명 — 언론·대외활동 줄에서 같은 설명을 되풀이하지 않는다 */
+const filmAlts = getActivityPhotos().slice(0, ACTIVITY_FILM_COUNT).map((photo) => photo.alt);
 
 export default function Home() {
   return (
@@ -46,10 +54,11 @@ export default function Home() {
               h1: HOME_H1,
               image: siteImages.home.hero.src,
               dateModified: homeModifiedOn,
-              keywords: "부산 법무사, 부산법무사, 부산 법무사 사무소, 부산 법인 법무사",
+              keywords: "부산 법무사, 다옴법무사사무소, 안윤정 법무사",
               aboutName: "부산 법무사",
             }),
             buildFaqPageSchema([...homeFaqs], "/"),
+            buildSiteChannelSchema(),
           ]}
         />
         {/* 첫 방문 오프닝(html[data-intro]가 붙을 때만 보임) */}
@@ -61,7 +70,7 @@ export default function Home() {
           <HomeFeaturedCases />
           <HomeServices />
           <HomeBusanGuide />
-          <HomeMediaShowcase />
+          <HomeMediaShowcase shownAlts={filmAlts} />
           <HomeLawyerEeat />
           <HomeYoutube />
           <HomePopularSearches />

@@ -14,9 +14,10 @@ import { optimizedImageSrc, optimizedSrcSet } from "@/lib/image-variants";
  * 메인 첫 장면(2026-12-21 개편) — 한 장면, 한 문장, 한 버튼.
  *
  * - 배경: 상담·서류 작성·법원 업무·강의·MBC 출연 영상이 이어지는 화면(HeroSceneVideo). 장면 이름을 누르면 바뀐다. 데스크톱은 오른쪽 넓게, 휴대폰은 위.
- * - 글: 머리말 · H1 · 헤드라인 · 상황 선택판(HeroSituationPicker) · 간편 문의와 전화.
+ * - 글: 머리말 · H1 · 헤드라인 · 소개 문단 · 상황 선택판(HeroSituationPicker) · 간편 문의와 전화.
  * - 활동: 올해 활동 기록 판(HeroActivityPulse)과 아래 활동 사진 띠(HeroActivityStrip) — 누를 곳은 각각 하나.
- * - 휴대폰은 첫 화면 아래에 소개 문단과 위치를 이어 둔다(업무 바로가기는 상황 선택판·업무 카드와 겹쳐 뺐다, 2026-12-25).
+ * - 소개 문단: HTML은 H1 바로 뒤, 화면은 데스크톱에서 헤드라인 아래·휴대폰에서 첫 화면 맨 아래(grid-area)에 보인다(2026-12-28).
+ *   업무 바로가기는 상황 선택판·업무 카드와 겹쳐 뺐다(2026-12-25).
  *
  * 오프닝(SiteIntro)이 끝날 때 이름이 H1 자리로, 마름모가 H1 앞 표식 자리로 이어진다(globals.css '오프닝 → 첫 장면').
  */
@@ -46,6 +47,12 @@ export function HomeHero() {
           <p className="hero-scene__headline">{homeHero.headline}</p>
         </div>
 
+        {/* 사무소 소개는 HTML에서 H1 바로 다음에 둔다(상황 선택판 뒤로 옮기지 않는다 — tests/html-order-contract). */}
+        <div className="hero-scene__about">
+          <p className="hero-scene__about-text">{homeHero.sub}</p>
+          <p className="hero-scene__location">{homeHero.locationHint}</p>
+        </div>
+
         <div className="hero-scene__body">
           <HeroSituationPicker />
           <div className="hero-scene__contact">
@@ -71,11 +78,6 @@ export function HomeHero() {
 
       <HeroActivityPulse />
       <HeroActivityStrip />
-
-      <div className="hero-scene__about">
-        <p className="hero-scene__about-text">{homeHero.sub}</p>
-        <p className="hero-scene__location">{homeHero.locationHint}</p>
-      </div>
     </section>
   );
 }
