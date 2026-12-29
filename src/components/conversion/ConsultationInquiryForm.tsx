@@ -3,7 +3,7 @@
 import { SealReceipt, SendPlane } from "@/components/consultation/InquiryMotion";
 import { InquiryQueuedNote } from "@/components/quick-inquiry/InquiryQueuedNote";
 import { InquiryFailureFallback } from "@/components/conversion/InquiryFailureFallback";
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { PostInquiryNextSteps } from "@/components/consultation/PostInquiryNextSteps";
 import { PostInquiryPhoneCta } from "@/components/consultation/PostInquiryPhoneCta";
@@ -32,6 +32,7 @@ import {
   clientParseContact,
   submitQuickInquiry,
 } from "@/lib/quick-inquiry/client";
+import { onInquiryCarry, takeInquiryCarry } from "@/lib/consult-wizard/storage";
 import { HONEYPOT_FIELD } from "@/lib/quick-inquiry/shared";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
 import { useFocusFirstInvalid } from "@/components/ui/form/useFocusFirstInvalid";
@@ -209,6 +210,21 @@ export function ConsultationInquiryForm({
     propertyRegion: defaultPropertyRegion ?? "",
     situation: intentPrefix ? `${intentPrefix}\n\n` : "",
   });
+  // 상담 창에서 '신청서로 자세히 작성'을 누르면 거기서 고른 내용이 '현재 상황' 칸에 적힌 채로 이어진다
+  useEffect(() => {
+    const fill = () => {
+      const carried = takeInquiryCarry();
+      if (!carried) return;
+      setForm((prev) => (prev.situation.includes(carried) ? prev : { ...prev, situation: `${prev.situation}${carried}\n\n` }));
+    };
+    const timer = window.setTimeout(fill, 0);
+    const off = onInquiryCarry(fill);
+    return () => {
+      window.clearTimeout(timer);
+      off();
+    };
+  }, []);
+
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formRef, focusFirstInvalid] = useFocusFirstInvalid<HTMLFormElement>();
   const [token, setToken] = useState("");

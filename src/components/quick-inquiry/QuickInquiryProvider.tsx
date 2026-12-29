@@ -19,7 +19,10 @@ import { trackEvent } from "@/lib/admin-ops/beacon";
 import { trackCtaEvent } from "@/lib/admin-ops/track-client";
 import { trackConsultEvent } from "@/lib/consult-wizard/analytics";
 import { CONTACT_INQUIRY_PATH } from "@/lib/consultation-inquiry";
-import { mySituationNote, readMySituations } from "@/lib/my-situation/memory";
+import { pageTopic, readPageHeading } from "@/lib/consult-wizard/page-topic";
+import { readMySituations } from "@/lib/my-situation/memory";
+import type { MySituationId } from "@/lib/my-situation/options";
+import { inquirySituations, readPageSituations } from "@/lib/my-situation/page";
 import { isAdminPath } from "@/components/layout/PublicOnly";
 
 export type QuickInquiryOpenOptions = {
@@ -32,8 +35,8 @@ export type QuickInquiryOpenOptions = {
   note?: string;
   /** 본문 "내 서류 체크"에서 표시한 결과(있는 서류·아직 없는 서류) — 고객에게도 상담 창에 보인다 */
   checklist?: string;
-  /** 본문에서 그어진 핵심 밑줄 문장(KeyLines 끝 카드) — 고객에게도 상담 창에 보인다 */
-  highlights?: string;
+  /** 글 끝 카드의 핵심 문장 — 상담 창 맨 위에 체크된 채로 보이고 한 문장씩 뺄 수 있다 */
+  highlights?: string[];
 };
 
 type QuickInquiryContextValue = {
@@ -44,12 +47,18 @@ type QuickInquiryContextValue = {
   presetSituationIds: ConsultSituationId[];
   note: string;
   checklist: string;
-  highlights: string;
-  /** 본문에서 고른 '내 상황'(이 기기에 기억된 것) — 창을 열 때 읽는다 */
-  mySituation: string;
+  highlights: string[];
+  /** 보고 있던 글 제목 — 업무 글이 아닌 화면에서는 빈 값 */
+  topic: string;
+  /** 이 글에 나온 '내 상황' 항목과 그중 이미 고른 것 — 창을 열 때 읽는다 */
+  mySituation: InquirySituations;
   openInquiry: (options?: QuickInquiryOpenOptions) => void;
   closeInquiry: () => void;
 };
+
+type InquirySituations = { options: MySituationId[]; selected: MySituationId[] };
+
+const NO_SITUATIONS: InquirySituations = { options: [], selected: [] };
 
 const QuickInquiryContext = createContext<QuickInquiryContextValue | null>(null);
 
@@ -92,15 +101,18 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
   >([]);
   const [note, setNote] = useState("");
   const [checklist, setChecklist] = useState("");
-  const [highlights, setHighlights] = useState("");
-  const [mySituation, setMySituation] = useState("");
+  const [highlights, setHighlights] = useState<string[]>([]);
+  const [topic, setTopic] = useState("");
+  const [mySituation, setMySituation] = useState<InquirySituations>(NO_SITUATIONS);
 
   const openInquiry = useCallback((options?: QuickInquiryOpenOptions) => {
     const meta = resolvePageMeta(options);
+    // 지금 화면의 글일 때만 큰제목을 읽는다(다른 주소를 넘긴 문의는 넘겨받은 제목을 쓴다)
+    const heading = meta.path === window.location.pathname ? readPageHeading() : options?.pageTitle ?? "";
     const presets =
       options?.presetSituationIds?.length
         ? options.presetSituationIds
-        : suggestSituationsFromPath(meta.path);
+        : suggestSituationsFromPath(meta.path, heading);
 
     setPageTitle(meta.pageTitle);
     setPageUrl(meta.pageUrl);
@@ -108,8 +120,9 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
     setPresetSituationIds(presets);
     setNote(options?.note?.trim() ?? "");
     setChecklist(options?.checklist?.trim() ?? "");
-    setHighlights(options?.highlights?.trim() ?? "");
-    setMySituation(mySituationNote(readMySituations()));
+    setHighlights(options?.highlights ?? []);
+    setTopic(pageTopic(meta.path, heading));
+    setMySituation(inquirySituations(readPageSituations(meta.path), readMySituations()));
     setOpen(true);
 
     trackConsultEvent({
@@ -151,6 +164,8 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       const anchor = (event.target as Element | null)?.closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
       if (anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      // 상담 창 안의 '신청서로 자세히 작성'은 신청서 페이지로 실제로 넘어간다(가로채면 창이 처음부터 다시 열려 고른 내용이 사라진다)
+      if (anchor.closest(".consult-wizard")) return;
 
       let url: URL;
       try {
@@ -196,6 +211,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       note,
       checklist,
       highlights,
+      topic,
       mySituation,
       openInquiry,
       closeInquiry,
@@ -209,6 +225,7 @@ export function QuickInquiryProvider({ children }: { children: ReactNode }) {
       note,
       checklist,
       highlights,
+      topic,
       mySituation,
       openInquiry,
       closeInquiry,

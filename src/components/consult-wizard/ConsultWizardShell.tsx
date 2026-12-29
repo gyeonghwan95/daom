@@ -17,6 +17,8 @@ import {
   useDialogIds,
   useFocusTrap,
 } from "@/components/quick-inquiry/useDialogA11y";
+import { ConsultPageContext, ConsultTopic } from "@/components/consult-wizard/ConsultPageContext";
+import { mySituationNote } from "@/lib/my-situation/memory";
 import { useQuickInquiry } from "@/components/quick-inquiry/QuickInquiryProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { CONTACT_INQUIRY_PATH } from "@/lib/consultation-inquiry";
@@ -32,6 +34,9 @@ import {
 import { getConsultEmpathy } from "@/lib/consultation-empathy";
 import { consultWizardCopy as copy } from "@/lib/consult-wizard/copy";
 import {
+  activePageLines,
+  activeTopic,
+  buildConsultCarry,
   buildConsultMessage,
   buildConsultSummaryLines,
   type ConsultWizardDraft,
@@ -42,6 +47,7 @@ import {
   loadConsultDraft,
   migrateWizardStep,
   saveConsultDraft,
+  writeInquiryCarry,
 } from "@/lib/consult-wizard/storage";
 import {
   clientParseContact,
@@ -59,6 +65,26 @@ const TOKEN_WAIT_MS = 8000;
 
 function toggleId<T extends string>(list: T[], id: T): T[] {
   return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+}
+
+function pathOf(url: string): string {
+  try {
+    return new URL(url, window.location.origin).pathname;
+  } catch {
+    return "";
+  }
+}
+
+/** 이 글의 상황과 같은 묶음에서 함께 고르기 쉬운 것까지 먼저 보인다 */
+const NEAR_LIMIT = 4;
+
+function nearSituations(preset: ConsultSituationId[]): ConsultSituationId[] {
+  const near = new Set(preset);
+  for (const group of CONSULT_SITUATION_GROUPS) {
+    if (!group.ids.some((id) => preset.includes(id)) || preset.includes("unknown-work")) continue;
+    for (const id of group.ids) if (near.size < NEAR_LIMIT) near.add(id);
+  }
+  return [...near];
 }
 
 function stepTitle(step: number, phase: Phase): string {
@@ -85,6 +111,7 @@ export function ConsultWizardShell() {
     note: presetNote,
     checklist: presetChecklist,
     highlights: presetHighlights,
+    topic,
     mySituation,
   } = useQuickInquiry();
   const reducedMotion = useReducedMotion();
@@ -107,30 +134,33 @@ export function ConsultWizardShell() {
   const [honeypot, setHoneypot] = useState("");
   const [resetSignal, setResetSignal] = useState(0);
   const resetKey = open
-    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}\0${presetHighlights}\0${mySituation}`
+    ? `${pageTitle}\0${pageUrl}\0${presetSituationIds.join("\0")}\0${presetNote}\0${presetChecklist}\0${presetHighlights.join("\0")}\0${topic}\0${mySituation.selected.join(",")}`
     : "";
   const [appliedResetKey, setAppliedResetKey] = useState("");
 
   if (open && resetKey !== appliedResetKey) {
     const saved = loadConsultDraft();
+    // 같은 글에서 닫았다가 다시 열면 그때 더 고른 상황도 그대로 둔다
+    const kept = saved && pathOf(saved.pageUrl) === pathOf(pageUrl) ? saved.situationIds.filter((id) => id !== "unknown-work") : [];
     setAppliedResetKey(resetKey);
     setDraft(
       createEmptyDraft({
         ...(saved ?? {}),
         pageTitle,
         pageUrl,
-        situationIds: presetSituationIds.length
-          ? presetSituationIds
-          : saved?.situationIds ?? [],
+        situationIds: [...new Set([...presetSituationIds, ...kept])],
         // 버튼이 넘기는 note는 유입 위치 메타데이터 — 고객이 쓴 메모를 미리 채우거나 덮어쓰지 않는다
         situationNote: saved?.situationNote || "",
         entryNote: presetNote || "",
         checklistNote: presetChecklist || "",
-        highlightsNote: presetHighlights || "",
-        mySituationNote: mySituation,
+        topic,
+        topicOn: Boolean(topic),
+        pageLines: presetHighlights.map((text) => ({ text, on: true })),
+        mySituationIds: mySituation.selected,
+        mySituationNote: mySituationNote(mySituation.selected),
         step:
-          // 새로 실린 내 상황도 고객이 보고 뺄 수 있게 첫 단계부터 연다
-          presetSituationIds.length || presetNote || presetChecklist || presetHighlights || (mySituation && mySituation !== saved?.mySituationNote)
+          // 이 글에서 담긴 내용을 고객이 보고 더 고르거나 뺄 수 있게 첫 단계부터 연다
+          topic || presetSituationIds.length || presetNote || presetChecklist || mySituation.selected.length
             ? 1
             : migrateWizardStep(saved?.step),
       }),
@@ -281,7 +311,8 @@ export function ConsultWizardShell() {
   };
 
   const goNext = () => {
-    if (draft.step === 1 && draft.situationIds.length === 0) {
+    // 보신 글이 담겨 있으면 무엇을 묻는지 이미 알 수 있으므로 '업무명을 모르겠어요'를 대신 넣지 않는다
+    if (draft.step === 1 && draft.situationIds.length === 0 && !activeTopic(draft)) {
       update({ situationIds: ["unknown-work"], step: 2 });
       return;
     }
@@ -396,6 +427,49 @@ export function ConsultWizardShell() {
   };
 
   if (!open) return null;
+
+  const near = nearSituations(presetSituationIds);
+  const pickedElsewhere = draft.situationIds.filter((id) => !near.includes(id)).length;
+  const carriedCount = activePageLines(draft).length;
+  const carriedParts = [
+    activeTopic(draft) ? "보신 글 제목" : "",
+    carriedCount ? `핵심 문장 ${carriedCount}개` : "",
+    draft.situationIds.length + (draft.mySituationIds?.length ?? 0)
+      ? `고른 상황 ${draft.situationIds.length + (draft.mySituationIds?.length ?? 0)}개`
+      : "",
+    draft.checklistNote ? "서류 체크" : "",
+    draft.situationNote.trim() ? "메모" : "",
+  ].filter(Boolean);
+  const renderSituation = (id: ConsultSituationId) => {
+    const item = CONSULT_SITUATIONS.find((s) => s.id === id);
+    if (!item) return null;
+    const selected = draft.situationIds.includes(item.id);
+    const recommended = presetSituationIds.includes(item.id);
+    return (
+      <button
+        key={item.id}
+        type="button"
+        className={`consult-wizard__option${selected ? " is-selected" : ""}${recommended ? " is-recommended" : ""}`}
+        aria-pressed={selected}
+        onClick={() => update({ situationIds: toggleId(draft.situationIds, item.id) })}
+      >
+        <span className={`consult-wizard__tick${selected ? " is-on" : ""}`} aria-hidden />
+        <span className="consult-wizard__option-text">
+          <span className="consult-wizard__option-label">{item.label}</span>
+          {recommended && topic ? <span className="consult-wizard__option-rec">보신 글의 상황</span> : null}
+        </span>
+      </button>
+    );
+  };
+  const situationGroups = CONSULT_SITUATION_GROUPS.map((group) => {
+    const groupIds = group.ids.filter((id) => !near.includes(id));
+    return groupIds.length ? (
+      <div key={group.title} className="consult-wizard__group">
+        <p className="consult-wizard__group-label">{group.title}</p>
+        {groupIds.map(renderSituation)}
+      </div>
+    ) : null;
+  });
 
   const progress = phase === "form" ? draft.step : LAST_STEP;
   const desc = stepDesc(draft.step, phase);
@@ -516,54 +590,29 @@ export function ConsultWizardShell() {
 
           {phase === "form" && draft.step === 1 ? (
             <div className="consult-wizard__step">
-              <div
-                className="consult-wizard__options"
-                role="group"
-                aria-label={copy.step1Title}
-              >
-                {CONSULT_SITUATION_GROUPS.map((group) => (
-                  <div key={group.title} className="consult-wizard__group">
-                    <p className="consult-wizard__group-label">{group.title}</p>
-                    {group.ids.map((id) => {
-                      const item = CONSULT_SITUATIONS.find((s) => s.id === id);
-                      if (!item) return null;
-                      const selected = draft.situationIds.includes(item.id);
-                      const recommended = presetSituationIds.includes(item.id);
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          className={`consult-wizard__option${selected ? " is-selected" : ""}${recommended ? " is-recommended" : ""}`}
-                          aria-pressed={selected}
-                          onClick={() =>
-                            update({
-                              situationIds: toggleId(
-                                draft.situationIds,
-                                item.id as ConsultSituationId,
-                              ),
-                            })
-                          }
-                        >
-                          <span
-                            className={`consult-wizard__tick${selected ? " is-on" : ""}`}
-                            aria-hidden
-                          />
-                          <span className="consult-wizard__option-text">
-                            <span className="consult-wizard__option-label">
-                              {item.label}
-                            </span>
-                            {recommended ? (
-                              <span className="consult-wizard__option-rec">
-                                이 페이지 추천
-                              </span>
-                            ) : null}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
+              <ConsultTopic draft={draft} onChange={update} />
+              {/* 고를 상황이 정해진 글은 그 상황을 먼저, 여러 업무를 다루는 글은 담아 온 내용을 먼저 보인다 */}
+              {near.length ? null : <ConsultPageContext draft={draft} situationOptions={mySituation.options} onChange={update} />}
+              <div className="consult-wizard__options" role="group" aria-label={copy.step1Title}>
+                {near.length ? (
+                  <>
+                    <div className="consult-wizard__group">
+                      <p className="consult-wizard__group-label">{topic ? "이 글과 이어지는 상황" : "고르신 상황과 가까운 항목"}</p>
+                      {near.map(renderSituation)}
+                    </div>
+                    <details className="consult-wizard__more">
+                      <summary>
+                        다른 상황도 고르기
+                        {pickedElsewhere ? <span className="consult-wizard__more-count">{pickedElsewhere}개 고름</span> : null}
+                      </summary>
+                      <div className="consult-wizard__options">{situationGroups}</div>
+                    </details>
+                  </>
+                ) : (
+                  situationGroups
+                )}
               </div>
+              {near.length ? <ConsultPageContext draft={draft} situationOptions={mySituation.options} onChange={update} /> : null}
               {errors.situations ? (
                 <p className="quick-inquiry__error" role="alert">
                   {errors.situations}
@@ -586,45 +635,6 @@ export function ConsultWizardShell() {
                   {copy.step1NoteHint}
                 </span>
               </label>
-              {draft.mySituationNote ? (
-                <div className="consult-wizard__checklist">
-                  <p className="consult-wizard__checklist-title">글에서 고른 내 상황이 함께 전달됩니다</p>
-                  <p className="consult-wizard__checklist-body">{draft.mySituationNote}</p>
-                  <button
-                    type="button"
-                    className="consult-wizard__checklist-remove"
-                    onClick={() => update({ mySituationNote: "" })}
-                  >
-                    빼고 보내기
-                  </button>
-                </div>
-              ) : null}
-              {draft.checklistNote ? (
-                <div className="consult-wizard__checklist">
-                  <p className="consult-wizard__checklist-title">본문에서 표시한 서류가 함께 전달됩니다</p>
-                  <p className="consult-wizard__checklist-body">{draft.checklistNote}</p>
-                  <button
-                    type="button"
-                    className="consult-wizard__checklist-remove"
-                    onClick={() => update({ checklistNote: "" })}
-                  >
-                    빼고 보내기
-                  </button>
-                </div>
-              ) : null}
-              {draft.highlightsNote ? (
-                <div className="consult-wizard__checklist">
-                  <p className="consult-wizard__checklist-title">이 글에서 읽은 핵심 문장이 함께 전달됩니다</p>
-                  <p className="consult-wizard__checklist-body">{draft.highlightsNote}</p>
-                  <button
-                    type="button"
-                    className="consult-wizard__checklist-remove"
-                    onClick={() => update({ highlightsNote: "" })}
-                  >
-                    빼고 보내기
-                  </button>
-                </div>
-              ) : null}
               <details className="consult-wizard__docs">
                 <summary>{copy.step1DocsSummary}</summary>
                 <div
@@ -675,6 +685,16 @@ export function ConsultWizardShell() {
 
           {phase === "form" && draft.step === 2 ? (
             <div className="consult-wizard__step">
+              {carriedParts.length ? (
+                <p className="consult-context__recap">
+                  <span>
+                    함께 전달되는 내용: <strong>{carriedParts.join(" · ")}</strong>
+                  </span>
+                  <button type="button" className="consult-context__edit" onClick={goBack} disabled={submitting}>
+                    고치기
+                  </button>
+                </p>
+              ) : null}
               <p className="quick-inquiry__caution" id={ids.cautionId}>
                 {copy.step3Caution}
               </p>
@@ -875,7 +895,10 @@ export function ConsultWizardShell() {
                 <Link
                   href={CONTACT_INQUIRY_PATH}
                   className="btn-secondary min-h-11 consult-wizard__footer-back"
-                  onClick={closeInquiry}
+                  onClick={() => {
+                    if (carriedParts.length) writeInquiryCarry(buildConsultCarry(draft));
+                    closeInquiry();
+                  }}
                 >
                   {copy.detailForm}
                 </Link>

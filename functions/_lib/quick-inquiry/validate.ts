@@ -4,7 +4,7 @@ import {
   MESSAGE_MAX,
   MESSAGE_MIN,
 } from "./constants";
-import { parseContact, sanitizeText } from "./sanitize";
+import { parseContact, sanitizeMultiline, sanitizeText } from "./sanitize";
 import type { InquiryResult, QuickInquiryPayload, ValidatedInquiry } from "./types";
 
 export function validateInquiryBody(
@@ -34,7 +34,7 @@ export function validateInquiryBody(
     };
   }
 
-  const message = sanitizeText(raw.message, MESSAGE_MAX);
+  const message = sanitizeMultiline(raw.message, MESSAGE_MAX);
   if (message.length < MESSAGE_MIN) {
     return {
       ok: false,

@@ -13422,41 +13422,180 @@ html[data-intro="done"] .scene-strip {
   }
 
   /* 상담 창 — 본문에서 표시한 서류 */
-  .consult-wizard__checklist {
+  /* 상담 창 맨 위 — 보시던 글에서 담아 온 내용(ConsultPageContext) */
+  .consult-context {
     display: grid;
-    gap: 0.25rem;
-    margin-top: 0.75rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--beige-dark);
-    border-radius: 0.8rem;
-    background: var(--surface-muted);
+    gap: 0.6rem;
+    padding: 0.95rem 1rem 1rem;
+    border: 1px solid rgb(176 141 87 / 0.4);
+    border-radius: 0.95rem;
+    background: linear-gradient(180deg, #fbf6ec, #f7f1e5);
   }
 
-  .consult-wizard__checklist-title {
+  .consult-context--topic {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .consult-context__title {
     margin: 0;
+    color: var(--navy);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .consult-context__hint {
+    margin: -0.35rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .consult-context__list {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .consult-context__row {
+    display: flex;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--beige-dark);
+    border-radius: 0.7rem;
+    background: #fff;
+    color: var(--text-muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .consult-context__row.is-on {
+    border-color: rgb(21 42 69 / 0.45);
+    color: var(--text-primary);
+  }
+
+  .consult-context__row:hover {
+    border-color: var(--navy);
+  }
+
+  .consult-context__row:focus-visible,
+  .consult-context__edit:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .consult-context__text {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .consult-context__tag {
+    display: inline-block;
+    margin-right: 0.45rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 0.35rem;
+    background: rgb(176 141 87 / 0.18);
+    color: #6f5420;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .consult-context__label {
+    margin: 0 0 0.45rem;
     color: var(--navy);
     font-size: 0.82rem;
     font-weight: 800;
   }
 
-  .consult-wizard__checklist-body {
-    margin: 0;
-    color: var(--text-body);
-    font-size: 0.82rem;
-    line-height: 1.55;
-    overflow-wrap: anywhere;
+  .consult-context__situations,
+  .consult-context__checklist {
+    padding-top: 0.7rem;
+    border-top: 1px solid rgb(176 141 87 / 0.28);
   }
 
-  .consult-wizard__checklist-remove {
-    justify-self: start;
-    padding: 0.2rem 0;
+  .consult-context__edit {
+    flex-shrink: 0;
+    padding: 0.35rem 0;
     border: 0;
     background: none;
-    color: var(--text-secondary);
-    font-size: 0.78rem;
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
+  }
+
+  .consult-context__recap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0.6rem 0.95rem;
+    border-radius: 0.8rem;
+    background: #f7f1e5;
+    color: var(--text-body);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .consult-wizard__more {
+    margin-top: 0.35rem;
+  }
+
+  .consult-wizard__more > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .consult-wizard__more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .consult-wizard__more > summary::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.2rem 0.2rem 0 0.15rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    transition: rotate var(--t-fast) ease;
+  }
+
+  .consult-wizard__more[open] > summary::before {
+    margin-top: 0.2rem;
+    rotate: 225deg;
+  }
+
+  .consult-wizard__more-count {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.74rem;
+  }
+
+  .consult-wizard__summary-row dd {
+    white-space: pre-line;
   }
 
   /* ④ 실제 서류 돋보기 */
@@ -25159,12 +25298,49 @@ input:autofill {
     margin-top: 1.15rem;
   }
 
+  /* 상담 남기기 + 카카오톡·네이버톡톡·전화 — 휴대폰은 두 칸씩, 넓은 화면은 한 줄 */
+  .key-recap__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .key-recap__actions .key-recap__send,
+  .key-recap__actions > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+
+  .key-recap__actions .key-recap__send {
+    justify-content: center;
+    min-height: 2.9rem;
+    white-space: nowrap;
+  }
+
   @media (min-width: 48rem) {
-    .key-recap__foot {
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: 1.1rem;
+    .key-recap__actions {
+      grid-template-columns: minmax(max-content, 1.35fr) repeat(3, minmax(0, 1fr));
     }
+
+    .key-recap__actions .key-recap__send,
+    .key-recap__actions > :last-child:nth-child(even) {
+      grid-column: auto;
+    }
+  }
+
+  /* 상담 남기기와 같은 남색이면 어느 것이 이 글의 단추인지 헷갈린다 — 전화는 흰 면에 테두리 */
+  .key-recap__actions [data-cta="phone"] {
+    border: 1px solid rgb(21 42 69 / 0.45);
+    background: #fff !important;
+    color: var(--navy) !important;
+  }
+
+  .key-recap__actions [data-cta="phone"]:hover {
+    border-color: var(--navy);
+    background: var(--cream) !important;
+  }
+
+  .key-recap__head--plain {
+    padding-right: 0;
   }
 
   .key-recap__note {

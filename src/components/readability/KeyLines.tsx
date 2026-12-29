@@ -3,8 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useOptionalQuickInquiry } from "@/components/quick-inquiry/QuickInquiryProvider";
+import { AltChannelButton } from "@/components/conversion/InquiryAltChannels";
+import { useConsultationAvailability } from "@/hooks/useConsultationAvailability";
 import { trackCtaEvent } from "@/lib/admin-ops/track-client";
 import { CONTACT_INQUIRY_PATH } from "@/lib/consultation-inquiry";
+import { buildChatText, pageTopic, readPageHeading } from "@/lib/consult-wizard/page-topic";
 import { buildShareUrl, getShareCopy } from "@/lib/share/page-share";
 import { buildSentenceShareUrl, contextHead, contextTail, parseSentenceMark, sentenceMark, type FragmentContext } from "@/lib/share/text-fragment";
 import { askGroups, scoreText } from "@/lib/readability/page-ask";
@@ -22,7 +25,9 @@ import { KeyRail } from "@/components/readability/KeyRail";
  * ② 첫 화면 '핵심 요약' 확인 항목과 이어진 문장이면 요약 줄 끝에 "본문에서 보기", 본문 문장 끝에 "요약"이 붙어 서로 오간다.
  *    도착하면 그 문장 밑줄이 처음부터 다시 그어지고 잠깐 금빛이 비친다.
  * ④ 글 끝(상담 전화 위)에 '이 글의 핵심 n가지' 카드 — 읽은 문장은 인장, 안 읽은 문장은 누르면 그 자리로.
- *    "이 내용으로 상담 남기기"는 그 문장들을 상담 창에 함께 넘긴다(고객에게도 보이고 뺄 수 있다).
+ *    "이 내용으로 상담 남기기"는 글 제목과 그 문장들을 상담 창 맨 위에 체크된 채로 넘긴다(한 문장씩 뺄 수 있다).
+ *    옆에는 카카오톡·네이버톡톡·전화 버튼 — 대화 창 버튼은 같은 내용을 복사해 붙여 넣기만 하면 되게 한다.
+ *    그을 문장이 2개가 안 되는 업무 글에도 문장 목록만 뺀 같은 카드가 나온다.
  * ⑤ 본문 문장 끝(“요약” 옆)에 작은 링크 아이콘 — 평소에는 거의 안 보이다가 문장이나 아이콘에 마우스·초점이 오면 또렷해진다.
  *    휴대폰은 문장을 한 번 누르면 나타난다. 누르면 끝 카드와 같은 공유(공유 창 또는 주소 복사), 안내는 그 문장 위에 뜬다.
  * ⑥ 화면 오른쪽 끝 눈금(KeyRail)에 문장 자리를 점으로 찍는다.
@@ -36,7 +41,7 @@ const SUMMARY_ITEMS = ".article-summary__list > li, .readability-summary__item";
 const RUN_DELAY = 280;
 /** 긋지 않는 화면 — 상담·검색·약관·후기·소개·계산기·강의(읽고 판단하는 안내 글이 아니다) */
 const PATH_SKIP =
-  /^\/(?:contact|상담|1분간편상담|search|privacy|terms|reviews|about|tools|admin|lectures|강의이력)(?:\/|$)|강의|특강|교육|강사/;
+  /^\/(?:contact|상담|1분간편상담|search|privacy|terms|이용약관|개인정보처리방침|reviews|about|tools|admin|lectures|강의이력)(?:\/|$)|강의|특강|교육|강사/;
 
 function decodePath(path: string): string {
   try {
@@ -128,9 +133,11 @@ export function KeyLines() {
   const uid = useId();
   const inquiry = useOptionalQuickInquiry();
   // 페이지 주소와 묶어 둔다 — 다른 페이지로 옮기면 지난 페이지 카드는 저절로 안 보인다(효과 안에서 지우지 않아도 됨)
-  const [state, setState] = useState<{ path: string; lines: RecapLine[] }>({ path: "", lines: [] });
+  const [state, setState] = useState<{ path: string; topic: string; lines: RecapLine[] }>({ path: "", topic: "", lines: [] });
   const [inView, setInView] = useState("");
   const recap = useMemo(() => (state.path === pathname ? state.lines : []), [state, pathname]);
+  const topic = state.path === pathname ? state.topic : "";
+  const { isOpen, isResolved } = useConsultationAvailability();
   const recapIn = inView === pathname;
   const recapRef = useRef<HTMLElement>(null);
   /** 화면 쪽 밑줄 목록 — 끝 카드에서 그 문장으로 갈 때 쓴다 */
@@ -157,7 +164,7 @@ export function KeyLines() {
 
     const markRead = (index: number) => {
       setState((prev) =>
-        prev.path === pathname ? { path: pathname, lines: prev.lines.map((item, i) => (i === index ? { ...item, read: true } : item)) } : prev,
+        prev.path === pathname ? { ...prev, lines: prev.lines.map((item, i) => (i === index ? { ...item, read: true } : item)) } : prev,
       );
     };
 
@@ -302,6 +309,9 @@ export function KeyLines() {
 
     const run = () => {
       if (cancelled) return;
+      // 그을 문장이 없어도 글 제목은 알려 둔다 — 상담 버튼 카드는 모든 업무 글에 나온다
+      const topic = pageTopic(pathname, readPageHeading());
+      setState({ path: pathname, topic, lines: [] });
       const blocks = bodyBlocks(root);
       if (!blocks.length) return;
       const sections = sectionsOf(root, blocks);
@@ -407,7 +417,7 @@ export function KeyLines() {
       note.setAttribute("role", "status");
       document.body.append(note);
       added.push(note);
-      setState({ path: pathname, lines: lines.map((line) => ({ text: line.text, kind: line.kind, read: false })) });
+      setState({ path: pathname, topic, lines: lines.map((line) => ({ text: line.text, kind: line.kind, read: false })) });
 
       // 화면 근처 문장만 매 프레임 셈한다
       if (typeof IntersectionObserver === "undefined") {
@@ -490,7 +500,8 @@ export function KeyLines() {
   }, [pathname]);
 
   // 끝 카드가 화면에 들어오면 쪽지들이 차례로 내려앉는다
-  const show = recap.length >= MIN_RECAP;
+  const listed = recap.length >= MIN_RECAP;
+  const show = listed || Boolean(topic);
   useEffect(() => {
     const el = recapRef.current;
     if (!show || !el || typeof IntersectionObserver === "undefined") return;
@@ -509,22 +520,22 @@ export function KeyLines() {
 
   const send = useCallback(() => {
     trackCtaEvent("key-line-send");
-    const highlights = recap.map((line, i) => `${i + 1}. ${line.text}`).join(" / ");
     if (inquiry) {
-      inquiry.openInquiry({ source: "cta", note: "본문 밑줄 핵심", highlights });
+      inquiry.openInquiry({ source: "cta", note: "글 끝 상담 카드", highlights: listed ? recap.map((line) => line.text) : [] });
       return;
     }
     window.location.href = CONTACT_INQUIRY_PATH;
-  }, [inquiry, recap]);
+  }, [inquiry, listed, recap]);
 
   if (!show) return null;
+  const chatText = topic ? buildChatText(topic, listed ? recap.map((line) => line.text) : []) : undefined;
   const readCount = recap.filter((line) => line.read).length;
-  const allRead = readCount === recap.length;
+  const allRead = listed && readCount === recap.length;
   const hasRisk = recap.some((line) => line.kind === "risk");
 
   return (
     <>
-    <KeyRail lines={recap} elements={elementsRef} onJump={(index) => jumpRef.current(index)} />
+    {listed ? <KeyRail lines={recap} elements={elementsRef} onJump={(index) => jumpRef.current(index)} /> : null}
     <aside
       ref={recapRef}
       className="key-recap"
@@ -532,67 +543,90 @@ export function KeyLines() {
       data-done={allRead || undefined}
       aria-labelledby={`${uid}-title`}
     >
-      <div className="key-recap__head">
-        <p className="key-recap__kicker">읽으면서 그은 밑줄</p>
-        <h2 id={`${uid}-title`} className="key-recap__title">
-          이 글의 핵심 {recap.length}가지
-        </h2>
-        <p className="key-recap__meter" aria-live="polite">
-          <span className="key-recap__meter-bar" aria-hidden="true">
-            <span style={{ width: `${(readCount / recap.length) * 100}%` }} />
-          </span>
-          {readCount}/{recap.length} 읽음
-        </p>
-      </div>
-      <ol className="key-recap__list">
-        {recap.map((line, i) => (
-          <li key={line.text} className="key-recap__row" style={{ "--i": i } as CSSProperties}>
-            <button
-              type="button"
-              className="key-recap__item"
-              data-kind={line.kind}
-              data-read={line.read || undefined}
-              onClick={() => jumpRef.current(i)}
-            >
-              <span className="key-recap__num" aria-hidden="true">
-                {i + 1}
+      {listed ? (
+        <>
+          <div className="key-recap__head">
+            <p className="key-recap__kicker">읽으면서 그은 밑줄</p>
+            <h2 id={`${uid}-title`} className="key-recap__title">
+              이 글의 핵심 {recap.length}가지
+            </h2>
+            <p className="key-recap__meter" aria-live="polite">
+              <span className="key-recap__meter-bar" aria-hidden="true">
+                <span style={{ width: `${(readCount / recap.length) * 100}%` }} />
               </span>
-              <span className="key-recap__text">
-                <span className="key-line key-line--static" data-kind={line.kind}>
-                  {line.text}
-                </span>
-              </span>
-              <span className="key-recap__state">{line.read ? "읽음" : "그 문장으로"}</span>
-            </button>
-            <button
-              type="button"
-              className="key-recap__share"
-              aria-label={`${i + 1}번 문장 주소 공유`}
-              data-tip="이 문장 주소 공유"
-              onClick={() => shareRef.current(i)}
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M6.6 9.4a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9.4 6.6a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <p className="key-recap__share-note" role="status" aria-live="polite">
-        {shareNote}
-      </p>
+              {readCount}/{recap.length} 읽음
+            </p>
+          </div>
+          <ol className="key-recap__list">
+            {recap.map((line, i) => (
+              <li key={line.text} className="key-recap__row" style={{ "--i": i } as CSSProperties}>
+                <button
+                  type="button"
+                  className="key-recap__item"
+                  data-kind={line.kind}
+                  data-read={line.read || undefined}
+                  onClick={() => jumpRef.current(i)}
+                >
+                  <span className="key-recap__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="key-recap__text">
+                    <span className="key-line key-line--static" data-kind={line.kind}>
+                      {line.text}
+                    </span>
+                  </span>
+                  <span className="key-recap__state">{line.read ? "읽음" : "그 문장으로"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="key-recap__share"
+                  aria-label={`${i + 1}번 문장 주소 공유`}
+                  data-tip="이 문장 주소 공유"
+                  onClick={() => shareRef.current(i)}
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M6.6 9.4a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9.4 6.6a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <p className="key-recap__share-note" role="status" aria-live="polite">
+            {shareNote}
+          </p>
+        </>
+      ) : (
+        <div className="key-recap__head key-recap__head--plain">
+          <p className="key-recap__kicker">글을 다 읽으셨다면</p>
+          <h2 id={`${uid}-title`} className="key-recap__title">
+            이 글 내용으로 바로 문의하실 수 있습니다
+          </h2>
+        </div>
+      )}
       <div className="key-recap__foot">
-        <button type="button" className="btn-primary key-recap__send" data-cta="contact" aria-haspopup="dialog" onClick={send}>
-          이 내용으로 상담 남기기
-        </button>
+        <div className="key-recap__actions">
+          <button type="button" className="btn-primary key-recap__send" data-cta="contact" aria-haspopup="dialog" onClick={send}>
+            이 내용으로 상담 남기기
+          </button>
+          <AltChannelButton id="kakao" placement="conversion_actions" pageSlug="key-recap" copyText={chatText} />
+          <AltChannelButton id="talk" placement="conversion_actions" pageSlug="key-recap" copyText={chatText} />
+          <AltChannelButton id="phone" placement="conversion_actions" pageSlug="key-recap" />
+        </div>
         <p className="key-recap__note">
-          <span className="key-recap__legend" data-kind="core" aria-hidden="true" /> 금빛은 판단을 가르는 내용
-          {hasRisk ? (
+          {listed ? (
             <>
-              , <span className="key-recap__legend" data-kind="risk" aria-hidden="true" /> 붉은 줄은 놓치면 불이익이 있는 내용
+              <span className="key-recap__legend" data-kind="core" aria-hidden="true" /> 금빛은 판단을 가르는 내용
+              {hasRisk ? (
+                <>
+                  , <span className="key-recap__legend" data-kind="risk" aria-hidden="true" /> 붉은 줄은 놓치면 불이익이 있는 내용
+                </>
+              ) : null}
+              입니다.{" "}
             </>
           ) : null}
-          입니다. 상담 창에 이 문장들이 함께 전달되며 빼고 보낼 수도 있습니다.
+          상담 창에는 보신 글 제목{listed ? "과 위 문장들이" : "이"} 체크된 채로 담겨, 해당하는 상황을 더 고르거나 뺄 수 있습니다. 카카오톡·네이버톡톡은
+          같은 내용이 복사되니 열린 창에 붙여 넣으시면 됩니다.
+          {isResolved && !isOpen ? " 전화는 평일 09:00–18:00에 받습니다." : null}
         </p>
       </div>
       <span className="key-recap__seal" aria-hidden="true">

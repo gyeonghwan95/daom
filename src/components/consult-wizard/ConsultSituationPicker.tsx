@@ -28,7 +28,7 @@ export function ConsultSituationPicker({ pageTitle, className = "" }: ConsultSit
         가장 가까운 항목을 누르면 바로 이어서 연락처만 남기시면 됩니다.
       </p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-        {CONSULT_SITUATIONS.map((situation) => (
+        {CONSULT_SITUATIONS.filter((situation) => !situation.panelOnly).map((situation) => (
           <li key={situation.id}>
             <InquiryStartButton
               source="landing"

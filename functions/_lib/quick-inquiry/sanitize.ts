@@ -9,6 +9,20 @@ export function sanitizeText(input: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
+/** 문의 본문용 — 위와 같이 정리하되 줄바꿈은 살린다(메일에서 항목이 한 덩어리로 붙지 않게). 빈 줄은 한 줄까지만 */
+export function sanitizeMultiline(input: unknown, maxLen: number): string {
+  if (typeof input !== "string") return "";
+  return input
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .slice(0, maxLen);
+}
+
 export function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")

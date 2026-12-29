@@ -46,7 +46,7 @@ function buildPlainBody(
 ): string {
   return [
     "[홈페이지 신규 문의]",
-    `문의 내용: ${data.message}`,
+    `문의 내용:\n${data.message}`,
     `연락처: ${data.contact}`,
     `유입 페이지: ${data.pageTitle}`,
     `URL: ${data.pageUrl}`,

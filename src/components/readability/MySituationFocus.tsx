@@ -11,6 +11,7 @@ import {
   subscribeMySituations,
   toggleMySituation,
 } from "@/lib/my-situation/memory";
+import { setPageSituations } from "@/lib/my-situation/page";
 import { MY_SITUATIONS, situationsOfColumn, situationsOfRow, situationsOfSentence, type MySituationId } from "@/lib/my-situation/options";
 import { BODY_SKIP, bodyBlocks, readBlock, reducedMotion, revealInPanel, sentenceRange, unwrap } from "@/lib/readability/body-dom";
 import { splitSentences } from "@/lib/readability/key-lines";
@@ -154,6 +155,11 @@ export function MySituationFocus() {
         count: targets.filter((target) => isCounted(target) && target.ids.includes(id)).length,
       })).filter((chip) => chip.count > 0);
       if (!chips.length) return;
+      // 상담 창에서도 이 글의 상황을 이어서 고를 수 있게
+      setPageSituations(
+        pathname,
+        [...chips].sort((a, b) => b.count - a.count).slice(0, MAX_CHIPS).map((chip) => chip.id),
+      );
       host = document.createElement("div");
       host.className = "my-situation-slot";
       spot.before(host);

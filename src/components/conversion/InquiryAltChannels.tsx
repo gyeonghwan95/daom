@@ -89,18 +89,21 @@ export function AltChannelButton({
   placement,
   pageSlug = "",
   label,
+  copyText,
 }: {
   id: InquiryAltChannelId;
   placement: NaverSmartPlacePlacement;
   pageSlug?: string;
   /** 네이버 예약·지도 버튼 문구 바꾸기 */
   label?: string;
+  /** 카카오톡·네이버톡톡을 누를 때 복사할 첫 문장(없으면 페이지 주제별 예문) */
+  copyText?: string;
 }) {
   const { phone, kakao, naverTalk } = getContactInfo();
   const naverOn = isNaverSmartPlaceConfigured();
   const pathname = usePathname() ?? "/";
   const { status, launch } = useConsultChatLaunch();
-  const example = getConsultEmpathy(pathname).example;
+  const example = copyText || getConsultEmpathy(pathname).example;
 
     if (id === "phone" && phone) {
       const href = getPhoneHref(phone);
