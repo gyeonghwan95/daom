@@ -23,6 +23,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { answerBoxes } from "./lib/serp-cards.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const args = process.argv.slice(2);
@@ -96,20 +97,12 @@ function analyze(html) {
     return cur;
   };
   const firstOrganic = marks.find((m) => !NON_ORGANIC.test(m.name))?.at ?? Infinity;
-  // 2026-12-19: AI 브리핑 상자(abL_ 등 새 칸 이름)가 firstOrganic으로 잡혀 그 안의 출처를 놓쳤다.
-  // 출처는 첫 웹 결과 칸(urB_)까지 읽는다(lib/serp-cards.mjs와 같은 기준).
-  const aibCut = marks.find((m) => /^urB_/.test(m.name))?.at ?? firstOrganic;
-
-  // AI 브리핑 출처 — 첫 웹 결과 칸보다 앞에 있는 "sources" JSON
-  const aibSources = [];
-  for (const m of html.matchAll(/"sources":\[([\s\S]*?)\]\s*[,}]/g)) {
-    if (m.index > aibCut) break;
-    for (const s of m[1].matchAll(/"sourceName":"([^"]*)"[\s\S]*?"url":"(https?:[^"]+)"/g)) {
-      const e = entityOf(s[2]);
-      if (e) aibSources.push({ name: s[1], ...e });
-    }
-  }
-  const aibShown = /fds-aib/.test(html.slice(0, aibCut === Infinity ? html.length : aibCut));
+  // AI 브리핑·관련질문 출처는 lib/serp-cards.mjs와 같은 방식으로 칸마다 나눠 읽는다(2026-12-29)
+  const boxes = answerBoxes(html);
+  const toEntities = (box) => box.sources.map((x) => ({ name: x.name, ...entityOf(x.url) })).filter((x) => x.group);
+  const aibSources = toEntities(boxes.aib);
+  const relatedSources = toEntities(boxes.related);
+  const aibShown = boxes.aib.shown;
 
   // 플레이스·웹 결과 — 화면 순서대로
   const places = [];
@@ -142,7 +135,7 @@ function analyze(html) {
     const title = decodeHtml((near.match(/>([^<>]{6,80})</) || [])[1] || "").trim();
     organic.push({ rank: organic.length + 1, kind: e.kind, group: e.group, pages: e.page ? [e.page] : [], main: isDisplayUrl ? e.page : null, cardDoc: isCardDoc ? e.page : null, title, box });
   }
-  return { aibShown, aibSources, places, organic };
+  return { aibShown, aibSources, relatedSources, places, organic };
 }
 
 /** 카드에서 실제로 노출된 문서 — 카드 제목·주소 표시 링크(홈이어도 그대로), 없으면 예전 방식(주소 표시 → 사이트 이름 다음 첫 문서) */
@@ -200,6 +193,8 @@ for (const [i, q] of keywords.entries()) {
     aibSite: [...new Set(aibSite)],
     aibBlog,
     aibOthers: a.aibSources.filter((s) => !SITE.test(s.group) && s.group !== `blog:${BLOG_ID}`).map((s) => s.name).slice(0, 6),
+    relatedSite: [...new Set(a.relatedSources.filter((s) => SITE.test(s.group)).map((s) => s.page))],
+    relatedCount: a.relatedSources.length,
     webRank: site?.rank ?? null,
     webPages: sitePages,
     blogRank: blog?.rank ?? null,

@@ -3,7 +3,7 @@
  * 머리 검색어 1위 점검(2026-12-19).
  *
  * 검색어마다 네이버 모바일 화면을 카드 단위로 읽어 다음을 한 표로 낸다.
- *   1) 지도(플레이스) 순위, AI 브리핑 인용 여부와 인용된 다옴 문서
+ *   1) 지도(플레이스) 순위, AI 브리핑·관련질문이 출처로 쓴 다옴 문서와 네이버가 뽑아 간 소개 문장
  *   2) 웹 결과에서 다옴 사이트·블로그 카드의 위치(위에서 몇 번째 카드인지)와 실제로 뜬 문서
  *   3) 뜬 문서가 담당 문서와 같은지(의도 일치)
  *   4) 다옴보다 위에 있는 카드 목록 — 종류(사이트·블로그·카페·지식iN)·이름·제목·날짜
@@ -164,7 +164,10 @@ for (const [i, t] of targets.entries()) {
   const oursBlog = s.cards.filter((c) => c.ours && !c.oursSite);
   const firstOurs = s.cards.find((c) => c.ours);
   const above = firstOurs ? s.cards.filter((c) => c.pos < firstOurs.pos) : s.cards.slice(0, 10);
-  const aibOurs = [...new Set(s.aib.sources.filter((x) => x.source.kind === "site" && /xn--2j1br1na42lvxja38mk8r/.test(x.url)).map((x) => x.source.page))];
+  const isOurs = (x) => x.source.kind === "site" && /xn--2j1br1na42lvxja38mk8r/.test(x.url);
+  const aibOurs = [...new Set(s.aib.sources.filter(isOurs).map((x) => x.source.page))];
+  // 관련질문 칸: 출처 가운데 다옴 글과, 네이버가 그 글의 소개로 뽑아 간 문장
+  const relatedOurs = [...new Map(s.related.sources.filter(isOurs).map((x) => [x.source.page, { page: x.source.page, excerpt: x.excerpt }])).values()];
   const shownPage = oursSite[0]?.source.page ?? null;
   const row = {
     keyword: t.keyword,
@@ -176,6 +179,9 @@ for (const [i, t] of targets.entries()) {
     aibOurs,
     aibBlog: s.aib.sources.some((x) => x.source.group === "blog:law-yoon-91"),
     aibOthers: [...new Set(s.aib.sources.filter((x) => !/xn--2j1br1na42lvxja38mk8r/.test(x.url)).map((x) => x.name))].slice(0, 6),
+    relatedShown: s.related.shown,
+    relatedOurs,
+    relatedCount: { ours: s.related.sources.filter(isOurs).length, all: s.related.sources.length },
     firstPos: firstOurs?.pos ?? null,
     firstKind: firstOurs ? (firstOurs.oursSite ? "사이트" : "블로그") : null,
     sitePos: oursSite[0]?.pos ?? null,
@@ -193,6 +199,7 @@ for (const [i, t] of targets.entries()) {
   const bits = [
     row.placeRank ? `지도 ${row.placeRank}위` : `지도 밖(${row.placeCount}곳)`,
     row.aibOurs.length || row.aibBlog ? `AI브리핑 인용 ${row.aibOurs.join(",")}${row.aibBlog ? " +블로그" : ""}` : row.aibShown ? "AI브리핑 미인용" : "AI브리핑 없음",
+    row.relatedShown ? `관련질문 출처 ${row.relatedCount.all}건 중 다옴 ${row.relatedCount.ours}건` : "",
     row.sitePos ? `사이트 ${row.sitePos}번째 ${shownPage} (${row.intent})` : "사이트 1쪽 밖",
     row.blogCards.length ? `블로그 ${row.blogCards.map((b) => b.pos).join("·")}번째` : "",
     row.readiness ? `자질 ${row.readiness.score}/${row.readiness.total}` : "",
@@ -222,6 +229,10 @@ for (const r of rows) {
   md.push(`## ${r.keyword} — ${r.verdict}`, "");
   md.push(`- 담당 문서: ${r.target ?? "없음"}${r.shownPage ? ` · 실제로 뜬 다옴 문서: ${r.shownPage} (${r.intent})` : ""}`);
   if (r.aibShown) md.push(`- AI 브리핑: ${r.aibOurs.length ? `다옴 인용 ${r.aibOurs.join(", ")}` : "다옴 미인용"}${r.aibOthers.length ? ` · 다른 출처 ${r.aibOthers.join(", ")}` : ""}`);
+  if (r.relatedShown) {
+    md.push(`- 관련질문: 출처 ${r.relatedCount.all}건 중 다옴 ${r.relatedCount.ours}건`);
+    for (const x of r.relatedOurs) md.push(`  - ${x.page} — 네이버가 뽑은 소개: 「${x.excerpt.slice(0, 80)}」`);
+  }
   md.push(`- ${r.firstPos ? "다옴보다 위에 있는 카드" : "1쪽 카드(위에서 10개)"}:`);
   for (const a of r.above) md.push(`  - ${a.pos}. [${a.kind}${a.home ? "·홈" : ""}] ${a.name} — ${a.title || "(제목 없음)"}${a.date ? ` · ${a.date}` : ""}`);
   if (r.readiness) {

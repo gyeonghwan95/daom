@@ -145,6 +145,11 @@ function metaDescriptionFor(
   }
 }
 
+/** 네이버가 담당 페이지 대신 고른 페이지(2026-12-29 '부산 상속포기 법무사' 5번째)의 링크 글자를 담당 업무 이름으로 적는다 */
+const OWNER_LINK_LABELS: Record<string, string> = {
+  상속포기필요서류: "부산 상속포기 법무사 상담 안내",
+};
+
 function relatedLinksFor(spec: SeoLandingSpec): PageRelatedLink[] {
   const links: PageRelatedLink[] = [];
 
@@ -152,7 +157,7 @@ function relatedLinksFor(spec: SeoLandingSpec): PageRelatedLink[] {
   if (siteSlug) {
     links.push({
       href: serviceLinkPath(siteSlug),
-      label: `${spec.serviceName ?? "업무"} 상세`,
+      label: OWNER_LINK_LABELS[spec.slug] ?? `${spec.serviceName ?? "업무"} 상세`,
     });
   }
 

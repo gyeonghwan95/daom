@@ -75,7 +75,8 @@ export function buildPageTocItems(
   items.push({ id: "consultation-example", label: "상담 상황 예시" });
 
   for (const [index, section] of page.sections.entries()) {
-    if (!sectionHasVisibleContent(section)) continue;
+    // 목차보다 위에 먼저 그린 섹션은 목차에 다시 적지 않는다
+    if (section.lead || !sectionHasVisibleContent(section)) continue;
     items.push({ id: section.id ?? `section-${index}`, label: section.title });
   }
 

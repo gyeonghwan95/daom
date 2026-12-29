@@ -74,6 +74,33 @@ const RULES = [
     },
     "홈 소개 문단이 H1과 상황 선택판 사이에 없습니다(HomeHero)",
   ],
+  [
+    // 2026-12-29: 상속 담당 3쪽(src/data/seo/answer-first-paths.ts)은 본문 첫 섹션이 정리표·사무소 카드보다 먼저다
+    "answer-first-body-before-tools",
+    (d) => {
+      if (!/\bdata-answer-first\b/.test(d.main)) return false;
+      const firstSection = d.body.indexOf('class="readability-section ', d.h1End);
+      const tools = ["data-case-file", "data-office-profile"].map((m) => d.body.indexOf(m, d.h1End)).filter((i) => i >= 0);
+      return firstSection < 0 || tools.some((i) => i < firstSection);
+    },
+    "답변 우선 페이지인데 정리표나 사무소 카드가 본문 첫 섹션보다 먼저 나옵니다(answer-first-paths)",
+  ],
+  [
+    // 2026-12-29: 정리표를 본문 뒤로 옮기자 글 끝에 같은 기한 계산 상자가 다시 나온 적이 있다(reserveCaseFile)
+    "one-deadline-tool",
+    (d) => /\bdata-answer-first\b/.test(d.main) && d.main.includes("data-case-file") && d.main.includes("inline-deadline__form"),
+    "정리표가 있는 답변 우선 페이지에 기한 계산 상자가 한 번 더 나옵니다(reserveCaseFile)",
+  ],
+  [
+    // 2026-12-29: 부산 법무사를 찾는 글(src/data/seo/local-lead-paths.ts)의 첫 문장이 '부산이 아니어도…'라 네이버가 그 문장을 글 소개로 썼다
+    "local-lead-no-remote-note",
+    (d) => {
+      if (!d.localLead || d.mainStart < 0 || d.h1 < d.mainStart) return false;
+      const beforeH1 = d.body.slice(d.mainStart, d.h1);
+      return beforeH1.includes("부산이 아니어도") || beforeH1.includes("nationwide-region-chip");
+    },
+    "부산 법무사를 찾는 글인데 제목 앞에 전국·비대면 안내가 있습니다(local-lead-paths)",
+  ],
 ];
 
 /** 본문 없이 다른 주소로 넘기는 페이지·소유확인 파일은 검사하지 않는다 */
@@ -85,10 +112,12 @@ export function isContentPage(html) {
 
 /**
  * @param {string} html
- * @param {{ ignore?: string[] }} [options] 이 페이지에서 보지 않을 규칙(순위 잠금 페이지는 옛 순서를 그대로 둔다)
+ * @param {{ ignore?: string[], localLead?: boolean }} [options]
+ *   ignore: 이 페이지에서 보지 않을 규칙(순위 잠금 페이지는 옛 순서를 그대로 둔다)
+ *   localLead: 부산 법무사를 찾는 글(local-lead-paths)인지
  * @returns {{ rule: string, message: string }[]} 어긴 규칙 목록(없으면 빈 배열)
  */
-export function checkHtmlOrder(html, { ignore = [] } = {}) {
-  const layout = readLayout(html);
+export function checkHtmlOrder(html, { ignore = [], localLead = false } = {}) {
+  const layout = { ...readLayout(html), localLead };
   return RULES.filter(([rule, broken]) => !ignore.includes(rule) && broken(layout)).map(([rule, , message]) => ({ rule, message }));
 }

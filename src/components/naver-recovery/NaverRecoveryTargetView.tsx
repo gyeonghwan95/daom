@@ -20,6 +20,7 @@ import { PageGallery } from "@/components/media/PageGallery";
 import { ContentSection } from "@/components/readability";
 import { getContactInfo, getPhoneHref } from "@/lib/contact";
 import { buildServicePageSchema, buildWebPageSchema } from "@/lib/seo/json-ld";
+import { isAnswerFirstPath } from "@/data/seo/answer-first-paths";
 import type { NaverRecoveryTarget } from "@/lib/local-landing/naver-recovery-targets";
 import type { PageData } from "@/lib/pageData/types";
 import type {
@@ -36,7 +37,7 @@ import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
 import { ScrollTable } from "@/components/ui/ScrollTable";
-import { CaseFileHero } from "@/components/case-file/CaseFileHero";
+import { CaseFileHero, reserveCaseFile } from "@/components/case-file/CaseFileHero";
 type NaverRecoveryTargetViewProps = {
   page: PageData;
   target: NaverRecoveryTarget;
@@ -77,6 +78,18 @@ function serviceNameOf(metaTitle: string): string {
 export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetViewProps) {
   const { spec, owner } = target;
   const { phone, kakao } = getContactInfo();
+  // 답변 우선 페이지는 정리표·비용 안내를 본문 두 섹션 뒤로, 사무소 카드를 자주 묻는 질문 앞으로 내린다(2026-12-29)
+  const answerFirst = isAnswerFirstPath(page.path);
+  if (answerFirst) reserveCaseFile(page.path, owner.h1);
+  const consultTools = (
+    <>
+      <ConsultEmpathyLead />
+      <CaseFileHero path={page.path} title={owner.h1} />
+      {answerFirst ? null : <OfficeProfileCard path={page.path} />}
+      {/* 서두 비용 문의 안내 */}
+      <CostInquiryNote variant="intro" className="mt-5" />
+    </>
+  );
   const webPage = buildWebPageSchema({
     title: owner.metaTitle,
     description: owner.description,
@@ -94,7 +107,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
       <JsonLd data={webPage} />
       <JsonLd data={buildServicePageSchema(serviceNameOf(owner.metaTitle), page.path, owner.description)} />
       <FaqJsonLd faqs={spec.faqs} path={page.path} />
-      <article className="content-stack">
+      <article className="content-stack" data-answer-first={answerFirst || undefined}>
         <header>
           <p className="readability-hero__eyebrow">{spec.eyebrow}</p>
           <h1 className="page-title">{owner.h1}</h1>
@@ -106,11 +119,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
             ))}
           </div>
           <HeroTrustLine />
-          <ConsultEmpathyLead />
-          <CaseFileHero path={page.path} title={owner.h1} />
-          <OfficeProfileCard path={page.path} />
-          {/* 서두 비용 문의 안내 */}
-          <CostInquiryNote variant="intro" className="mt-5" />
+          {answerFirst ? null : consultTools}
           {spec.keyPoints ? (
             <div className="mt-5 rounded-xl border border-navy/10 bg-cream/50 px-4 py-3">
               <p className="text-sm font-semibold text-navy">{spec.keyPoints.title}</p>
@@ -158,6 +167,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
             </div>
           </ContentSection>
           <WorkRecordSlot path={page.path} index={sectionIndex} total={all.length} />
+          {answerFirst && sectionIndex === 1 ? <div>{consultTools}</div> : null}
           </Fragment>
         ))}
 
@@ -167,6 +177,8 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
 
         <PageTextCardFigure path={page.path} />
         <PageGallery path={page.path} />
+
+        {answerFirst ? <OfficeProfileCard path={page.path} /> : null}
 
         <CoreLandingEvidence path={page.path} excludeHrefs={collectSectionHrefs(spec.sections)} />
 

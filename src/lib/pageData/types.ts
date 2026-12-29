@@ -44,6 +44,8 @@ export type PageSection = {
   links?: PageRelatedLink[];
   /** 섹션 사진(사무소가 직접 찍은 관공서 사진 등) — public/ 경로, 4:3 */
   images?: { src: string; alt: string; caption: string }[];
+  /** 답변 우선 페이지(answer-first-paths)에서 도입 바로 뒤에 먼저 그릴 섹션. id를 함께 적는다 */
+  lead?: boolean;
 };
 
 export type PageFaqItem = {

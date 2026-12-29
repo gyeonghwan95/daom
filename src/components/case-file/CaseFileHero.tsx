@@ -7,6 +7,14 @@ import { getPeerPagePath, markCaseFileShown } from "@/lib/internal-links/peer-co
 import { CaseFileCard, type CaseFilePhoto } from "./CaseFileCard";
 
 /**
+ * 정리표를 본문 뒤쪽에 두는 화면(answer-first-paths)은 템플릿이 시작할 때 이 함수를 먼저 부른다.
+ * 뒤쪽 정리표보다 본문 끝(MainContactPhone)이 먼저 그려지는 일이 있어, 표시를 정리표에만 맡기면 기한 계산 상자가 한 번 더 나온다(2026-12-29).
+ */
+export function reserveCaseFile(path: string, title?: string): void {
+  if (resolveCaseFileKind(path, title)) markCaseFileShown();
+}
+
+/**
  * 업무 페이지 첫 화면의 '내 사건 정리표' 자리(서버) — 이 페이지에 맞는 업무가 없으면 아무것도 그리지 않는다.
  * 등기소 사진 파생본 주소는 여기서 골라 넘긴다(파생본 목록 JSON을 브라우저 번들에 싣지 않기 위해).
  * 그렸으면 표시해 두어, 본문의 기한 계산 상자(ArticleSummary·MainContactPhone)가 같은 계산을 다시 그리지 않게 한다.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:40:39.972Z",
+  "generatedAt": "2026-12-29T13:03:14.385Z",
   "siteUrl": "https://xn--2j1br1na42lvxja38mk8r.kr",
   "totalUrls": 1646,
   "format": "urlset",
@@ -1236,7 +1236,7 @@
   "subSitemaps": [
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-1-core.xml",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "filename": "tier-1-core.xml",
       "count": 62
     },
@@ -1254,7 +1254,7 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-4-regions.xml",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "filename": "tier-4-regions.xml",
       "count": 533
     },
@@ -1266,13 +1266,13 @@
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-6-keywords.xml",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "filename": "tier-6-keywords.xml",
       "count": 552
     },
     {
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/sitemaps/tier-7-blog.xml",
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-29",
       "filename": "tier-7-blog.xml",
       "count": 53
     },
@@ -1426,19 +1426,19 @@
       "path": "/부산상속법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-12-28"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산상속전문법무사",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%EC%A0%84%EB%AC%B8%EB%B2%95%EB%AC%B4%EC%82%AC",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산상속포기",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산성본변경",
@@ -1480,7 +1480,7 @@
       "path": "/부산한정승인",
       "tier": 1,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산한정후견",
@@ -3610,7 +3610,7 @@
       "path": "/부산법무사비교",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC%EB%B9%84%EA%B5%90",
-      "lastmod": null
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산법무사비대면상담",
@@ -3622,7 +3622,7 @@
       "path": "/부산법무사서류준비",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EB%B2%95%EB%AC%B4%EC%82%AC%EC%84%9C%EB%A5%98%EC%A4%80%EB%B9%84",
-      "lastmod": null
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산법무사수임료",
@@ -4384,7 +4384,7 @@
       "path": "/부산진구한정승인",
       "tier": 4,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8",
-      "lastmod": "2026-12-16"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/부산진등기소법무사",
@@ -9226,7 +9226,7 @@
       "path": "/상속포기필요서류",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0%ED%95%84%EC%9A%94%EC%84%9C%EB%A5%98",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/상속포기후다음순위확인",
@@ -10222,7 +10222,7 @@
       "path": "/중부산등기소법인등기",
       "tier": 6,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/%EC%A4%91%EB%B6%80%EC%82%B0%EB%93%B1%EA%B8%B0%EC%86%8C%EB%B2%95%EC%9D%B8%EB%93%B1%EA%B8%B0",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/중부산등기소부동산등기",
@@ -10636,19 +10636,19 @@
       "path": "/blog/busan-lawyer-consultation-documents",
       "tier": 7,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/blog/busan-lawyer-consultation-documents",
-      "lastmod": "2026-10-11"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/blog/busan-lawyer-jurisdiction-checklist",
       "tier": 7,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/blog/busan-lawyer-jurisdiction-checklist",
-      "lastmod": "2026-10-11"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/blog/busan-lawyer-recommend-office-consult",
       "tier": 7,
       "loc": "https://xn--2j1br1na42lvxja38mk8r.kr/blog/busan-lawyer-recommend-office-consult",
-      "lastmod": "2026-12-19"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/blog/busan-real-estate-registration-documents",

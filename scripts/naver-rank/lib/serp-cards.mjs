@@ -68,24 +68,59 @@ export function sourceOf(rawUrl) {
   return { kind: "site", group: `site:${host}`, host, page };
 }
 
+/** 화면을 data-slog-container 칸 단위로 나눈다 */
+function slogBoxes(html) {
+  const marks = [...html.matchAll(/data-slog-container="[^"]+"/g)];
+  return marks.map((m, i) => html.slice(m.index, marks[i + 1]?.index ?? html.length));
+}
+
+/** AI 답변의 출처. excerpt는 네이버가 그 글의 소개로 뽑아 간 문장이다 */
+function answerSources(html) {
+  const out = [];
+  for (const m of html.matchAll(/"sources":\[([\s\S]*?)\]\s*[,}]/g)) {
+    let from = 0;
+    for (const s of m[1].matchAll(/"sourceName":"([^"]*)"[\s\S]*?"url":"(https?:[^"]+)"/g)) {
+      const source = sourceOf(s[2]);
+      const excerpt = (m[1].slice(from, s.index).match(/"content":"((?:[^"\\]|\\.)*)"/) || [])[1] ?? "";
+      from = s.index + s[0].length;
+      if (source) out.push({ name: s[1], url: safeDecode(s[2].replace(/\\u002F/g, "/")), source, excerpt });
+    }
+  }
+  return out;
+}
+
+/**
+ * AI 브리핑과 관련질문을 따로 읽는다.
+ * 2026-10-22부터 관련질문이 별도 칸으로 나온 뒤 두 가지를 섞어 읽거나, 이미지 칸(urB_im…)이 앞에 오면
+ * 관련질문 출처를 통째로 놓쳤다(12-29 '부산법무사'). 그래서 칸마다 나눠 읽는다.
+ * @returns {{ aib: AnswerBox, related: AnswerBox }}
+ */
+export function answerBoxes(html) {
+  const aib = { shown: false, sources: [] };
+  const related = { shown: false, sources: [] };
+  for (const box of slogBoxes(html)) {
+    const isBrief = /fds-aib-header|fds-aib-answer/.test(box);
+    const sources = answerSources(box);
+    if (isBrief) {
+      aib.shown = true;
+      aib.sources.push(...sources);
+    } else if (sources.length && />관련질문</.test(box)) {
+      related.shown = true;
+      related.sources.push(...sources);
+    }
+  }
+  return { aib, related };
+}
+
 const KIND_LABEL = { w: "웹", b: "블로그", c: "카페", k: "지식iN" };
 
 /**
  * 화면의 결과 카드를 위에서부터 순서대로 돌려준다.
- * @returns {{ aib: {shown:boolean, sources:{name:string,url:string,source:object}[]}, places: string[], cards: object[] }}
+ * @returns {{ aib: AnswerBox, related: AnswerBox, places: string[], cards: object[] }}
+ *   AnswerBox = {shown:boolean, sources:{name:string,url:string,source:object,excerpt:string}[]}. related는 관련질문 칸이다.
  */
 export function parseSerp(html) {
-  // AI 브리핑: 첫 웹 결과 칸 앞의 "sources" JSON
-  const firstWeb = html.search(/data-slog-container="urB_/);
-  const head = firstWeb > 0 ? html.slice(0, firstWeb) : html;
-  const aibSources = [];
-  for (const m of head.matchAll(/"sources":\[([\s\S]*?)\]\s*[,}]/g)) {
-    for (const s of m[1].matchAll(/"sourceName":"([^"]*)"[\s\S]*?"url":"(https?:[^"]+)"/g)) {
-      const src = sourceOf(s[2]);
-      if (src) aibSources.push({ name: s[1], url: safeDecode(s[2].replace(/\\u002F/g, "/")), source: src });
-    }
-  }
-  const aibShown = /fds-aib/.test(head);
+  const { aib, related } = answerBoxes(html);
 
   const places = [];
   const cards = new Map();
@@ -153,7 +188,7 @@ export function parseSerp(html) {
     c.oursSite = c.source.kind === "site" && SITE_HOST.test(c.source.host);
     delete c.at;
   });
-  return { aib: { shown: aibShown, sources: aibSources }, places, cards: ordered };
+  return { aib, related, places, cards: ordered };
 }
 
 /** 사람이 읽는 한 줄 */

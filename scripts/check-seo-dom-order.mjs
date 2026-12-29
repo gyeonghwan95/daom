@@ -33,6 +33,15 @@ if (FROZEN.size < 100) {
   process.exit(1);
 }
 
+/** 제목 앞에 '부산이 아니어도…'를 두지 않는 글(local-lead-paths.ts) */
+const LOCAL_LEAD = new Set(
+  [...fs.readFileSync(path.join(process.cwd(), "src/data/seo/local-lead-paths.ts"), "utf8").matchAll(/^\s+"(\/[^"]*)",\r?$/gm)].map((m) => m[1]),
+);
+if (LOCAL_LEAD.size === 0) {
+  console.error("[seo-dom] local-lead-paths 목록을 읽지 못했습니다");
+  process.exit(1);
+}
+
 function listHtml(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
@@ -62,12 +71,15 @@ for (const file of listHtml(OUT)) {
   checked += 1;
   const page = path.relative(OUT, file).replaceAll("\\", "/").replace(/\.html$/, "");
   const ignore = FROZEN.has(`/${page}`) ? ["answer-before-related-links"] : [];
-  for (const { rule, message } of checkHtmlOrder(html, { ignore })) {
+  const localLead = LOCAL_LEAD.delete(`/${page}`);
+  for (const { rule, message } of checkHtmlOrder(html, { ignore, localLead })) {
     if (!broken.has(rule)) broken.set(rule, { message, pages: [] });
     broken.get(rule).pages.push(page);
   }
 }
 
+// 목록에만 있고 빌드에는 없는 글
+for (const page of LOCAL_LEAD) missing.push(page.slice(1));
 for (const name of missing) console.error(`[seo-dom] 대표 페이지 없음: /${name}`);
 for (const [rule, { message, pages }] of broken) {
   const more = pages.length > MAX_EXAMPLES ? ` 외 ${pages.length - MAX_EXAMPLES}쪽` : "";

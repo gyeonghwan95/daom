@@ -1,4 +1,8 @@
+import { CaseFileHero, reserveCaseFile } from "@/components/case-file/CaseFileHero";
+import { HeroContactButtons } from "@/components/cta/HeroContactButtons";
+import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
+import { isAnswerFirstPath } from "@/data/seo/answer-first-paths";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { encodePublicSrc } from "@/lib/encode-public-src";
@@ -109,12 +113,13 @@ type PageDataTemplateProps = {
   recommendationSource?: RecommendationSource;
 };
 
-function ExtraSections({ sections }: { sections: PageSection[] }) {
+/** lead 섹션은 답변 우선 페이지에서 도입 바로 뒤에 따로 그린다. id의 순번은 전체 목록 기준이라 목차와 어긋나지 않는다 */
+function ExtraSections({ sections, lead = false }: { sections: PageSection[]; lead?: boolean }) {
   if (sections.length === 0) return null;
 
   return (
     <>
-      {sections.map((section, index) => !sectionHasVisibleContent(section) ? null : (
+      {sections.map((section, index) => Boolean(section.lead) !== lead || !sectionHasVisibleContent(section) ? null : (
         <ContentSection
           key={`${section.title}-${index}`}
           id={section.id ?? `section-${index}`}
@@ -239,6 +244,8 @@ export function PageDataTemplate({
     page.slug !== "부산상속법무사" &&
     page.slug !== "부산상속포기" &&
     articleBodyParagraphs.length > 0;
+  const answerFirst = isAnswerFirstPath(page.path);
+  if (answerFirst) reserveCaseFile(page.path, page.h1);
   const costEstimatorKinds = getCostEstimatorKinds(page.path);
   const tocItems = buildPageTocItems(page, {
     hasDetailContent: Boolean(children),
@@ -279,7 +286,7 @@ export function PageDataTemplate({
     ) : null;
 
   return (
-    <article className="content-stack">
+    <article className="content-stack" data-answer-first={answerFirst || undefined}>
       <Breadcrumb items={page.breadcrumbs} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail
@@ -340,6 +347,15 @@ export function PageDataTemplate({
           />
         );
       })()}
+
+      {/* 답변 우선 페이지: 도입 → 검색한 질문의 답 → 상담 카드·정리표(2026-12-29) */}
+      {answerFirst ? (
+        <>
+          <ExtraSections sections={page.sections} lead />
+          <HeroContactButtons placement="page_hero" pageSlug={page.slug} />
+          <CaseFileHero path={page.path} title={page.h1} />
+        </>
+      ) : null}
 
       {heroAddon}
 
@@ -521,6 +537,8 @@ export function PageDataTemplate({
           <div className="mdx-content prose-measure">{children}</div>
         </ContentSection>
       ) : null}
+
+      {answerFirst ? <OfficeProfileCard path={page.path} /> : null}
 
       <CoreLandingEvidence path={page.path} />
 

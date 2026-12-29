@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkHtmlOrder, isContentPage } from "../scripts/lib/html-order-contract.mjs";
+import { isLocalLeadPath } from "../src/data/seo/local-lead-paths.ts";
 
 const page = ({ afterH1 = "<p>신고 기한은 3개월입니다.</p>", before = "", end = "", h1 = "<h1>부산 상속포기</h1>" } = {}) =>
   `<html><head></head><body>${before}<main id="main-content">${h1}${afterH1}</main><footer>주소</footer>${end}</body></html>`;
@@ -45,6 +46,24 @@ test("홈: 소개 문단이 상황 선택판 뒤로 밀리거나 빠지면 잡�
   assert.deepEqual(rules(page({ afterH1: `<p>한 문장</p>${intro}${picker}` })), []);
 });
 
+test("답변 우선 페이지: 정리표가 본문 첫 섹션보다 먼저면 잡고, 표시가 없는 페이지는 보지 않는다", () => {
+  const body = '<section class="readability-section section-anchor"><h2>상담은 어떻게 받나요?</h2></section>';
+  const tool = '<section class="case-file" data-case-file="inheritance"></section>';
+  const wrap = (inner) => `<p>답</p><div data-answer-first="true">${inner}</div>`;
+  assert.deepEqual(rules(page({ afterH1: wrap(tool + body) })), ["answer-first-body-before-tools"]);
+  assert.deepEqual(rules(page({ afterH1: wrap(body + tool) })), []);
+  assert.deepEqual(rules(page({ afterH1: `<p>답</p>${tool}${body}` })), []);
+});
+
+test("답변 우선 페이지에 정리표와 기한 계산 상자가 함께 나오면 잡는다", () => {
+  const body = '<section class="readability-section section-anchor"><h2>상담은 어떻게 받나요?</h2></section>';
+  const tool = '<section class="case-file" data-case-file="inheritance"></section>';
+  const deadline = '<form class="inline-deadline__form"></form>';
+  const wrap = (inner) => `<p>답</p><div data-answer-first="true">${inner}</div>`;
+  assert.deepEqual(rules(page({ afterH1: wrap(body + tool + deadline) })), ["one-deadline-tool"]);
+  assert.deepEqual(rules(page({ afterH1: wrap(body + deadline) })), []);
+});
+
 test("바닥글 먼저·H1 두 개·H1 없음·불러오는 중 문구를 잡는다", () => {
   assert.ok(rules(page({ before: "<footer>주소</footer>" })).includes("footer-after-main"));
   assert.ok(rules(page({ h1: "<h1>하나</h1><h1>둘</h1>" })).includes("single-h1"));
@@ -61,4 +80,23 @@ test("넘기기 전용 페이지는 건너뛰고, 색인 대상인데 H1이 없�
   assert.equal(isContentPage(`${robots}<main><p>이동</p></main>`), false);
   assert.equal(isContentPage("google-site-verification: x"), false);
   assert.equal(isContentPage("<main><p>H1 없음</p></main>"), true);
+});
+
+test("부산 법무사를 찾는 글은 제목 앞에 전국 안내가 있으면 잡고, 본문에 있거나 다른 글이면 통과한다(2026-12-29)", () => {
+  const note = "<p>부산이 아니어도 괜찮습니다.</p>";
+  const chip = '<span class="nationwide-region-chip">전 지역</span>';
+  const wrap = (before, after) => `<html><body><main>${before}<h1>부산 법무사 비교</h1><p>답</p>${after}</main><footer>주소</footer></body></html>`;
+  const run = (html, localLead) => checkHtmlOrder(html, { localLead }).map((v) => v.rule);
+  assert.deepEqual(run(wrap(note, ""), true), ["local-lead-no-remote-note"]);
+  assert.deepEqual(run(wrap(chip, ""), true), ["local-lead-no-remote-note"]);
+  assert.deepEqual(run(wrap("", note), true), []);
+  assert.deepEqual(run(wrap(note, ""), false), []);
+});
+
+test("제목 앞 전국 안내를 빼는 글 목록은 주소 표기가 달라도 같게 읽는다", () => {
+  assert.equal(isLocalLeadPath("/부산법무사비교"), true);
+  assert.equal(isLocalLeadPath(encodeURI("/부산법무사비교/")), true);
+  assert.equal(isLocalLeadPath("/부산법무사비용"), false);
+  assert.equal(isLocalLeadPath("/전국업무"), false);
+  assert.equal(isLocalLeadPath(undefined), false);
 });

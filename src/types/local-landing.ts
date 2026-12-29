@@ -103,6 +103,7 @@ export type LocalLandingPage = {
   relatedRegionLinks: { href: string; label: string }[];
   breadcrumbParent?: { href: string; label: string };
   extraPageSections?: {
+    id?: string;
     title: string;
     body: string;
     items?: string[];
@@ -110,6 +111,8 @@ export type LocalLandingPage = {
     links?: { href: string; label: string }[];
     /** 사무소가 직접 찍은 사진(관할 등기소·구청 등) */
     images?: { src: string; alt: string; caption: string }[];
+    /** 답변 우선 페이지에서 도입 바로 뒤에 먼저 그릴 섹션(id 필수) */
+    lead?: boolean;
   }[];
   /** 역세권 Entity 섹션 (기존 Host에만 추가, 신규 URL 아님) */
   stationSections?: {

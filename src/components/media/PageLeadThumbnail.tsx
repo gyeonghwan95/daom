@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getPageLeadPhoto } from "@/data/seo/page-lead-photos";
 import { getPageHeroThumbnail } from "@/data/seo/page-og-thumbnails";
+import { isLocalLeadPath } from "@/data/seo/local-lead-paths";
 import { LeadPhoto } from "@/components/media/LeadPhoto";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { shouldShowLeadNationwideNote } from "@/lib/nationwide/show-region-chip";
@@ -23,6 +24,7 @@ type PageLeadThumbnailProps = {
  * 페이지 시작 사진 — 글자 없는 넓은 실제 사진(제목은 바로 아래 H1이 보여 준다).
  * 아직 사진을 고르지 않은 새 페이지(npm run thumbnails:lead 전)는 문구가 든 4:3 썸네일을 그대로 쓴다.
  * 전국·비대면 가능 페이지에만 지역 무관 비용 문의 한 줄을 둔다.
+ * 부산 법무사를 찾는 글(local-lead-paths)에는 이 줄을 두지 않는다 — 네이버가 글 소개로 뽑아 가던 문장이다.
  * 서버 컴포넌트 — 1,500여 페이지 맵은 브라우저 번들에 넣지 않는다(next.config.ts alias).
  */
 export function PageLeadThumbnail({
@@ -35,7 +37,9 @@ export function PageLeadThumbnail({
   const photo = getPageLeadPhoto(path);
   if (!hero && !photo) return null;
   const showNote =
-    Boolean(hero) && (nationwide ?? shouldShowLeadNationwideNote(path, slug, serviceSlug));
+    Boolean(hero) &&
+    !isLocalLeadPath(path) &&
+    (nationwide ?? shouldShowLeadNationwideNote(path, slug, serviceSlug));
   return (
     <div className="page-lead-thumbnail mb-7 w-full md:mb-9">
       {/* data-vt-lead: 앞 페이지 카드 사진이 이 자리로 이어지는 전환 짝 */}

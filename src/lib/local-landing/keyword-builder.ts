@@ -256,6 +256,7 @@ export function buildKeywordHubPage(
     ctaDescription,
     extraPageSections: isInheritanceChampion
       ? [
+          inheritanceConsultGuideSection,
           {
             title: "지금 어떤 상황인가요?",
             body: "가까운 항목을 고르시면 필요한 서류와 접수 순서를 이어서 안내합니다.",
@@ -288,6 +289,9 @@ export function buildKeywordHubPage(
             ],
           },
           {
+            // 2026-12-29: 상담 방법과 함께 도입 바로 뒤에 먼저 보인다(answer-first-paths)
+            id: "where-and-when",
+            lead: true,
             title: "등기소·가정법원·취득세 기한 비교",
             body: "신청하는 곳과 기한이 서로 다릅니다. 상속인이 부산에 산다는 이유만으로 모든 절차가 부산 관할이 되지는 않습니다. 고인이 부산에 살았고 부동산이 서울에 있다면, 상속포기는 부산가정법원에 내고 상속등기는 서울 부동산이라도 부산의 등기소에서 접수할 수 있습니다.",
             table: {
@@ -431,7 +435,6 @@ export function buildKeywordHubPage(
               ],
             },
           },
-          inheritanceConsultGuideSection,
           {
             title: "진행에 필요한 기본정보와 비용 변수",
             body: `상담 전에는 사망일·상속인·부동산·채무 여부만 있으면 됩니다. 수임료는 상속인·부동산·포기·한정 병행·해외·미성년에 따라 달라지며 등록면허세·취득세·법원 수수료는 별도입니다. 사무소: ${officeLocation.fullAddress}.`,
