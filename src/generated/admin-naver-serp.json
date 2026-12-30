@@ -1,14 +1,14 @@
 {
   "summary": {
     "keywords": 357,
-    "aibShown": 85,
-    "aibCited": 25,
+    "aibShown": 83,
+    "aibCited": 24,
     "web1": 169,
-    "web2to5": 107,
+    "web2to5": 106,
     "mismatch": 88,
-    "absent": 65,
+    "absent": 66,
     "firstMeasuredAt": "2026-12-12T19:00:26.772Z",
-    "lastMeasuredAt": "2026-12-27T15:36:56.535Z"
+    "lastMeasuredAt": "2026-12-30T14:50:54.357Z"
   },
   "rows": [
     {
@@ -1967,24 +1967,20 @@
     },
     {
       "keyword": "부산 법무사",
-      "measuredAt": "2026-12-18T16:40:39.626Z",
-      "aib": "cited",
-      "aibPages": [
-        "/부산법무사상담",
-        "/부산역법무사",
-        "/중부산등기소법인등기"
-      ],
+      "measuredAt": "2026-12-30T14:50:54.357Z",
+      "aib": "none",
+      "aibPages": [],
       "aibBlog": false,
       "placeRank": null,
-      "webRank": 5,
-      "webPage": "/",
+      "webRank": null,
+      "webPage": null,
       "blogRank": null,
-      "owner": "/",
-      "intentMatch": true,
-      "top1": "bsajar.kabl.kr /index.do",
+      "owner": null,
+      "intentMatch": null,
+      "top1": null,
       "top1Own": false,
       "hasPrev": true,
-      "prevWebRank": 4
+      "prevWebRank": 5
     },
     {
       "keyword": "부산 법무사 무료 상담",
@@ -2988,17 +2984,17 @@
     },
     {
       "keyword": "부산 상속법무사",
-      "measuredAt": "2026-12-18T16:40:39.626Z",
-      "aib": "shown",
+      "measuredAt": "2026-12-30T14:50:54.357Z",
+      "aib": "none",
       "aibPages": [],
       "aibBlog": false,
       "placeRank": null,
       "webRank": null,
       "webPage": null,
       "blogRank": null,
-      "owner": "/부산상속법무사",
+      "owner": null,
       "intentMatch": null,
-      "top1": "지식iN kin",
+      "top1": null,
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": null
@@ -3107,7 +3103,7 @@
     },
     {
       "keyword": "부산 상속전문 법무사",
-      "measuredAt": "2026-12-27T06:58:51.145Z",
+      "measuredAt": "2026-12-30T14:50:54.357Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,

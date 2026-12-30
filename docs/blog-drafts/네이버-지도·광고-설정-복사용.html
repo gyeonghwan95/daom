@@ -1,11 +1,11 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>네이버 지도·광고 설정 복사용</title>
 <style>body{font:16px/1.75 "Malgun Gothic",sans-serif;color:#152a45;background:#f6f1e9;margin:0}main{max-width:820px;margin:auto;padding:28px 18px 80px}h1{font-size:26px;margin:0 0 6px}h2{font-size:21px;margin:44px 0 10px}.note{color:#4b5a6d;margin:0 0 8px}.part{background:#fff;border:1px solid #dccfbd;border-radius:12px;margin:12px 0;overflow:hidden}.bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#fbf8f3;border-bottom:1px solid #e8dfd2;position:sticky;top:0}button{min-height:44px;min-width:92px;border:0;border-radius:9px;background:#152a45;color:#fff;font-weight:700;cursor:pointer}button.ok{background:#23665c}.rich,.plain{padding:12px 18px}.plain{white-space:pre-wrap}.rich p{margin:0 0 12px}table{width:100%;border-collapse:collapse;background:#fff;margin:10px 0}td,th{border:1px solid #dccfbd;padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}th{background:#fbf8f3}</style>
 <main><h1>네이버 지도·광고 설정 복사용</h1><p class="note">2026-12-29 기준. 위에서부터 차례로 하시면 됩니다. 1번부터 3번까지는 돈이 들지 않습니다.</p>
-<h2>1. 블로그 이름 바꾸기 ('부산법무사' 자리)</h2>
+<h2>1. 블로그 이름 바꾸기 — 완료(12-30 확인), 소개글만 남음</h2>
 <p class="note">블로그 관리 → 기본 설정 → 블로그 정보</p>
 <table><tr><th>지금</th><td>부산 상속·등기 법무사 안윤정｜다옴법무사사무소</td></tr><tr><th>바꾼 뒤</th><td><b>부산 법무사 안윤정｜상속·등기 다옴법무사사무소</b></td></tr></table>
 <div class="part"><div class="bar"><strong>블로그명</strong><button data-copy="k1">복사</button></div><div id="k1" class="plain">부산 법무사 안윤정｜상속·등기 다옴법무사사무소</div></div>
-<div class="part"><div class="bar"><strong>소개글</strong><button data-copy="k2">복사</button></div><div id="k2" class="plain">부산 법무사 안윤정입니다. 해운대 센텀의 다옴법무사사무소에서 상속등기·상속포기·한정승인, 부동산등기·법인등기, 개인회생·파산을 직접 상담하고 진행합니다. 평일 09:00~18:00, 방문은 예약제입니다.</div></div>
+<div class="part"><div class="bar"><strong>소개글</strong><button data-copy="k2">복사</button></div><div id="k2" class="plain">부산 법무사 안윤정입니다. 부산 해운대구 센텀동로 200 다옴법무사사무소에서 상속등기·상속포기·한정승인, 부동산등기·법인등기, 개인회생·파산을 직접 상담하고 진행합니다. 평일 09:00~18:00, 010-4277-1279</div></div>
 <p class="note">왜: 12-29에 '부산법무사' 4번째로 나온 이의열 법무사 블로그는 하루 방문 22명, 이웃 27명입니다. 다옴 블로그는 44명, 827명으로 더 크지만 나오지 않습니다. 눈에 띄는 차이는 이름입니다. 그쪽은 「부산 법무사」로 시작하고, 다옴은 '부산'과 '법무사' 사이에 다른 말이 들어 있습니다.</p>
 <p class="note">글자 수는 지금 이름과 같습니다. 한 번 바꾼 뒤에는 결과를 볼 때까지 그대로 두세요. 바꾼다고 반드시 나온다는 뜻은 아닙니다.</p>
 <h2>2. 지도 대표 키워드 한 개 바꾸기</h2>
@@ -58,6 +58,6 @@
 법무사채용
 법무사사무원</div></div>
 <h2>5. 블로그 글과 지식iN</h2>
-<p class="note">같은 폴더의 '상속-원고-복사용.html'에 원고 4편과 지식iN 답변이 있습니다. 1편 예정일은 12-30(수)입니다.</p>
+<p class="note">같은 폴더의 '상속-원고-복사용.html'에 원고 4편과 지식iN 답변이 있습니다. 1편 예정일은 01-01(금)입니다.</p>
 </main>
 <script>document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const el=document.getElementById(b.dataset.copy);const s=getSelection(),r=document.createRange();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);let ok=false;if(el.className==='plain'){try{await navigator.clipboard.writeText(el.textContent);ok=true}catch{}}if(!ok)ok=document.execCommand('copy');s.removeAllRanges();b.textContent=ok?'복사됨':'직접 선택';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},2500)})</script></html>

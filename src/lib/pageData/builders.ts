@@ -130,21 +130,9 @@ function sectionsFromLocalLanding(page: LocalLandingPage): PageSection[] {
         ...(s.lead ? { id: s.id, lead: true } : {}),
       })),
     );
-    if (isInheritanceHub) {
-      // 상속 허브: extraPageSections(상황·비교·전문 판단) 중심으로 TOC를 짧게 유지
-      sections.push(
-        {
-          title: "비용이 달라지는 요소",
-          body: page.costGuide,
-          items: page.costFactors ?? page.precautions,
-        },
-        {
-          title: "법무사 의견",
-          body: page.lawyerOpinion,
-        },
-      );
-      return sections;
-    }
+    // 상속 허브: extraPageSections만 쓴다. 비용은 공과금 표(cost-intent-modules) 한 곳에서 다뤄
+    // '비용이 달라지는 요소'·'법무사 의견'을 붙이면 같은 말이 두세 번 나온다(2026-12-30).
+    if (isInheritanceHub) return sections;
     sections.push(
       {
         title: isRegistryHub

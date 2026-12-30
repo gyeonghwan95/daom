@@ -8,10 +8,8 @@ import type { ServiceFaq } from "@/types/service";
 export const busanInheritanceHubReviewedOn = "2026-12-25";
 export const busanInheritanceHubReviewedLabel = "2026년 12월 25일";
 
-/** 렌더용 추가 요약 — topic.summaryParagraphs와 중복되지 않게 짧게만 */
-export const championExtraSummaryParagraphs: string[] = [
-  "아래에 절차별로 내는 곳·기한·공과금을 표로 정리했습니다. 법무사가 맡는 일과 상속인이 직접 할 일도 나눠 두었습니다.",
-];
+/** 렌더용 추가 요약 — 본문을 예고하기만 하는 문단은 두지 않는다(2026-12-30) */
+export const championExtraSummaryParagraphs: string[] = [];
 
 /** whenNeeded는 keyword-topics 본편만 사용 (중복 추가 금지) */
 export const championExtraWhenNeeded: string[] = [];

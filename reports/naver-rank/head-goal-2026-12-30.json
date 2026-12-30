@@ -1,0 +1,1961 @@
+{
+  "measuredAt": "2026-12-30T14:48:59.714Z",
+  "source": "live",
+  "rows": [
+    {
+      "keyword": "부산 법무사",
+      "userListed": true,
+      "target": "/",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": true,
+      "relatedOurs": [
+        {
+          "page": "/부산법률상담",
+          "excerpt": "전화상담은 국번 없이 132, 방문·사이버 상담은 공단 공식 홈페이지에서 예약·이용 방법을 확인하세요. 공단 지부 운영시간은 공단 페이지가 기준입니다. 부산시청·부산고등법원 무료상"
+        },
+        {
+          "page": "/부산지방법원법무사",
+          "excerpt": "다옴법무사사무소는 부산 해운대 센텀에 있으며, 센텀, 해운대구 일대를 포함해 부산지방법원 접수 전 상담과 관련 신청서·첨부서류 작성 및 제출 대행을 지원합니다. 본 페이지는 공식"
+        },
+        {
+          "page": "/faq/how-to-book-consultation-faq",
+          "excerpt": "다옴법무사사무소는 부산 해운대구·센텀에서 상속등기·부동산등기·법인등기·개인회생·파산 등을 다루며, 의뢰인 상황에 맞춰 절차와 비용을 알기 쉽게 설명합니다. 서류로 확인한 내용을 바"
+        },
+        {
+          "page": "/중부산등기소법인등기",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        },
+        {
+          "page": "/부산법무사무소",
+          "excerpt": "부산에서 법무사 사무소(법무사무소·법무사 사무실)를 찾을 때는 사무소 주소·연락처·업무 범위·방문 방법을 먼저 확인하시는 경우가 많습니다. 등기·상속·법인·회생은 관할과 서류가 달"
+        },
+        {
+          "page": "/부산법무사비교",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        },
+        {
+          "page": "/blog/busan-lawyer-jurisdiction-checklist",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        }
+      ],
+      "relatedCount": {
+        "ours": 9,
+        "all": 12
+      },
+      "firstPos": null,
+      "firstKind": null,
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [],
+      "intent": null,
+      "cardCount": 9,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "부산지방법무사회",
+          "title": "부산 지방 법무사 회",
+          "date": "",
+          "home": false,
+          "url": "http://bsajar.kabl.kr/index.do"
+        },
+        {
+          "pos": 2,
+          "kind": "웹",
+          "name": "부산지방법원",
+          "title": "법률상담안내 - 변호사/ 법무사",
+          "date": "",
+          "home": false,
+          "url": "https://busan.scourt.go.kr/busan/civil_complaint/civil_03/civil_03_01/lawadvice_01.html"
+        },
+        {
+          "pos": 3,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 개인회생파산 전문 이장헌 법무사 1544-2347 - 법무사 이장헌사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/lawljhh8435"
+        },
+        {
+          "pos": 4,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 법무사 이의열의 따뜻한 법률 동행",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/calebeui"
+        },
+        {
+          "pos": 5,
+          "kind": "웹",
+          "name": "site:ilovelaw1.com",
+          "title": "부산 변호사",
+          "date": "",
+          "home": true,
+          "url": "https://ilovelaw1.com/"
+        },
+        {
+          "pos": 6,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기·상속·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        },
+        {
+          "pos": 7,
+          "kind": "웹",
+          "name": "법무법인 법승",
+          "title": "부산 변호사 | 법무 법인 법승 부산",
+          "date": "",
+          "home": false,
+          "url": "https://www.lawwin.co.kr/busan"
+        },
+        {
+          "pos": 8,
+          "kind": "카페",
+          "name": "해돌 해피돌싱/올드싱글/이혼카페/재혼/양육비/상간소송/소개팅",
+          "title": "부산법무 법인 변호사 상담 법률 사무소 선임 기준",
+          "date": "2026.09.01.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/move79/6186873?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6Im1vdmU3OSIsImFydGljbGVJZCI6NjE4Njg3MywiaXNzdWVkQXQiOjE3OTg2NDE1NjM4MTd9.3Q51VPMKHBC-WIQJV6Pb5l39MxcDj6hz4N78zN83wQ4"
+        },
+        {
+          "pos": 9,
+          "kind": "카페",
+          "name": "해돌 해피돌싱/올드싱글/이혼카페/재혼/양육비/상간소송/소개팅",
+          "title": "부산법무 법인 변호사 사무실 법률 상담 방법 안내",
+          "date": "2026.09.11.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/move79/6198708?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6Im1vdmU3OSIsImFydGljbGVJZCI6NjE5ODcwOCwiaXNzdWVkQXQiOjE3OTg2NDE1NjM4MTd9.RjqTNBUcWgc4GvFg95-ZN2I0mKD3143w7JmttxMHNyA"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 5,
+        "블로그 홈": 2,
+        "카페": 2
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 법무사 안윤정 | 다옴법무사사무소」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 법무사 안윤정」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(17,123자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 법무사 안윤정 | 다옴법무사사무소",
+        "h1": "부산 법무사 안윤정"
+      },
+      "verdict": "1쪽 밖"
+    },
+    {
+      "keyword": "부산법무사",
+      "userListed": true,
+      "target": "/",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": true,
+      "relatedOurs": [
+        {
+          "page": "/부산법률상담",
+          "excerpt": "전화상담은 국번 없이 132, 방문·사이버 상담은 공단 공식 홈페이지에서 예약·이용 방법을 확인하세요. 공단 지부 운영시간은 공단 페이지가 기준입니다. 부산시청·부산고등법원 무료상"
+        },
+        {
+          "page": "/부산지방법원법무사",
+          "excerpt": "다옴법무사사무소는 부산 해운대 센텀에 있으며, 센텀, 해운대구 일대를 포함해 부산지방법원 접수 전 상담과 관련 신청서·첨부서류 작성 및 제출 대행을 지원합니다. 본 페이지는 공식"
+        },
+        {
+          "page": "/faq/how-to-book-consultation-faq",
+          "excerpt": "다옴법무사사무소는 부산 해운대구·센텀에서 상속등기·부동산등기·법인등기·개인회생·파산 등을 다루며, 의뢰인 상황에 맞춰 절차와 비용을 알기 쉽게 설명합니다. 서류로 확인한 내용을 바"
+        },
+        {
+          "page": "/중부산등기소법인등기",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        },
+        {
+          "page": "/부산법무사무소",
+          "excerpt": "부산에서 법무사 사무소(법무사무소·법무사 사무실)를 찾을 때는 사무소 주소·연락처·업무 범위·방문 방법을 먼저 확인하시는 경우가 많습니다. 등기·상속·법인·회생은 관할과 서류가 달"
+        },
+        {
+          "page": "/부산법무사비교",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        },
+        {
+          "page": "/blog/busan-lawyer-jurisdiction-checklist",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        }
+      ],
+      "relatedCount": {
+        "ours": 9,
+        "all": 12
+      },
+      "firstPos": 8,
+      "firstKind": "사이트",
+      "sitePos": 8,
+      "shownPage": "/",
+      "siteCards": [
+        {
+          "pos": 8,
+          "page": "/",
+          "title": "부산 법무사 안윤정 | 다옴 법무사 사무소",
+          "date": ""
+        }
+      ],
+      "blogCards": [],
+      "intent": "담당",
+      "cardCount": 8,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "부산지방법무사회",
+          "title": "부산 지방 법무사 회",
+          "date": "",
+          "home": false,
+          "url": "http://bsajar.kabl.kr/index.do"
+        },
+        {
+          "pos": 2,
+          "kind": "웹",
+          "name": "부산지방법원",
+          "title": "법률상담안내 - 변호사/ 법무사",
+          "date": "",
+          "home": false,
+          "url": "https://busan.scourt.go.kr/busan/civil_complaint/civil_03/civil_03_01/lawadvice_01.html"
+        },
+        {
+          "pos": 3,
+          "kind": "웹",
+          "name": "부산지방법원",
+          "title": "법률상담안내 - 변호사/ 법무사 | 부산 가정법원",
+          "date": "",
+          "home": false,
+          "url": "https://busan.scourt.go.kr/bsfamily/civil/civil_03/lawadvice_01/index.html"
+        },
+        {
+          "pos": 4,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 법무사 이의열의 따뜻한 법률 동행",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/calebeui"
+        },
+        {
+          "pos": 5,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 개인회생파산 전문 이장헌 법무사 1544-2347 - 법무사 이장헌사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/lawljhh8435"
+        },
+        {
+          "pos": 6,
+          "kind": "웹",
+          "name": "site:ilovelaw1.com",
+          "title": "부산 변호사",
+          "date": "",
+          "home": true,
+          "url": "https://ilovelaw1.com/"
+        },
+        {
+          "pos": 7,
+          "kind": "웹",
+          "name": "법무법인 법승",
+          "title": "부산 변호사 | 법무 법인 법승 부산",
+          "date": "",
+          "home": false,
+          "url": "https://www.lawwin.co.kr/busan"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 5,
+        "블로그 홈": 2
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 법무사 안윤정 | 다옴법무사사무소」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 법무사 안윤정」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(17,123자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 법무사 안윤정 | 다옴법무사사무소",
+        "h1": "부산 법무사 안윤정"
+      },
+      "verdict": "8번째 카드"
+    },
+    {
+      "keyword": "부산 상속 법무사",
+      "userListed": true,
+      "target": "/부산상속법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": null,
+      "firstKind": null,
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [],
+      "intent": null,
+      "cardCount": 12,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속 전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOyDgeyGjSDrspXrrLTsgqw%3D"
+        },
+        {
+          "pos": 2,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 3,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 회생·파산, 상속 포기, 한정승인, 등기 전문 - 밝은미래 법무사 사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999"
+        },
+        {
+          "pos": 4,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기· 상속 ·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        },
+        {
+          "pos": 5,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "이문기 법무사 사무소 | 부산 회생·파산· 상속 ·등기",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/mnklee15"
+        },
+        {
+          "pos": 6,
+          "kind": "카페",
+          "name": "국내1위 다이어트 커뮤니티 씨씨앙(식단,운동,후기,헬스,체험단)",
+          "title": "부산 상속 포기 변호사 선임 전 비용 말고도 확인하셨나요?",
+          "date": "2026.10.29.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/cantsb/3675174?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6ImNhbnRzYiIsImFydGljbGVJZCI6MzY3NTE3NCwiaXNzdWVkQXQiOjE3OTg2NDIwMTk2NzZ9.bHUXHYfa4rO0xAU7CGQQCGc5Fk7p7b6hgp0wFf3M9mU"
+        },
+        {
+          "pos": 7,
+          "kind": "카페",
+          "name": "국내1위 다이어트 커뮤니티 씨씨앙(식단,운동,후기,헬스,체험단)",
+          "title": "부산상속 전문변호사 작성 < 상속 포기한정승인 자주묻는질문>",
+          "date": "2026.09.08.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/cantsb/3538601?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6ImNhbnRzYiIsImFydGljbGVJZCI6MzUzODYwMSwiaXNzdWVkQXQiOjE3OTg2NDIwMTk2NzZ9.88_72uAGafn3aJTpxHDoDAsj15X8_OB2KhYjLcYoICs"
+        },
+        {
+          "pos": 8,
+          "kind": "블로그",
+          "name": "엘로우덕",
+          "title": "부산 한정승인 상속 포기 법무사 상담 ' 법무사 박선미사무소' 추천합니다.",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/yellowd-uck/224512199550"
+        },
+        {
+          "pos": 9,
+          "kind": "블로그",
+          "name": "부산 회생·파산, 상속포기, 한정승인, 등기 전문",
+          "title": "부산상속 포기, 자녀가 모두 포기하면 손주도 포기해야 하나요?",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999/224515147016"
+        },
+        {
+          "pos": 10,
+          "kind": "블로그",
+          "name": "법무사이도형사무소 | 부산지방법원·가정법원 앞",
+          "title": "부산 상속 법무사 | 미성년 자녀 상속 등기· 상속 포기·한정승인, 특별대리인 필요할까요?",
+          "date": "2주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/lawldh1169/224520293209"
+        }
+      ],
+      "aboveByKind": {
+        "지식iN": 1,
+        "웹": 2,
+        "블로그 홈": 2,
+        "카페": 2,
+        "블로그": 3
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(20,186자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담",
+        "h1": "부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접 가려 드립니다"
+      },
+      "verdict": "1쪽 밖"
+    },
+    {
+      "keyword": "부산상속법무사",
+      "userListed": true,
+      "target": "/부산상속법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": null,
+      "firstKind": null,
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [],
+      "intent": null,
+      "cardCount": 12,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속 전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKw7IOB7IaN67KV66y07IKs"
+        },
+        {
+          "pos": 2,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 3,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 회생·파산, 상속 포기, 한정승인, 등기 전문 - 밝은미래 법무사 사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999"
+        },
+        {
+          "pos": 4,
+          "kind": "카페",
+          "name": "국내1위 다이어트 커뮤니티 씨씨앙(식단,운동,후기,헬스,체험단)",
+          "title": "부산 상속 포기 변호사 선임 전 비용 말고도 확인하셨나요?",
+          "date": "2026.10.29.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/cantsb/3675174?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6ImNhbnRzYiIsImFydGljbGVJZCI6MzY3NTE3NCwiaXNzdWVkQXQiOjE3OTg2NDIwMjkzMzZ9.NqqGxRTIDecYDuyKcENNpnM-Mq8xek8fx7hSCZ-ba0U"
+        },
+        {
+          "pos": 5,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기· 상속 ·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        },
+        {
+          "pos": 6,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "이문기 법무사 사무소 | 부산 회생·파산· 상속 ·등기",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/mnklee15"
+        },
+        {
+          "pos": 7,
+          "kind": "카페",
+          "name": "국내1위 다이어트 커뮤니티 씨씨앙(식단,운동,후기,헬스,체험단)",
+          "title": "부산상속 변호사, 부모님 재산 나누기 전 빚부터 확인하세요",
+          "date": "2026.11.17.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/cantsb/3729617?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6ImNhbnRzYiIsImFydGljbGVJZCI6MzcyOTYxNywiaXNzdWVkQXQiOjE3OTg2NDIwMjkzMzZ9.jN7TYhwO_AHDu3drao8-GK72B8PjIJB9zdsY1aJfCt8"
+        },
+        {
+          "pos": 8,
+          "kind": "블로그",
+          "name": "부산 회생·파산, 상속포기, 한정승인, 등기 전문",
+          "title": "부산상속 포기, 자녀가 모두 포기하면 손주도 포기해야 하나요?",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999/224515147016"
+        },
+        {
+          "pos": 9,
+          "kind": "블로그",
+          "name": "엘로우덕",
+          "title": "부산 한정승인 상속 포기 법무사 상담 ' 법무사 박선미사무소' 추천합니다.",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/yellowd-uck/224512199550"
+        },
+        {
+          "pos": 10,
+          "kind": "블로그",
+          "name": "법무사이도형사무소 | 부산지방법원·가정법원 앞",
+          "title": "부산 지방법원·가정법원 앞 법무사 , 전화상담부터 방문까지 이렇게 진행합니다 | 상속 포기·한정....",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/lawldh1169/224509964779"
+        }
+      ],
+      "aboveByKind": {
+        "지식iN": 1,
+        "웹": 2,
+        "블로그 홈": 2,
+        "카페": 2,
+        "블로그": 3
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(20,186자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담",
+        "h1": "부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접 가려 드립니다"
+      },
+      "verdict": "1쪽 밖"
+    },
+    {
+      "keyword": "부산 법무사 상속",
+      "userListed": true,
+      "target": "/부산상속법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": true,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [
+        ""
+      ],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": 7,
+      "firstKind": "사이트",
+      "sitePos": 7,
+      "shownPage": "/",
+      "siteCards": [
+        {
+          "pos": 7,
+          "page": "/",
+          "title": "부산 법무사 안윤정 | 다옴 법무사 사무소",
+          "date": ""
+        }
+      ],
+      "blogCards": [],
+      "intent": "허용",
+      "cardCount": 11,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 2,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "법무사 허성엽사무소 오시는 길",
+          "date": "",
+          "home": false,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/TFQ7m"
+        },
+        {
+          "pos": 3,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": false,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/home"
+        },
+        {
+          "pos": 4,
+          "kind": "웹",
+          "name": "법무법인 영웅 상속센터",
+          "title": "부산 상속 전문변호사｜ 상속 포기 한정승인 - 법무 법인 영웅",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--6l3bu5e0by8b596e.com/"
+        },
+        {
+          "pos": 5,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속 전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOuyleustOyCrCDsg4Hsho0%3D"
+        },
+        {
+          "pos": 6,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속 전문 법무사 추천 바랍니다",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/495646935?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOuyleustOyCrCDsg4Hsho0%3D"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 4,
+        "지식iN": 2
+      },
+      "readiness": {
+        "score": 11,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담」"
+          },
+          {
+            "ok": false,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(20,186자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담",
+        "h1": "부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접 가려 드립니다"
+      },
+      "verdict": "7번째 카드"
+    },
+    {
+      "keyword": "부산 상속전문 법무사",
+      "userListed": true,
+      "target": "/부산상속전문법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": 9,
+      "firstKind": "블로그",
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [
+        {
+          "pos": 9,
+          "title": "부산 상속 등기 법무사 ｜아버지 상속 등기를 안 한 채 어머니도 돌아가셨다면? 재 상속 등기 절차",
+          "date": "17시간 전"
+        }
+      ],
+      "intent": null,
+      "cardCount": 13,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "법무법인 영웅 상속센터",
+          "title": "부산상속전문 변호사｜ 상속 포기 한정승인 - 법무 법인 영웅",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--6l3bu5e0by8b596e.com/"
+        },
+        {
+          "pos": 2,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속전문 법무사 추천 바랍니다",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/495646935?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOyDgeyGjeyghOusuCDrspXrrLTsgqw%3D"
+        },
+        {
+          "pos": 3,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOyDgeyGjeyghOusuCDrspXrrLTsgqw%3D"
+        },
+        {
+          "pos": 4,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 5,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 회생·파산, 상속 포기, 한정승인, 등기 전문 - 밝은미래 법무사 사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999"
+        },
+        {
+          "pos": 6,
+          "kind": "웹",
+          "name": "법무법인 예인",
+          "title": "부산 상속 포기 변호사",
+          "date": "",
+          "home": false,
+          "url": "https://yeinlaw.com/%EB%B6%80%EC%82%B0-%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0-%EB%B3%80%ED%98%B8%EC%82%AC"
+        },
+        {
+          "pos": 7,
+          "kind": "웹",
+          "name": "법무법인 예인",
+          "title": "부산 상속 재산분할 변호사",
+          "date": "",
+          "home": false,
+          "url": "https://yeinlaw.com/%EB%B6%80%EC%82%B0-%EC%83%81%EC%86%8D%EC%9E%AC%EC%82%B0%EB%B6%84%ED%95%A0-%EB%B3%80%ED%98%B8%EC%82%AC"
+        },
+        {
+          "pos": 8,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기· 상속 ·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 5,
+        "지식iN": 2,
+        "블로그 홈": 1
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속전문 법무사 안윤정｜업무범위·처리 기록·맡기기 전 비교 기준」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속전문 법무사 안윤정, 맡기기 전에 확인할 업무범위와 기준」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(13,435자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속전문 법무사 안윤정｜업무범위·처리 기록·맡기기 전 비교 기준",
+        "h1": "부산 상속전문 법무사 안윤정, 맡기기 전에 확인할 업무범위와 기준"
+      },
+      "verdict": "9번째 카드"
+    },
+    {
+      "keyword": "부산 상속법무사",
+      "userListed": false,
+      "target": "/부산상속법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": null,
+      "firstKind": null,
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [],
+      "intent": null,
+      "cardCount": 12,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속 전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOyDgeyGjeuyleustOyCrA%3D%3D"
+        },
+        {
+          "pos": 2,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 3,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 회생·파산, 상속 포기, 한정승인, 등기 전문 - 밝은미래 법무사 사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999"
+        },
+        {
+          "pos": 4,
+          "kind": "카페",
+          "name": "국내1위 다이어트 커뮤니티 씨씨앙(식단,운동,후기,헬스,체험단)",
+          "title": "부산 상속 포기 변호사 선임 전 비용 말고도 확인하셨나요?",
+          "date": "2026.10.29.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/cantsb/3675174?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6ImNhbnRzYiIsImFydGljbGVJZCI6MzY3NTE3NCwiaXNzdWVkQXQiOjE3OTg2NDIwNjY2NDR9.d1lm-mT2-8b0metTAeTYtq1n2kwiHJJYfZ6mlamT_dE"
+        },
+        {
+          "pos": 5,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기· 상속 ·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        },
+        {
+          "pos": 6,
+          "kind": "카페",
+          "name": "국내1위 다이어트 커뮤니티 씨씨앙(식단,운동,후기,헬스,체험단)",
+          "title": "부산상속 변호사, 부모님 재산 나누기 전 빚부터 확인하세요",
+          "date": "2026.11.17.",
+          "home": false,
+          "url": "https://m.cafe.naver.com/cantsb/3729617?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1zZWFyY2gtY2FmZS1wcg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiY2FmZVVybCI6ImNhbnRzYiIsImFydGljbGVJZCI6MzcyOTYxNywiaXNzdWVkQXQiOjE3OTg2NDIwNjY2NDV9.Tsmyuin4rJIxejoOGJDGYRhEsR6sxfWe8tDbIlNwuTo"
+        },
+        {
+          "pos": 7,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "이문기 법무사 사무소 | 부산 회생·파산· 상속 ·등기",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/mnklee15"
+        },
+        {
+          "pos": 8,
+          "kind": "블로그",
+          "name": "부산 회생·파산, 상속포기, 한정승인, 등기 전문",
+          "title": "부산상속 포기, 자녀가 모두 포기하면 손주도 포기해야 하나요?",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999/224515147016"
+        },
+        {
+          "pos": 9,
+          "kind": "블로그",
+          "name": "엘로우덕",
+          "title": "부산 한정승인 상속 포기 법무사 상담 ' 법무사 박선미사무소' 추천합니다.",
+          "date": "3주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/yellowd-uck/224512199550"
+        },
+        {
+          "pos": 10,
+          "kind": "블로그",
+          "name": "부산개인회생 전문 법무사 노원우 사무소",
+          "title": "부산 법무사 , 상속 인 중 일본인 또는 재외국민이 있다면? 상속 등기시 꼭 알아야 할 4가지",
+          "date": "2주 전",
+          "home": false,
+          "url": "https://m.blog.naver.com/badalaw119/224524673800"
+        }
+      ],
+      "aboveByKind": {
+        "지식iN": 1,
+        "웹": 2,
+        "블로그 홈": 2,
+        "카페": 2,
+        "블로그": 3
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(20,186자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속 법무사 안윤정｜상속등기·상속포기·한정승인 직접 상담",
+        "h1": "부산 상속 법무사 상담, 등기·포기·한정승인 중 무엇이 필요한지부터 직접 가려 드립니다"
+      },
+      "verdict": "1쪽 밖"
+    },
+    {
+      "keyword": "부산 상속 전문 법무사",
+      "userListed": false,
+      "target": "/부산상속전문법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": 9,
+      "firstKind": "블로그",
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [
+        {
+          "pos": 9,
+          "title": "부산 상속 등기 법무사 ｜아버지 상속 등기를 안 한 채 어머니도 돌아가셨다면? 재 상속 등기 절차",
+          "date": "17시간 전"
+        }
+      ],
+      "intent": null,
+      "cardCount": 12,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "법무법인 영웅 상속센터",
+          "title": "부산상속전문 변호사｜ 상속 포기 한정승인 - 법무 법인 영웅",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--6l3bu5e0by8b596e.com/"
+        },
+        {
+          "pos": 2,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속전문 법무사 추천 바랍니다",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/495646935?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOyDgeyGjSDsoITrrLgg67KV66y07IKs"
+        },
+        {
+          "pos": 3,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKwIOyDgeyGjSDsoITrrLgg67KV66y07IKs"
+        },
+        {
+          "pos": 4,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 5,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 회생·파산, 상속 포기, 한정승인, 등기 전문 - 밝은미래 법무사 사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999"
+        },
+        {
+          "pos": 6,
+          "kind": "웹",
+          "name": "법무법인 예인",
+          "title": "부산 상속 재산분할 변호사",
+          "date": "",
+          "home": false,
+          "url": "https://yeinlaw.com/%EB%B6%80%EC%82%B0-%EC%83%81%EC%86%8D%EC%9E%AC%EC%82%B0%EB%B6%84%ED%95%A0-%EB%B3%80%ED%98%B8%EC%82%AC"
+        },
+        {
+          "pos": 7,
+          "kind": "웹",
+          "name": "법무법인 예인",
+          "title": "부산 상속 포기 변호사",
+          "date": "",
+          "home": false,
+          "url": "https://yeinlaw.com/%EB%B6%80%EC%82%B0-%EC%83%81%EC%86%8D%ED%8F%AC%EA%B8%B0-%EB%B3%80%ED%98%B8%EC%82%AC"
+        },
+        {
+          "pos": 8,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기· 상속 ·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 5,
+        "지식iN": 2,
+        "블로그 홈": 1
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속전문 법무사 안윤정｜업무범위·처리 기록·맡기기 전 비교 기준」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속전문 법무사 안윤정, 맡기기 전에 확인할 업무범위와 기준」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(13,435자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속전문 법무사 안윤정｜업무범위·처리 기록·맡기기 전 비교 기준",
+        "h1": "부산 상속전문 법무사 안윤정, 맡기기 전에 확인할 업무범위와 기준"
+      },
+      "verdict": "9번째 카드"
+    },
+    {
+      "keyword": "부산상속전문법무사",
+      "userListed": true,
+      "target": "/부산상속전문법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": 9,
+      "firstKind": "블로그",
+      "sitePos": null,
+      "shownPage": null,
+      "siteCards": [],
+      "blogCards": [
+        {
+          "pos": 9,
+          "title": "부산 상속 등기 법무사 ｜아버지 상속 등기를 안 한 채 어머니도 돌아가셨다면? 재 상속 등기 절차",
+          "date": "17시간 전"
+        }
+      ],
+      "intent": null,
+      "cardCount": 13,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "법무법인 영웅 상속센터",
+          "title": "부산상속전문 변호사｜ 상속 포기 한정승인 - 법무 법인 영웅",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--6l3bu5e0by8b596e.com/"
+        },
+        {
+          "pos": 2,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속전문 법무사 추천 바랍니다",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/495646935?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKw7IOB7IaN7KCE66y467KV66y07IKs"
+        },
+        {
+          "pos": 3,
+          "kind": "지식iN",
+          "name": "네이버 지식iN",
+          "title": "부산 상속전문 변호사나 법무 법인 공유 좀",
+          "date": "",
+          "home": false,
+          "url": "https://m.kin.naver.com/qna/dirs/60220/docs/474774749?enc=utf8&kinsrch_src=m_nx_urb&qb=67aA7IKw7IOB7IaN7KCE66y467KV66y07IKs"
+        },
+        {
+          "pos": 4,
+          "kind": "웹",
+          "name": "부산 한정승인 법무사허성엽사무소",
+          "title": "부산 상속 포기·한정승인 법무사 허성엽",
+          "date": "",
+          "home": true,
+          "url": "https://www.xn--v92ba17hy9ha11fjsf8zu50b.com/"
+        },
+        {
+          "pos": 5,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "부산 회생·파산, 상속 포기, 한정승인, 등기 전문 - 밝은미래 법무사 사무소 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/kimys9999"
+        },
+        {
+          "pos": 6,
+          "kind": "웹",
+          "name": "법무법인 예인",
+          "title": "부산 상속 재산분할 변호사",
+          "date": "",
+          "home": false,
+          "url": "https://yeinlaw.com/%EB%B6%80%EC%82%B0-%EC%83%81%EC%86%8D%EC%9E%AC%EC%82%B0%EB%B6%84%ED%95%A0-%EB%B3%80%ED%98%B8%EC%82%AC"
+        },
+        {
+          "pos": 7,
+          "kind": "웹",
+          "name": "법무법인 예인",
+          "title": "부산 상속 변호사",
+          "date": "",
+          "home": false,
+          "url": "https://yeinlaw.com/%EB%B6%80%EC%82%B0-%EC%83%81%EC%86%8D-%EB%B3%80%ED%98%B8%EC%82%AC"
+        },
+        {
+          "pos": 8,
+          "kind": "웹",
+          "name": "법무사 오병욱",
+          "title": "법무사 오병욱 | 부산 연제구 법원 앞 등기· 상속 ·개인회생·민사집행",
+          "date": "",
+          "home": true,
+          "url": "http://xn--v92b7ygf69l9pihya.kr/"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 5,
+        "지식iN": 2,
+        "블로그 홈": 1
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 상속전문 법무사 안윤정｜업무범위·처리 기록·맡기기 전 비교 기준」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 상속전문 법무사 안윤정, 맡기기 전에 확인할 업무범위와 기준」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(13,435자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 상속전문 법무사 안윤정｜업무범위·처리 기록·맡기기 전 비교 기준",
+        "h1": "부산 상속전문 법무사 안윤정, 맡기기 전에 확인할 업무범위와 기준"
+      },
+      "verdict": "9번째 카드"
+    },
+    {
+      "keyword": "센텀 법무사",
+      "userListed": false,
+      "target": "/센텀법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": 1,
+      "firstKind": "사이트",
+      "sitePos": 1,
+      "shownPage": "/",
+      "siteCards": [
+        {
+          "pos": 1,
+          "page": "/",
+          "title": "부산 법무사 안윤정 | 다옴 법무사 사무소",
+          "date": ""
+        },
+        {
+          "pos": 2,
+          "page": "/센텀법무사",
+          "title": "센텀 법무사 | 법인설립·임원변경·등기 상담",
+          "date": "1주 전"
+        }
+      ],
+      "blogCards": [
+        {
+          "pos": 5,
+          "title": "부산 법무사 추천｜아파트 매매 잔금일, 은행 지정 법무사 를 꼭 이용해야 할까?",
+          "date": "1주 전"
+        },
+        {
+          "pos": 6,
+          "title": "부산 소액소송 법무사 ｜소장 작성 비용과 인지대·송달료, 얼마가 필요할까?",
+          "date": "2주 전"
+        },
+        {
+          "pos": 7,
+          "title": "부산 법인등기 법무사 ｜사내이사를 2명에서 3명으로 늘린다면? 이사회 구성과 변경등기",
+          "date": "3주 전"
+        }
+      ],
+      "intent": "허용",
+      "cardCount": 12,
+      "above": [],
+      "aboveByKind": {},
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「센텀 법무사 | 법인설립·임원변경·등기 상담」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「센텀 법무사, 법인설립·임원변경·본점이전을 어디서부터 볼까」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(10,581자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "센텀 법무사 | 법인설립·임원변경·등기 상담",
+        "h1": "센텀 법무사, 법인설립·임원변경·본점이전을 어디서부터 볼까"
+      },
+      "verdict": "1위"
+    },
+    {
+      "keyword": "부산 부동산 법무사",
+      "userListed": false,
+      "target": "/부산부동산등기",
+      "placeRank": 2,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": false,
+      "relatedOurs": [],
+      "relatedCount": {
+        "ours": 0,
+        "all": 0
+      },
+      "firstPos": 1,
+      "firstKind": "사이트",
+      "sitePos": 1,
+      "shownPage": "/부산등기법무사",
+      "siteCards": [
+        {
+          "pos": 1,
+          "page": "/부산등기법무사",
+          "title": "부산 등기 법무사 | 부동산 ·상속·법인등기 상담",
+          "date": "3일 전"
+        },
+        {
+          "pos": 2,
+          "page": "/부산등기법무사추천",
+          "title": "부산 등기 법무사 추천｜선택 기준·상담 전 확인사항",
+          "date": "2주 전"
+        },
+        {
+          "pos": 13,
+          "page": "/",
+          "title": "부산 법무사 안윤정 | 다옴 법무사 사무소",
+          "date": ""
+        }
+      ],
+      "blogCards": [
+        {
+          "pos": 6,
+          "title": "부산 법무사 ｜아파트 매매 잔금을 지급했는데 등기를 거부한다면? 소유권이전등기청구소송",
+          "date": "5일 전"
+        },
+        {
+          "pos": 9,
+          "title": "부산 법무사 추천｜아파트 매매 잔금일, 은행 지정 법무사 를 꼭 이용해야 할까?",
+          "date": "1주 전"
+        },
+        {
+          "pos": 10,
+          "title": "부산 법인 부동산 등기 법무사 ｜법인 명의로 상가를 매수한다면? 소유권이전등기 전 확인할 것",
+          "date": "4주 전"
+        }
+      ],
+      "intent": "불일치",
+      "cardCount": 15,
+      "above": [],
+      "aboveByKind": {},
+      "readiness": {
+        "score": 11,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「부산 부동산등기 법무사｜잔금·말소·소유권이전 순서를 맞추려면」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「부산 부동산등기 법무사, 매매·증여 이전 순서 정리」"
+          },
+          {
+            "ok": false,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(12,288자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "부산 부동산등기 법무사｜잔금·말소·소유권이전 순서를 맞추려면",
+        "h1": "부산 부동산등기 법무사, 매매·증여 이전 순서 정리"
+      },
+      "verdict": "1위"
+    },
+    {
+      "keyword": "해운대 법무사",
+      "userListed": false,
+      "target": "/해운대법무사",
+      "placeRank": null,
+      "placeCount": 5,
+      "aibShown": false,
+      "aibOurs": [],
+      "aibBlog": false,
+      "aibOthers": [],
+      "relatedShown": true,
+      "relatedOurs": [
+        {
+          "page": "/상속인이여러지역에있는경우",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        },
+        {
+          "page": "/오래된상속토지정리",
+          "excerpt": "부산이 아니어도 괜찮습니다. 대부분의 업무는 방문 없이 전국 어디서나 진행합니다. 맡길지 정하기 전에 비용만 먼저 편하게 물어보세요."
+        },
+        {
+          "page": "/부산법무사",
+          "excerpt": "네이버 방문자 후기 5.0(14건) · 해운대 센텀 사무소 · 대한법무사협회장 표창 · 대표 법무사가 직접 진행 · 평일 09:00–18:00 상담 자격 확인 지금 무엇을 해야 할"
+        },
+        {
+          "page": "/부산법률상담",
+          "excerpt": "네이버예약 네이버지도 안윤정 법무사는 누구일까? › 다옴법무사사무소 안윤정 법무사 · 부산 해운대·센텀 업무범위 안내 이 사무소는 소송대리, 형사변호, 협상대리, 포괄적 법률의견"
+        }
+      ],
+      "relatedCount": {
+        "ours": 4,
+        "all": 6
+      },
+      "firstPos": 3,
+      "firstKind": "사이트",
+      "sitePos": 3,
+      "shownPage": "/송정동법무사",
+      "siteCards": [
+        {
+          "pos": 3,
+          "page": "/송정동법무사",
+          "title": "해운대 송정동 법무사 | 송정해수욕장·청사포 주택·숙박",
+          "date": "1주 전"
+        },
+        {
+          "pos": 4,
+          "page": "/해운대법무사",
+          "title": "해운대 법무사 ｜ 해운대 구 센텀·재송·반여 상속·부동산·법인등기",
+          "date": "1주 전"
+        }
+      ],
+      "blogCards": [
+        {
+          "pos": 7,
+          "title": "부산 법무사 해운대 구 구정정책자문위원회 참석 후기｜2027 해운대 다움 업무계획을 살펴보다",
+          "date": "2026.11.25."
+        }
+      ],
+      "intent": "불일치",
+      "cardCount": 12,
+      "above": [
+        {
+          "pos": 1,
+          "kind": "웹",
+          "name": "법무법인 대한중앙 해운대 사무소",
+          "title": "부산 해운대 변호사 추천 - 법무 법인 대한중앙",
+          "date": "",
+          "home": true,
+          "url": "https://www.daehanlaw.com/"
+        },
+        {
+          "pos": 2,
+          "kind": "블로그 홈",
+          "name": "네이버 블로그",
+          "title": "해운대 개인회생 및 파산 전문 법무사 김승암 - 해운대 개인회생 파산 블로그",
+          "date": "",
+          "home": false,
+          "url": "https://m.blog.naver.com/linduheng"
+        }
+      ],
+      "aboveByKind": {
+        "웹": 1,
+        "블로그 홈": 1
+      },
+      "readiness": {
+        "score": 12,
+        "total": 12,
+        "checks": [
+          {
+            "ok": true,
+            "label": "색인 허용(robots)"
+          },
+          {
+            "ok": true,
+            "label": "canonical이 자기 주소"
+          },
+          {
+            "ok": true,
+            "label": "제목에 검색어 낱말 모두 — 「해운대 법무사｜해운대구 센텀·재송·반여 상속·부동산·법인등기」"
+          },
+          {
+            "ok": true,
+            "label": "제목이 검색어(또는 앞 두 낱말)로 시작"
+          },
+          {
+            "ok": true,
+            "label": "H1에 검색어 낱말 모두 — 「해운대 법무사, 해운대구에서 어떤 업무를 맡길 수 있을까요?」"
+          },
+          {
+            "ok": true,
+            "label": "설명(description)에 검색어 낱말 모두"
+          },
+          {
+            "ok": true,
+            "label": "H1 바로 뒤 앞쪽 문단이 답으로 시작(40자 이상)"
+          },
+          {
+            "ok": true,
+            "label": "사무소 구조화 데이터(LegalService·Organization)"
+          },
+          {
+            "ok": true,
+            "label": "자주 묻는 질문 구조화 데이터(FAQPage)"
+          },
+          {
+            "ok": true,
+            "label": "본문에 전화·주소(사무소 정보)"
+          },
+          {
+            "ok": true,
+            "label": "본문 3,000자 이상(7,356자)"
+          },
+          {
+            "ok": true,
+            "label": "사이트맵에 lastmod와 함께 등록"
+          }
+        ],
+        "title": "해운대 법무사｜해운대구 센텀·재송·반여 상속·부동산·법인등기",
+        "h1": "해운대 법무사, 해운대구에서 어떤 업무를 맡길 수 있을까요?"
+      },
+      "verdict": "3번째 카드"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "measuredAt": "2026-12-30T14:50:54.357Z",
+  "results": [
+    {
+      "keyword": "부산 법무사",
+      "site": {
+        "page": 2,
+        "approxRank": 5,
+        "path": "/"
+      },
+      "blog": null,
+      "pages": [
+        {
+          "page": 2,
+          "start": 12,
+          "sources": 19,
+          "siteAt": 5,
+          "sitePage": "/",
+          "blogAt": null,
+          "first5": [
+            "blog:ko_lee_busan",
+            "lawwin.co.kr",
+            "blog:chamdaun79",
+            "xn--v92b7ygf69l9pihya.kr",
+            "xn--2j1br1na42lvxja38mk8r.kr"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "부산 상속법무사",
+      "site": {
+        "page": 2,
+        "approxRank": 12,
+        "path": "/부산한정승인"
+      },
+      "blog": null,
+      "pages": [
+        {
+          "page": 2,
+          "start": 12,
+          "sources": 14,
+          "siteAt": 12,
+          "sitePage": "/부산한정승인",
+          "blogAt": null,
+          "first5": [
+            "xn--v92ba17hy9ha11fjsf8zu50b.com",
+            "blog:kimys9999",
+            "blog:mnklee15",
+            "xn--v92b7ygf69l9pihya.kr",
+            "etf-rebalancing.com"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "부산 상속전문 법무사",
+      "site": {
+        "page": 2,
+        "approxRank": 9,
+        "path": "/부산상속전문법무사"
+      },
+      "blog": null,
+      "pages": [
+        {
+          "page": 2,
+          "start": 12,
+          "sources": 14,
+          "siteAt": 9,
+          "sitePage": "/부산상속전문법무사",
+          "blogAt": null,
+          "first5": [
+            "yeinlaw.com",
+            "blog:badalaw119",
+            "xn--v92ba17hy9ha11fjsf8zu50b.com",
+            "xn--v92b7ygf69l9pihya.kr",
+            "kin.naver.com"
+          ]
+        }
+      ]
+    }
+  ]
+}

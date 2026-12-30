@@ -257,37 +257,8 @@ export function buildKeywordHubPage(
     extraPageSections: isInheritanceChampion
       ? [
           inheritanceConsultGuideSection,
-          {
-            title: "지금 어떤 상황인가요?",
-            body: "가까운 항목을 고르시면 필요한 서류와 접수 순서를 이어서 안내합니다.",
-            items: [
-              "재산을 받음 → 상속등기",
-              "빚이 걱정 → 상속포기 / 한정승인",
-              "재산·채무를 모름 → 조회 후 승인 방식",
-              "3개월 경과·임박 → 포기·한정·특별한정 확인",
-              "복잡한 가족관계 → 미성년 / 해외 / 연락두절 / 대습",
-            ],
-            links: [
-              { href: "/부산상속등기", label: "부산 상속등기" },
-              { href: "/부산상속포기", label: "가정법원 신고(상속포기)" },
-              { href: "/부산한정승인", label: "부산 한정승인" },
-              { href: "/특별한정승인", label: "특별한정승인" },
-            ],
-          },
-          {
-            title: "상속에서 가장 먼저 확인할 3가지",
-            body: "등기 서류보다 아래 세 가지를 먼저 맞춥니다.",
-            items: [
-              "사망일·인지일 — 기한이 있는 절차가 있는지",
-              "상속인 구성 — 배우자·자녀·대습",
-              "재산 vs 채무 — 등기소인지 가정법원인지",
-            ],
-            links: [
-              { href: "/사망자재산채무조회", label: "재산·채무 조회" },
-              { href: "/부모님사망후해야할일", label: "장례 후 해야 할 일 순서" },
-              { href: "/고인계좌장례비사용", label: "고인 통장에서 장례비를 썼다면" },
-            ],
-          },
+          // 2026-12-30: '지금 어떤 상황인가요?'·'가장 먼저 확인할 3가지'·'기본정보와 비용 변수'는 위의 상황 선택 카드,
+          // 핵심 요약, 공과금 표와 같은 말이라 뺐다. 거기 있던 링크는 아래 섹션들로 옮겼다.
           {
             // 2026-12-29: 상담 방법과 함께 도입 바로 뒤에 먼저 보인다(answer-first-paths)
             id: "where-and-when",
@@ -355,6 +326,8 @@ export function buildKeywordHubPage(
             links: [
               { href: "/부산상속포기", label: "부산 상속포기 법무사 안내" },
               { href: "/부산한정승인", label: "부산 한정승인 법무사 안내" },
+              { href: "/특별한정승인", label: "특별한정승인" },
+              { href: "/고인계좌장례비사용", label: "고인 통장에서 장례비를 썼다면" },
             ],
           },
           {
@@ -389,6 +362,7 @@ export function buildKeywordHubPage(
               { href: "/상속등기필요서류", label: "상속등기 필요서류" },
               { href: "/상속포기필요서류", label: "상속포기 필요서류" },
               { href: "/한정승인필요서류", label: "한정승인 필요서류" },
+              { href: "/사망자재산채무조회", label: "재산·채무 조회" },
             ],
           },
           busanInheritanceDeskSection(),
@@ -434,14 +408,7 @@ export function buildKeywordHubPage(
                 },
               ],
             },
-          },
-          {
-            title: "진행에 필요한 기본정보와 비용 변수",
-            body: `상담 전에는 사망일·상속인·부동산·채무 여부만 있으면 됩니다. 수임료는 상속인·부동산·포기·한정 병행·해외·미성년에 따라 달라지며 등록면허세·취득세·법원 수수료는 별도입니다. 사무소: ${officeLocation.fullAddress}.`,
-            items: [
-              "최소 정보: 사망일·가족관계·재산·채무",
-              "비용 변수: 상속인 수·부동산 수·병행 절차·해외·미성년",
-            ],
+            links: [{ href: "/부모님사망후해야할일", label: "장례 후 해야 할 일 순서" }],
           },
         ]
       : isRegistryHub
