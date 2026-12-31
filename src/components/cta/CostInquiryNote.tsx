@@ -153,7 +153,7 @@ function PlaceLink({
   );
 }
 
-function DecisionCard({ className }: { className: string }) {
+function DecisionCard({ className, eagerPhoto }: { className: string; eagerPhoto: boolean }) {
   const pathname = usePathname() ?? "/";
   const { phone, kakao, naverTalk } = getContactInfo();
   const phoneHref = getPhoneHref(phone);
@@ -206,6 +206,9 @@ function DecisionCard({ className }: { className: string }) {
               alt={portrait.alt}
               fill
               sizes="6rem"
+              loading={eagerPhoto ? "eager" : undefined}
+              fetchPriority={eagerPhoto ? "low" : undefined}
+              decoding={eagerPhoto ? "sync" : undefined}
               className="object-cover object-top"
             />
           </div>
@@ -395,9 +398,12 @@ export function NaverVisitLinks({ className = "" }: { className?: string }) {
 export function CostInquiryNote({
   variant,
   className = "",
+  eagerPhoto = false,
 }: {
   variant: Variant;
   className?: string;
+  /** 스크롤 전에도 법무사 사진을 미리 받는다(담당자를 찾는 검색 페이지) */
+  eagerPhoto?: boolean;
 }) {
   const pathname = usePathname() ?? "/";
   const { phone, kakao, naverTalk } = getContactInfo();
@@ -408,7 +414,7 @@ export function CostInquiryNote({
     Boolean(phone) && isConsultationPhoneOffered(isResolved, isOpen) && !quiet;
 
   if (variant === "intro") {
-    return <DecisionCard className={className} />;
+    return <DecisionCard className={className} eagerPhoto={eagerPhoto} />;
   }
 
   const placement = "cost_outro";

@@ -1,14 +1,14 @@
 {
   "summary": {
     "keywords": 357,
-    "aibShown": 83,
+    "aibShown": 82,
     "aibCited": 24,
     "web1": 169,
     "web2to5": 106,
     "mismatch": 88,
     "absent": 66,
     "firstMeasuredAt": "2026-12-12T19:00:26.772Z",
-    "lastMeasuredAt": "2026-12-30T14:50:54.357Z"
+    "lastMeasuredAt": "2026-12-31T14:32:54.398Z"
   },
   "rows": [
     {
@@ -1967,7 +1967,7 @@
     },
     {
       "keyword": "부산 법무사",
-      "measuredAt": "2026-12-30T14:50:54.357Z",
+      "measuredAt": "2026-12-31T14:32:54.398Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,
@@ -1980,7 +1980,7 @@
       "top1": null,
       "top1Own": false,
       "hasPrev": true,
-      "prevWebRank": 5
+      "prevWebRank": null
     },
     {
       "keyword": "부산 법무사 무료 상담",
@@ -2755,17 +2755,17 @@
     },
     {
       "keyword": "부산 상속 법무사",
-      "measuredAt": "2026-12-27T15:11:10.004Z",
-      "aib": "shown",
+      "measuredAt": "2026-12-31T14:32:54.398Z",
+      "aib": "none",
       "aibPages": [],
       "aibBlog": false,
       "placeRank": null,
       "webRank": null,
       "webPage": null,
       "blogRank": null,
-      "owner": "/부산상속법무사",
+      "owner": null,
       "intentMatch": null,
-      "top1": "법무사허성엽사무소.com /",
+      "top1": null,
       "top1Own": false,
       "hasPrev": true,
       "prevWebRank": null
@@ -3103,7 +3103,7 @@
     },
     {
       "keyword": "부산 상속전문 법무사",
-      "measuredAt": "2026-12-30T14:50:54.357Z",
+      "measuredAt": "2026-12-31T14:32:54.398Z",
       "aib": "none",
       "aibPages": [],
       "aibBlog": false,

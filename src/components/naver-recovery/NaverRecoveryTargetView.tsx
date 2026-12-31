@@ -5,6 +5,8 @@ import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
 import { ContentWidthFigure } from "@/components/media/ContentWidthFigure";
 import { CostInquiryNote } from "@/components/cta/CostInquiryNote";
 import Link from "next/link";
+import { EvidenceFigure } from "@/components/trust/EvidenceFigure";
+import { REVIEW_PAGE_URL } from "@/lib/naver-place-reviews/static-quotes";
 import { ActionCard } from "@/components/ui/ActionCard";
 import { CardCue } from "@/components/ui/CardCue";
 import { EarlyConsultCta } from "@/components/lazy/landing-islands";
@@ -31,6 +33,8 @@ import type {
 import { HubChildLinks } from "@/components/seo/HubChildLinks";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { InheritanceDocumentStrip, InheritanceFirstScreen } from "@/components/inheritance/InheritanceFirstScreen";
+import { splitSentences } from "@/lib/inheritance/first-screen";
 import { ConsultEmpathyLead } from "@/components/consultation/ConsultEmpathyLead";
 import { HeroTrustLine } from "@/components/readability/HeroTrustLine";
 import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
@@ -87,9 +91,10 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
       <CaseFileHero path={page.path} title={owner.h1} />
       {answerFirst ? null : <OfficeProfileCard path={page.path} />}
       {/* 서두 비용 문의 안내 */}
-      <CostInquiryNote variant="intro" className="mt-5" />
+      <CostInquiryNote variant="intro" className="mt-5" eagerPhoto={spec.ownEvidence} />
     </>
   );
+  const [firstScreenAnswer = "", ...firstScreenRest] = splitSentences(spec.lead[0] ?? "");
   const webPage = buildWebPageSchema({
     title: owner.metaTitle,
     description: owner.description,
@@ -103,59 +108,76 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
     <PageContainer articleFirst>
       <Breadcrumb items={page.breadcrumbs} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
-      <PageLeadThumbnail path={page.path} />
+      {spec.firstScreen ? null : <PageLeadThumbnail path={page.path} />}
       <JsonLd data={webPage} />
       <JsonLd data={buildServicePageSchema(serviceNameOf(owner.metaTitle), page.path, owner.description)} />
       <FaqJsonLd faqs={spec.faqs} path={page.path} />
       <article className="content-stack" data-answer-first={answerFirst || undefined}>
-        <header>
-          <p className="readability-hero__eyebrow">{spec.eyebrow}</p>
-          <h1 className="page-title">{owner.h1}</h1>
-          <div className="readability-prose mt-4 space-y-3 md:mt-5">
-            {spec.lead.map((text) => (
-              <p key={text.slice(0, 40)} className="body-text">
-                {text}
-              </p>
-            ))}
-          </div>
-          <HeroTrustLine />
-          {answerFirst ? null : consultTools}
-          {spec.keyPoints ? (
-            <div className="mt-5 rounded-xl border border-navy/10 bg-cream/50 px-4 py-3">
-              <p className="text-sm font-semibold text-navy">{spec.keyPoints.title}</p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-navy/80 md:text-base">
-                {spec.keyPoints.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {spec.facts?.length ? (
-            <dl className="mt-5 grid gap-2 sm:grid-cols-3">
-              {spec.facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="rounded-xl border border-navy/10 bg-cream/50 px-3 py-2"
-                >
-                  <dt className="text-xs font-semibold text-navy/70">{fact.label}</dt>
-                  <dd className="mt-0.5 text-sm font-medium leading-snug text-navy">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-          <ContentWidthFigure
-            className="mt-6"
-            src={spec.image.src}
-            alt={spec.image.alt}
-            width={spec.image.width}
-            height={spec.image.height}
-            caption={spec.image.caption}
+        {spec.firstScreen ? (
+          <InheritanceFirstScreen
+            h1={owner.h1}
+            answer={firstScreenAnswer}
+            pageSlug={page.slug}
+            choices={<InheritanceDocumentStrip items={spec.firstScreen.documents} />}
+            photo={<PageLeadThumbnail path={page.path} />}
+            rest={[firstScreenRest.join(" "), ...spec.lead.slice(1)].filter(Boolean)}
           />
-        </header>
+        ) : (
+          <header>
+            <p className="readability-hero__eyebrow">{spec.eyebrow}</p>
+            <h1 className="page-title">{owner.h1}</h1>
+            <div className="readability-prose mt-4 space-y-3 md:mt-5">
+              {spec.lead.map((text) => (
+                <p key={text.slice(0, 40)} className="body-text">
+                  {text}
+                </p>
+              ))}
+            </div>
+            <HeroTrustLine />
+            {answerFirst ? null : consultTools}
+            {spec.keyPoints ? (
+              <div className="mt-5 rounded-xl border border-navy/10 bg-cream/50 px-4 py-3">
+                <p className="text-sm font-semibold text-navy">{spec.keyPoints.title}</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-navy/80 md:text-base">
+                  {spec.keyPoints.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {spec.facts?.length ? (
+              <dl className="mt-5 grid gap-2 sm:grid-cols-3">
+                {spec.facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="rounded-xl border border-navy/10 bg-cream/50 px-3 py-2"
+                  >
+                    <dt className="text-xs font-semibold text-navy/70">{fact.label}</dt>
+                    <dd className="mt-0.5 text-sm font-medium leading-snug text-navy">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {/* 실제 서류 사진이 바로 이어지는 페이지에서는 대표 사진과 겹치는 인물 사진을 한 번 더 두지 않는다 */}
+            {spec.ownEvidence ? null : (
+              <ContentWidthFigure
+                className="mt-6"
+                src={spec.image.src}
+                alt={spec.image.alt}
+                width={spec.image.width}
+                height={spec.image.height}
+                caption={spec.image.caption}
+              />
+            )}
+          </header>
+        )}
 
-        <EarlyConsultCta slug={page.slug} message={spec.earlyCta?.message} field={spec.earlyCta?.field} />
+        {/* 첫 화면 담당자 카드에 문의·전화가 이미 있으면 바로 아래에서 되풀이하지 않는다 */}
+        {spec.firstScreen ? null : (
+          <EarlyConsultCta slug={page.slug} message={spec.earlyCta?.message} field={spec.earlyCta?.field} />
+        )}
 
         {spec.sections.map((section, sectionIndex, all) => (
           <Fragment key={section.id}>
@@ -166,7 +188,9 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
               ))}
             </div>
           </ContentSection>
-          <WorkRecordSlot path={page.path} index={sectionIndex} total={all.length} />
+          {spec.ownEvidence ? null : (
+            <WorkRecordSlot path={page.path} index={sectionIndex} total={all.length} />
+          )}
           {answerFirst && sectionIndex === 1 ? <div>{consultTools}</div> : null}
           </Fragment>
         ))}
@@ -180,7 +204,9 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
 
         {answerFirst ? <OfficeProfileCard path={page.path} /> : null}
 
-        <CoreLandingEvidence path={page.path} excludeHrefs={collectSectionHrefs(spec.sections)} />
+        {spec.ownEvidence ? null : (
+          <CoreLandingEvidence path={page.path} excludeHrefs={collectSectionHrefs(spec.sections)} />
+        )}
 
         <QueryAnswerSection path={page.path} />
 
@@ -282,13 +308,16 @@ export function BlockView({ block }: { block: NrBlock }) {
     }
     case "table":
       return (
-        <ScrollTable className="rounded-xl border border-navy/10">
-          <table className="w-full min-w-[32rem] border-collapse text-left text-sm md:text-[0.95rem]">
+        <ScrollTable className={`${block.stack ? "table-stack " : ""}rounded-xl border border-navy/10`}>
+          <table
+            role={block.stack ? "table" : undefined}
+            className={`w-full ${block.stack ? "" : "min-w-[32rem] "}border-collapse text-left text-sm md:text-[0.95rem]`}
+          >
             <caption className="sr-only">{block.caption}</caption>
             <thead className="bg-cream/70 text-navy">
-              <tr>
+              <tr role={block.stack ? "row" : undefined}>
                 {block.head.map((cell) => (
-                  <th key={cell} scope="col" className="px-3 py-2 font-semibold">
+                  <th key={cell} role={block.stack ? "columnheader" : undefined} scope="col" className="px-3 py-2 font-semibold">
                     {cell}
                   </th>
                 ))}
@@ -296,14 +325,19 @@ export function BlockView({ block }: { block: NrBlock }) {
             </thead>
             <tbody>
               {block.rows.map((row) => (
-                <tr key={row.join("|")} className="border-t border-navy/10 align-top">
+                <tr key={row.join("|")} role={block.stack ? "row" : undefined} className="border-t border-navy/10 align-top">
                   {row.map((cell, index) =>
                     index === 0 ? (
-                      <th key={index} scope="row" className="px-3 py-2 font-medium text-navy">
+                      <th key={index} role={block.stack ? "rowheader" : undefined} scope="row" className="px-3 py-2 font-medium text-navy">
                         {cell}
                       </th>
                     ) : (
-                      <td key={index} className="px-3 py-2 text-navy/80">
+                      <td
+                        key={index}
+                        role={block.stack ? "cell" : undefined}
+                        data-label={block.stack && block.head.length > 2 ? block.head[index] : undefined}
+                        className="px-3 py-2 text-navy/80"
+                      >
                         {cell}
                       </td>
                     ),
@@ -356,6 +390,37 @@ export function BlockView({ block }: { block: NrBlock }) {
             </li>
           ))}
         </ul>
+      );
+    case "evidence":
+      return (
+        <ul className="space-y-4">
+          {block.items.map((item, index) => (
+            <li key={item.src} id={`evidence-${index + 1}`} className="section-anchor scroll-mt-[calc(var(--header-height)+1rem)]">
+              <EvidenceFigure src={item.src} alt={item.alt} title={item.title} body={item.body} width={item.width} height={item.height} />
+            </li>
+          ))}
+        </ul>
+      );
+    case "quotes":
+      return (
+        <div className="space-y-3">
+          {block.items.map((item) => (
+            <blockquote key={item.id} className="card-static border-l-4 border-l-[#c9a86a] p-4 md:p-5">
+              <p className="text-[0.97rem] leading-relaxed text-navy/85 md:text-base">{item.text}</p>
+            </blockquote>
+          ))}
+          <p className="text-sm text-navy/70">
+            네이버 방문자 후기 원문 그대로입니다.{" "}
+            <a
+              href={REVIEW_PAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-navy underline underline-offset-2"
+            >
+              네이버 지도에서 후기 보기<span className="sr-only"> (새 창)</span>
+            </a>
+          </p>
+        </div>
       );
     default:
       return null;

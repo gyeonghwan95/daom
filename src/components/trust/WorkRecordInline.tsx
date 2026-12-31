@@ -13,9 +13,11 @@ export function WorkRecordInline({
   path,
   slot,
   outcomeSteps,
+  eager = false,
 }: {
   path: string;
   slot: 0 | 1;
+  eager?: boolean;
   /** 같은 페이지 절차 레일(showOutcome)에 넘긴 단계 — 레일 끝에 붙는 결과 서류는 카드에서 빼고 다음 사진을 쓴다 */
   outcomeSteps?: readonly string[];
 }) {
@@ -37,6 +39,7 @@ export function WorkRecordInline({
           src={encodePublicSrc(workRecordSrc(record.file))}
           alt={`${label} — ${record.caption}(다옴법무사사무소 실제 업무${record.kind === "document" || !record.kind ? ", 개인정보 가림" : ""})`}
           label={record.caption}
+          eager={eager}
           className="rounded-xl sm:h-full sm:rounded-none"
           imgClassName="block aspect-square h-auto w-full object-cover sm:h-full"
         />

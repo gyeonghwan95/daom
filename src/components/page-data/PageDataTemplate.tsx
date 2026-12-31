@@ -2,8 +2,9 @@ import { CaseFileHero, reserveCaseFile } from "@/components/case-file/CaseFileHe
 import { HeroContactButtons } from "@/components/cta/HeroContactButtons";
 import { OfficeProfileCard } from "@/components/seo/OfficeProfileCard";
 import { CoreLandingEvidence } from "@/components/trust/CoreLandingExtras";
+import { EvidenceFigure } from "@/components/trust/EvidenceFigure";
 import { isAnswerFirstPath } from "@/data/seo/answer-first-paths";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import { encodePublicSrc } from "@/lib/encode-public-src";
 import { RelatedRecommendations } from "@/components/internal-links/RelatedRecommendations";
@@ -21,6 +22,8 @@ import { PageCoverBanner } from "@/components/sections/PageCoverBanner";
 import { PageRepresentativeFigure } from "@/components/media/PageRepresentativeFigure";
 import { ArticleVisualSlot } from "@/components/media/ArticleVisual";
 import { BusinessCredentialSlot } from "@/components/credentials/BusinessCredentialSlot";
+import { InheritanceFirstScreen, InheritanceSituationChoices } from "@/components/inheritance/InheritanceFirstScreen";
+import { splitSentences } from "@/lib/inheritance/first-screen";
 import {
   InheritanceChoiceCards,
   InheritanceCostGuide,
@@ -113,51 +116,75 @@ type PageDataTemplateProps = {
   recommendationSource?: RecommendationSource;
 };
 
+/** 부산지방법원 동부지원 이름판 앞에서 찍은 실제 서류 — 설명은 사진에서 읽히는 글자만 옮긴다 */
+const DONGBU_CERTIFICATE = {
+  src: "/image/article/inheritance-cert-dongbu.jpg",
+  width: 1920,
+  height: 1080,
+  title: "부산지방법원 동부지원 앞에서 찍은 상속등기 등기필정보",
+  alt: "부산지방법원 동부지원 이름판 앞에서 든 등기필정보 및 등기완료통지서 — 대리인 법무사 안윤정, 협의분할에 의한 상속(개인정보 가림)",
+  body: "대리인 칸에 ‘법무사 안윤정’, 등기원인 칸에 ‘협의분할에 의한 상속’이라고 적혀 있습니다. 의뢰인 정보는 가렸습니다. 사진을 누르면 크게 보입니다.",
+};
+
 /** lead 섹션은 답변 우선 페이지에서 도입 바로 뒤에 따로 그린다. id의 순번은 전체 목록 기준이라 목차와 어긋나지 않는다 */
-function ExtraSections({ sections, lead = false }: { sections: PageSection[]; lead?: boolean }) {
+function ExtraSections({
+  sections,
+  lead = false,
+  stackTables = false,
+  afterSection,
+}: {
+  sections: PageSection[];
+  lead?: boolean;
+  /** 휴대폰에서 표를 옆으로 밀지 않고 행별로 쌓는다 */
+  stackTables?: boolean;
+  /** 섹션 id 바로 뒤에 넣을 화면(예: 역할 설명 뒤의 실제 서류 사진) */
+  afterSection?: Record<string, ReactNode>;
+}) {
   if (sections.length === 0) return null;
 
   return (
     <>
       {sections.map((section, index) => Boolean(section.lead) !== lead || !sectionHasVisibleContent(section) ? null : (
-        <ContentSection
-          key={`${section.title}-${index}`}
-          id={section.id ?? `section-${index}`}
-          title={section.title}
-        >
-          {section.body?.trim() ? <ProseParagraphs paragraphs={[section.body]} /> : null}
-          {section.table ? <SectionTable table={section.table} /> : null}
-          {section.items && section.items.length > 0 ? (
-            <div className="mt-4">
-              <ChecklistBox items={section.items} />
-            </div>
-          ) : null}
-          {section.images && section.images.length > 0 ? (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {section.images.map((img) => (
-                <figure key={img.src} className="overflow-hidden rounded-xl border border-beige-dark bg-white">
-                  <div className="relative aspect-[4/3] w-full">
-                    <Image
-                      src={encodePublicSrc(img.src)}
-                      alt={img.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 400px"
-                      className="object-cover"
-                      loading="lazy"
-                      quality={72}
-                    />
-                  </div>
-                  <figcaption className="px-3 py-2 text-sm leading-relaxed text-navy/75">{img.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : null}
-          {section.links && section.links.length > 0 ? (
-            <div className="mt-4">
-              <RelatedContentGrid links={section.links} />
-            </div>
-          ) : null}
-        </ContentSection>
+        <Fragment key={`${section.title}-${index}`}>
+          <ContentSection
+            id={section.id ?? `section-${index}`}
+            title={section.title}
+          >
+            {section.body?.trim() ? <ProseParagraphs paragraphs={[section.body]} /> : null}
+            {section.table ? <SectionTable table={section.table} stack={stackTables} /> : null}
+            {section.items && section.items.length > 0 ? (
+              <div className="mt-4">
+                <ChecklistBox items={section.items} />
+              </div>
+            ) : null}
+            {section.images && section.images.length > 0 ? (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {section.images.map((img) => (
+                  <figure key={img.src} className="overflow-hidden rounded-xl border border-beige-dark bg-white">
+                    <div className="relative aspect-[4/3] w-full">
+                      <Image
+                        src={encodePublicSrc(img.src)}
+                        alt={img.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 400px"
+                        className="object-cover"
+                        loading="lazy"
+                        quality={72}
+                      />
+                    </div>
+                    <figcaption className="px-3 py-2 text-sm leading-relaxed text-navy/75">{img.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+            {section.links && section.links.length > 0 ? (
+              <div className="mt-4">
+                <RelatedContentGrid links={section.links} />
+              </div>
+            ) : null}
+          </ContentSection>
+          {section.id ? afterSection?.[section.id] : null}
+        </Fragment>
       ))}
     </>
   );
@@ -179,6 +206,12 @@ export function PageDataTemplate({
     page.slug === "부산상속법무사" ||
     page.slug === "부산상속포기" ||
     page.slug === "부산상속전문법무사";
+  /**
+   * '부산 상속 법무사' 담당 페이지(2026-12-31): 같은 말을 한 번만 한다.
+   * 핵심 요약 상자(도입과 같은 말), 공용 '맡기신 뒤 이렇게 진행합니다'(핵심 절차와 같은 말), 공용 사례 카드(바로 위 사례와 같은 글)를 빼고,
+   * 실제 업무 서류 사진을 앞으로, 사건 정리표 도구는 본문 가운데로 옮긴다. 모바일 40화면 분량이었다.
+   */
+  const isInheritanceLawyerPage = page.slug === "부산상속법무사";
   // 부산 업무 대표 안내에서는 첫 화면을 지역·업무별 정보에 사용한다.
   // 전국/비대면 안내는 전용 허브와 상세 문맥에서 계속 제공한다.
   const isBusanServiceChampion =
@@ -285,16 +318,22 @@ export function PageDataTemplate({
       />
     ) : null;
 
+  const leadThumbnail = (
+    <PageLeadThumbnail
+      path={page.path}
+      nationwide={showNationwide}
+      slug={page.slug}
+      serviceSlug={page.serviceSlug}
+    />
+  );
+  // 첫 화면: 도입 첫 문장은 제목 바로 아래, 나머지 문장은 사진 뒤(InheritanceFirstScreen, 2026-12-31)
+  const [firstScreenAnswer = "", ...firstScreenRest] = splitSentences(introSlots.heroParagraphs[0] ?? "");
+
   return (
     <article className="content-stack" data-answer-first={answerFirst || undefined}>
       <Breadcrumb items={page.breadcrumbs} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
-      <PageLeadThumbnail
-        path={page.path}
-        nationwide={showNationwide}
-        slug={page.slug}
-        serviceSlug={page.serviceSlug}
-      />
+      {isInheritanceLawyerPage ? null : leadThumbnail}
       <JsonLd
         data={buildJsonLdForPageData(page, { extraFaqs: conversionFaqs })}
       />
@@ -303,34 +342,43 @@ export function PageDataTemplate({
         <PageCoverBanner image={cover} />
       ) : null}
 
-      <PageHero
-        path={page.path}
-        h1={page.h1}
-        introParagraphs={introSlots.heroParagraphs}
-        keywords={
-          KEYWORD_CHIP_SUPPRESS_CATEGORIES.has(page.category)
-            ? []
-            : page.primaryKeywords
-        }
-        ctaLabel={
-          page.slug === "상속"
-            ? "등기·포기·한정승인 중 무엇이 필요한지 확인"
-            : page.slug === "부산상속법무사"
-            ? "등기·포기·한정승인 중 무엇이 필요한지 확인"
-            : page.slug === "부산상속포기"
-              ? "3개월 기한·후순위 먼저 확인"
-              : showInheritanceExtras
-                ? "업무 가능 여부 확인하기"
-                : isCorporateLegalOps
-                  ? corporateLegalHeroCta
-                  : consultationInquiryCopy.ctaShort
-        }
-        ctaHref={isCorporateLegalOps ? corporateLegalInquiryHref : "/contact/inquiry"}
-        showDiagnosisCta={false}
-        showAboutLawyerCta={!isBusanInheritanceLocalOwner(page.slug)}
-        showNaverBlogCta={shouldShowNaverBlogMoreCta(page.path)}
-        showNationwideChip={showNationwide && !isBusanInheritanceLocalOwner(page.slug)}
-      />
+      {isInheritanceLawyerPage ? (
+        <InheritanceFirstScreen
+          h1={page.h1}
+          answer={firstScreenAnswer}
+          pageSlug={page.slug}
+          choices={<InheritanceSituationChoices />}
+          photo={leadThumbnail}
+          rest={[firstScreenRest.join(" "), ...introSlots.heroParagraphs.slice(1)].filter(Boolean)}
+        />
+      ) : (
+        <PageHero
+          path={page.path}
+          h1={page.h1}
+          introParagraphs={introSlots.heroParagraphs}
+          keywords={
+            KEYWORD_CHIP_SUPPRESS_CATEGORIES.has(page.category)
+              ? []
+              : page.primaryKeywords
+          }
+          ctaLabel={
+            page.slug === "상속"
+              ? "등기·포기·한정승인 중 무엇이 필요한지 확인"
+              : page.slug === "부산상속포기"
+                ? "3개월 기한·후순위 먼저 확인"
+                : showInheritanceExtras
+                  ? "업무 가능 여부 확인하기"
+                  : isCorporateLegalOps
+                    ? corporateLegalHeroCta
+                    : consultationInquiryCopy.ctaShort
+          }
+          ctaHref={isCorporateLegalOps ? corporateLegalInquiryHref : "/contact/inquiry"}
+          showDiagnosisCta={false}
+          showAboutLawyerCta={!isBusanInheritanceLocalOwner(page.slug)}
+          showNaverBlogCta={shouldShowNaverBlogMoreCta(page.path)}
+          showNationwideChip={showNationwide && !isBusanInheritanceLocalOwner(page.slug)}
+        />
+      )}
 
       {(() => {
         const serp = hasLead ? undefined : resolveSerpImage(page.path);
@@ -351,9 +399,14 @@ export function PageDataTemplate({
       {/* 답변 우선 페이지: 도입 → 검색한 질문의 답 → 상담 카드·정리표(2026-12-29) */}
       {answerFirst ? (
         <>
-          <ExtraSections sections={page.sections} lead />
-          <HeroContactButtons placement="page_hero" pageSlug={page.slug} />
-          <CaseFileHero path={page.path} title={page.h1} />
+          <ExtraSections
+            sections={page.sections}
+            lead
+            stackTables={isInheritanceLawyerPage}
+            afterSection={isInheritanceLawyerPage ? { "who-does-what": <EvidenceFigure {...DONGBU_CERTIFICATE} titleAs="p" /> } : undefined}
+          />
+          <HeroContactButtons placement="page_hero" pageSlug={page.slug} eagerPhoto={isInheritanceLawyerPage} />
+          {isInheritanceLawyerPage ? null : <CaseFileHero path={page.path} title={page.h1} />}
         </>
       ) : null}
 
@@ -376,11 +429,13 @@ export function PageDataTemplate({
 
       {isInheritanceSurgeryTarget ? null : conversionBlock("top")}
 
-      <ArticleSummary
-        conclusion={introSlots.summaryConclusion}
-        checkItems={championSummary?.checkItems ?? summaryCheckItems}
-        consultTriggers={championSummary?.consultTriggers ?? summaryConsultTriggers}
-      />
+      {isInheritanceLawyerPage ? null : (
+        <ArticleSummary
+          conclusion={introSlots.summaryConclusion}
+          checkItems={championSummary?.checkItems ?? summaryCheckItems}
+          consultTriggers={championSummary?.consultTriggers ?? summaryConsultTriggers}
+        />
+      )}
 
       {isCorporateLegalOps ? <CorporateLegalOperationsModules /> : null}
 
@@ -414,14 +469,17 @@ export function PageDataTemplate({
         </ContentSection>
       ) : null}
 
-      <ArticleVisualSlot
-        path={page.path}
-        slot="after-intro"
-        category={page.category}
-        title={page.h1}
-        serviceSlug={page.serviceSlug}
-        avoidSrc={coverShown ? [cover.src] : undefined}
-      />
+      {/* 상속 법무사 페이지는 같은 등기필정보 사진을 역할 설명 뒤에 문구 없이 보여 준다(EvidenceFigure) */}
+      {isInheritanceLawyerPage ? null : (
+        <ArticleVisualSlot
+          path={page.path}
+          slot="after-intro"
+          category={page.category}
+          title={page.h1}
+          serviceSlug={page.serviceSlug}
+          avoidSrc={coverShown ? [cover.src] : undefined}
+        />
+      )}
 
       <PageTableOfContents items={tocItems} />
 
@@ -439,10 +497,15 @@ export function PageDataTemplate({
       ) : null}
 
       {/* 두 번째 사진은 절차와 서류 사이에 둔다 — 절차 앞이면 PC에서 첫 사진과, 서류가 없으면 업무 기록 사진과 붙는다 */}
-      {page.procedures.length > 0 && page.documents.length > 0 ? secondVisual : null}
+      {page.procedures.length > 0 && page.documents.length > 0 && !isInheritanceLawyerPage ? secondVisual : null}
 
       {page.documents.length > 0 ? (
         <ContentSection id="documents" title={page.documentsTitle ?? "필요 서류"}>
+          {page.documentsLead ? (
+            <div className="mb-5 md:mb-6">
+              <ProseParagraphs paragraphs={[page.documentsLead]} />
+            </div>
+          ) : null}
           <ChecklistBox
             documents={!(page.documentsTitle ?? "").includes("알려주")}
             items={page.documents}
@@ -463,7 +526,12 @@ export function PageDataTemplate({
       ) : null}
 
       {/* 실제 업무 기록 ① — 절차·서류를 읽은 직후 */}
-      <WorkRecordInline path={page.path} slot={0} outcomeSteps={page.procedures} />
+      <WorkRecordInline
+        path={page.path}
+        slot={isInheritanceLawyerPage ? 1 : 0}
+        outcomeSteps={page.procedures}
+        eager={isInheritanceLawyerPage}
+      />
 
       {!isInheritanceSurgeryTarget && consultationPointItems.length > 0 ? (
         <ContentSection id="consultation-points" title="상담 포인트">
@@ -487,7 +555,13 @@ export function PageDataTemplate({
 
       <ContentSection
         id="consultation-example"
-        title={page.consultationExamples ? "이해를 돕는 예시" : "상담이 필요한 대표 상황"}
+        title={
+          isInheritanceLawyerPage
+            ? "부산 상속 상담에서 자주 만나는 상황"
+            : page.consultationExamples
+              ? "이해를 돕는 예시"
+              : "상담이 필요한 대표 상황"
+        }
       >
         {page.consultationExamples ? (
           <p className="body-text mb-4 max-w-3xl">
@@ -530,7 +604,9 @@ export function PageDataTemplate({
 
       {isInheritanceSurgeryTarget ? null : conversionBlock("detail")}
 
-      <ExtraSections sections={page.sections} />
+      {isInheritanceLawyerPage ? <CaseFileHero path={page.path} title={page.h1} /> : null}
+
+      <ExtraSections sections={page.sections} stackTables={isInheritanceLawyerPage} />
 
       {children ? (
         <ContentSection id="detail-content" title="상세 안내">
@@ -540,10 +616,14 @@ export function PageDataTemplate({
 
       {answerFirst ? <OfficeProfileCard path={page.path} /> : null}
 
-      <CoreLandingEvidence path={page.path} />
+      {isInheritanceLawyerPage ? null : (
+        <>
+          <CoreLandingEvidence path={page.path} />
 
-      {/* 실제 업무 기록 ② — 상세 안내를 다 읽고 FAQ로 넘어가기 전 */}
-      <WorkRecordInline path={page.path} slot={1} outcomeSteps={page.procedures} />
+          {/* 실제 업무 기록 ② — 상세 안내를 다 읽고 FAQ로 넘어가기 전 */}
+          <WorkRecordInline path={page.path} slot={1} outcomeSteps={page.procedures} />
+        </>
+      )}
 
       <QueryAnswerSection path={page.path} />
 

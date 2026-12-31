@@ -69,7 +69,7 @@ export function buildKeywordHubPage(
     ? {
         title: "해운대 아파트 상속등기",
         summary:
-          "해운대구 아파트 상속인 3명 사건. 협의 내용과 해외 거주 상속인 서류를 확인한 뒤 배우자 명의로 상속등기를 진행했습니다.",
+          "상속인 셋 가운데 한 명이 해외에 사는 아파트 상속입니다. 가족이 정한 대로 한 사람 명의로 옮길 때 해외 서류를 언제, 어떻게 맞추는지 설명합니다.",
         href: "/services/cases/haeundae-inheritance-registration-case",
       }
     : isRegistryHub
@@ -100,14 +100,15 @@ export function buildKeywordHubPage(
         {
           title: "채무 불명확 한정승인 상담",
           summary:
-            "부동산과 예금이 있지만 고인의 대출과 사업 채무도 있던 상속입니다. 재산·채무를 정리해 한정승인 신고서를 내고, 이후 상속등기까지 이어진 사례입니다.",
+            "부동산과 예금이 있지만 고인의 대출과 사업 채무도 있는 상황입니다. 한정승인 신고서를 낸 뒤 상속등기로 이어 가는 순서를 설명합니다.",
           href: "/services/cases/dongnae-qualified-acceptance-consultation",
         },
+        // 2026-12-31: 실제 사건이 아닌 예시(연제구 상속포기)는 상담 사례 자리에 두지 않는다
         {
-          title: "연제구 가족 전체 상속포기",
+          title: "재송동 빚이 얼마인지 모르는 상속",
           summary:
-            "사업 채무를 남기고 돌아가신 부친의 상속을 배우자·자녀 2명이 포기하고, 다음 순위인 고인의 형제 2명까지 순서대로 포기하는 과정을 정리한 예시입니다.",
-          href: "/services/cases/yeonje-family-inheritance-renunciation-case",
+            "부친의 사업 채무가 얼마인지 모르는 상황입니다. 상속포기와 한정승인 중 무엇이 맞는지, 어머니에게 어떤 영향이 있는지를 함께 살펴봅니다.",
+          href: "/services/cases/jaesong-inheritance-renunciation-consultation",
         },
       ]
     : isRegistryHub
@@ -192,6 +193,7 @@ export function buildKeywordHubPage(
     { href: "/부산한정승인", label: "부산 한정승인 — 상속채무가 걱정될 때" },
     { href: "/부산상속포기", label: "부산 상속포기 — 가정법원 신고 기한·후순위" },
     { href: "/부산상속전문법무사", label: "맡길 법무사 선택 기준 — 업무범위·경험" },
+    { href: "/부산법무사상담", label: "부산 법무사 상담 방법" },
     {
       href: "/contact/inquiry?field=inheritance-registration",
       label: "내 상황에 필요한 상속절차 확인",
@@ -248,6 +250,16 @@ export function buildKeywordHubPage(
     legalIssues: topic.lawyerNeededCases,
     precautions: topic.precautions,
     procedures,
+    ...(isInheritanceChampion
+      ? {
+          proceduresTitle: "맡기시면 이렇게 진행합니다",
+          // 2026-12-31: 네이버 관련질문 '상담 시 준비할 서류는 무엇인가요?'의 출처가 다옴의 다른 쪽(재산 유형 목록)이었다.
+          // 서류 이름만 있던 이 자리에 첫 문장으로 답한다.
+          documentsTitle: "상속 상담에는 어떤 서류를 준비하나요?",
+          documentsLead:
+            "부산 상속 법무사 상담에는 신분증, 가족관계증명서, 부동산 등기부, 빚을 알 수 있는 서류(안심상속 조회 결과나 독촉장)를 준비하시면 됩니다. 아직 떼지 못했어도 돌아가신 날과 가족 구성만 알면 상담할 수 있습니다. 상속포기·한정승인 3개월이 얼마 남지 않았다면 서류를 모으기 전에 먼저 연락해 주세요. 절차를 정한 뒤에는 아래 서류를 함께 갖춥니다.",
+        }
+      : {}),
     documents: topic.documents,
     costGuide: topic.costGuide,
     faqs,
@@ -257,6 +269,35 @@ export function buildKeywordHubPage(
     extraPageSections: isInheritanceChampion
       ? [
           inheritanceConsultGuideSection,
+          {
+            // 2026-12-31: '법무사'를 찾는 검색에 가장 먼저 필요한 답(무엇을 맡길 수 있나)이라 상담 방법 바로 뒤로 올렸다
+            id: "who-does-what",
+            lead: true,
+            title: "법무사에게 맡기면 하는 일, 가족이 직접 하실 일",
+            body: "상속을 법무사에게 맡겨도 상속인 본인만 할 수 있는 일이 있습니다. 반대로 법무사가 맡지 않는 일도 미리 알고 계시면 맡길 곳을 정하기 쉽습니다.",
+            table: {
+              caption: "상속 업무의 역할 나눔",
+              columns: [
+                { key: "who", header: "누가" },
+                { key: "tasks", header: "하는 일" },
+              ],
+              rows: [
+                {
+                  who: "안윤정 법무사",
+                  tasks: "필요한 절차 판단, 서류 목록 안내, 상속재산분할협의서·상속포기·한정승인 신고서와 상속재산목록 작성, 등기소·가정법원 접수, 보정 대응, 취득세 신고 일정 맞추기, 심판문 수령 뒤 다음 순위 상속인 안내",
+                },
+                {
+                  who: "상속인 본인",
+                  tasks: "가족끼리 누가 무엇을 받을지 정하기, 인감증명서 발급, 위임장 서명, 취득세 납부",
+                },
+                {
+                  who: "다른 전문가",
+                  tasks: "상속세 신고는 세무사, 상속재산분할심판·유류분 소송 대리는 변호사 업무입니다. 필요하면 처음 상담에서 말씀드립니다",
+                },
+              ],
+            },
+            links: [{ href: "/부모님사망후해야할일", label: "장례 후 해야 할 일 순서" }],
+          },
           // 2026-12-30: '지금 어떤 상황인가요?'·'가장 먼저 확인할 3가지'·'기본정보와 비용 변수'는 위의 상황 선택 카드,
           // 핵심 요약, 공과금 표와 같은 말이라 뺐다. 거기 있던 링크는 아래 섹션들로 옮겼다.
           {
@@ -269,36 +310,32 @@ export function buildKeywordHubPage(
               caption: "상속 절차별 내는 곳·기한·근거",
               columns: [
                 { key: "proc", header: "절차" },
-                { key: "what", header: "무엇을 하나" },
-                { key: "where", header: "내는 곳" },
+                // 2026-12-31: 휴대폰 첫 화면에 기한이 보이게 앞으로. '무엇을 하나'는 도입과 포기·한정승인 비교가 설명한다
                 { key: "deadline", header: "기한" },
+                { key: "where", header: "내는 곳" },
                 { key: "law", header: "근거" },
               ],
               rows: [
                 {
                   proc: "상속등기",
-                  what: "부동산 명의를 상속인에게 옮김",
                   where: "부동산 소재지 등기소가 원칙, 상속·유증 등기는 관할이 아닌 등기소에서도 접수 가능",
                   deadline: "등기 자체의 법정 기한은 없음. 취득세 신고 기한에 맞춰 진행",
                   law: "부동산등기법 제7조의3(2025. 1. 31. 시행)",
                 },
                 {
                   proc: "상속포기",
-                  what: "재산과 빚 모두 물려받지 않음",
                   where: "고인의 마지막 주소지 가정법원(부산이면 부산가정법원)",
                   deadline: "상속이 시작된 것을 안 날부터 3개월",
                   law: "민법 제1019조 제1항, 가사소송법 제44조 제1항 제6호",
                 },
                 {
                   proc: "한정승인",
-                  what: "받은 재산 한도에서만 빚을 갚음",
                   where: "상속포기와 같은 가정법원",
                   deadline: "안 날부터 3개월. 빚이 더 많다는 사실을 중대한 과실 없이 늦게 알았다면 그 사실을 안 날부터 3개월(특별한정승인)",
                   law: "민법 제1019조 제1항·제3항",
                 },
                 {
                   proc: "상속 취득세",
-                  what: "부동산 상속에 대한 세금 신고·납부",
                   where: "부동산 소재지 시·군·구청(위택스 신고 가능)",
                   deadline: "상속개시일이 속한 달의 말일부터 6개월(외국 거주 상속인이 있으면 9개월)",
                   law: "지방세법 제20조 제1항",
@@ -332,7 +369,7 @@ export function buildKeywordHubPage(
           },
           {
             title: "절차마다 더 준비하는 서류",
-            body: "위 '필요 서류'의 가족관계 서류는 세 절차에 거의 공통으로 들어갑니다. 절차가 정해지면 아래 서류가 더 필요합니다. 발급이 어려운 서류는 상담에서 대신할 방법을 함께 찾습니다.",
+            body: "위 목록의 가족관계 서류는 세 절차에 거의 공통으로 들어갑니다. 절차가 정해지면 아래 서류가 더 필요합니다. 발급이 어려운 서류는 상담에서 대신할 방법을 함께 찾습니다.",
             table: {
               caption: "상속등기·상속포기·한정승인별 추가 서류",
               columns: [
@@ -383,32 +420,6 @@ export function buildKeywordHubPage(
               { href: "/연락두절상속인", label: "연락두절 상속인" },
               { href: "/부산상속전문법무사", label: "맡길 법무사 선택 기준" },
             ],
-          },
-          {
-            title: "법무사에게 맡기면 하는 일, 가족이 직접 하실 일",
-            body: "상속을 법무사에게 맡겨도 상속인 본인만 할 수 있는 일이 있습니다. 반대로 법무사가 맡지 않는 일도 미리 알고 계시면 맡길 곳을 정하기 쉽습니다.",
-            table: {
-              caption: "상속 업무의 역할 나눔",
-              columns: [
-                { key: "who", header: "누가" },
-                { key: "tasks", header: "하는 일" },
-              ],
-              rows: [
-                {
-                  who: "안윤정 법무사",
-                  tasks: "필요한 절차 판단, 서류 목록 안내, 상속재산분할협의서·상속포기·한정승인 신고서와 상속재산목록 작성, 등기소·가정법원 접수, 보정 대응, 취득세 신고 일정 맞추기, 심판문 수령 뒤 다음 순위 상속인 안내",
-                },
-                {
-                  who: "상속인 본인",
-                  tasks: "가족끼리 누가 무엇을 받을지 정하기, 인감증명서 발급, 위임장 서명, 취득세 납부",
-                },
-                {
-                  who: "다른 전문가",
-                  tasks: "상속세 신고는 세무사, 상속재산분할심판·유류분 소송 대리는 변호사 업무입니다. 필요하면 처음 상담에서 말씀드립니다",
-                },
-              ],
-            },
-            links: [{ href: "/부모님사망후해야할일", label: "장례 후 해야 할 일 순서" }],
           },
         ]
       : isRegistryHub

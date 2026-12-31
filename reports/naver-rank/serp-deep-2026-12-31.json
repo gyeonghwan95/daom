@@ -1,0 +1,83 @@
+{
+  "measuredAt": "2026-12-31T14:32:54.398Z",
+  "results": [
+    {
+      "keyword": "부산 상속 법무사",
+      "site": {
+        "page": 2,
+        "approxRank": 8,
+        "path": "/부산상속법무사"
+      },
+      "blog": null,
+      "pages": [
+        {
+          "page": 2,
+          "start": 12,
+          "sources": 13,
+          "siteAt": 8,
+          "sitePage": "/부산상속법무사",
+          "blogAt": null,
+          "first5": [
+            "blog:badalaw119",
+            "blog:kimys9999",
+            "etf-rebalancing.com",
+            "xn--v92ba17hy9ha11fjsf8zu50b.com",
+            "blog:lawldh1169"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "부산 상속전문 법무사",
+      "site": {
+        "page": 2,
+        "approxRank": 9,
+        "path": "/부산상속전문법무사"
+      },
+      "blog": null,
+      "pages": [
+        {
+          "page": 2,
+          "start": 12,
+          "sources": 15,
+          "siteAt": 9,
+          "sitePage": "/부산상속전문법무사",
+          "blogAt": null,
+          "first5": [
+            "yeinlaw.com",
+            "blog:jzunique",
+            "blog:badalaw119",
+            "kin.naver.com",
+            "xn--v92b7ygf69l9pihya.kr"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "부산 법무사",
+      "site": {
+        "page": 2,
+        "approxRank": 5,
+        "path": "/"
+      },
+      "blog": null,
+      "pages": [
+        {
+          "page": 2,
+          "start": 12,
+          "sources": 19,
+          "siteAt": 5,
+          "sitePage": "/",
+          "blogAt": null,
+          "first5": [
+            "blog:gaebong5000",
+            "blog:ltoooooool",
+            "youtube.com",
+            "cafe:dietfood",
+            "xn--2j1br1na42lvxja38mk8r.kr"
+          ]
+        }
+      ]
+    }
+  ]
+}

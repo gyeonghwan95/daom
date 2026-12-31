@@ -33,8 +33,8 @@ export function HomeContactClosing({ children }: { children?: ReactNode }) {
           <div className="home-closing__panel">
             <motion.div
               className="home-closing__copy"
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduced ? false : { y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.8, ease: easeSmooth }}
             >
@@ -64,8 +64,8 @@ export function HomeContactClosing({ children }: { children?: ReactNode }) {
 
             <motion.div
               className="home-closing__aside"
-              initial={reduced ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduced ? false : { y: 18 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.8, delay: reduced ? 0 : 0.08, ease: easeSmooth }}
             >

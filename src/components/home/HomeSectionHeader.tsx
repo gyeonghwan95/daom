@@ -31,8 +31,8 @@ export function HomeSectionHeader({
       <div className={textAlign}>
         <motion.p
           className={`home-section-label ${dark ? "text-white/70" : "text-[var(--text-muted)]"}`}
-          initial={reduced ? false : { opacity: 0, letterSpacing: "0.3em" }}
-          whileInView={{ opacity: 1, letterSpacing: "0.22em" }}
+          initial={reduced ? false : { letterSpacing: "0.3em" }}
+          whileInView={{ letterSpacing: "0.22em" }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: easeSmooth }}
         >

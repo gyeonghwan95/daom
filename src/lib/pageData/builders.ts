@@ -710,6 +710,7 @@ export function buildPageDataFromLocalLanding(
           ...(page.proceduresTitle ? { proceduresTitle: page.proceduresTitle } : {}),
           documents: page.documents,
           ...(page.documentsTitle ? { documentsTitle: page.documentsTitle } : {}),
+          ...(page.documentsLead ? { documentsLead: page.documentsLead } : {}),
         }),
     consultationPoints,
     faqs: specialLandingFaqs,

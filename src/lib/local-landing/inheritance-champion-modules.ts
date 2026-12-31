@@ -5,8 +5,8 @@
  */
 import type { ServiceFaq } from "@/types/service";
 
-export const busanInheritanceHubReviewedOn = "2026-12-25";
-export const busanInheritanceHubReviewedLabel = "2026년 12월 25일";
+export const busanInheritanceHubReviewedOn = "2026-12-31";
+export const busanInheritanceHubReviewedLabel = "2026년 12월 31일";
 
 /** 렌더용 추가 요약 — 본문을 예고하기만 하는 문단은 두지 않는다(2026-12-30) */
 export const championExtraSummaryParagraphs: string[] = [];
@@ -14,14 +14,8 @@ export const championExtraSummaryParagraphs: string[] = [];
 /** whenNeeded는 keyword-topics 본편만 사용 (중복 추가 금지) */
 export const championExtraWhenNeeded: string[] = [];
 
-/** Champion 고유 FAQ — topic FAQ와 겹치지 않게 */
-export const championExtraFaqs: ServiceFaq[] = [
-  {
-    question: "등기소와 가정법원은 같은 신청인가요?",
-    answer:
-      "아닙니다. 부동산 명의이전(상속등기)은 등기소에, 상속포기·한정승인 신고는 고인의 마지막 주소지 가정법원에 냅니다. 둘 다 필요한 경우도 있습니다. 예를 들어 한정승인을 한 뒤 남은 부동산을 정리하려면 상속등기를 따로 해야 합니다. 그래서 첫 상담에서 두 곳에 각각 무엇을 언제 낼지 순서를 함께 정합니다.",
-  },
-];
+/** 등기소와 가정법원의 차이는 본문 표(where-and-when)가 답하므로 FAQ로 되풀이하지 않는다(2026-12-31) */
+export const championExtraFaqs: ServiceFaq[] = [];
 
 export const championExtraRelatedLinks: { href: string; label: string }[] = [
   {

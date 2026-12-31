@@ -35,8 +35,8 @@ export function YoutubeEmbed({
           ? `home-youtube-player bg-navy-dark/50 ring-white/10 ${featured ? "shadow-2xl shadow-black/30" : ""}`
           : "border border-beige-dark bg-white shadow-sm ring-beige-dark"
       }`}
-      initial={reduced ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduced ? false : { y: 16 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-8%" }}
       transition={{ duration: 0.8, ease: easeSmooth }}
     >

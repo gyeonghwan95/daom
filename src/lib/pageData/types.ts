@@ -78,6 +78,8 @@ export type PageData = {
   documents: string[];
   /** documents 섹션 제목(기본 '필요 서류'). 상담 기초정보 목록이면 '첫 상담에 알려주실 정보'처럼 바꾼다 */
   documentsTitle?: string;
+  /** 서류 목록 위에 먼저 읽히는 답 한 문단(없으면 목록만 보인다) */
+  documentsLead?: string;
   consultationPoints: string[];
   faqs: PageFaqItem[];
   consultationExample: PageConsultationExample;

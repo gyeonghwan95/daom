@@ -1,0 +1,146 @@
+{
+  "public/image/서류/서류_확인서면.jpg": {
+    "file": "004549cf5e00c5de",
+    "spec": "74147c996a671cba"
+  },
+  "public/image/서류/등기필증_상속.jpg": {
+    "file": "f8ec48a6bb42ab8c",
+    "spec": "4c716849dd9d81f0"
+  },
+  "public/image/서류/등기필증_증여.jpg": {
+    "file": "3ba82bf1fe2234f3",
+    "spec": "40b45e0a5efa52c7"
+  },
+  "public/image/서류/등기필증_증여 (2).jpg": {
+    "file": "632b13f3fee8b47a",
+    "spec": "1b14889bc8cabf5a"
+  },
+  "public/image/서류/서류_증여계약서.jpg": {
+    "file": "7d6ffbaac829b525",
+    "spec": "5235ed29eda09afc"
+  },
+  "public/image/서류/신청서_증여 (2).jpg": {
+    "file": "6ae2eb889016f88a",
+    "spec": "a8d32a5c98755fee"
+  },
+  "public/image/서류/우편_상속_타지역.jpg": {
+    "file": "5e370b3ee0402a38",
+    "spec": "dd967c69bb82d167"
+  },
+  "public/image/서류/서류_복대리 (2).jpg": {
+    "file": "48f7b36203da1247",
+    "spec": "15015bbb29ce488b"
+  },
+  "public/image/서류/결정문_특별대리인심판.jpg": {
+    "file": "f3128c8207876ad7",
+    "spec": "68ec2c243327c029"
+  },
+  "public/image/서류/신청서_선박등기.jpg": {
+    "file": "fc410b75725e9e74",
+    "spec": "a7b4cbe6643ac8c7"
+  },
+  "public/image/서류/신청서_전세권설정.jpg": {
+    "file": "a0c215e5a007fdb3",
+    "spec": "e4bc6dc17258c8b6"
+  },
+  "public/image/article/inheritance-cert.jpg": {
+    "file": "146927d89a915663",
+    "spec": "5bd1bb15eb0b29c8"
+  },
+  "public/image/article/gift-cert.jpg": {
+    "file": "15cb16a2aa113413",
+    "spec": "ea80a58979c68c83"
+  },
+  "public/image/article/gift-application.jpg": {
+    "file": "80cb42611b25ad1e",
+    "spec": "034f3d71f5791cbd"
+  },
+  "public/image/article/mail-originals.jpg": {
+    "file": "d60072f2b80d8433",
+    "spec": "a21f461c456509f8"
+  },
+  "public/image/article/rename-decision.jpg": {
+    "file": "0f805490c497fd03",
+    "spec": "ee876318dc24981c"
+  },
+  "public/image/article/special-agent-decision.jpg": {
+    "file": "d4be4646dd43ea84",
+    "spec": "68ec2c243327c029"
+  },
+  "public/image/article/corp-change.jpg": {
+    "file": "b6a26dcc5ac777a5",
+    "spec": "73249728e77a146a"
+  },
+  "public/image/썸네일-등기필증_상속.jpg": {
+    "file": "0b8ee4257b1edd05",
+    "spec": "1a2355be02ea2b60"
+  },
+  "public/image/lead/썸네일-등기필증_상속.jpg": {
+    "file": "06cf92c5fd4f9319",
+    "spec": "e15f4791adb3c2b7"
+  },
+  "public/image/썸네일-등기필증_매매증여.jpg": {
+    "file": "b59f58d273eeac2d",
+    "spec": "543c051e977b4385"
+  },
+  "public/image/lead/썸네일-등기필증_매매증여.jpg": {
+    "file": "07e007bbc0e7e9cb",
+    "spec": "96664b69c59b54f8"
+  },
+  "public/image/썸네일-등기필증_근저당.jpg": {
+    "file": "ef4a23e040fee7c5",
+    "spec": "4c1cc67771438140"
+  },
+  "public/image/lead/doc-mortgage.jpg": {
+    "file": "8f7094641419829a",
+    "spec": "31bc4d286d79016a"
+  },
+  "public/image/lead/doc-ship.jpg": {
+    "file": "220addad7c162464",
+    "spec": "8cb576102b1ed555"
+  },
+  "public/image/썸네일-서류확인.jpg": {
+    "file": "ba5e60a2fc2a1bf9",
+    "spec": "507292be285bdc24"
+  },
+  "public/image/썸네일-작성중.png": {
+    "file": "3a5f6ee1d38d4dc6",
+    "spec": "dd22410dac6240dd"
+  },
+  "assets/thumbnail-sources/doc-mortgage.jpg": {
+    "file": "e499cc2662b61d5d",
+    "spec": "4c1cc67771438140"
+  },
+  "assets/thumbnail-sources/doc-ship.jpg": {
+    "file": "6859de6129067dac",
+    "spec": "a7b4cbe6643ac8c7"
+  },
+  "assets/thumbnail-sources/work-ship.jpg": {
+    "file": "6859de6129067dac",
+    "spec": "a7b4cbe6643ac8c7"
+  },
+  "assets/thumbnail-sources/work-nameChange.jpg": {
+    "file": "83c8264b59b84289",
+    "spec": "90c7c00d5b2f092b"
+  },
+  "assets/thumbnail-sources/work-specialAgent.jpg": {
+    "file": "f2a9b340438aa677",
+    "spec": "68ec2c243327c029"
+  },
+  "assets/thumbnail-sources/work-gift.jpg": {
+    "file": "319ab32957f5fc94",
+    "spec": "a8d32a5c98755fee"
+  },
+  "assets/thumbnail-sources/work-jeonse.jpg": {
+    "file": "a7f794c65a1056b8",
+    "spec": "1d902885e1712ae9"
+  },
+  "assets/thumbnail-sources/work-auction.jpg": {
+    "file": "18827e9c78592fbb",
+    "spec": "329ddebb57349e00"
+  },
+  "assets/thumbnail-sources/work-inheritanceDone.jpg": {
+    "file": "54cc890c61485e25",
+    "spec": "cae9397bc3a066f9"
+  }
+}

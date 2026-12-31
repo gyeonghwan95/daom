@@ -93,6 +93,8 @@ export type LocalLandingPage = {
   proceduresTitle?: string;
   documents: string[];
   documentsTitle?: string;
+  /** 서류 목록 위에 먼저 읽히는 답 한 문단 */
+  documentsLead?: string;
   costGuide: string;
   faqs: ServiceFaq[];
   lawyerOpinion: string;

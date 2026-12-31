@@ -255,6 +255,7 @@ export type CreatePageDataInput = {
   proceduresTitle?: string;
   documents?: string[];
   documentsTitle?: string;
+  documentsLead?: string;
   consultationPoints?: string[];
   faqs?: PageFaqItem[];
   consultationExample?: PageConsultationExample;
@@ -359,6 +360,7 @@ export function createPageData(input: CreatePageDataInput): PageData {
     documents: hasDocuments ? input.documents! : (fallback?.documents ?? []),
     ...(proceduresTitle ? { proceduresTitle } : {}),
     ...(documentsTitle ? { documentsTitle } : {}),
+    ...(input.documentsLead ? { documentsLead: input.documentsLead } : {}),
     consultationPoints: input.consultationPoints ?? [],
     faqs,
     consultationExample:

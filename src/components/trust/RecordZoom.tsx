@@ -15,6 +15,8 @@ type RecordZoomProps = {
   imgClassName?: string;
   /** thumb: 절차 레일 안의 작은 사진(돋보기 없이 눌러서 크게만) */
   variant?: "card" | "thumb";
+  /** 이 사진이 페이지의 핵심 근거일 때 — 스크롤 전에도 낮은 우선순위로 미리 받는다 */
+  eager?: boolean;
 };
 
 /** 돋보기 배율 — 1200px 원본을 270px 안팎으로 보여 주므로 2.6배면 원본 해상도 안에서 또렷하다 */
@@ -48,6 +50,7 @@ export function RecordZoom({
   className = "",
   imgClassName = "",
   variant = "card",
+  eager = false,
 }: RecordZoomProps) {
   const frameRef = useRef<HTMLButtonElement>(null);
   const lensRef = useRef<HTMLSpanElement>(null);
@@ -149,8 +152,10 @@ export function RecordZoom({
           alt={alt}
           width={width}
           height={height}
-          loading="lazy"
-          decoding="async"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "low" : undefined}
+          // 긴 화면을 한 번에 찍을 때도 빈칸으로 남지 않게, 핵심 근거 사진은 그리기와 함께 푼다
+          decoding={eager ? "sync" : "async"}
           className={imgClassName}
         />
         {variant === "card" ? (

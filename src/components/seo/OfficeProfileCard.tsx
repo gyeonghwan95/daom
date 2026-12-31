@@ -22,6 +22,9 @@ export const OFFICE_PROFILE_PATHS = new Set([
   "/부산법무사",
 ]);
 
+/** 누가 운영하는 사이트인지 밝히는 한 줄 — 다른 페이지에서 순위가 있는 화면은 건드리지 않으려고 두 쪽에만 둔다(2026-12-31) */
+const OFFICIAL_SITE_NOTE_PATHS = new Set(["/부산상속법무사", "/부산상속전문법무사"]);
+
 export function OfficeProfileCard({ path }: { path?: string }) {
   let key = path ?? "";
   try {
@@ -29,7 +32,8 @@ export function OfficeProfileCard({ path }: { path?: string }) {
   } catch {
     /* 그대로 */
   }
-  if (!OFFICE_PROFILE_PATHS.has(key.replace(/\/$/, ""))) return null;
+  key = key.replace(/\/$/, "");
+  if (!OFFICE_PROFILE_PATHS.has(key)) return null;
   const rating = REVIEW_AVG_RATING > 0 ? REVIEW_AVG_RATING.toFixed(1) : null;
   const rows: [string, string][] = [
     ["사무소", "다옴법무사사무소 · 대표 안윤정 법무사"],
@@ -67,6 +71,11 @@ export function OfficeProfileCard({ path }: { path?: string }) {
           </div>
         ))}
       </dl>
+      {OFFICIAL_SITE_NOTE_PATHS.has(key) ? (
+        <p className="border-t border-beige-dark/70 pt-2 text-sm leading-relaxed text-navy/80">
+          이 홈페이지는 다옴법무사사무소가 직접 운영하는 공식 홈페이지입니다.
+        </p>
+      ) : null}
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border-t border-beige-dark/70 pt-2 text-sm font-medium text-navy">
         <Link href="/about">법무사 소개</Link>
         <Link href="/location">오시는 길</Link>

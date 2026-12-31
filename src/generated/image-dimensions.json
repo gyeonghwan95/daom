@@ -681,7 +681,7 @@
   "width": 5712,
   "height": 4284,
   "format": "jpeg",
-  "bytes": 3588864,
+  "bytes": 3026610,
   "og": {
    "src": "/_img/image/강의-자립지원전담기관260724.og.jpg",
    "width": 1200,
@@ -717,7 +717,7 @@
   "width": 2560,
   "height": 1441,
   "format": "jpeg",
-  "bytes": 1162698,
+  "bytes": 1130515,
   "og": {
    "src": "/_img/image/강의-자립지원전담기관260916.og.jpg",
    "width": 1200,
@@ -951,7 +951,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 4158239
+  "bytes": 4027252
  },
  "/image/관할-남부산등기소.jpg": {
   "width": 1200,
@@ -987,7 +987,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3662222,
+  "bytes": 3515352,
   "og": {
    "src": "/_img/image/구청_남구청.og.jpg",
    "width": 1200,
@@ -999,7 +999,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3052393,
+  "bytes": 2911504,
   "og": {
    "src": "/_img/image/구청_북구청.og.jpg",
    "width": 1200,
@@ -1023,13 +1023,13 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 2767135
+  "bytes": 2650638
  },
  "/image/구청_해운대구청.jpg": {
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 4553859,
+  "bytes": 4370507,
   "og": {
    "src": "/_img/image/구청_해운대구청.og.jpg",
    "width": 1200,
@@ -1137,7 +1137,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 2858918,
+  "bytes": 2743866,
   "og": {
    "src": "/_img/image/사무소_저녁.og.jpg",
    "width": 1200,
@@ -1149,7 +1149,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3345875,
+  "bytes": 3230547,
   "og": {
    "src": "/_img/image/사무소_저녁(2).og.jpg",
    "width": 1200,
@@ -1161,7 +1161,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3706000,
+  "bytes": 3577915,
   "og": {
    "src": "/_img/image/사무소-내부.og.jpg",
    "width": 1200,
@@ -1179,7 +1179,7 @@
   "width": 2692,
   "height": 2019,
   "format": "jpeg",
-  "bytes": 406396,
+  "bytes": 404584,
   "og": {
    "src": "/_img/image/사무소-명판가로.og.jpg",
    "width": 1200,
@@ -1209,7 +1209,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 1050074,
+  "bytes": 1048801,
   "og": {
    "src": "/_img/image/사무소-전경.og.jpg",
    "width": 1200,
@@ -1263,7 +1263,7 @@
   "width": 3186,
   "height": 2389,
   "format": "jpeg",
-  "bytes": 808899,
+  "bytes": 807505,
   "og": {
    "src": "/_img/image/상담-메인.og.jpg",
    "width": 1200,
@@ -1293,13 +1293,13 @@
   "width": 3000,
   "height": 1649,
   "format": "jpeg",
-  "bytes": 1606311
+  "bytes": 299928
  },
  "/image/서류/등기필증_상속.jpg": {
   "width": 2830,
   "height": 2145,
   "format": "jpeg",
-  "bytes": 3209396,
+  "bytes": 663098,
   "og": {
    "src": "/_img/image/서류/등기필증_상속.og.jpg",
    "width": 1200,
@@ -1311,7 +1311,7 @@
   "width": 2633,
   "height": 1837,
   "format": "jpeg",
-  "bytes": 2848870
+  "bytes": 512966
  },
  "/image/서류/등기필증_증여 (3).jpg": {
   "width": 2250,
@@ -1329,7 +1329,7 @@
   "width": 2793,
   "height": 2052,
   "format": "jpeg",
-  "bytes": 3411135
+  "bytes": 721123
  },
  "/image/서류/서류_공증.jpg": {
   "width": 2250,
@@ -1365,7 +1365,7 @@
   "width": 3658,
   "height": 2741,
   "format": "jpeg",
-  "bytes": 1564738
+  "bytes": 1030694
  },
  "/image/서류/서류_복대리.jpg": {
   "width": 2250,
@@ -1413,7 +1413,7 @@
   "width": 2250,
   "height": 2656,
   "format": "jpeg",
-  "bytes": 1504717
+  "bytes": 386723
  },
  "/image/서류/서류_촉탁 (1).jpg": {
   "width": 3000,
@@ -1431,7 +1431,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 2878205
+  "bytes": 2691343
  },
  "/image/서류/서류_촉탁.jpg": {
   "width": 1400,
@@ -1443,7 +1443,7 @@
   "width": 3000,
   "height": 2250,
   "format": "jpeg",
-  "bytes": 1924654
+  "bytes": 364152
  },
  "/image/서류/신청서_매매.jpg": {
   "width": 2250,
@@ -1521,7 +1521,7 @@
   "width": 2250,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 2045846
+  "bytes": 488022
  },
  "/image/서류/신청서_유상증자 (2).jpg": {
   "width": 2250,
@@ -1551,7 +1551,7 @@
   "width": 2250,
   "height": 2457,
   "format": "jpeg",
-  "bytes": 1859300
+  "bytes": 394202
  },
  "/image/서류/신청서_증여 (1).jpg": {
   "width": 521,
@@ -1563,7 +1563,7 @@
   "width": 3000,
   "height": 1952,
   "format": "jpeg",
-  "bytes": 2533250
+  "bytes": 553427
  },
  "/image/서류/신청서_증여.jpg": {
   "width": 2250,
@@ -1575,7 +1575,7 @@
   "width": 1500,
   "height": 1838,
   "format": "jpeg",
-  "bytes": 139048,
+  "bytes": 142198,
   "og": {
    "src": "/_img/image/서류/우편_상속_타지역.og.jpg",
    "width": 1200,
@@ -1593,7 +1593,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 2548441
+  "bytes": 2412686
  },
  "/image/썸네일_사무실_서류검토_여름 (5).jpg": {
   "width": 3000,
@@ -1605,19 +1605,19 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1643802
+  "bytes": 1642254
  },
  "/image/썸네일_사무실_여름 (5).jpg": {
   "width": 3999,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1864118
+  "bytes": 1862306
  },
  "/image/썸네일_영도구청.jpg": {
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3392676,
+  "bytes": 3280662,
   "og": {
    "src": "/_img/image/썸네일_영도구청.og.jpg",
    "width": 1200,
@@ -1629,7 +1629,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1561578,
+  "bytes": 1559766,
   "og": {
    "src": "/_img/image/썸네일-계약임원.og.jpg",
    "width": 1200,
@@ -1641,7 +1641,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3390623,
+  "bytes": 3232186,
   "og": {
    "src": "/_img/image/썸네일-금정구청.og.jpg",
    "width": 1200,
@@ -1653,7 +1653,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3382480,
+  "bytes": 3223274,
   "og": {
    "src": "/_img/image/썸네일-기장군청.og.jpg",
    "width": 1200,
@@ -1665,7 +1665,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 2356456,
+  "bytes": 2229555,
   "og": {
    "src": "/_img/image/썸네일-동래구청.og.jpg",
    "width": 1200,
@@ -1677,7 +1677,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 4381412,
+  "bytes": 4283299,
   "og": {
    "src": "/_img/image/썸네일-동부지원.og.jpg",
    "width": 1200,
@@ -1689,7 +1689,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 2801281,
+  "bytes": 2685746,
   "og": {
    "src": "/_img/image/썸네일-동부지원2.og.jpg",
    "width": 1200,
@@ -1701,7 +1701,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3775758,
+  "bytes": 3616654,
   "og": {
    "src": "/_img/image/썸네일-등기소.og.jpg",
    "width": 1200,
@@ -1713,7 +1713,7 @@
   "width": 3000,
   "height": 2250,
   "format": "jpeg",
-  "bytes": 967341,
+  "bytes": 965529,
   "og": {
    "src": "/_img/image/썸네일-등기운영과.og.jpg",
    "width": 1200,
@@ -1725,7 +1725,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 2102955,
+  "bytes": 1412232,
   "og": {
    "src": "/_img/image/썸네일-등기필증_근저당.og.jpg",
    "width": 1200,
@@ -1737,7 +1737,7 @@
   "width": 3000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1836219,
+  "bytes": 1259901,
   "og": {
    "src": "/_img/image/썸네일-등기필증_매매증여.og.jpg",
    "width": 1200,
@@ -1749,7 +1749,7 @@
   "width": 1400,
   "height": 1048,
   "format": "jpeg",
-  "bytes": 287626,
+  "bytes": 195929,
   "og": {
    "src": "/_img/image/썸네일-등기필증_상속.og.jpg",
    "width": 1200,
@@ -1797,7 +1797,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 4543825,
+  "bytes": 4543369,
   "og": {
    "src": "/_img/image/썸네일-부산지방등기국.og.jpg",
    "width": 1200,
@@ -1809,7 +1809,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 4482340,
+  "bytes": 4315850,
   "og": {
    "src": "/_img/image/썸네일-부산지방법원등기국.og.jpg",
    "width": 1200,
@@ -1821,7 +1821,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3941443,
+  "bytes": 3838025,
   "og": {
    "src": "/_img/image/썸네일-부산진구청.og.jpg",
    "width": 1200,
@@ -1833,7 +1833,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1966105,
+  "bytes": 1964293,
   "og": {
    "src": "/_img/image/썸네일-사무실_가을 (1).og.jpg",
    "width": 1200,
@@ -1845,19 +1845,19 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 2203945
+  "bytes": 2202397
  },
  "/image/썸네일-사무실_가을 (3).jpg": {
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1918923
+  "bytes": 1917375
  },
  "/image/썸네일-사무실_겨울 (1).jpg": {
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1552293,
+  "bytes": 1550745,
   "og": {
    "src": "/_img/image/썸네일-사무실_겨울 (1).og.jpg",
    "width": 1200,
@@ -1869,7 +1869,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1796490,
+  "bytes": 1794942,
   "og": {
    "src": "/_img/image/썸네일-사무실_겨울 (2).og.jpg",
    "width": 1200,
@@ -1881,7 +1881,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 6714549,
+  "bytes": 2355796,
   "og": {
    "src": "/_img/image/썸네일-사무실_겨울 (3).og.jpg",
    "width": 1200,
@@ -1893,7 +1893,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 6207839,
+  "bytes": 2303828,
   "og": {
    "src": "/_img/image/썸네일-사무실_겨울 (4).og.jpg",
    "width": 1200,
@@ -1905,7 +1905,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 985151,
+  "bytes": 983878,
   "og": {
    "src": "/_img/image/썸네일-사무실_작업중.og.jpg",
    "width": 1200,
@@ -1917,7 +1917,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1506559,
+  "bytes": 1505011,
   "og": {
    "src": "/_img/image/썸네일-사무실_전화중.og.jpg",
    "width": 1200,
@@ -1929,7 +1929,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 2565169,
+  "bytes": 2564713,
   "og": {
    "src": "/_img/image/썸네일-사무실_정면.og.jpg",
    "width": 1200,
@@ -1941,7 +1941,7 @@
   "width": 3999,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1864118,
+  "bytes": 1862306,
   "og": {
    "src": "/_img/image/썸네일-사무실.og.jpg",
    "width": 1200,
@@ -1953,7 +1953,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 3102385,
+  "bytes": 2965992,
   "og": {
    "src": "/_img/image/썸네일-사하구청.og.jpg",
    "width": 1200,
@@ -1989,7 +1989,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1763573,
+  "bytes": 1188025,
   "og": {
    "src": "/_img/image/썸네일-서류확인.og.jpg",
    "width": 1200,
@@ -2001,7 +2001,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 4736684,
+  "bytes": 4736228,
   "og": {
    "src": "/_img/image/썸네일-서부지원.og.jpg",
    "width": 1200,
@@ -2013,13 +2013,13 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3412579
+  "bytes": 3250626
  },
  "/image/썸네일-수영구청.jpg": {
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 2696831,
+  "bytes": 2560032,
   "og": {
    "src": "/_img/image/썸네일-수영구청.og.jpg",
    "width": 1200,
@@ -2031,7 +2031,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 1507319,
+  "bytes": 1505507,
   "og": {
    "src": "/_img/image/썸네일-아래.og.jpg",
    "width": 1200,
@@ -2043,7 +2043,7 @@
   "width": 1492,
   "height": 1119,
   "format": "jpeg",
-  "bytes": 397549,
+  "bytes": 395855,
   "og": {
    "src": "/_img/image/썸네일-연제구청.og.jpg",
    "width": 1200,
@@ -2055,7 +2055,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 2273731,
+  "bytes": 2112105,
   "og": {
    "src": "/_img/image/썸네일-오브제.og.jpg",
    "width": 1200,
@@ -2067,7 +2067,7 @@
   "width": 1247,
   "height": 947,
   "format": "png",
-  "bytes": 2106813,
+  "bytes": 2034426,
   "og": {
    "src": "/_img/image/썸네일-작성중.og.jpg",
    "width": 1200,
@@ -2079,7 +2079,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 4500032,
+  "bytes": 4499576,
   "og": {
    "src": "/_img/image/썸네일-재송동행정복지센터.og.jpg",
    "width": 1200,
@@ -2091,7 +2091,7 @@
   "width": 3759,
   "height": 2820,
   "format": "jpeg",
-  "bytes": 1459974,
+  "bytes": 1458162,
   "og": {
    "src": "/_img/image/썸네일-전공책.og.jpg",
    "width": 1200,
@@ -2103,7 +2103,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 1050074,
+  "bytes": 1048801,
   "og": {
    "src": "/_img/image/썸네일-정면.og.jpg",
    "width": 1200,
@@ -2421,7 +2421,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3235060,
+  "bytes": 3089381,
   "og": {
    "src": "/_img/image/외근_여름_부산지방등기국 (2).og.jpg",
    "width": 1200,
@@ -2433,7 +2433,7 @@
   "width": 3112,
   "height": 2333,
   "format": "jpeg",
-  "bytes": 4244910,
+  "bytes": 4244454,
   "og": {
    "src": "/_img/image/외근_여름_서부지원 (2).og.jpg",
    "width": 1200,
@@ -2445,7 +2445,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3941443,
+  "bytes": 3838025,
   "og": {
    "src": "/_img/image/외근_진구청 (2).og.jpg",
    "width": 1200,
@@ -2457,7 +2457,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 3468418,
+  "bytes": 3336252,
   "og": {
    "src": "/_img/image/우체국_기장.og.jpg",
    "width": 1200,
@@ -2469,7 +2469,7 @@
   "width": 3000,
   "height": 4000,
   "format": "jpeg",
-  "bytes": 3535430,
+  "bytes": 3396118,
   "og": {
    "src": "/_img/image/위촉장.og.jpg",
    "width": 1200,
@@ -2505,7 +2505,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3226436
+  "bytes": 3095207
  },
  "/image/현장/현장-부산지방법원등기국-방문.jpg": {
   "width": 1600,
@@ -2583,7 +2583,7 @@
   "width": 2719,
   "height": 2039,
   "format": "jpeg",
-  "bytes": 495474,
+  "bytes": 494211,
   "og": {
    "src": "/_img/image/활동-법무사협회표창.og.jpg",
    "width": 1200,
@@ -2631,7 +2631,7 @@
   "width": 4000,
   "height": 3000,
   "format": "jpeg",
-  "bytes": 3097683,
+  "bytes": 2998053,
   "og": {
    "src": "/_img/image/활동-시민배심원단.og.jpg",
    "width": 1200,
@@ -2721,7 +2721,7 @@
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 212855,
+  "bytes": 191227,
   "og": {
    "src": "/_img/image/article/corp-change.og.jpg",
    "width": 1200,
@@ -2877,7 +2877,7 @@
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 229996,
+  "bytes": 208244,
   "og": {
    "src": "/_img/image/article/gift-application.og.jpg",
    "width": 1200,
@@ -2889,7 +2889,7 @@
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 298908,
+  "bytes": 279609,
   "og": {
    "src": "/_img/image/article/gift-cert.og.jpg",
    "width": 1200,
@@ -2921,11 +2921,17 @@
    "format": "jpeg"
   }
  },
+ "/image/article/inheritance-cert-gijang.jpg": {
+  "width": 1173,
+  "height": 880,
+  "format": "jpeg",
+  "bytes": 102148
+ },
  "/image/article/inheritance-cert.jpg": {
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 289851,
+  "bytes": 261427,
   "og": {
    "src": "/_img/image/article/inheritance-cert.og.jpg",
    "width": 1200,
@@ -2949,7 +2955,7 @@
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 223743,
+  "bytes": 186340,
   "og": {
    "src": "/_img/image/article/mail-originals.og.jpg",
    "width": 1200,
@@ -3129,7 +3135,7 @@
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 218730,
+  "bytes": 188756,
   "og": {
    "src": "/_img/image/article/rename-decision.og.jpg",
    "width": 1200,
@@ -3189,7 +3195,7 @@
   "width": 1920,
   "height": 1080,
   "format": "jpeg",
-  "bytes": 152470,
+  "bytes": 134897,
   "og": {
    "src": "/_img/image/article/special-agent-decision.og.jpg",
    "width": 1200,
@@ -3807,7 +3813,7 @@
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 156728
+  "bytes": 153548
  },
  "/image/cards/work/건물멸실-등기신청서.jpg": {
   "width": 1200,
@@ -3819,7 +3825,7 @@
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 101628
+  "bytes": 101250
  },
  "/image/cards/work/공탁-출급회수청구서.jpg": {
   "width": 1200,
@@ -3897,7 +3903,7 @@
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 165137
+  "bytes": 161869
  },
  "/image/cards/work/상속등기-협의분할신청서.jpg": {
   "width": 1200,
@@ -3915,7 +3921,7 @@
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 151661
+  "bytes": 151162
  },
  "/image/cards/work/유상증자-변경등기신청서.jpg": {
   "width": 1200,
@@ -3939,13 +3945,13 @@
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 144094
+  "bytes": 143693
  },
  "/image/cards/work/증여등기-신청서.jpg": {
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 150018
+  "bytes": 148638
  },
  "/image/cards/work/채권압류추심명령-결정문.jpg": {
   "width": 1200,
@@ -3969,7 +3975,7 @@
   "width": 1200,
   "height": 1200,
   "format": "jpeg",
-  "bytes": 98314
+  "bytes": 96962
  },
  "/image/cards/work/파산면책-법원제출서류.jpg": {
   "width": 1200,
@@ -4239,13 +4245,13 @@
   "width": 1600,
   "height": 1067,
   "format": "jpeg",
-  "bytes": 252640
+  "bytes": 243443
  },
  "/image/lead/썸네일-등기필증_상속.jpg": {
   "width": 1600,
   "height": 1067,
   "format": "jpeg",
-  "bytes": 185820
+  "bytes": 190206
  },
  "/image/lead/썸네일-부산지방등기국.jpg": {
   "width": 1600,
@@ -4395,13 +4401,13 @@
   "width": 1600,
   "height": 1067,
   "format": "jpeg",
-  "bytes": 127975
+  "bytes": 127122
  },
  "/image/lead/doc-ship.jpg": {
   "width": 1600,
   "height": 1067,
   "format": "jpeg",
-  "bytes": 135620
+  "bytes": 142234
  },
  "/image/lead/field-court-1.jpg": {
   "width": 1600,
@@ -5373,7 +5379,7 @@
   "width": 1200,
   "height": 1200,
   "format": "png",
-  "bytes": 2034789,
+  "bytes": 1902013,
   "og": {
    "src": "/_img/resources/og/property-closing-v2026.12.19-1.og.jpg",
    "width": 1200,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FIRST_SCREEN_CHOICES } from "@/lib/inheritance/first-screen";
 
 const NATIONAL_CHOICES = [
   {
@@ -61,13 +62,20 @@ const CHOICES = [
   },
 ] as const;
 
-/** 첫 화면 선택 UI — 상황 분기만. 관련 캐러셀은 본문 하단에서만. */
+const FIRST_SCREEN_HREFS = new Set<string>(FIRST_SCREEN_CHOICES.map((choice) => choice.href));
+
+/**
+ * 상황별 안내 목록 — 상황 분기만. 관련 캐러셀은 본문 하단에서만.
+ * 부산 상속 법무사 쪽은 네 가지를 첫 화면(InheritanceSituationChoices)에서 이미 보여 주므로 나머지만 둔다(2026-12-31).
+ */
 export function InheritanceChoiceCards({
   variant = "busan",
 }: {
   variant?: "busan" | "national";
 }) {
-  const items = variant === "national" ? [...NATIONAL_CHOICES, ...CHOICES] : CHOICES;
+  const items = variant === "national"
+      ? [...NATIONAL_CHOICES, ...CHOICES]
+      : CHOICES.filter((choice) => !FIRST_SCREEN_HREFS.has(choice.href));
   return (
     <nav
       aria-label="상속 절차 선택"

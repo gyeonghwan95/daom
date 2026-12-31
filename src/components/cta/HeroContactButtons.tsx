@@ -13,6 +13,8 @@ type HeroContactButtonsProps = {
   /** 예전 호출부 호환용(네이버 예약은 결정 카드에 항상 있다) */
   showReservation?: boolean;
   className?: string;
+  /** 스크롤 전에도 법무사 사진을 미리 받는다 */
+  eagerPhoto?: boolean;
 };
 
 function PersonIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -42,10 +44,11 @@ function PersonIcon({ className = "h-4 w-4" }: { className?: string }) {
 export function HeroContactButtons({
   pageSlug = "",
   className = "",
+  eagerPhoto = false,
 }: HeroContactButtonsProps) {
   return (
     <div className={className}>
-      <CostInquiryNote variant="intro" />
+      <CostInquiryNote variant="intro" eagerPhoto={eagerPhoto} />
       <Link
         href="/about"
         className="group mt-3 inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-navy no-underline md:min-h-0"

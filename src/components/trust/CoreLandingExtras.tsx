@@ -63,6 +63,8 @@ export function CoreLandingCases({
           <li key={item.slug}>
             <Link href={item.href} className="card-action flex h-full flex-col p-4 no-underline">
               <p className="text-xs font-medium text-navy/70">
+                {/* 예시로 엮은 글이 실제 상담 사례로 읽히지 않게 표시한다(2026-12-31) */}
+                {item.illustrative ? "설명용 예시 · " : ""}
                 {item.category} · {item.region}
               </p>
               <p className="mt-1 text-[0.97rem] font-semibold leading-snug text-navy">
