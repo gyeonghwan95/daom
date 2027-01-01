@@ -92,6 +92,16 @@ export const COPY = {
 
 // 출력 경로별 원본 사진 교체 — 얼굴이 너무 커서 제목과 겹칠 수밖에 없는 사진, 같은 사진 반복 줄이기
 export const PHOTO = {
+  // 지역 카드 — 그 지역에서 찍은 사진(2027-01-01). 예전에는 서구에 해운대 사무소 건물, 정관에 좌천 우편취급국 사진이 걸려 있었다
+  [`${H}서구법무사.webp`]: "@posting/bldg-seogu.jpg",
+  [`${H}정관법무사.webp`]: "@posting/bldg-gijang.jpg",
+  [`${H}강서구법무사.webp`]: "@posting/lead-bjfez-1.jpg",
+  [`${H}명지법무사.webp`]: "@posting/field-seobu-1.jpg",
+  [`${H}하단법무사.webp`]: "@posting/field-saha-2.jpg",
+  [`${H}북구법무사.webp`]: "@posting/bldg-bukgu.jpg",
+  [`${H}화명동법무사.webp`]: "@posting/lead-bldg-bukbusan.jpg",
+  [`${H}광안리법무사.webp`]: "@posting/lead-bldg-suyeong.jpg",
+  [`${H}해운대법무사.webp`]: "@posting/field-haeundae-1.jpg",
   "/images/generated/carousel/inheritance/inheritance-renunciation.webp": "/image/썸네일-사무실_겨울 (2).jpg",
   "/images/generated/carousel/real-estate/busan-real-estate-registration.webp": "/image/썸네일_사무실_여름 (13).jpg",
   "/images/generated/carousel/real-estate/busan-jeonse-establishment.webp": "/image/썸네일-사무실_가을 (2).jpg",

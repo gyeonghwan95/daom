@@ -4,6 +4,7 @@ import type {
   ArticleVisualPlacement,
   ArticleVisualSlot,
 } from "./types";
+import { localPhotoIds, photoFitsPage } from "./region-photos";
 import { articleOverlayTexts, type ArticleTopicMatch } from "./topics";
 
 export type ArticleVisualResolveContext = {
@@ -97,13 +98,26 @@ export function buildAutoPlacement(
   assets: Record<string, ArticleImageAsset>,
   /** 같은 페이지에 이미 쓴 사진 — 남는 사진이 있으면 고르지 않는다 */
   exclude: readonly string[] = [],
+  /** 페이지 위쪽에 이미 나온 사진 경로 — 바꿔 넣는 사진이 첫 화면과 같은 장면이 되지 않게 */
+  shown: readonly string[] = [],
 ): ArticleVisualPlacement | null {
   const pool = match.topic.photos.filter((id) => assets[id]?.usable);
   if (pool.length === 0) return null;
   const seed = hashString(path);
   const slotIndex = slot === "before-procedures" ? 1 : slot === "before-example" ? 2 : 0;
   const preferred = pool[(slotIndex + (seed % 2)) % pool.length]!;
-  const assetId = nextUnusedAsset(pool, preferred, exclude);
+  const picked = nextUnusedAsset(pool, preferred, exclude);
+  const assetId = photoFitsPage(path, assets[picked]!)
+    ? picked
+    : (localPhotoIds(path, match.topic.key, assets[picked]!).find((id) => {
+        const asset = assets[id];
+        return (
+          asset?.usable &&
+          !exclude.includes(id) &&
+          !(asset.sameShot && shown.includes(asset.sameShot)) &&
+          photoFitsPage(path, asset)
+        );
+      }) ?? picked);
   const asset = assets[assetId]!;
   const texts = articleOverlayTexts(match, seed);
   const overlayText =

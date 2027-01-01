@@ -53,7 +53,7 @@ const INQUIRY_HREF =
 export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
   const cover = {
     ...siteImages.office.exterior,
-    alt: "해운대·센텀 다옴법무사사무소 전경",
+    alt: "해운대·센텀 다옴법무사사무소의 안윤정 법무사",
   };
 
   const faqSchemaPage: PageData = {

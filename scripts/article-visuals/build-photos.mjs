@@ -7,7 +7,7 @@
  * - 서류 사진은 개인정보를 가린 원본만 쓴다.
  * - 출력: public/image/article/<id>.jpg (1920×1080). 폭별 WebP는 scripts/optimize-images.mjs가 만든다.
  *
- * Usage: node scripts/article-visuals/build-photos.mjs [--only=<id>]
+ * Usage: node scripts/article-visuals/build-photos.mjs [--only=<id>[,<id>]]
  * 원본 폴더: POSTING_DIR (기본 C:/Users/your1/Desktop/윤정블로그/포스팅용)
  */
 import { existsSync, mkdirSync } from "node:fs";
@@ -25,8 +25,10 @@ mkdirSync(OUT_DIR, { recursive: true });
 
 let made = 0;
 for (const spec of ARTICLE_PHOTO_SPECS) {
-  if (only && spec.id !== only) continue;
-  const src = path.join(POSTING_DIR, spec.file);
+  if (only && !only.split(",").includes(spec.id)) continue;
+  const src = spec.file.startsWith("@field/")
+    ? path.join(process.cwd(), "assets", "thumbnail-sources", spec.file.slice(7))
+    : path.join(POSTING_DIR, spec.file);
   if (!existsSync(src)) {
     console.error(`missing ${src}`);
     process.exitCode = 1;

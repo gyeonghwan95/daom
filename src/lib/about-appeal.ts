@@ -106,7 +106,7 @@ export function getAboutHeroSlides(): AboutHeroSlideRows {
     toHeroSlide(imagePaths.officeExterior, "해운대 센텀 사무소"),
     toHeroSlide(imagePaths.officeNameplateHorizontal, "다옴법무사사무소 현판"),
     toHeroSlide(imagePaths.officeNameBadge, "안윤정 법무사 명패"),
-    toHeroSlide(imagePaths.officeInterior, "사무소 내부"),
+    toHeroSlide(imagePaths.officeInterior, "사무소가 있는 청년채움공간"),
     toHeroSlide(imagePaths.activityBarAssociationAward, "대한법무사협회장 표창"),
     toHeroSlide(imagePaths.appointmentCertificate, "위원 위촉장"),
     toHeroSlide(imagePaths.contactConsultationHero, "직접 상담"),

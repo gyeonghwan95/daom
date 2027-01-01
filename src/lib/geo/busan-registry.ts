@@ -51,7 +51,7 @@ export const BUSAN_REGISTRY_OFFICES: Record<
   nambusan: {
     id: "nambusan",
     name: "남부산등기소",
-    address: "부산광역시 남구 수영로 312",
+    address: "부산광역시 수영구 광남로 26",
     districts: ["남구", "수영구"],
     note: "",
   },

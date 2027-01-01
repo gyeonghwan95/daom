@@ -26,7 +26,7 @@ const FALLBACK_MARQUEE_IMAGES: Omit<NaverBlogMarqueeSlide, "href" | "label">[] =
   { src: imagePaths.activityYouthSpace, alt: "법률 강의" },
   { src: imagePaths.stockLegalCourthouse, alt: "법원 절차" },
   { src: imagePaths.thumbNotaryBook, alt: "법무사 실무" },
-  { src: imagePaths.officeInterior, alt: "사무소 내부" },
+  { src: imagePaths.officeInterior, alt: "다옴법무사사무소가 있는 해운대 청년채움공간" },
   { src: imagePaths.thumbEastDistrictCourt, alt: "부산 법무" },
 ];
 

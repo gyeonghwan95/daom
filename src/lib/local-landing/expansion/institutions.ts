@@ -146,7 +146,7 @@ export const institutionTopics: Record<string, InstitutionTopic> = {
     key: "nam-busan-registry",
     institutionName: "남부산등기소",
     institutionType: "registry",
-    address: "부산광역시 남구 수영로 312",
+    address: "부산광역시 수영구 광남로 26",
     accessNote: "남구·수영구 부동산 관할. 해운대는 동부지원 등기과입니다.",
     jurisdictionNote:
       "남구·수영구 부동산등기가 접수됩니다. 해운대구·기장군은 동부지원 등기과 관할입니다.",

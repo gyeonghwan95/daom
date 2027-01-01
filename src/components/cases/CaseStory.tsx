@@ -180,7 +180,12 @@ export function CaseStory({ record }: { record: CaseRecord }) {
         />
       ) : (
         <PhotoScene
-          photo={sitePhoto(REGISTRY_PHOTOS.deunggiguk.src, "부산지방법원 등기국 청사 — 다옴법무사사무소가 직접 찍은 사진", "부산 사건을 맡아 온 등기국 · 사무소가 직접 찍은 사진")}
+          photo={
+            // 개인회생·파산은 등기국이 아니라 회생법원이 있는 부산법원종합청사로 간다
+            mode === "rehab"
+              ? sitePhoto("/image/article/court-building.jpg", "부산법원종합청사 — 다옴법무사사무소가 직접 찍은 사진", "부산법원종합청사 · 사무소가 직접 찍은 사진")
+              : sitePhoto(REGISTRY_PHOTOS.deunggiguk.src, "부산지방법원 등기국 청사 — 다옴법무사사무소가 직접 찍은 사진", "부산 사건을 맡아 온 등기국 · 사무소가 직접 찍은 사진")
+          }
           kicker={`${record.caseCategory} · ${record.date.slice(0, 4)}`}
           big={region}
         />

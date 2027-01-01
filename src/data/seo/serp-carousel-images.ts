@@ -42,8 +42,8 @@ export const SERP_OWNED_IMAGES: Record<string, SerpOwnedImage> = {
     "/image/썸네일-서부지원.jpg",
     "사상구 법무사",
     "사상구 사건,\n서부지원 동선",
-    "부산지방법원 서부지원(사상구) 앞에서 안내하는 안윤정 법무사",
-    "서부지원은 사상구에 있습니다. 상담은 해운대 센텀에서 이어집니다.",
+    "부산지방법원 서부지원 앞의 안윤정 법무사",
+    "사상구 민사 사건은 강서구 명지에 있는 서부지원이 맡습니다. 상담은 해운대 센텀에서 이어집니다.",
   ),
   "/기장군법무사": photo(
     "/image/썸네일-기장군청.jpg",
@@ -53,11 +53,13 @@ export const SERP_OWNED_IMAGES: Record<string, SerpOwnedImage> = {
     "기장읍·정관·일광 소재 사건은 부동산 소재지 관할로 안내합니다.",
   ),
   "/정관법무사": photo(
-    "/image/우체국_기장.jpg",
+    "/image/lead/bldg-gijang.jpg",
     "정관 법무사",
     "정관 신도시\n상속·등기",
-    "기장 생활권 우체국 전경",
+    "기장군청 청사 전경",
     "정관 생활권 안내는 기장군 종합 안내와 함께 보시면 됩니다.",
+    1600,
+    1067,
   ),
   "/강서구법무사": photo(
     "/image/썸네일-사무실_겨울 (1).jpg",
@@ -74,11 +76,13 @@ export const SERP_OWNED_IMAGES: Record<string, SerpOwnedImage> = {
     "명지 국제신도시 법인·부동산은 강서구 안내와 이어서 보시면 됩니다.",
   ),
   "/북구법무사": photo(
-    "/image/구청_북구청.jpg",
+    "/image/lead/bldg-bukgu.jpg",
     "북구 법무사",
     "덕천·화명\n생활권",
     "부산 북구청 청사 전경",
     "덕천·화명·구포 소재 사건은 북구 안내에서 관할을 확인합니다.",
+    1600,
+    1067,
   ),
   "/화명동법무사": photo(
     "/image/썸네일-상담협의.jpg",
@@ -207,11 +211,13 @@ export const SERP_OWNED_IMAGES: Record<string, SerpOwnedImage> = {
     "남항·동삼·봉래 법인·부동산은 영도구 안내에서 연결합니다.",
   ),
   "/서구법무사": photo(
-    "/image/사무소-내부.jpg",
+    "/image/lead/bldg-seogu.jpg",
     "서구 법무사",
     "충무·송도\n상속·등기",
-    "해운대 센텀 다옴법무사사무소 내부에서 서류를 검토하는 안윤정 법무사",
+    "부산 서구청 청사 전경",
     "서구 소재 사건은 센텀 사무소에서 상담합니다. 서구에 분사무소가 있는 것은 아닙니다.",
+    1600,
+    1067,
   ),
   "/동구법무사": photo(
     "/image/썸네일-사무실.jpg",

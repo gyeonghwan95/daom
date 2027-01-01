@@ -1,8 +1,4 @@
 {
-  "public/image/서류/서류_확인서면.jpg": {
-    "file": "004549cf5e00c5de",
-    "spec": "74147c996a671cba"
-  },
   "public/image/서류/등기필증_상속.jpg": {
     "file": "f8ec48a6bb42ab8c",
     "spec": "4c716849dd9d81f0"
@@ -10,14 +6,6 @@
   "public/image/서류/등기필증_증여.jpg": {
     "file": "3ba82bf1fe2234f3",
     "spec": "40b45e0a5efa52c7"
-  },
-  "public/image/서류/등기필증_증여 (2).jpg": {
-    "file": "632b13f3fee8b47a",
-    "spec": "1b14889bc8cabf5a"
-  },
-  "public/image/서류/서류_증여계약서.jpg": {
-    "file": "7d6ffbaac829b525",
-    "spec": "5235ed29eda09afc"
   },
   "public/image/서류/신청서_증여 (2).jpg": {
     "file": "6ae2eb889016f88a",

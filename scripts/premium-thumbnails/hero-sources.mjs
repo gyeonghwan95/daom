@@ -9,6 +9,8 @@ import { existsSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { FIELD_PHOTOS } from "./field-photos.mjs";
+import { fitsPage, localPhotos } from "./photo-places.mjs";
 
 export const POSTING_DIR = process.env.POSTING_DIR ?? "C:/Users/your1/Desktop/윤정블로그/포스팅용";
 export const SOURCES_DIR = path.join(process.cwd(), "assets", "thumbnail-sources");
@@ -20,7 +22,6 @@ export const HERO_SOURCES = {
   // ── 외근(법무사 본인)
   "field-haeundae-1": { file: "외근_안윤정/외근_해운대구청.png", desc: "해운대구청 민원실 앞의 안윤정 법무사", faces: [P(0.47, 0.455, 0.56, 0.63)] },
   "field-haeundae-2": { file: "외근_안윤정/외근_해운대구청 (2).jpg", desc: "해운대구청 민원실 앞의 안윤정 법무사", faces: [P(0.43, 0.46, 0.53, 0.6)] },
-  "field-suyeong": { file: "외근_안윤정/외근_수영구청.jpg", desc: "수영구청 등록면허세 창구의 안윤정 법무사", faces: [P(0.54, 0.49, 0.62, 0.6)] },
   "field-saha-1": { file: "외근_안윤정/외근_사하구청.jpg", desc: "사하구청 종합민원실 앞의 안윤정 법무사", faces: [P(0.5, 0.5, 0.59, 0.64)] },
   "field-saha-2": { file: "외근_안윤정/외근_사하구청 (2).jpg", desc: "사하구청 앞의 안윤정 법무사", faces: [P(0.44, 0.6, 0.53, 0.72)] },
   "field-jingu-1": { file: "외근_안윤정/외근_진구청.jpg", desc: "부산진구의회 표지 앞의 안윤정 법무사", faces: [P(0.44, 0.57, 0.53, 0.7)] },
@@ -48,7 +49,6 @@ export const HERO_SOURCES = {
   "bldg-geumjeong": { file: "구청/구청_금정구청 (3).jpg", desc: "금정구청 청사 전경", faces: [] },
   "bldg-dongnae": { file: "구청/구청_동래구청 (2).jpg", desc: "동래구청 청사 전경", faces: [] },
   "bldg-seogu": { file: "구청/구청_서구청.jpg", desc: "부산 서구청 청사 전경", faces: [] },
-  "bldg-bukgu": { file: "구청/구청_북구청.jpg", desc: "부산 북구청 청사 전경", faces: [] },
   "bldg-yangsan-city": { file: "시청/시청_양산시청.jpg", desc: "양산시청 청사 전경", faces: [] },
   "bldg-yangsan-registry": { file: "등기소/등기소_양산등기소.jpg", desc: "양산등기소 청사", faces: [] },
   "bldg-jinju-city": { file: "시청/시청_진주시청 (2).jpg", desc: "진주시청 청사 전경", faces: [] },
@@ -74,6 +74,23 @@ export const HERO_SOURCES = {
   "doc-ship": { file: "선박/신청서_선박등기.jpg", desc: "선박등기 신청서(개인정보 가림)", faces: [] },
   "doc-lease": { file: "서류_임차권등기명령.jpg", desc: "주택임차권 등기명령 신청서 작성 화면(개인정보 가림)", faces: [] },
   "doc-demolish": { file: "서류_건물멸실.jpg", desc: "건물 멸실등기 신청서(개인정보 가림)", faces: [] },
+  // ── 첫 화면용(lead-sources.mjs)과 함께 쓰는 관할 등기소·청사 사진 — 장소가 어긋난 쪽에 대신 놓는다
+  "lead-nambusan-1": { file: "외근_안윤정/외근_남부산등기소.jpg", desc: "남부산등기소 앞의 안윤정 법무사", faces: [P(0.47, 0.5, 0.57, 0.66)] },
+  "lead-nambusan-2": { file: "외근_안윤정/외근_남부산등기소 (2).jpg", desc: "남부산등기소 민원실의 안윤정 법무사", faces: [P(0.46, 0.6, 0.54, 0.73)] },
+  "lead-nambusan-3": { file: "외근_안윤정/외근_남부산등기소 (3).jpg", desc: "남부산등기소 입구의 안윤정 법무사", faces: [P(0.42, 0.5, 0.55, 0.7)] },
+  "lead-bjfez-1": { file: "외근_안윤정/외근_겨울_경제구역청.jpg", desc: "부산진해경제자유구역청 앞의 안윤정 법무사", faces: [P(0.45, 0.58, 0.54, 0.72)] },
+  "lead-seobu-3": { file: "외근_안윤정/외근_서부지원 (3).jpg", desc: "부산지방법원 서부지원 앞의 안윤정 법무사", faces: [P(0.46, 0.5, 0.57, 0.65)] },
+  "lead-junggu-1": { file: "외근_안윤정/외근_여름_중구청.jpg", desc: "부산 중구청 앞의 안윤정 법무사", faces: [P(0.47, 0.5, 0.58, 0.66)] },
+  "lead-junggu-3": { file: "외근_안윤정/외근_여름_중구청 (3).jpg", desc: "부산 중구청 민원실의 안윤정 법무사", faces: [P(0.37, 0.52, 0.47, 0.64)] },
+  "lead-yeongdo-2": { file: "외근_안윤정/외근_영도구청 (2).jpg", desc: "영도구청 앞의 안윤정 법무사", faces: [P(0.43, 0.49, 0.54, 0.64)] },
+  "lead-bldg-gangseo": { file: "구청/구청_강서구청.jpg", desc: "부산 강서구청 청사 전경", faces: [] },
+  "lead-bldg-namgu": { file: "구청/구청_남구청.jpg", desc: "부산 남구청 입구", faces: [] },
+  "lead-bldg-suyeong": { file: "구청/구청_수영구청.jpg", desc: "수영구청 청사 전경", faces: [] },
+  "lead-bldg-court": { file: "법원/법원_부산지방 (4).jpg", desc: "부산지방법원 청사 전경", faces: [] },
+  // ── 2026-12-31 현장 사진(장소 확인·가림 처리) — field-photos.mjs가 가져온다
+  ...Object.fromEntries(
+    Object.entries(FIELD_PHOTOS).map(([key, v]) => [key, { desc: v.desc, faces: v.head ? [P(...v.head)] : [] }]),
+  ),
 };
 
 export const heroPhoto = (key) => `@posting/${key}.jpg`;
@@ -102,7 +119,7 @@ const REGION = [
   [/진주/, ["bldg-jinju-court", "bldg-jinju-city"], true],
   [/재송|반여/, ["field-jaesong", "field-dongbu-1", "field-dongbu-2"]],
   [/해운대|센텀|좌동|우동|송정/, ["field-haeundae-1", "field-haeundae-2", "field-jaesong"]],
-  [/수영구|광안|민락|망미/, ["field-suyeong", "field-dongbu-1"]],
+  [/수영구|광안|민락|망미/, ["lead-bldg-suyeong", "field-dongbu-1"]],
   // '정관'은 법인 정관(정관변경·정관인증)과 겹쳐 동네 이름일 때만
   [/기장|정관(읍|신도시|산업|법무사)|일광/, ["bldg-gijang", "field-dongbu-2"]],
   [/사하|하단|괴정|다대|장림|신평/, ["field-saha-1", "field-saha-2"]],
@@ -139,8 +156,25 @@ function hash(s) {
   return h;
 }
 
-/** 페이지 주소로 사진을 고른다. 맞는 사진이 없거나 사무실 사진 차례면 기존 사진(fallback)을 쓴다. */
+/** 페이지 주소로 사진을 고른다. 고른 사진 속 장소가 그 페이지의 지역·관할·업무와 어긋나면 맞는 곳의 사진으로 바꾼다. */
 export function pickHeroPhoto(url, fallback) {
+  let path = url;
+  try {
+    path = decodeURIComponent(url);
+  } catch {
+    // 이미 디코딩된 경로
+  }
+  const picked = pickByRule(url, fallback);
+  if (fitsPage(path, picked)) return picked;
+  const local = localPhotos(path);
+  if (local.length) return heroPhoto(local[hash(path) % local.length]);
+  return heroPhoto(OFFICE_INSTEAD[hash(path) % OFFICE_INSTEAD.length]);
+}
+
+/** 맞는 곳의 사진이 없을 때(부산 밖 도시 등) */
+const OFFICE_INSTEAD = ["office-desk-nameplate", "office-desk-logo", "office-review-beige"];
+
+function pickByRule(url, fallback) {
   let p = url;
   try {
     p = decodeURIComponent(url);
@@ -166,6 +200,7 @@ async function importSources() {
   const sharp = createRequire(path.join(process.cwd(), "package.json"))("sharp");
   mkdirSync(SOURCES_DIR, { recursive: true });
   for (const [key, v] of Object.entries(HERO_SOURCES)) {
+    if (!v.file) continue; // 현장 사진은 field-photos.mjs가 가려서 가져온다
     const src = path.join(POSTING_DIR, v.file);
     const out = path.join(SOURCES_DIR, `${key}.jpg`);
     if (!existsSync(src)) {

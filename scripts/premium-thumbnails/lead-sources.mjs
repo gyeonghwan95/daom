@@ -8,9 +8,11 @@
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
+import { isRankFrozen } from "../../src/data/seo/rank-frozen-paths.ts";
 import { FACES } from "./faces.mjs";
 import { HERO_FACES, POSTING_DIR, heroPhoto, pickHeroPhoto, postingDisk } from "./hero-sources.mjs";
 import { photoDesc } from "./photo-desc.mjs";
+import { fitsPage, localPhotos } from "./photo-places.mjs";
 
 const F = (dir, file, desc, ...box) => ({ file: `${dir}${file}`, desc, box: box.length ? box : undefined });
 const OUT = (file, desc, ...box) => F("외근_안윤정/외근_", file, desc, ...box);
@@ -24,7 +26,7 @@ export const LEAD_SOURCES = {
   "lead-nambusan-2": OUT("남부산등기소 (2).jpg", "남부산등기소 민원실의 안윤정 법무사", 0.46, 0.65, 0.54, 0.73),
   "lead-nambusan-3": OUT("남부산등기소 (3).jpg", "남부산등기소 입구의 안윤정 법무사", 0.42, 0.53, 0.55, 0.7),
   "lead-court-exec": OUT("부산지방법원 (5).jpg", "부산지방법원 민사집행과로 들어가는 안윤정 법무사", 0.45, 0.46, 0.56, 0.64),
-  "lead-seobu-1": OUT("서부지원 (1).jpg", "부산지방법원 서부지원 안의 안윤정 법무사", 0.46, 0.42, 0.58, 0.58),
+  "lead-seobu-1": OUT("서부지원 (1).jpg", "부산지방법원 서부지원 등기과를 찾은 안윤정 법무사", 0.46, 0.42, 0.58, 0.58),
   "lead-seobu-2": OUT("서부지원 (2).jpg", "부산지방법원 서부지원에서 서류를 작성하는 안윤정 법무사", 0.5, 0.35, 0.7, 0.62),
   "lead-seobu-3": OUT("서부지원 (3).jpg", "부산지방법원 서부지원 앞의 안윤정 법무사", 0.47, 0.52, 0.57, 0.65),
   "lead-seobu-5": OUT("서부지원 (5).jpg", "부산지방법원 서부지원 민원 창구의 안윤정 법무사", 0.36, 0.5, 0.52, 0.66),
@@ -58,7 +60,7 @@ export const LEAD_SOURCES = {
   "lead-bldg-suyeong": F("구청/", "구청_수영구청.jpg", "수영구청 청사 전경"),
   "lead-bldg-registry-4": F("등기소/", "등기소_부산지방 (4).jpg", "부산지방법원 등기국 전경"),
   "lead-bldg-registry-5": F("등기소/", "등기소_부산지방 (5).jpg", "부산지방법원 등기국 청사"),
-  "lead-bldg-bukbusan": F("등기소/", "등기소_북부산 (2).jpg", "북부산등기소 전경"),
+  "lead-bldg-bukbusan": F("등기소/", "등기소_북부산 (2).jpg", "북부산등기소 전경"), // 번호판을 가린 사본(field-photos.mjs)
   "lead-bldg-dongbu": F("법원/", "법원_동부지원.jpg", "부산지방법원 동부지원 청사"),
   "lead-bldg-court": F("법원/", "법원_부산지방 (4).jpg", "부산지방법원 청사 전경"),
   "lead-bldg-seobu": F("법원/", "법원_서부지원 (2).jpg", "부산지방법원 서부지원 청사"),
@@ -78,9 +80,16 @@ const SAME_PLACE = [
   [/^field-jaesong$/, ["field-jaesong", "lead-jaesong-1", "lead-jaesong-3"]],
 ];
 
+/** 청사 사진 한 장을 여러 쪽이 함께 쓰던 곳에 같은 곳의 다른 사진을 더한다(2027-01-01). 순위 잠금 쪽은 쓰던 사진 그대로 */
+const MORE_PLACE = [
+  [/^bldg-geumjeong$/, ["bldg-geumjeong-2", "bldg-geumjeong"]],
+  [/^field-registry-[1-5]$/, ["field-registry-1", "field-registry-2", "field-registry-3", "field-registry-4", "field-registry-5", "field-registry-6", "field-registry-7"]],
+];
+
 /** 앞에서부터 처음 맞는 규칙. 부산 다른 구 사진이 나오던 곳(남구·강서구·북부산)을 그 지역 사진으로 */
 const LEAD_REGION = [
   [/(^|\/)(부산)?남구(?!미)|대연동|용호동|문현|남부산/, ["lead-nambusan-1", "lead-nambusan-2", "lead-nambusan-3", "lead-bldg-namgu"]],
+  [/북부산등기소/, ["lead-bldg-bukbusan"]],
   [/북부산|북구|화명|덕천|구포|만덕/, ["lead-bldg-bukbusan", "bldg-bukgu", "lead-seobu-1"]],
   [/강서구|명지|녹산|에코델타/, ["lead-bldg-gangseo", "lead-bjfez-1", "lead-seobu-3", "lead-seobu-5"]],
   [/경제자유구역|외국인투자|외투기업/, ["lead-bjfez-1", "lead-bjfez-2"]],
@@ -105,8 +114,21 @@ const isGenericOffice = (photo) =>
   /^@posting\/office-/.test(photo) ||
   /^\/image\/(썸네일[-_](정면|사무실|서류확인|아래|계약임원)|사무소[-_]|홈-신뢰안내|상담-)/.test(photo);
 
-/** 페이지 주소와 그 페이지의 원래 사진(문구 썸네일이 쓰던 원본)으로 첫 사진을 고른다 */
+/** 고른 사진 속 장소가 그 페이지의 지역·관할·업무와 어긋나면 맞는 곳의 사진으로 바꾼다 */
 export function pickLeadPhoto(url, original) {
+  const p = decodeURIComponent(url);
+  const picked = pickByRule(url, original);
+  if (fitsPage(p, picked)) {
+    if (isRankFrozen(p) || !picked.startsWith("@posting/")) return picked;
+    const more = MORE_PLACE.find(([re]) => re.test(picked.slice(9, -4)))?.[1];
+    return more ? heroPhoto(at(more, p)) : picked;
+  }
+  const local = localPhotos(p);
+  return local.length ? heroPhoto(at(local, p)) : at(OFFICE, p);
+}
+
+/** 페이지 주소와 그 페이지의 원래 사진(문구 썸네일이 쓰던 원본)으로 첫 사진을 고른다 */
+function pickByRule(url, original) {
   const p = decodeURIComponent(url);
   // 강의 이력처럼 그날 찍은 사진이 있으면 그것을 쓴다
   if (/^\/image\/(강의|활동|현장|언론)/.test(original)) return original;
@@ -171,7 +193,8 @@ export async function writeLead(photo, file) {
   const cy = box ? ((box[1] + box[3]) / 2) * H : H / 2;
   const left = Math.round(Math.min(W - cw, Math.max(0, cx - cw / 2)));
   // 얼굴이 위에서 42% 높이, 머리 위로는 적어도 6% 여유
-  const wanted = box ? Math.min(cy - ch * 0.42, box[1] * H - ch * 0.06) : FOCUS[photo]?.[0] !== undefined ? FOCUS[photo][0] * H : cy - ch / 2;
+  // FOCUS에 위쪽 자를 자리를 적은 사진은 사람이 있어도 그 자리를 쓴다(간판이 잘리지 않게)
+  const wanted = box && FOCUS[photo]?.[0] !== undefined ? FOCUS[photo][0] * H : box ? Math.min(cy - ch * 0.42, box[1] * H - ch * 0.06) : FOCUS[photo]?.[0] !== undefined ? FOCUS[photo][0] * H : cy - ch / 2;
   const top = Math.round(Math.min(H - ch, Math.max(0, wanted)));
   await sharp(disk)
     .rotate()
@@ -181,7 +204,7 @@ export async function writeLead(photo, file) {
     .jpeg({ quality: 84, mozjpeg: true })
     .toFile(file);
   let y = FOCUS[photo]?.[1] ?? 50;
-  if (box) {
+  if (box && FOCUS[photo]?.[1] === undefined) {
     const headTop = (box[1] * H - top) / ch;
     const mid = (cy - top) / ch;
     const from = Math.min(1 - WIDE_SHOWN, Math.max(0, Math.min(mid - WIDE_SHOWN * 0.44, headTop - 0.04)));
@@ -201,6 +224,10 @@ const FOCUS = {
   "@posting/doc-lease.jpg": [0.08, 20],
   "@posting/doc-gift.jpg": [0.1, 10],
   "@posting/doc-demolish.jpg": [0.05, 0],
+  "@posting/field-dongbu-1.jpg": [0],
+  "@posting/field-dongbu-sign.jpg": [0, 0],
+  "@posting/field-familycourt.jpg": [0.05, 25],
+  "@posting/bldg-geumjeong-2.jpg": [0.02, 20],
   "@posting/bldg-yangsan-city.jpg": [undefined, 100],
   "/image/썸네일-연제구청.jpg": [undefined, 15],
   "/image/썸네일-등기운영과.jpg": [undefined, 15],

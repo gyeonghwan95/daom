@@ -266,13 +266,13 @@ export const siteImages = {
   },
 
   home: {
-    hero: img(imagePaths.officeExterior, "다옴법무사사무소 전경", 1200, 900),
+    hero: img(imagePaths.officeExterior, "다옴법무사사무소의 안윤정 법무사", 1200, 900),
     /** 홈 히어로 우측 세로 슬라이드 */
     heroSlides: [
       img(imagePaths.officeNameBadge, "다옴법무사사무소 명패", 1200, 600),
       img(imagePaths.homeTrust, "안윤정 법무사 상담", 1000, 800),
       img(imagePaths.appointmentCertificate, "위원 위촉장", 1200, 800),
-      img(imagePaths.officeExterior, "다옴법무사사무소 전경", 1200, 800),
+      img(imagePaths.officeExterior, "다옴법무사사무소의 안윤정 법무사", 1200, 800),
     ],
     trust: img(imagePaths.homeTrust, "안윤정 법무사 상담", 1000, 800),
     activities: [

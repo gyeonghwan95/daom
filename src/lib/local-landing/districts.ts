@@ -113,7 +113,7 @@ export const districtProfiles: Record<string, DistrictProfile> = {
     context:
       "센텀은 해운대구 핵심 업무지구로 법인 사옥·스타트업·고급 오피스가 밀집해 법인설립·임원변경·부동산 등기 수요가 집중되는 지역입니다.",
     registryOffice: "남부산등기소·동부지원 등기과",
-    registryAddress: "부산광역시 남구 수영로 312 등",
+    registryAddress: "부산광역시 수영구 광남로 26 등",
     courtNote: "민사·형사 일부는 부산지방법원 동부지원, 회생·파산은 부산회생법원 관할",
     demandNotes: [
       "센텀 법인 사옥 본점 이전·임원변경",

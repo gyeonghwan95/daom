@@ -1,3 +1,5 @@
+import type { PhotoPlace } from "../geo/path-district";
+
 /**
  * 본문형 ArticleVisual 타입.
  * 원본 public/image 파일은 덮어쓰지 않으며, 가능하면 derived WebP를 우선 사용한다.
@@ -60,6 +62,10 @@ export type ArticleImageAsset = {
   notes?: string;
   /** 사진 속 장소·서류 이름 — 사진 위 작은 머리글로 보인다 */
   place?: string;
+  /** 사진 속 기관 — 페이지의 구·관할·업무와 맞지 않으면 그 지역 사진으로 바꾼다(src/lib/geo/path-district.ts) */
+  photoPlace?: PhotoPlace;
+  /** 첫 화면 사진과 같은 장면이면 그 경로 — 한 페이지에 같은 사진이 두 번 나오지 않게 */
+  sameShot?: string;
   /** 자동 배치 때 쓰는 대체 텍스트 */
   defaultAlt?: string;
 };

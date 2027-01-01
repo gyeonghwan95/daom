@@ -14,6 +14,8 @@
  *   public/image 아래 같은 이름 사진을 '사용 중'으로 보고 WebP 파생본을 만들어 배포 파일 수가 늘어난다(2026-11-15 +104개).
  *   (/image/cards/ 아래 1:1 카드는 WebP 파생본을 만들지 않아 이미지 1장 = 배포 파일 1개. 파일 수 한도 20,000)
  */
+import { DISTRICT_COURT, DISTRICT_REGISTRY, districtOfPath, isOtherCityPath, workOfPath } from "../../lib/geo/path-district.ts";
+
 export type WorkRecord = {
   /** public/image/cards/work/<file>.jpg */
   file: string;
@@ -21,14 +23,15 @@ export type WorkRecord = {
   title: string;
   /** 그림 아래 설명 — 어떤 서류·장면인지 사실만 */
   caption: string;
-  /** document: 사무소가 작성·접수·수령한 서류 / field: 법무사가 기관을 찾은 현장 / office: 사무실에서 서류를 검토하는 모습 */
-  kind?: "document" | "field" | "office";
+  /** document: 사무소가 작성·접수·수령한 서류 / field: 법무사가 기관을 찾은 현장 / place: 사람 없이 찍은 접수처 / office: 사무실에서 서류를 검토하는 모습 */
+  kind?: "document" | "field" | "place" | "office";
 };
 
 /** 카드 아래 한 줄 — 사진 종류별로 사실만 */
 export const WORK_RECORD_NOTE: Record<NonNullable<WorkRecord["kind"]>, string> = {
   document: "다옴법무사사무소가 진행한 사건의 실제 서류를 찍은 사진입니다. 의뢰인 정보는 가렸습니다.",
   field: "안윤정 법무사가 직접 법원·등기소·관공서를 찾아 업무를 보는 모습입니다.",
+  place: "이 지역 부동산등기를 접수하는 곳을 직접 찍은 사진입니다.",
   office: "담당 법무사가 사무실에서 서류를 직접 검토하는 모습입니다.",
 };
 
@@ -36,6 +39,7 @@ export const WORK_RECORD_NOTE: Record<NonNullable<WorkRecord["kind"]>, string> =
 export const WORK_RECORD_NOTE_SECOND: Record<NonNullable<WorkRecord["kind"]>, string> = {
   document: "이 사무소에서 실제로 처리한 서류입니다. 이름·주소 같은 개인정보는 가리고 찍었습니다.",
   field: "법원·등기소·관공서에 직접 다니며 접수와 보정을 챙깁니다.",
+  place: "관할 등기소에서 직접 찍은 사진입니다.",
   office: "접수 전 서류를 담당 법무사가 한 장씩 다시 확인합니다.",
 };
 
@@ -195,6 +199,42 @@ export const WORK_RECORDS: Record<string, WorkRecord> = {
     caption: "부산지방법원 서부지원 등기과를 찾은 안윤정 법무사",
     kind: "field",
   },
+  registryDongbu: {
+    file: "현장-동부지원등기과",
+    title: "동부지원 등기과\n접수 현장",
+    caption: "해운대구·기장군 부동산등기를 맡는 부산지방법원 동부지원 등기과 안내 표지",
+    kind: "place",
+  },
+  registryNambusan: {
+    file: "현장-남부산등기소",
+    title: "남부산등기소\n직접 방문",
+    caption: "수영구·남구 부동산등기를 맡는 남부산등기소를 찾은 안윤정 법무사",
+    kind: "field",
+  },
+  registryBukbusan: {
+    file: "현장-북부산등기소",
+    title: "북부산등기소\n접수 현장",
+    caption: "북구·사상구 부동산등기를 맡는 북부산등기소",
+    kind: "place",
+  },
+  registryDesk: {
+    file: "현장-등기국등기운영과",
+    title: "등기운영과\n직접 방문",
+    caption: "부산지방법원 등기국 등기운영과를 찾은 안윤정 법무사",
+    kind: "field",
+  },
+  courtDongbu: {
+    file: "현장-동부지원",
+    title: "동부지원\n직접 방문",
+    caption: "부산지방법원 동부지원을 찾은 안윤정 법무사",
+    kind: "field",
+  },
+  courtSeobu: {
+    file: "현장-서부지원",
+    title: "서부지원\n직접 방문",
+    caption: "부산지방법원 서부지원을 찾은 안윤정 법무사",
+    kind: "field",
+  },
   courtCivil: {
     file: "현장-법원종합민원실",
     title: "법원 민원실\n서류 제출",
@@ -210,7 +250,7 @@ export const WORK_RECORDS: Record<string, WorkRecord> = {
   taxCounter: {
     file: "현장-구청세무창구",
     title: "구청 세무 창구\n직접 방문",
-    caption: "수영구청 민원 창구에서 업무를 보는 안윤정 법무사",
+    caption: "사하구청 민원 창구에서 업무를 보는 안윤정 법무사",
     kind: "field",
   },
   officeReview: {
@@ -233,12 +273,12 @@ export type WorkRecordKey = keyof typeof WORK_RECORDS;
  * 두 번째 사진은 같은 업무 갈래일 때만 붙인다(증여 페이지에 매매 서류처럼 주제가 어긋나는 조합은 쓰지 않는다).
  * 좁은 업무(상속포기·한정승인, 근저당 말소 등)를 넓은 업무(상속, 부동산등기)보다 먼저 둔다.
  * 한정승인은 실제 한정승인 서류 사진이 없어 같은 가정법원 상속 사건인 상속포기 심판문을 보여 주되,
- * 설명은 '상속포기 사건 심판문'이라고 사실대로 쓴다.
+ * 설명은 '상속포기 사건 심판문'이라고 사실대로 쓴다. 상속을 포기하면 상속등기를 하지 않으므로 등기완료통지서는 붙이지 않는다(2027-01-01).
  */
 const RULES: [RegExp, WorkRecordKey[]][] = [
   // ── 가정법원
   [/특별대리인/, ["specialAgent", "familyCert"]],
-  [/상속포기|한정승인|단순승인|숙려기간|부모빚|inheritance-renunciation|qualified-acceptance/, ["renunciation", "inheritanceDone"]],
+  [/상속포기|한정승인|단순승인|숙려기간|부모빚|inheritance-renunciation|qualified-acceptance/, ["renunciation", "familyCert"]],
   // 법인 대표자가 사망한 경우는 상속 서류보다 임원 변경 서류가 맞다
   [/대표자.?사망|대표자사망/, ["corpOfficer", "officeReview"]],
   [/개명/, ["nameChange", "familyCert"]],
@@ -302,6 +342,35 @@ const GENERAL: WorkRecordKey[] = ["inheritanceDone", "saleDone"];
 /** 업무 페이지가 아닌 글·자료(블로그, FAQ, 용어, 언론·공지, 강의)에는 넣지 않는다 — 과하지 않게 */
 const NOT_WORK_PAGE = /^\/(blog|faq|glossary|media|notices|공지사항|강의|강의이력|lectures|resources)(\/|$)|강의|교육|특강|강사/;
 
+/**
+ * 현장 사진 카드를 그 페이지의 관할에 맞는 기관으로 바꾼다(2027-01-01).
+ * 예전에는 광안동·해운대 등기 글에도 서부지원 등기과 카드가 나왔다. 구를 모르는 부산 전체 글은 그대로 둔다.
+ */
+function localRecord(key: WorkRecordKey, path: string): WorkRecordKey {
+  const work = workOfPath(path);
+  if (key === "registryCounter") {
+    if (isOtherCityPath(path)) return "officeReview";
+    // 법인·선박등기는 부산 전역이 등기국 관할이다
+    if (work === "corporate" || work === "ship") return "registryDesk";
+    const gu = districtOfPath(path);
+    if (!gu) return key;
+    return { dongbu: "registryDongbu", nambusan: "registryNambusan", bukbusan: "registryBukbusan", seobu: "registryCounter", deunggiguk: "registryDesk" }[DISTRICT_REGISTRY[gu]];
+  }
+  // 등기국 청사 카드는 등기국이 접수하는 구에서만 쓴다(앞 카드와 겹치지 않는 사진으로 바꾼다)
+  if (key === "registryHQ") {
+    if (isOtherCityPath(path)) return "saleDone";
+    const gu = districtOfPath(path);
+    return gu && DISTRICT_REGISTRY[gu] !== "deunggiguk" ? "officeReview" : key;
+  }
+  if (key === "courtCivil" || key === "courtExec") {
+    if (isOtherCityPath(path)) return "officeReview";
+    const gu = districtOfPath(path);
+    const court = gu ? DISTRICT_COURT[gu] : "main";
+    if (court !== "main") return court === "dongbu" ? "courtDongbu" : "courtSeobu";
+  }
+  return key;
+}
+
 export function getWorkRecords(path: string): WorkRecord[] {
   let decoded = path;
   try {
@@ -311,7 +380,7 @@ export function getWorkRecords(path: string): WorkRecord[] {
   }
   if (NOT_WORK_PAGE.test(decoded)) return [];
   const rule = RULES.find(([re]) => re.test(decoded));
-  return (rule ? rule[1] : GENERAL).map((k) => WORK_RECORDS[k]);
+  return (rule ? rule[1] : GENERAL).map((k) => WORK_RECORDS[localRecord(k, decoded)]);
 }
 
 export const workRecordSrc = (file: string) => `/image/cards/work/${file}.jpg`;

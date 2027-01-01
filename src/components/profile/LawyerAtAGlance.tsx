@@ -164,7 +164,7 @@ export function LawyerAtAGlance() {
 
         <Tile href="/office" label="사무소" title="해운대 센텀 사무소 · 방문 상담은 예약제">
           <div className="mt-3 grid grid-cols-2 gap-1.5">
-            <Thumb src={siteImages.office.exterior.src} alt="다옴법무사사무소 전경" className="aspect-[4/3]" />
+            <Thumb src={siteImages.office.exterior.src} alt="다옴법무사사무소 책상에 앉은 안윤정 법무사" className="aspect-[4/3]" />
             <Thumb src={siteImages.office.nameplate.src} alt="다옴법무사사무소 현판" className="aspect-[4/3]" />
           </div>
         </Tile>

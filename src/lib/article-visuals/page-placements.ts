@@ -131,7 +131,7 @@ export function getArticleVisualsForPath(
   const used = [...usedAssets];
   const out: ArticleVisualPlacement[] = [];
   for (const s of slotsForAutoCount(count)) {
-    const placement = buildAutoPlacement(normalized, s, match, articleImageCatalog, used);
+    const placement = buildAutoPlacement(normalized, s, match, articleImageCatalog, used, context?.avoidSrc);
     if (!placement) continue;
     used.push(placement.assetId);
     if (!slot || s === slot) out.push(placement);

@@ -4,6 +4,7 @@ import {
 } from "@/lib/article-visuals/asset-catalog";
 import { getArticleVisualsForPath } from "@/lib/article-visuals/page-placements";
 import type { ArticleVisualPlacement } from "@/lib/article-visuals/types";
+import { getPageLeadPhoto } from "@/data/seo/page-lead-photos";
 import { ArticleVisualFigure } from "./ArticleVisualFigure";
 
 /*
@@ -54,7 +55,13 @@ export function ArticleVisualSlot({
   title,
   avoidSrc,
 }: ArticleVisualSlotProps) {
-  const items = getArticleVisualsForPath(path, slot, { category, serviceSlug, title, avoidSrc });
+  const lead = getPageLeadPhoto(path)?.src;
+  const items = getArticleVisualsForPath(path, slot, {
+    category,
+    serviceSlug,
+    title,
+    avoidSrc: lead ? [...(avoidSrc ?? []), lead] : avoidSrc,
+  });
   if (items.length === 0) return null;
   return (
     <>

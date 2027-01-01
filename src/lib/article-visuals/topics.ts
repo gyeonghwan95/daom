@@ -797,7 +797,7 @@ export const ARTICLE_TOPICS: Record<ArticleTopicKey, ArticleTopic> = {
       "사건 관할과 기한부터 확인합니다",
     ],
     beforeProcedures: [
-      "등기는 등기소, 상속포기·회생은 법원에서 진행합니다",
+      "상속포기는 가정법원, 회생은 회생법원이 맡습니다",
       "가까운 곳보다 관할이 맞는 곳에 접수합니다",
     ],
     cost: "registry",

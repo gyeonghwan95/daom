@@ -1,6 +1,7 @@
 /**
  * 본문 중간 사진 원본·자르기 지정 — build-photos.mjs가 읽는다.
  * x0·x1: 원본 가로에서 쓸 범위(0~1), cy: 세로 중심(0~1). 결과는 16:9.
+ * file이 "@field/<키>.jpg"면 assets/thumbnail-sources의 가린 사본을 쓴다(scripts/premium-thumbnails/field-photos.mjs).
  * 인물 사진은 사이트 문구 위치(src/lib/article-visuals/asset-catalog.ts의 overlaySafe)의 반대쪽에 사람이 오도록 잡았다.
  */
 export const ARTICLE_PHOTO_SPECS = [
@@ -22,6 +23,25 @@ export const ARTICLE_PHOTO_SPECS = [
   // ── 구청 세무 창구
   { id: "tax-acquisition-desk", file: "구청/구청_해운대구청 (3).jpg", x0: 0, x1: 1, cy: 0.35 },
   { id: "tax-registration-desk", file: "외근_안윤정/외근_수영구청.jpg", x0: 0, x1: 1, cy: 0.42 },
+  // ── 구·군청, 관할 등기소·법원(2027-01-01) — 지역 페이지에 그 지역 사진이 나오게
+  { id: "hall-haeundae", file: "@field/field-haeundae-1.jpg", x0: 0, x1: 1, cy: 0.55 },
+  { id: "hall-gijang", file: "@field/bldg-gijang.jpg", x0: 0, x1: 1, cy: 0.6 },
+  { id: "hall-suyeong", file: "@field/lead-bldg-suyeong.jpg", x0: 0, x1: 1, cy: 0.62 },
+  { id: "hall-namgu", file: "@field/lead-bldg-namgu.jpg", x0: 0, x1: 1, cy: 0.45 },
+  { id: "hall-jingu", file: "@field/field-jingu-2.jpg", x0: 0, x1: 1, cy: 0.55 },
+  { id: "hall-dongnae", file: "@field/bldg-dongnae.jpg", x0: 0, x1: 1, cy: 0.5 },
+  { id: "hall-geumjeong", file: "@field/bldg-geumjeong-2.jpg", x0: 0, x1: 1, cy: 0.52 },
+  { id: "hall-junggu", file: "@field/lead-junggu-1.jpg", x0: 0, x1: 0.92, cy: 0.58 },
+  { id: "hall-yeongdo", file: "@field/lead-yeongdo-2.jpg", x0: 0, x1: 1, cy: 0.52 },
+  { id: "hall-seogu", file: "@field/bldg-seogu.jpg", x0: 0, x1: 0.785, cy: 0.52 },
+  { id: "hall-saha", file: "@field/field-saha-2.jpg", x0: 0, x1: 1, cy: 0.6 },
+  { id: "hall-bukgu", file: "@field/bldg-bukgu.jpg", x0: 0, x1: 1, cy: 0.55 },
+  { id: "hall-gangseo", file: "@field/lead-bldg-gangseo.jpg", x0: 0, x1: 1, cy: 0.58 },
+  { id: "registry-dongbu", file: "@field/field-dongbu-sign.jpg", x0: 0, x1: 1, cy: 0.4 },
+  { id: "registry-nambusan", file: "@field/lead-nambusan-1.jpg", x0: 0, x1: 1, cy: 0.52 },
+  { id: "registry-bukbusan", file: "@field/lead-bldg-bukbusan.jpg", x0: 0, x1: 1, cy: 0.56 },
+  { id: "court-family", file: "@field/field-familycourt.jpg", x0: 0, x1: 1, cy: 0.42 },
+  { id: "court-ulsan", file: "@field/bldg-ulsan-court.jpg", x0: 0, x1: 1, cy: 0.38 },
   // ── 상속 서류(개인정보 가림)
   { id: "inheritance-cert", file: "상속/등기필증_상속.jpg", x0: 0, x1: 1, cy: 0.45 },
   { id: "inheritance-cert-dongbu", file: "상속/등기필증_상속 (2).jpg", x0: 0, x1: 1, cy: 0.3 },

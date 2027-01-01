@@ -59,9 +59,15 @@ const SOURCES = {
   // 현장·사무실 — 얼굴 좌표가 등록된 기존 원본(hero-sources.mjs)을 그대로 쓴다
   "registryHQ": "@posting/field-registry-5.jpg",
   "registryCounter": "@posting/field-seobu-2.jpg",
+  "registryDongbu": "@posting/field-dongbu-sign.jpg",
+  "registryNambusan": "@posting/lead-nambusan-1.jpg",
+  "registryBukbusan": "@posting/lead-bldg-bukbusan.jpg",
+  "registryDesk": "@posting/field-registry-7.jpg",
+  "courtDongbu": "@posting/field-dongbu-1.jpg",
+  "courtSeobu": "@posting/field-seobu-1.jpg",
   "courtCivil": "@posting/field-court-2.jpg",
   "courtExec": "@posting/field-court-4.jpg",
-  "taxCounter": "@posting/field-suyeong.jpg",
+  "taxCounter": "@posting/field-saha-tax.jpg",
   "officeReview": "@posting/office-review-tweed.jpg"
 };
 

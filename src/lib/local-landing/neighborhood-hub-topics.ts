@@ -237,7 +237,7 @@ export const neighborhoodTopics: Record<string, NeighborhoodTopic> = {
       title: "광안리·수영구 관할 안내",
       body: "광안동·민락동·망미동 부동산은 남부산등기소 관할인 경우가 많습니다. 법인 본점이 수영구에 있으면 별도 확인이 필요합니다.",
       notes: [
-        "남부산등기소: 부산 남구 수영로 312",
+        "남부산등기소: 부산 수영구 광남로 26",
         "광안역·민락역 인근 전세·매매 집중",
         "전세권은 임대인 협조 없이 진행 불가",
       ],
@@ -422,7 +422,7 @@ export const neighborhoodTopics: Record<string, NeighborhoodTopic> = {
     registryGuide: {
       title: "남천동·수영구 관할",
       body: "남천동 부동산은 남부산등기소 관할인 경우가 많습니다.",
-      notes: ["남부산등기소: 남구 수영로 312", "전세권은 임대인 협조 필수", "광안동·민락과 관할 동일한 경우 많음"],
+      notes: ["남부산등기소: 수영구 광남로 26", "전세권은 임대인 협조 필수", "광안동·민락과 관할 동일한 경우 많음"],
     },
     serviceLinks: [
       { href: "/부산전세권설정등기", label: "전세권설정등기" },
@@ -477,7 +477,7 @@ export const neighborhoodTopics: Record<string, NeighborhoodTopic> = {
     registryGuide: {
       title: "대연동·남구 관할",
       body: "대연동·용호동 부동산은 남부산등기소 관할이 많습니다. 문현금융단지 법인은 별도 본점 주소 확인이 필요합니다.",
-      notes: ["남부산등기소: 남구 수영로 312", "대연역 인근 아파트 단지 다수", "전세·근저당 동시 확인 필수"],
+      notes: ["남부산등기소: 수영구 광남로 26", "대연역 인근 아파트 단지 다수", "전세·근저당 동시 확인 필수"],
     },
     serviceLinks: [
       { href: "/services/ownership-transfer", label: "소유권이전등기" },
