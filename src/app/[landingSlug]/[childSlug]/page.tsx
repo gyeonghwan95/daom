@@ -72,6 +72,7 @@ import { createPageMetadata, getCanonicalUrl } from "@/lib/seo/metadata";
 import { normalizeRouteSlug } from "@/lib/seo/slug";
 import { RegionCoverageSection } from "@/components/seo/RegionCoverageSection";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type Props = {
   params: Promise<{ landingSlug: string; childSlug: string }>;
@@ -268,7 +269,7 @@ export default async function NestedKoreanLandingChildPage({ params }: Props) {
 
     return (
       <PageContainer>
-        <Breadcrumb items={page.breadcrumbs} />
+        <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
         <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
         <PageLeadThumbnail path={page.path} />
         <JsonLd data={buildJsonLdForPageData(page)} />

@@ -18,6 +18,7 @@ import {
 import type { ContentMeta } from "@/types/content-mdx";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { serviceLinkPath } from "@/lib/seo/service-path";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type MdxArticleLayoutProps = {
   meta: ContentMeta;
@@ -60,6 +61,7 @@ export function MdxArticleLayout({
             { label: listLabel, href: listHref },
             { label: meta.title },
           ]}
+          homeLabel={homeBreadcrumbLabel(meta.href)}
         />
         <BreadcrumbJsonLd
           items={[

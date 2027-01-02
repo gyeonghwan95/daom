@@ -24,6 +24,7 @@ import { ConsultEmpathyLead } from "@/components/consultation/ConsultEmpathyLead
 import { HeroTrustLine } from "@/components/readability/HeroTrustLine";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
 import { CaseFileHero } from "@/components/case-file/CaseFileHero";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 type RegionalInheritanceTargetViewProps = {
   target: RegionalInheritanceTarget;
   breadcrumbs: BreadcrumbItem[];
@@ -50,7 +51,7 @@ export function RegionalInheritanceTargetView({
 
   return (
     <PageContainer articleFirst>
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(target.path)} />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={target.path} />
       <PageLeadThumbnail path={target.path} nationwide />
       <JsonLd data={webPage} />

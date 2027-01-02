@@ -25,6 +25,7 @@ import { shouldShowNationwideRegionChip } from "@/lib/nationwide/show-region-chi
 import type { PageData } from "@/lib/pageData/types";
 import { serviceLinkPath } from "@/lib/seo/service-path";
 import { CaseStory } from "@/components/cases/CaseStory";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type CaseDetailViewProps = {
   page: PageData;
@@ -75,7 +76,7 @@ export function CaseDetailView({ page, record, faqLinks }: CaseDetailViewProps) 
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <PageLeadThumbnail path={page.path} />
 
       {hasPageLeadThumbnail(page.path) ? null : <PageCoverBanner image={cover} />}

@@ -26,6 +26,8 @@ type ConsultLandingPageViewProps = {
   /** 서버에서 고른 본문 사진(소개 뒤·진행 방식 앞) — 사진 배치표를 클라이언트 번들에 싣지 않는다 */
   /** 서버에서 만든 경로 구조화데이터 — json-ld 빌더(서버 모듈)를 클라이언트 번들에 싣지 않는다 */
   breadcrumbJsonLd?: ReactNode;
+  /** 서버에서 정한 이동 경로 첫 칸 이름 — 순위 잠금 목록을 클라이언트 번들에 싣지 않는다 */
+  homeLabel?: string;
   visualAfterIntro?: ReactNode;
   visualBeforeProcedures?: ReactNode;
 };
@@ -35,6 +37,7 @@ export function ConsultLandingPageView({
   lead,
   jsonLd,
   breadcrumbJsonLd,
+  homeLabel,
   visualAfterIntro,
   visualBeforeProcedures,
 }: ConsultLandingPageViewProps) {
@@ -52,7 +55,7 @@ export function ConsultLandingPageView({
 
   return (
     <article className="content-stack consult-landing">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeLabel} />
       {breadcrumbJsonLd}
       {/* 휴대폰에서는 표지 이미지(약 270px) 때문에 첫 질문이 첫 화면 밖(807px)으로 밀렸다 — 상담 페이지는 질문이 먼저다(2026-11-15) */}
       {lead ? <div className="max-md:hidden">{lead}</div> : null}

@@ -10,6 +10,7 @@ import type { BreadcrumbItem } from "@/types/breadcrumb";
 import type { RelatedLink } from "@/types/content";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { ContentSideMedia } from "@/components/layout/ContentSideMedia";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type PageContentSectionProps = {
   h1: string;
@@ -54,7 +55,7 @@ export function PageContentSection({
     <article className="content-stack">
       {breadcrumbs && breadcrumbs.length > 0 && (
         <>
-          <Breadcrumb items={breadcrumbs} />
+          <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(currentPath)} />
           {currentPath && (
             <>
               <BreadcrumbJsonLd items={breadcrumbs} currentPath={currentPath} />

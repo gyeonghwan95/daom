@@ -8,6 +8,118 @@ import type { LectureHistoryEntry } from "@/lib/lectures/types";
  */
 export const lectureHistory: LectureHistoryEntry[] = [
   {
+    id: "busan-education-office-real-estate-2026-12-29",
+    slug: "busan-education-office-real-estate-2026-12-29",
+    title: "부산광역시교육청 직원 대상 부동산 생활법률 특강 — 미리 맞는 부동산 예방접종",
+    shortTitle: "부산광역시교육청 직원 부동산 특강",
+    institution: "부산광역시교육청",
+    institutionType: "public",
+    date: "2026-12-29",
+    year: 2026,
+    city: "부산",
+    district: "부산진구",
+    venue: "부산광역시교육청 별관 중회의실",
+    audience: "교육청 직원",
+    audiences: ["교육청 직원", "공무원", "직장인"],
+    durationMinutes: 90,
+    durationLabel: "90분",
+    topics: [
+      "발령 이사와 전세보증금",
+      "등기부등본 읽기",
+      "자녀 첫 자취방 계약",
+      "내 집 마련 계약금·잔금",
+      "부모님 상속과 유언",
+      "가족 간 돈거래 기록",
+    ],
+    lectureCategory: ["기관 맞춤형", "전세사기·주거", "생활법률"],
+    format: "교육청 직원 대상 오프라인 특강 (회의실)",
+    formatKind: "special-lecture",
+    summary:
+      "부산광역시교육청 별관 중회의실에서 교육청 직원을 대상으로 90분간 진행한 부동산 생활법률 특강입니다. 같은 사무실에서 일하는 가상의 네 사람 이야기를 따라가며, 발령으로 이사할 때의 전세보증금, 자녀의 첫 자취방, 내 집을 살 때의 계약금과 잔금, 부모님 집의 상속과 유언을 한 번에 다뤘습니다. 계산 문제와 ‘승인·반려’ 결재 미션으로 직원이 직접 판단해 보게 했습니다.",
+    objectives: [
+      "인사발령으로 이사할 때 전세보증금을 지키는 순서를 익힌다.",
+      "등기부등본의 표제부·갑구·을구를 읽고 계약을 멈춰야 할 신호를 찾는다.",
+      "자녀의 첫 계약을 도울 때와 부모님 상속을 준비할 때 남겨야 할 기록을 안다.",
+    ],
+    curriculum: [
+      "퀴즈와 손가락 자가진단으로 여는 도입 — 내 보증금, 등기부, 가족 간 돈거래, 부모님 집 점검",
+      "첫 번째 이야기, 발령 이사와 전세보증금 — 전세가율, 등기부 읽기, 위험도 계산, 대항력과 임차권등기명령, 인사발령 시 중도 해지 특약",
+      "두 번째 이야기, 자녀의 첫 자취방 — 직거래 앱의 가짜 집주인 찾기, 계약 명의, 소유자 본인 계좌 확인, 보태 준 돈의 기록",
+      "세 번째 이야기, 내 집 마련 — 계약금 해제와 가계약금, 지역주택조합 확인, 이사 뒤 누수 하자, 잔금일 순서",
+      "네 번째 이야기, 부모님의 집 — 치매와 재산 관리, 자필유언장 틀린 곳 찾기, 상속포기·한정승인 3개월, 안심상속, 상속등기",
+      "‘승인일까, 반려일까’ 스피드 결재 퀴즈와 체크리스트 10개, 퇴근길에 할 일 4가지",
+    ],
+    highlights: [
+      "등기부등본을 ‘집의 인사기록카드’에 빗대어 표제부는 인적사항, 갑구는 발령 이력, 을구는 대출·보증 기록으로 설명",
+      "전세 계약서를 결재 서류처럼 놓고 위험 신호 3개를 찾아 승인·반려를 정하는 미션",
+      "내 집·자녀의 집·부모님의 집을 한 시간 반에 이어서 다루고, 단계마다 바로 보낼 수 있는 문자 예시를 제공",
+    ],
+    frequentlyAskedQuestions: [
+      {
+        question: "발령이 나서 이사해야 하는데 전세보증금을 못 받았습니다. 주소를 먼저 옮겨도 되나요?",
+        answer:
+          "보증금을 받기 전에 온 가족이 전출하면 대항력을 잃을 수 있습니다. 가족 중 일부가 그대로 살며 전입을 유지하거나, 계약이 끝난 뒤라면 법원에 임차권등기명령을 신청하고 등기부에 올라온 것을 확인한 다음 이사하는 순서로 안내했습니다(주택임대차보호법 제3조·제3조의3).",
+      },
+      {
+        question: "자녀 자취방은 누구 이름으로 계약하는 것이 좋나요?",
+        answer:
+          "실제로 살면서 전입신고를 할 자녀 이름으로 계약하는 편이 보증금 보호에 가장 분명합니다. 떨어져 사는 부모 이름으로 계약하면 대항력이나 보증 가입에서 다툼이 생길 수 있습니다. 계약금은 등기부상 소유자 본인 계좌로만 보내도록 안내했습니다.",
+      },
+      {
+        question: "집을 산 뒤 누수를 발견하면 누구에게 말해야 하나요?",
+        answer:
+          "살 때 몰랐던 하자라면 판 사람에게 책임을 물을 수 있는 경우가 있습니다. 하자를 안 날부터 6개월 안에 권리를 행사해야 하므로(민법 제582조), 발견한 날 사진과 날짜를 남기고 판 사람에게 바로 알리도록 안내했습니다.",
+      },
+      {
+        question: "장례 뒤 부모님 통장에서 돈을 찾아 써도 되나요?",
+        answer:
+          "빚이 있는지 확인하기 전에는 쓰지 않는 것이 안전합니다. 상속재산을 처분하면 빚까지 모두 물려받은 것으로 볼 수 있어(민법 제1026조) 상속포기가 어려워질 수 있습니다. 안심상속 조회로 재산과 빚을 먼저 확인하고, 상속포기나 한정승인은 3개월 안에 정하도록 안내했습니다.",
+      },
+    ],
+    imageSrc: imagePaths.lectureBusanEducationOffice261229Lecture,
+    images: [
+      {
+        src: imagePaths.lectureBusanEducationOffice261229Lecture,
+        alt: "부산광역시교육청 별관 중회의실에서 이사 뒤 발견한 누수 사례를 설명하는 안윤정 법무사",
+        caption: "2026년 12월 29일 부산광역시교육청 별관 중회의실",
+      },
+      {
+        src: imagePaths.lectureBusanEducationOffice261229Room,
+        alt: "부산광역시교육청 직원들이 회의실에 둘러앉아 부동산 생활법률 특강을 듣는 모습",
+        caption: "회의실에 둘러앉아 들은 90분 수업",
+      },
+      {
+        src: imagePaths.lectureBusanEducationOffice261229Registry,
+        alt: "부산광역시교육청 직원들에게 등기부등본을 집의 인사기록카드에 빗대어 설명하는 안윤정 법무사",
+        caption: "등기부등본을 ‘집의 인사기록카드’로 읽는 시간",
+      },
+      {
+        src: imagePaths.lectureBusanEducationOffice261229Hall,
+        alt: "부동산 예방접종 표지 화면을 띄워 둔 부산광역시교육청 별관 중회의실",
+        caption: "강의를 시작하기 전 별관 중회의실",
+      },
+      {
+        src: imagePaths.lectureBusanEducationOffice261229Gate,
+        alt: "부산광역시교육청 현판이 있는 정문과 본관 건물",
+        caption: "부산광역시교육청 정문과 본관",
+      },
+    ],
+    blogUrl: "https://blog.naver.com/law-yoon-91/224538916776",
+    relatedLecturePages: [
+      "/교직원공무원특강",
+      "/부산부동산특강",
+      "/공공기관법률교육",
+      "/상속특강",
+      "/전세사기예방교육",
+      "/법률강의",
+    ],
+    featured: true,
+    verified: true,
+    verificationNote: "발표자료·현장 사진·2026년 12월 29일 촬영 기록 확인",
+    sourceNote:
+      "윤정강의/261229_부산시교육청 발표자료·현장 사진(촬영 기록 2026-12-29)·강사 본인 블로그 글(장소·대상·90분). 인원은 확인 자료가 없어 비움. 폴더의 합성 초상·썸네일 이미지는 현장 사진이 아니라 쓰지 않음.",
+  },
+  {
     id: "namsan-high-school-life-law-2026-12-22",
     slug: "namsan-high-school-life-law-2026-12-22",
     title: "남산고등학교 3학년 생활법률 특강 — 스무 살, 법률 첫걸음",
@@ -579,11 +691,11 @@ export const lectureHistory: LectureHistoryEntry[] = [
       },
       {
         src: imagePaths.lectureCitizenLibraryWeek3,
-        alt: "부산광역시립시민도서관 생활법률 특강 3회차 현장",
+        alt: "부산광역시립시민도서관 야간 생활법률 특강에서 강의하는 안윤정 법무사",
       },
       {
         src: imagePaths.lectureCitizenLibraryWeek4,
-        alt: "부산광역시립시민도서관 생활법률 특강 4회차 현장",
+        alt: "부산광역시립시민도서관 생활법률 특강 강의실 현장",
       },
     ],
     blogUrl: "https://blog.naver.com/law-yoon-91/224328590968",
@@ -1197,13 +1309,13 @@ export const lectureHistory: LectureHistoryEntry[] = [
     images: [
       {
         src: imagePaths.lectureCitizenLibraryWeek3,
-        alt: "부산광역시립시민도서관 생활법률 특강 3회차 현장",
+        alt: "부산광역시립시민도서관 생활법률 특강이 열린 강의실과 수강 시민들, 1회차 수업 모습",
       },
     ],
     relatedLecturePages: ["/부산도서관법률특강", "/디지털법률교육", "/법률강의"],
     featured: false,
     verified: true,
-    verificationNote: "시민도서관 3주차 현장 사진 확인",
+    verificationNote: "시민도서관 안내문·3회차 발표자료 확인. 현장 사진은 같은 과정의 1회차에서 촬영",
     sourceNote: "lectureCitizenLibraryWeek3",
   },
   {
@@ -1228,17 +1340,17 @@ export const lectureHistory: LectureHistoryEntry[] = [
     images: [
       {
         src: imagePaths.lectureCitizenLibraryWeek4,
-        alt: "부산광역시립시민도서관 생활법률 특강 4회차 현장",
+        alt: "부산광역시립시민도서관 야간 생활법률 특강에서 시민들에게 강의하는 안윤정 법무사, 2회차 수업 모습",
       },
       {
         src: imagePaths.lectureCitizenLibraryWeek4Second,
-        alt: "시민도서관 4회차 종합 정리 특강을 진행하는 강의실 전경",
+        alt: "같은 과정이 열린 시민도서관 강의실 (2회차 수업 사진)",
       },
     ],
     relatedLecturePages: ["/부산도서관법률특강", "/법률강의", "/전세사기예방교육"],
     featured: false,
     verified: true,
-    verificationNote: "시민도서관 4주차 현장 사진 확인",
+    verificationNote: "시민도서관 안내문·4회차 발표자료 확인. 현장 사진은 같은 과정의 다른 회차에서 촬영",
     sourceNote: "lectureCitizenLibraryWeek4; lectureFourWeekComplete",
   },
   {

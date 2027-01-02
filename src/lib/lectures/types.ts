@@ -1,4 +1,5 @@
 import type { ServiceFaq } from "@/types/service";
+import type { EventStageId } from "@/lib/lectures/event-plan";
 
 /** 강의 실적(history) 항목이 속한 기관 유형 */
 export type LectureInstitutionType =
@@ -216,6 +217,10 @@ export type LecturePageContent = {
   ctaText: string;
   disclaimer?: string;
   showInquiryForm?: boolean;
+  /** 행사 기획안 만들기 — 처음에 고를 무대. 있으면 본문에 기획안 도구를 둔다 */
+  eventStage?: EventStageId;
+  /** 무대 크기별 실제 강의 사진과 사회자·안내문 소개 문안 */
+  showHostKit?: boolean;
   showRecommendTool?: boolean;
   showPrintProfile?: boolean;
   showFormatGuide?: boolean;

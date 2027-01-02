@@ -6,6 +6,7 @@ import { RelatedLinks } from "@/components/page/RelatedLinks";
 import type { LegalDocument } from "@/lib/legal";
 import { getSiteUrl } from "@/lib/site-url";
 import { TextLink } from "@/components/ui/TextLink";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type LegalDocumentViewProps = {
   document: LegalDocument;
@@ -49,7 +50,7 @@ export function LegalDocumentView({
 
   return (
     <PageContainer>
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(document.path)} />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={document.path} />
       <JsonLd data={schema} />
 

@@ -42,6 +42,7 @@ import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
 import { ScrollTable } from "@/components/ui/ScrollTable";
 import { CaseFileHero, reserveCaseFile } from "@/components/case-file/CaseFileHero";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 type NaverRecoveryTargetViewProps = {
   page: PageData;
   target: NaverRecoveryTarget;
@@ -87,7 +88,8 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
   if (answerFirst) reserveCaseFile(page.path, owner.h1);
   const consultTools = (
     <>
-      <ConsultEmpathyLead />
+      {/* 첫 화면 부품에 이미 같은 문장이 있다 */}
+      {spec.firstScreen ? null : <ConsultEmpathyLead />}
       <CaseFileHero path={page.path} title={owner.h1} />
       {answerFirst ? null : <OfficeProfileCard path={page.path} />}
       {/* 서두 비용 문의 안내 */}
@@ -106,7 +108,7 @@ export function NaverRecoveryTargetView({ page, target }: NaverRecoveryTargetVie
 
   return (
     <PageContainer articleFirst>
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       {spec.firstScreen ? null : <PageLeadThumbnail path={page.path} />}
       <JsonLd data={webPage} />

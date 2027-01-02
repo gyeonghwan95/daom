@@ -16,6 +16,12 @@ import dynamic from "next/dynamic";
 export const LectureInquiryForm = dynamic(() =>
   import("@/components/lectures/LectureInquiryForm").then((m) => m.LectureInquiryForm),
 );
+export const EventPlanner = dynamic(() =>
+  import("@/components/lectures/EventPlanner").then((m) => m.EventPlanner),
+);
+export const HostScripts = dynamic(() =>
+  import("@/components/lectures/HostScripts").then((m) => m.HostScripts),
+);
 export const TopicRecommendationForm = dynamic(() =>
   import("@/components/lectures/TopicRecommendationForm").then((m) => m.TopicRecommendationForm),
 );

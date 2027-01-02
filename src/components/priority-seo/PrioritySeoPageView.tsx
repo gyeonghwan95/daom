@@ -29,6 +29,7 @@ import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
 import { RegistryMap } from "@/components/trust/RegistryMap";
 import { CaseFileHero } from "@/components/case-file/CaseFileHero";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 /** 관할 지도(구·군 → 등기소)를 붙이는 섹션 — "경로#섹션 id" */
 const REGISTRY_MAP_SECTIONS = new Set(["/부산법무사#where"]);
@@ -72,7 +73,7 @@ export function PrioritySeoPageView({ spec }: PrioritySeoPageViewProps) {
 
   return (
     <PageContainer articleFirst>
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(spec.path)} />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={spec.path} />
       <PageLeadThumbnail path={spec.path} />
       <JsonLd data={webPage} />

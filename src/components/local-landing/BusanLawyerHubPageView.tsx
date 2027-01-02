@@ -42,6 +42,7 @@ import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
 import { TextLink } from "@/components/ui/TextLink";
 import { RegistryMap } from "@/components/trust/RegistryMap";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type BusanLawyerHubPageViewProps = {
   page: PageData;
@@ -83,7 +84,7 @@ export function BusanLawyerHubPageView({ page }: BusanLawyerHubPageViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />

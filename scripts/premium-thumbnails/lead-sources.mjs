@@ -114,9 +114,31 @@ const isGenericOffice = (photo) =>
   /^@posting\/office-/.test(photo) ||
   /^\/image\/(썸네일[-_](정면|사무실|서류확인|아래|계약임원)|사무소[-_]|홈-신뢰안내|상담-)/.test(photo);
 
+/** 강의 안내 쪽의 첫 사진 — 섭외 담당자가 보는 쪽이라 사무실 사진 대신 실제 강의 현장을 쓴다(2027-01-02). 순위 잠금 쪽은 쓰던 사진 그대로 */
+const LECTURE_LEAD = {
+  "/세미나강연초청": "강의-만덕고261218-2.jpg",
+  "/시민아카데미강사": "강의-시민도서관3주차.jpg",
+  "/퇴직예정자교육강사": "강의-시민도서관1주차.jpg",
+  "/고객초청세미나강사": "강의-교육청261229-2.jpg",
+  "/온라인특강강사": "강의-비스퀘어260929.jpg",
+  "/상속특강": "강의-시민도서관2주차.jpg",
+  "/부산부동산특강": "강의-부산중앙고261130-1.jpg",
+  "/부산고등학교부동산특강": "강의-만덕고261218-1.jpg",
+  "/경남특강강사": "강의-창원청년비전센터.jpg",
+  "/경북특강강사": "강의-남산고261222-1.jpg",
+  "/대구특강강사": "강의-부산중앙고261130-1.jpg",
+  "/울산김해양산거제특강강사": "강의-양산제일고.jpg",
+  "/부산노인법률교육": "강의-시민도서관4주차.jpg",
+  "/부산소상공인법률교육": "강의-비스퀘어260929.jpg",
+  "/부산임대차교육": "강의-청년채움공간261002.jpg",
+  "/부산중학교특강": "강의-남산고261222-1.jpg",
+  "/부산청소년법률교육": "강의-실수로범죄가되는순간들.jpg",
+};
+
 /** 고른 사진 속 장소가 그 페이지의 지역·관할·업무와 어긋나면 맞는 곳의 사진으로 바꾼다 */
 export function pickLeadPhoto(url, original) {
   const p = decodeURIComponent(url);
+  if (LECTURE_LEAD[p] && !isRankFrozen(p)) return `/image/${LECTURE_LEAD[p]}`;
   const picked = pickByRule(url, original);
   if (fitsPage(p, picked)) {
     if (isRankFrozen(p) || !picked.startsWith("@posting/")) return picked;

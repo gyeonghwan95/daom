@@ -1,7 +1,7 @@
 # 다옴법무사사무소 — 색인 우선순위 URL 전체 목록
-# 생성: 2027-01-01T12:29:12.789Z
+# 생성: 2027-01-02T00:33:02.373Z
 # 사이트: https://xn--2j1br1na42lvxja38mk8r.kr
-# 총 URL: 1646 (제외 304)
+# 총 URL: 1652 (제외 304)
 #
 # 형식: [Tier] URL\tpath
 # Tier 1 — 즉시 (핵심 전환·허브): 62개
@@ -9,9 +9,9 @@
 # Tier 3 — 2주차 (광역·비용·자가진단·도구): 180개
 # Tier 4 — 3~4주차 (구·군·시·부산 업무사례): 533개
 # Tier 5 — 2개월 (동·생활권·경남·크로스): 200개
-# Tier 6 — 순차 (기타 키워드 랜딩): 552개
+# Tier 6 — 순차 (기타 키워드 랜딩): 557개
 # Tier 7 — 후순위 (블로그): 53개
-# Tier 8 — 후순위 (언론·강의): 41개
+# Tier 8 — 후순위 (언론·강의): 42개
 
 ========================================================================
 
@@ -1036,7 +1036,7 @@ Tier 5 — 2개월 (동·생활권·경남·크로스) (200개)
 [T5] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%97%85%EB%AC%B4%EC%82%AC%EB%A1%80/%ED%99%94%EC%84%B1%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0%EB%B2%95%EB%AC%B4%EC%82%AC	/업무사례/화성상속등기법무사
 
 ────────────────────────────────────────────────────────────────────────
-Tier 6 — 순차 (기타 키워드 랜딩) (552개)
+Tier 6 — 순차 (기타 키워드 랜딩) (557개)
 ────────────────────────────────────────────────────────────────────────
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/1%EB%B6%84%EA%B0%84%ED%8E%B8%EC%83%81%EB%8B%B4	/1분간편상담
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%80%EC%84%A4%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EB%93%B1%EA%B8%B0%EA%B0%80%EB%8A%A5%EC%97%AC%EB%B6%80	/가설컨테이너등기가능여부
@@ -1087,6 +1087,7 @@ Tier 6 — 순차 (기타 키워드 랜딩) (552개)
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B2%BD%EB%B6%81%ED%8A%B9%EA%B0%95%EA%B0%95%EC%82%AC	/경북특강강사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B2%BD%EC%83%81%EB%8F%84%EB%B9%84%EB%8C%80%EB%A9%B4%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0	/경상도비대면상속등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B2%BD%EC%A3%BC%EC%84%A0%EB%B0%95%EB%93%B1%EA%B8%B0	/경주선박등기
+[T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B3%A0%EA%B0%9D%EC%B4%88%EC%B2%AD%EC%84%B8%EB%AF%B8%EB%82%98%EA%B0%95%EC%82%AC	/고객초청세미나강사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B3%A0%EC%9D%B8%EA%B3%84%EC%A2%8C%EC%9E%A5%EB%A1%80%EB%B9%84%EC%82%AC%EC%9A%A9	/고인계좌장례비사용
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%EB%93%B1%EA%B8%B0%EC%97%85%EB%AC%B4	/공공기관등기업무
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B3%B5%EA%B3%B5%EA%B8%B0%EA%B4%80%EB%B2%95%EB%A5%A0%EA%B5%90%EC%9C%A1	/공공기관법률교육
@@ -1105,6 +1106,7 @@ Tier 6 — 순차 (기타 키워드 랜딩) (552개)
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B3%B5%ED%83%81%EC%B1%84%EA%B6%8C%ED%9A%8C%EC%88%98	/공탁채권회수
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B4%80%EC%84%B8%EB%B2%95%EC%9D%B8%EC%84%A4%EB%A6%BD%EB%93%B1%EA%B8%B0	/관세법인설립등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B4%B4%EC%A0%95%EB%8F%99%EB%B2%95%EB%AC%B4%EC%82%AC	/괴정동법무사
+[T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B5%90%EC%A7%81%EC%9B%90%EA%B3%B5%EB%AC%B4%EC%9B%90%ED%8A%B9%EA%B0%95	/교직원공무원특강
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B5%90%ED%9A%8C%EC%82%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%EC%84%A4%EB%A6%BD	/교회사단법인설립
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B5%AC%EC%84%9C%EB%8F%99%EB%B2%95%EB%AC%B4%EC%82%AC	/구서동법무사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B5%AC%ED%8F%AC%EB%8F%99%EB%B2%95%EB%AC%B4%EC%82%AC	/구포동법무사
@@ -1405,6 +1407,7 @@ Tier 6 — 순차 (기타 키워드 랜딩) (552개)
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%88%98%EC%98%81%EA%B5%AC%EC%9E%84%EC%9B%90%EB%B3%80%EA%B2%BD%EB%93%B1%EA%B8%B0	/수영구임원변경등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%88%98%EC%98%81%EA%B5%AC%EC%A0%84%EC%84%B8%EA%B6%8C%EC%84%A4%EC%A0%95	/수영구전세권설정
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%88%98%EC%98%81%EA%B5%AC%ED%95%9C%EC%A0%95%EC%8A%B9%EC%9D%B8	/수영구한정승인
+[T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%8B%9C%EB%AF%BC%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EA%B0%95%EC%82%AC	/시민아카데미강사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%8B%A0%EC%9A%A9%ED%9A%8C%EB%B3%B5%EA%B3%BC%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EC%B0%A8%EC%9D%B4	/신용회복과개인회생차이
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%8B%A0%EC%B6%95%EB%B3%B4%EC%A1%B4%EB%93%B1%EA%B8%B0	/신축보존등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%8B%A0%EC%B6%95%EB%B3%B4%EC%A1%B4%EB%93%B1%EA%B8%B0%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8	/신축보존등기체크리스트
@@ -1444,6 +1447,7 @@ Tier 6 — 순차 (기타 키워드 랜딩) (552개)
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%A4%EB%9E%98%EB%90%9C%EC%83%81%EC%86%8D%ED%86%A0%EC%A7%80%EC%A0%95%EB%A6%AC	/오래된상속토지정리
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%A4%EC%8B%9C%EB%A6%AC%EC%95%84%EB%B2%95%EB%AC%B4%EC%82%AC	/오시리아법무사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%A4%ED%94%BC%EC%8A%A4%ED%85%94%EB%B3%B4%EC%A1%B4%EB%93%B1%EA%B8%B0	/오피스텔보존등기
+[T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%A8%EB%9D%BC%EC%9D%B8%ED%8A%B9%EA%B0%95%EA%B0%95%EC%82%AC	/온라인특강강사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%A8%EC%B2%9C%EB%8F%99%EB%B2%95%EB%AC%B4%EC%82%AC	/온천동법무사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%98%A8%EC%B2%9C%EB%8F%99%EC%83%81%EC%86%8D%EB%93%B1%EA%B8%B0	/온천동상속등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%EC%99%9C%EA%B0%9C%EC%9D%B8%ED%9A%8C%EC%83%9D%EB%B9%84%EC%9A%A9%EC%9D%B4%EB%8B%A4%EB%A5%BC%EA%B9%8C	/왜개인회생비용이다를까
@@ -1554,6 +1558,7 @@ Tier 6 — 순차 (기타 키워드 랜딩) (552개)
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%83%80%EC%A7%80%EC%97%AD%EC%83%81%EC%86%8D%EC%9D%B8%EA%B2%BD%EC%83%81%EB%8F%84%EB%B6%80%EB%8F%99%EC%82%B0	/타지역상속인경상도부동산
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%86%A0%EC%A7%80%EC%86%8C%EC%9C%A0%EC%9E%90%EC%99%80%EA%B1%B4%EC%B6%95%EC%A3%BC%EB%8B%A4%EB%A5%B8%EB%B3%B4%EC%A1%B4%EB%93%B1%EA%B8%B0	/토지소유자와건축주다른보존등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%86%B5%EC%98%81%EC%84%A0%EB%B0%95%EB%93%B1%EA%B8%B0	/통영선박등기
+[T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%87%B4%EC%A7%81%EC%98%88%EC%A0%95%EC%9E%90%EA%B5%90%EC%9C%A1%EA%B0%95%EC%82%AC	/퇴직예정자교육강사
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%8A%B9%EB%B3%84%EB%B2%95%EB%B2%95%EC%9D%B8%EC%84%A4%EB%A6%BD%EB%93%B1%EA%B8%B0	/특별법법인설립등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%8A%B9%EC%88%98%EB%93%B1%EA%B8%B0	/특수등기
 [T6] https://xn--2j1br1na42lvxja38mk8r.kr/%ED%8A%B9%EC%88%98%EB%93%B1%EA%B8%B0%EC%9D%98%EB%A2%B0	/특수등기의뢰
@@ -1649,7 +1654,7 @@ Tier 7 — 후순위 (블로그) (53개)
 [T7] https://xn--2j1br1na42lvxja38mk8r.kr/blog/when-to-consult-real-estate-registration-lawyer	/blog/when-to-consult-real-estate-registration-lawyer
 
 ────────────────────────────────────────────────────────────────────────
-Tier 8 — 후순위 (언론·강의) (41개)
+Tier 8 — 후순위 (언론·강의) (42개)
 ────────────────────────────────────────────────────────────────────────
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EB%AC%B8%EC%9D%98	/강의문의
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%8B%9C%EA%B0%84%EB%B3%84%EA%B5%AC%EC%84%B1	/강의시간별구성
@@ -1661,6 +1666,7 @@ Tier 8 — 후순위 (언론·강의) (41개)
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-citizen-library-week-2	/강의이력/busan-citizen-library-week-2
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-citizen-library-week-3	/강의이력/busan-citizen-library-week-3
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-citizen-library-week-4	/강의이력/busan-citizen-library-week-4
+[T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-education-office-real-estate-2026-12-29	/강의이력/busan-education-office-real-estate-2026-12-29
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-self-support-daily-dispute-survival	/강의이력/busan-self-support-daily-dispute-survival
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-self-support-housing-disputes-2026-09-30	/강의이력/busan-self-support-housing-disputes-2026-09-30
 [T8] https://xn--2j1br1na42lvxja38mk8r.kr/%EA%B0%95%EC%9D%98%EC%9D%B4%EB%A0%A5/busan-self-support-housing-law-2026-09-16	/강의이력/busan-self-support-housing-law-2026-09-16

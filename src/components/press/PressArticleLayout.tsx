@@ -12,6 +12,7 @@ import {
   type PressArticle,
 } from "@/lib/press-articles";
 import { TextLink } from "@/components/ui/TextLink";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type PressArticleLayoutProps = {
   article: PressArticle;
@@ -36,7 +37,7 @@ export function PressArticleLayout({ article }: PressArticleLayoutProps) {
   return (
     <PageContainer>
       <article className="content-stack">
-        <Breadcrumb items={breadcrumbs} />
+        <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(`/media/${article.slug}`)} />
         <BreadcrumbJsonLd
           items={breadcrumbs}
           currentPath={`/media/${article.slug}`}

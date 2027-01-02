@@ -135,6 +135,11 @@ export const eeatLectureThumbs: Record<string, EeatThumbImage> = {
     "비스퀘어 임팩트 스케일업 마스터 클래스 법인설립·등기 실무",
     imagePaths.lectureBSquare260929,
   ),
+  부산광역시교육청: thumb(
+    "소개-강의-교육청.jpg",
+    "부산광역시교육청 직원 부동산 특강",
+    imagePaths.lectureBusanEducationOffice261229Lecture,
+  ),
   남산고등학교: thumb(
     "소개-강의-남산고.jpg",
     "남산고 생활법률 특강",
@@ -202,6 +207,7 @@ export const EEAT_DROP_IN_FILENAMES = [
   "소개-강의-해운대청년.jpg",
   "소개-강의-창원청년비전.jpg",
   "소개-강의-양산제일고.jpg",
+  "소개-강의-교육청.jpg",
   "소개-강의-남산고.jpg",
   "소개-강의-만덕고.jpg",
   "소개-강의-부산중앙고.jpg",

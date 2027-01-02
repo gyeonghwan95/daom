@@ -10,18 +10,23 @@ import {
 } from "@/lib/lectures/history-helpers";
 import { LECTURE_INSTITUTION_TYPE_LABELS } from "@/lib/lectures/types";
 
+/** 이력 slug → 상세 페이지와 같은 썸네일(서버에서 골라 넘긴 값) */
+export type LectureHistoryThumbs = Record<string, { src: string; alt: string }>;
+
 type LectureHistoryCardProps = {
   entry: LectureHistoryEntry;
+  thumb?: LectureHistoryThumbs[string];
   compact?: boolean;
 };
 
 export function LectureHistoryCard({
   entry,
+  thumb,
   compact = false,
 }: LectureHistoryCardProps) {
   const photo = getLectureHistoryPrimaryImage(entry);
   // 상세 페이지 시작과 같은 4:3 프리미엄 썸네일이 있으면 목록 카드에도 그대로 쓴다
-  const hero = getPageHeroThumbnail(`/강의이력/${entry.slug}`);
+  const hero = thumb ?? getPageHeroThumbnail(`/강의이력/${entry.slug}`);
   const image = hero ? { src: hero.src, alt: hero.alt } : photo;
   const typeLabel =
     LECTURE_INSTITUTION_TYPE_LABELS[

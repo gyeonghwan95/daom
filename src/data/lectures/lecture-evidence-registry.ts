@@ -270,6 +270,17 @@ export const lectureEvidenceRegistry: LectureEvidenceRecord[] = [
     sourceNote: "history.ts verified · 학교 강의 일정표·발표자료·현장 사진 확인",
   },
   {
+    id: "ev-busan-education-office",
+    historyId: "busan-education-office-real-estate-2026-12-29",
+    label: "직원 대상 부동산 생활법률 특강 — 미리 맞는 부동산 예방접종",
+    institution: "부산광역시교육청",
+    date: "2026-12-29",
+    status: "COMPLETED_VERIFIED",
+    groups: { "busan-hub": "DIRECT", jeonse: "DIRECT", "life-law": "DIRECT", generic: "DIRECT", enterprise: "RELATED" },
+    publicNote: "교육청 직원 대상 90분 특강 — 발령 이사와 전세보증금, 등기부등본 읽기, 자녀 자취방, 내 집 마련, 부모님 상속.",
+    sourceNote: "history.ts verified · 발표자료·현장 사진·2026-12-29 촬영 기록 확인",
+  },
+  {
     id: "ev-namsan-high-school",
     historyId: "namsan-high-school-life-law-2026-12-22",
     label: "생활법률 특강 — 스무 살, 법률 첫걸음",

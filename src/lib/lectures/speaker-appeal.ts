@@ -106,6 +106,7 @@ export function getSpeakerHeroSlides(): {
 } {
   return {
     representative: [
+      slide(imagePaths.lectureBusanEducationOffice261229Lecture, "부산광역시교육청 직원 특강"),
       slide(imagePaths.lectureNamsanHigh261222Lecture, "남산고 생활법률 특강"),
       slide(imagePaths.lectureMandukHigh261218Lecture, "만덕고 부동산 교육"),
       slide(imagePaths.lectureBusanCentralHigh261130Lecture, "부산중앙고 부동산 교육"),
@@ -122,7 +123,7 @@ export function getSpeakerHeroSlides(): {
       slide(imagePaths.lectureSelfSupport260930, "자립지원 주거 분쟁 교육"),
       slide(imagePaths.lectureStartupLaw260716Lecturer, "청년채움공간 창업법률"),
       slide(imagePaths.lectureHousingContractGuide, "주거계약 실전 가이드"),
-      slide(imagePaths.lectureCitizenLibraryWeek4, "시민도서관 4회차"),
+      slide(imagePaths.lectureCitizenLibraryWeek4, "시민도서관 야간 특강"),
       slide(imagePaths.lectureSelfSupport260724, "자립지원 일상분쟁 특강"),
     ],
   };
@@ -172,6 +173,7 @@ export function getSpeakerProof(): SpeakerProofItem[] {
 
 /** 대상별 담당자가 바로 확인할 수 있게, 학교·진로·도서관·자립·창업·경남 현장을 한 장씩 고릅니다. */
 export const speakerFeaturedHistoryIds = [
+  "busan-education-office-real-estate-2026-12-29",
   "namsan-high-school-life-law-2026-12-22",
   "yangsan-high-school-career-talk",
   "citizen-library-week-1",
@@ -320,7 +322,7 @@ export const speakerAudiences: SpeakerAudience[] = [
     ],
     photo: {
       src: imagePaths.lectureCitizenLibraryWeek4,
-      alt: "부산광역시립시민도서관 생활법률 특강 4회차 현장",
+      alt: "부산광역시립시민도서관 생활법률 특강 현장",
       caption: "결재 전에 확인할 수 있는 실제 강의 현장",
     },
   },

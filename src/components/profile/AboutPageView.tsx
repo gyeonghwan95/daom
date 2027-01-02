@@ -23,6 +23,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { getAboutAppeal, getAboutHeroSlides } from "@/lib/about-appeal";
 import { lawyerActivitySections } from "@/lib/lawyer-activities";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 const RELATED_LINKS = [
   { href: "/office", label: "사무소 소개" },
@@ -42,7 +43,7 @@ export function AboutPageView() {
 
   return (
     <article className="content-stack about-page">
-      <Breadcrumb items={BREADCRUMBS} />
+      <Breadcrumb items={BREADCRUMBS} homeLabel={homeBreadcrumbLabel("/about")} />
       <BreadcrumbJsonLd items={BREADCRUMBS} currentPath="/about" />
 
       <header className="about-hero">

@@ -10,7 +10,7 @@ import { caseFileKindForCalculator, type CaseFileKind } from "./kinds";
  * - 업무 안내가 아닌 화면(계산기 자체·업무사례 이야기·강의·글 목록 등)에는 두지 않는다.
  */
 const SKIP =
-  /^\/(?:tools|cases|services\/cases|blog|faq|media|notices|공지사항|press|reviews|about|contact|search|privacy|terms|resources|강의이력|lectures)(?:\/|$)|강의|특강|교육|강사/;
+  /^\/(?:tools|cases|services\/cases|blog|faq|media|notices|공지사항|press|reviews|about|contact|search|privacy|terms|resources|강의이력|lectures)(?:\/|$)|강의|특강|교육|강사|강연|세미나/;
 
 function decode(path: string): string {
   try {

@@ -1,12 +1,13 @@
 import type { LectureHistoryEntry } from "@/lib/lectures/types";
 import { groupLectureHistoryByYear } from "@/lib/lectures/history-helpers";
-import { LectureHistoryCard } from "./LectureHistoryCard";
+import { LectureHistoryCard, type LectureHistoryThumbs } from "./LectureHistoryCard";
 
 type LectureHistoryTimelineProps = {
   items: LectureHistoryEntry[];
+  thumbs?: LectureHistoryThumbs;
 };
 
-export function LectureHistoryTimeline({ items }: LectureHistoryTimelineProps) {
+export function LectureHistoryTimeline({ items, thumbs }: LectureHistoryTimelineProps) {
   const groups = groupLectureHistoryByYear(items);
 
   return (
@@ -25,7 +26,7 @@ export function LectureHistoryTimeline({ items }: LectureHistoryTimelineProps) {
           <ul className="profile-card-grid">
             {group.items.map((entry) => (
               <li key={entry.id}>
-                <LectureHistoryCard entry={entry} />
+                <LectureHistoryCard entry={entry} thumb={thumbs?.[entry.slug]} />
               </li>
             ))}
           </ul>

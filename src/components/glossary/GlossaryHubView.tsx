@@ -16,6 +16,7 @@ import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type GlossaryHubViewProps = {
   page: PageData;
@@ -59,7 +60,7 @@ export function GlossaryHubView({ page }: GlossaryHubViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T07:55:26.480Z",
+  "generatedAt": "2027-01-02T00:37:56.525Z",
   "missingExisting": [],
   "presentPlanned": [],
   "rows": [
@@ -8,7 +8,7 @@
       "url": "/",
       "pathChecked": "/image/사무소-전경.jpg",
       "exists": true,
-      "bytes": 1050074,
+      "bytes": 1048801,
       "note": "existing ok"
     },
     {
@@ -38,7 +38,7 @@
       "url": "/services/inheritance-registration",
       "pathChecked": "/image/썸네일-등기필증_상속.jpg",
       "exists": true,
-      "bytes": 287626,
+      "bytes": 195929,
       "note": "existing ok"
     },
     {
@@ -68,7 +68,7 @@
       "url": "/services/qualified-acceptance",
       "pathChecked": "/image/썸네일-서류확인.jpg",
       "exists": true,
-      "bytes": 1763573,
+      "bytes": 1188025,
       "note": "existing ok"
     },
     {
@@ -83,7 +83,7 @@
       "url": "/services/real-estate-registration",
       "pathChecked": "/image/썸네일-등기소.jpg",
       "exists": true,
-      "bytes": 3775758,
+      "bytes": 3616654,
       "note": "existing ok"
     },
     {
@@ -98,7 +98,7 @@
       "url": "/services/ownership-transfer",
       "pathChecked": "/image/썸네일-등기필증_매매증여.jpg",
       "exists": true,
-      "bytes": 1836219,
+      "bytes": 1259901,
       "note": "existing ok"
     },
     {
@@ -113,7 +113,7 @@
       "url": "/services/corporate-registration",
       "pathChecked": "/image/썸네일-계약임원.jpg",
       "exists": true,
-      "bytes": 1561578,
+      "bytes": 1559766,
       "note": "existing ok"
     },
     {
@@ -128,7 +128,7 @@
       "url": "/services/company-establishment",
       "pathChecked": "/image/썸네일-작성중.png",
       "exists": true,
-      "bytes": 2106813,
+      "bytes": 2034426,
       "note": "existing ok"
     },
     {
@@ -158,7 +158,7 @@
       "url": "/services/personal-rehabilitation",
       "pathChecked": "/image/썸네일-동부지원.jpg",
       "exists": true,
-      "bytes": 4381412,
+      "bytes": 4283299,
       "note": "existing ok"
     },
     {
@@ -173,7 +173,7 @@
       "url": "/services/bankruptcy",
       "pathChecked": "/image/썸네일-서부지원.jpg",
       "exists": true,
-      "bytes": 4736684,
+      "bytes": 4736228,
       "note": "existing ok"
     },
     {
@@ -188,7 +188,7 @@
       "url": "/부산법무사",
       "pathChecked": "/image/사무소-전경.jpg",
       "exists": true,
-      "bytes": 1050074,
+      "bytes": 1048801,
       "note": "existing ok"
     },
     {
@@ -203,7 +203,7 @@
       "url": "/부산상속등기",
       "pathChecked": "/image/썸네일-등기필증_상속.jpg",
       "exists": true,
-      "bytes": 287626,
+      "bytes": 195929,
       "note": "existing ok"
     },
     {
@@ -218,7 +218,7 @@
       "url": "/부산부동산등기",
       "pathChecked": "/image/썸네일-등기소.jpg",
       "exists": true,
-      "bytes": 3775758,
+      "bytes": 3616654,
       "note": "existing ok"
     },
     {
@@ -233,7 +233,7 @@
       "url": "/부산법인등기",
       "pathChecked": "/image/썸네일-계약임원.jpg",
       "exists": true,
-      "bytes": 1561578,
+      "bytes": 1559766,
       "note": "existing ok"
     },
     {
@@ -248,7 +248,7 @@
       "url": "/부산개인회생",
       "pathChecked": "/image/썸네일-동부지원.jpg",
       "exists": true,
-      "bytes": 4381412,
+      "bytes": 4283299,
       "note": "existing ok"
     },
     {
@@ -292,7 +292,7 @@
       "url": "/about",
       "pathChecked": "/image/썸네일-정면.jpg",
       "exists": true,
-      "bytes": 1050074,
+      "bytes": 1048801,
       "note": "existing ok"
     },
     {
@@ -307,7 +307,7 @@
       "url": "/office",
       "pathChecked": "/image/사무소-내부.jpg",
       "exists": true,
-      "bytes": 3706000,
+      "bytes": 3577915,
       "note": "existing ok"
     },
     {
@@ -322,7 +322,7 @@
       "url": "/contact",
       "pathChecked": "/image/상담-메인.jpg",
       "exists": true,
-      "bytes": 808899,
+      "bytes": 807505,
       "note": "existing ok"
     },
     {
@@ -389,7 +389,7 @@
       "url": "/강사소개",
       "pathChecked": "/image/썸네일-정면.jpg",
       "exists": true,
-      "bytes": 1050074,
+      "bytes": 1048801,
       "note": "existing ok"
     },
     {
@@ -404,7 +404,7 @@
       "url": "/업무사례",
       "pathChecked": "/image/썸네일-등기운영과.jpg",
       "exists": true,
-      "bytes": 967341,
+      "bytes": 965529,
       "note": "existing ok"
     },
     {
@@ -470,7 +470,7 @@
       "url": "/전세사기피해대응절차",
       "pathChecked": "/image/derived/doc-review-desk.webp",
       "exists": true,
-      "bytes": 60378,
+      "bytes": 60336,
       "note": "existing ok"
     },
     {
@@ -515,7 +515,7 @@
       "url": "/blog/mortgage-cancellation-risks",
       "pathChecked": "/image/썸네일-등기필증_근저당.jpg",
       "exists": true,
-      "bytes": 2102955,
+      "bytes": 1412232,
       "note": "existing ok"
     },
     {

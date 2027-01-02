@@ -26,6 +26,7 @@ import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/Page
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
 import { ScrollTable } from "@/components/ui/ScrollTable";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 const SCOPE_LABELS: Record<BusinessScopeLevel, string> = {
   "direct-support": "직접 지원",
@@ -70,7 +71,7 @@ export function BusinessPageView({ page }: BusinessPageViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />

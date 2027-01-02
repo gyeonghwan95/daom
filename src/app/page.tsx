@@ -18,6 +18,7 @@ import { HomeTrust } from "@/components/home/HomeTrust";
 import { HomeYoutube } from "@/components/home/HomeYoutube";
 import { SiteChromeAfterMain } from "@/components/layout/SiteChromeAfterMain";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { OfficeJsonLd } from "@/components/seo/OfficeJsonLd";
 import {
   buildFaqPageSchema,
   buildFullServiceCatalogSchema,
@@ -44,6 +45,7 @@ export default function Home() {
     <>
       <PageTransition>
       <main id="main-content" className="home-page flex min-h-0 flex-1 flex-col overflow-x-hidden">
+        <OfficeJsonLd path="/" />
         <JsonLd data={buildFullServiceCatalogSchema()} />
         <JsonLd
           data={[
@@ -67,9 +69,9 @@ export default function Home() {
         <HomeFullpageSwiper>
           <HomeHero />
           <HomeTrust />
+          <HomeBusanGuide />
           <HomeFeaturedCases />
           <HomeServices />
-          <HomeBusanGuide />
           <HomeMediaShowcase shownAlts={filmAlts} />
           <HomeLawyerEeat />
           <HomeYoutube />

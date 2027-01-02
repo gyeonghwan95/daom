@@ -30,6 +30,7 @@ import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type B2BPageViewProps = {
   page: PageData;
@@ -96,7 +97,7 @@ export function B2BPageView({ page }: B2BPageViewProps) {
 
   return (
     <article className="b2b-page content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />

@@ -10,7 +10,7 @@ import { animateOrder } from "@/lib/animate-style";
 import { consultationDecisionLine } from "@/lib/consultation-copy";
 
 /**
- * 홈 — 부산에서 법무사를 찾는 분이 가장 먼저 묻는 것(공공 상담과 사무소 의뢰의 차이, 어디서 처리하나, 비용은 어떻게 정해지나)을
+ * 홈 — 부산에서 법무사를 찾는 분이 가장 먼저 묻는 것(어떻게 맡기나, 어디에 접수하나, 비용은 어떻게 나뉘나, 무료 상담은 어디인가)을
  * 두 장의 선택 카드와 접는 상세 표로 답한다. 표·출처는 <details> 안에 두어 첫 화면의 글을 줄이되 HTML에는 그대로 남긴다. 관할은 src/lib/geo/busan-registry.ts(공식 출처 기록)만 쓰고,
  * 법원 관할은 사이트에 이미 확인된 문장 범위만 적는다. 금액은 쓰지 않는다(비용 페이지로 연결).
  */
@@ -309,8 +309,8 @@ export function HomeBusanGuide() {
       <Container>
         <HomeSectionHead
           label="Busan guide"
-          title="부산 법무사, 공공 상담과 사무소 의뢰는 다릅니다"
-          description="짧은 질문은 법원·시청 무료 법률상담실로도 충분하고, 서류 작성과 등기소·법원 접수까지 맡길 때는 법무사 사무소가 필요합니다. 사무소는 부산 해운대구 센텀에 있습니다."
+          title="부산 법무사에게 맡기는 순서, 접수할 곳, 비용"
+          description="등기소와 법원에 낼 서류는 안윤정 법무사가 직접 작성하고 접수합니다. 사무소는 부산 해운대구 센텀에 있습니다. 접수할 곳은 부동산과 주소에 따라 정해지고, 비용은 보수와 공과금으로 나눠 먼저 알려 드립니다. 짧은 질문이라면 법원·시청 무료 법률상담실도 이용하실 수 있습니다."
         />
 
         <div className="home-busan__body mt-6 grid gap-5 lg:grid-cols-12 lg:gap-6">
@@ -361,9 +361,9 @@ export function HomeBusanGuide() {
               className="home-busan__tabs"
               tabs={[
                 { id: "first", label: "먼저 알려 주실 것", content: firstCheck },
-                { id: "public", label: "공공 무료 상담", content: publicConsult },
                 { id: "where", label: "어디에 접수하나요", content: jurisdiction },
                 { id: "cost", label: "비용 구분", content: costs },
+                { id: "public", label: "공공 무료 상담", content: publicConsult },
               ]}
             />
           </div>

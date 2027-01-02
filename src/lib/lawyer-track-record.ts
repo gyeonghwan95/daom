@@ -76,6 +76,12 @@ export const trackRecordActivities: TrackRecordActivity[] = [
     kind: "자문",
   },
   {
+    date: "2026.12.29",
+    title: "직원 대상 부동산 생활법률 특강",
+    organization: "부산광역시교육청",
+    kind: "강의",
+  },
+  {
     date: "2026.12.22",
     title: "3학년 생활법률 특강 — 스무 살, 법률 첫걸음",
     organization: "남산고등학교",

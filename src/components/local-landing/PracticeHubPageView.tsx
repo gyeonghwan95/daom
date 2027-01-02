@@ -11,6 +11,7 @@ import type { PageData } from "@/lib/pageData/types";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 export type PracticeHubCard = {
   href: string;
@@ -35,7 +36,7 @@ export function PracticeHubPageView({
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       {hasPageLeadThumbnail(page.path) ? null : <PageCoverBanner image={cover} />}

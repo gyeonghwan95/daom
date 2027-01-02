@@ -20,6 +20,7 @@ import {
 } from "@/lib/glossary";
 import { getCoverImageForPageData } from "@/lib/pageData/cover-image";
 import type { PageData } from "@/lib/pageData/types";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type GlossaryTermViewProps = {
   page: PageData;
@@ -61,7 +62,7 @@ export function GlossaryTermView({ page, slug }: GlossaryTermViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
 
       <PageLeadThumbnail path={page.path} />
       {hasPageLeadThumbnail(page.path) ? null : <PageCoverBanner image={cover} />}

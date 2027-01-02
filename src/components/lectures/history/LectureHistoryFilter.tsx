@@ -7,15 +7,17 @@ import {
   filterLectureHistory,
   getLectureHistoryFilterOptions,
 } from "@/lib/lectures/history-helpers";
+import type { LectureHistoryThumbs } from "./LectureHistoryCard";
 import { LectureHistoryTimeline } from "./LectureHistoryTimeline";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Button } from "@/components/ui/Button";
 
 type LectureHistoryFilterProps = {
   items: LectureHistoryEntry[];
+  thumbs?: LectureHistoryThumbs;
 };
 
-export function LectureHistoryFilter({ items }: LectureHistoryFilterProps) {
+export function LectureHistoryFilter({ items, thumbs }: LectureHistoryFilterProps) {
   const options = useMemo(() => getLectureHistoryFilterOptions(items), [items]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -132,7 +134,7 @@ export function LectureHistoryFilter({ items }: LectureHistoryFilterProps) {
           }
         />
       ) : (
-        <LectureHistoryTimeline items={filtered} />
+        <LectureHistoryTimeline items={filtered} thumbs={thumbs} />
       )}
     </div>
   );

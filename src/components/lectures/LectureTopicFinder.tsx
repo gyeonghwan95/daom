@@ -162,6 +162,7 @@ function buildResult(
       ],
       format: `${durationLabel} · 청렴 등 법정교육 제외`,
       prepare: ["직원/시민 대상", "제외할 법정교육 여부", "희망일"],
+      relatedHistoryHref: "/강의이력/busan-education-office-real-estate-2026-12-29",
     };
   }
 

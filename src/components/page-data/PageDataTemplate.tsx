@@ -91,6 +91,7 @@ import { CostEstimator } from "@/components/lazy/landing-islands";
 import { CostEstimatorTeaser } from "@/components/tools/CostEstimatorTeaser";
 import { CostExampleSection } from "@/components/tools/CostExampleSection";
 import { getCostEstimatorKinds } from "@/lib/tools/cost-estimators";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 /** thin/long-tail SEO 랜딩 — 키워드 chip 도배 억제 (meta keywords는 유지) */
 const KEYWORD_CHIP_SUPPRESS_CATEGORIES = new Set<PageData["category"]>([
@@ -243,6 +244,7 @@ export function PageDataTemplate({
   const introSlots = partitionPageIntro(page.introParagraphs, {
     dedicatedConclusion: championSummary?.conclusion,
     h1: page.h1,
+    path: page.path,
   });
   // '가장 먼저 확인할 사항'에는 확인 항목 성격인 상담 포인트를 쓴다. 예전에는 절차 1~3단계를 그대로 써서
   // 바로 아래 '핵심 절차'와 같은 문장이 두 번 보였다(2026-12-01). 상담 포인트가 모자라면 이 목록은 비운다.
@@ -331,7 +333,7 @@ export function PageDataTemplate({
 
   return (
     <article className="content-stack" data-answer-first={answerFirst || undefined}>
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       {isInheritanceLawyerPage ? null : leadThumbnail}
       <JsonLd

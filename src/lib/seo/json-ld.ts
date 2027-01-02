@@ -38,6 +38,8 @@ function getResolvedCanonicalUrl(path: string): string {
   return getCanonicalUrl(resolveCanonicalPath(path));
 }
 import { breadcrumbLabel, type BreadcrumbItem } from "@/types/breadcrumb";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
+import { keepsSiteSignals } from "@/data/seo/rank-frozen-paths";
 import type { FaqItem } from "@/lib/faq-data";
 import type { ServiceFaq } from "@/types/service";
 import type { ContentMeta } from "@/types/content-mdx";
@@ -226,7 +228,6 @@ export function buildOrganizationSchema(): SchemaObject {
     description: seoBrand.defaultDescription,
     disambiguatingDescription: DISAMBIGUATING_DESCRIPTION,
     foundingDate: FOUNDING_DATE,
-    address: postalAddress(),
     telephone: telephone(),
     faxNumber: faxNumberValue(),
     email: contactEmail(),
@@ -238,6 +239,13 @@ export function buildOrganizationSchema(): SchemaObject {
     },
     knowsAbout: KNOWS_ABOUT,
     sameAs: getSocialProfileUrls(),
+    // 쪽마다 about·provider가 가리키는 사무소(#localbusiness). 주소가 든 상세 항목은 buildOfficeSchemas가 낸다.
+    subOrganization: {
+      "@type": "Organization",
+      "@id": schemaIds.localBusiness,
+      name: seoBrand.siteName,
+      url: siteConfig.url,
+    },
   });
 }
 
@@ -445,6 +453,7 @@ export function buildBreadcrumbSchema(
   currentPath: string,
 ): SchemaObject {
   const canonical = getResolvedCanonicalUrl(currentPath);
+  const homeLabel = homeBreadcrumbLabel(currentPath);
 
   return compact({
     "@context": "https://schema.org",
@@ -460,7 +469,7 @@ export function buildBreadcrumbSchema(
       return compact({
         "@type": "ListItem",
         position: index + 1,
-        name: breadcrumbLabel(item),
+        name: breadcrumbLabel(item, homeLabel),
         ...(itemUrl ? { item: itemUrl } : {}),
       });
     }),
@@ -763,13 +772,26 @@ export function buildLawyerAboutSchemas(): SchemaObject[] {
 }
 
 /** 홈·전역: Organization, Person, LegalService, LocalBusiness, WebSite */
+/** 모든 쪽 공통. 주소·좌표·영업시간은 넣지 않는다 — buildOfficeSchemas 참고. */
 export function buildGlobalSchemas(): SchemaObject[] {
+  return [buildOrganizationSchema(), buildPersonSchema(), buildWebSiteSchema()];
+}
+
+/** 사무소 위치·연락처를 실제로 안내하는 쪽 */
+const OFFICE_PAGE_PATHS: ReadonlySet<string> = new Set(["/", "/about", "/contact", "/office", "/location", "/부산법무사무소"]);
+
+/**
+ * 사무소 주소가 든 구조화 데이터(LegalService·LocalBusiness).
+ * 네이버 주소 마크업 가이드는 "사이트 공통 주소를 여러 페이지에 동일하게 사용되지 않도록 주의"라고 적는다
+ * (searchadvisor.naver.com/guide/structured-data-address). 2027-01-01까지는 1,650쪽에 똑같이 들어 있었다.
+ * 지금은 사무소를 안내하는 쪽과, 검색 결과에 나온 적이 있어 예전 출력을 지키는 쪽에만 낸다.
+ */
+export function buildOfficeSchemas(path: string): SchemaObject[] {
+  if (!OFFICE_PAGE_PATHS.has(path) && !keepsSiteSignals(path)) return [];
   return [
-    buildOrganizationSchema(),
-    buildPersonSchema(),
+    { "@context": "https://schema.org", "@type": "Organization", "@id": schemaIds.organization, address: postalAddress() },
     buildLegalServiceSchema(),
     buildLocalBusinessSchema(),
-    buildWebSiteSchema(),
   ];
 }
 

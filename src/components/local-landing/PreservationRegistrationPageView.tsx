@@ -30,6 +30,7 @@ import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/Page
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
 import { ScrollTable } from "@/components/ui/ScrollTable";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type PreservationRegistrationPageViewProps = {
   page: PageData;
@@ -64,7 +65,7 @@ export function PreservationRegistrationPageView({
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd

@@ -3,6 +3,8 @@ import type { SeoIntentEntity } from "./types";
 
 /**
  * 법원·등기소 키워드 DB
+ * 관할 문장은 src/lib/geo/busan-registry.ts(부동산등기)와 src/lib/case-file/kinds.ts(법원 지원)에 맞춘다.
+ * 2027-01-01: 중부산·북부산·남부산등기소 관할이 틀려 있었고, 네이버 관련질문이 이 문장이 든 쪽을 인용하고 있었다.
  */
 export const seoInstitutions: SeoIntentEntity[] = [
   seoEntity({
@@ -13,7 +15,7 @@ export const seoInstitutions: SeoIntentEntity[] = [
     parentRegion: "busan",
     keywords: ["부산지방법원", "부산지방법원 법무사", "센텀 법원"],
     description:
-      "부산·울산·경남 일부 민사·형사 1심 관할 법원입니다. 지급명령·가압류 등 민사 절차와 연계됩니다.",
+      "부산의 민사·형사 1심을 맡는 법원입니다. 해운대구·남구·수영구·기장군은 동부지원, 서구·북구·사상구·사하구·강서구는 서부지원 관할이며 지급명령·가압류 등 민사 절차와 연계됩니다.",
     relatedServices: ["payment-order", "inheritance-registration", "debt-collection"],
     relatedRegions: ["busan", "haeundae-gu", "centum"],
     searchIntent: "institution-proximity",
@@ -97,7 +99,7 @@ export const seoInstitutions: SeoIntentEntity[] = [
     parentRegion: "busan",
     keywords: ["남부산등기소", "남구 등기소", "수영로 등기소"],
     description:
-      "남구·수영·해운대 일부 부동산 관할 등기소입니다.",
+      "남구·수영구 부동산등기를 접수하는 등기소입니다. 해운대구 부동산은 부산지방법원 동부지원 등기과에 접수합니다.",
     relatedServices: ["real-estate-registration", "ownership-transfer"],
     relatedRegions: ["busan", "nam-gu", "suyeong-gu", "haeundae-gu"],
     searchIntent: "institution-proximity",
@@ -111,7 +113,7 @@ export const seoInstitutions: SeoIntentEntity[] = [
     parentRegion: "busan",
     keywords: ["북부산등기소", "북구 등기소", "덕천 등기소"],
     description:
-      "북구·금정·강서 일부 부동산 관할 등기소입니다.",
+      "북구·사상구 부동산등기를 접수하는 등기소입니다. 금정구는 부산지방법원 등기국, 강서구는 서부지원 등기과에 접수합니다.",
     relatedServices: ["inheritance-registration", "real-estate-registration"],
     relatedRegions: ["busan", "buk-gu", "geumjeong-gu", "gangseo-gu"],
     searchIntent: "institution-proximity",
@@ -125,7 +127,7 @@ export const seoInstitutions: SeoIntentEntity[] = [
     parentRegion: "busan",
     keywords: ["중부산등기소", "동래 등기소", "연제 등기"],
     description:
-      "동래·연제·북구 일부 부동산·법인 등기 관할 등기소입니다.",
+      "중부산등기소 사무는 2021년 부산지방법원 등기국(연제구 법원로 8)으로 통합되어 따로 접수하지 않습니다. 부산의 법인등기는 모두 등기국에서, 부동산등기는 부동산이 있는 구·군의 관할 등기소에서 접수합니다.",
     relatedServices: ["corporate-registration", "director-change", "real-estate-registration"],
     relatedRegions: ["busan", "dongnae-gu", "yeonje-gu"],
     searchIntent: "institution-proximity",
@@ -139,7 +141,7 @@ export const seoInstitutions: SeoIntentEntity[] = [
     parentRegion: "busan",
     keywords: ["부산진등기소", "서면 등기소", "부전동 등기"],
     description:
-      "부산진구·서면 일대 상가·오피스·주택 등기가 집중 접수되는 등기소입니다.",
+      "부산진등기소 사무는 2021년 부산지방법원 등기국(연제구 법원로 8)으로 통합되어 따로 접수하지 않습니다. 부산진구·서면 일대 상가·오피스·주택 등기는 등기국에 접수합니다.",
     relatedServices: ["real-estate-registration", "ownership-transfer"],
     relatedRegions: ["busan", "busanjin-gu", "seomyeon"],
     searchIntent: "institution-proximity",

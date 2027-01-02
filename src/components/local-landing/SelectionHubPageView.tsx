@@ -32,6 +32,7 @@ import { getDirectConsultationChannels } from "@/lib/contact";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { QueryAnswerSection } from "@/components/seo/QueryAnswerSection";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type SelectionHubPageViewProps = {
   page: PageData;
@@ -116,7 +117,7 @@ export function SelectionHubPageView({ page }: SelectionHubPageViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail
         path={page.path}

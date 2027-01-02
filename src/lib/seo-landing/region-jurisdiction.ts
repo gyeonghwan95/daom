@@ -1,4 +1,5 @@
 import { getSeoEntityById } from "@/data/seo";
+import { keepsSiteSignals } from "@/data/seo/rank-frozen-paths";
 import {
   BUSAN_REGISTRY_OFFICES,
   busanFamilyCourtFiling,
@@ -75,19 +76,21 @@ export function buildRegionJurisdictionSection(spec: SeoLandingSpec): PageSectio
     officeForDistrict(district);
   if (!office && !COMMERCIAL_SERVICES.has(service)) return null;
   const where = district && district !== label ? `${label}(${district})` : label;
+  // 등기소 이름 페이지는 지역이 '부산'이라 '부산 소재 부동산은 남부산등기소 관할'처럼 틀린 문장이 됐다(2027-01-01). 그 등기소가 맡는 구·군을 쓴다.
+  const isOfficePage = Boolean(spec.institutionId && INSTITUTION_OFFICE[spec.institutionId]) || spec.slug.startsWith("동부지원");
 
   if (REGISTRY_SERVICES.has(service) && office) {
     const isInheritance = service === "inheritance-registration";
     return {
       id: "region-jurisdiction",
       title: `${label.includes(serviceName) ? label : `${label} ${serviceName}`}, 실제 접수처`,
-      body: `${where} 소재 부동산의 등기는 ${office.name}(${office.address}) 관할입니다.${office.note ? ` ${office.note}` : ""}`,
+      body: `${isOfficePage ? office.districts.join("·") : where} 소재 부동산의 등기는 ${office.name}(${office.address}) 관할입니다.${office.note ? ` ${office.note}` : ""}`,
       items: [
         isInheritance
           ? "상속·유증 등기는 2025년 1월 31일부터 관할이 아닌 등기소에서도 처리할 수 있습니다(부동산등기법 제7조의3). 여러 지역 부동산을 함께 정리할 때 접수처를 모을 수 있는지 먼저 확인합니다."
           : "매매·증여 같은 부동산등기는 부동산 소재지를 관할하는 등기소에 신청합니다(부동산등기법 제7조).",
         `의뢰인이 ${label}에 살아도 부동산이 다른 구에 있으면 그 부동산 소재지 관할을 따릅니다.`,
-        `${office.name}은 ${office.districts.join("·")} 부동산등기를 함께 맡습니다.`,
+        `${keepsSiteSignals(spec.path) ? `${office.name}은` : josa(office.name, "은/는")} ${office.districts.join("·")} 부동산등기를 함께 맡습니다.`,
         localSituation(district, isInheritance ? /상속/ : /매매|증여|등기|임대/),
         ...localCheckFirst(district),
       ].filter((x): x is string => Boolean(x)),

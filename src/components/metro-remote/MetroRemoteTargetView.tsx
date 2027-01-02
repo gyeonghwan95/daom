@@ -27,6 +27,7 @@ import type { BreadcrumbItem } from "@/types/breadcrumb";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { HeroTrustLine } from "@/components/readability/HeroTrustLine";
 import { WorkRecordSlot } from "@/components/trust/WorkRecordInline";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 type MetroRemoteTargetViewProps = {
   spec: MetroRemoteSpec;
   breadcrumbs: BreadcrumbItem[];
@@ -61,7 +62,7 @@ export function MetroRemoteTargetView({ spec, breadcrumbs }: MetroRemoteTargetVi
 
   return (
     <PageContainer articleFirst>
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(spec.path)} />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={spec.path} />
       <PageLeadThumbnail path={spec.path} nationwide />
       <JsonLd data={webPage} />

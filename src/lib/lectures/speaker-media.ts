@@ -32,6 +32,14 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     href: "/강의이력/busan-self-support-jeonse-prevention",
   },
   {
+    id: "busan-education-office",
+    src: imagePaths.lectureBusanEducationOffice261229Lecture,
+    title: "부동산 생활법률 특강",
+    institution: "부산광역시교육청",
+    alt: "부산광역시교육청 직원 대상 부동산 생활법률 특강 현장",
+    href: "/강의이력/busan-education-office-real-estate-2026-12-29",
+  },
+  {
     id: "namsan-high",
     src: imagePaths.lectureNamsanHigh261222Lecture,
     title: "생활법률 특강 · 스무 살, 법률 첫걸음",
@@ -156,7 +164,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     src: imagePaths.lectureCitizenLibraryWeek3,
     title: "생활법률 3회차 · 디지털 예방",
     institution: "부산광역시립시민도서관",
-    alt: "부산광역시립시민도서관 생활법률 특강 3회차 현장",
+    alt: "부산광역시립시민도서관 야간 생활법률 특강 현장",
     href: "/강의이력/busan-citizen-library-week-3",
   },
   {
@@ -188,7 +196,7 @@ export const speakerLectureGallery: SpeakerGalleryItem[] = [
     src: imagePaths.lectureCitizenLibraryWeek4,
     title: "생활법률 4회차 · 종합 정리",
     institution: "부산광역시립시민도서관",
-    alt: "부산광역시립시민도서관 생활법률 특강 4회차 현장",
+    alt: "부산광역시립시민도서관 생활법률 특강 강의실 현장",
     href: "/강의이력/busan-citizen-library-week-4",
   },
   {

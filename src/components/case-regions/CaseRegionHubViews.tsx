@@ -13,6 +13,7 @@ import { getAllContent } from "@/lib/content/loader";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { cardSummary } from "@/lib/text/card-summary";
 import { consultationReplySla } from "@/lib/consultation-copy";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 /** 공개 사례: 실제 처리 사례와, 상담에서 자주 나오는 상황을 일반화한 예시(-consultation·illustrative)를 나눈다 */
 function getPublishedCases() {
@@ -28,7 +29,7 @@ export function CaseRegionsHubView({ page }: { page: PageData }) {
   const { handled, consulted } = getPublishedCases();
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />
@@ -133,7 +134,7 @@ function CaseList({
 export function CaseRegionsByAreaView({ page }: { page: PageData }) {
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />
@@ -173,7 +174,7 @@ export function CaseRegionsByServiceView({ page }: { page: PageData }) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />

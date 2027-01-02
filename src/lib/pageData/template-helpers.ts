@@ -6,6 +6,7 @@ import { STANDARD_CTA_TEXT, STANDARD_CTA_TITLE } from "./constants";
 import { capHubLinks, getHubNavigationLinks, isCoreHubSlug } from "@/lib/hub";
 import { BUSAN_INHERITANCE_LOCAL_OWNER_SLUGS } from "@/lib/inheritance/journey";
 import { getThematicInternalLinks } from "./internal-links";
+import { isRankFrozen } from "@/data/seo/rank-frozen-paths";
 import { getTopicChecklist } from "./topic-checklists";
 import { classifyArticleTopic } from "@/lib/article-visuals/topics";
 import type {
@@ -111,6 +112,8 @@ export function partitionPageIntro(
   options: {
     dedicatedConclusion?: string;
     h1: string;
+    /** 순위 잠금 페이지는 예전 문장을 그대로 둔다 */
+    path?: string;
   },
 ): {
   heroParagraphs: string[];
@@ -134,7 +137,10 @@ export function partitionPageIntro(
   const summaryConclusion =
     dedicated ||
     remainder[0] ||
-    `${options.h1}에 대한 핵심 절차와 준비사항을 정리했습니다.`;
+    // 물음표로 끝나는 제목에 '에 대한'을 붙이면 '…하나요?에 대한'처럼 깨진다(2027-01-01)
+    (/[?？]$/.test(options.h1.trim()) && !isRankFrozen(options.path ?? "")
+      ? `${options.h1.trim()} 핵심 절차와 준비사항을 정리했습니다.`
+      : `${options.h1}에 대한 핵심 절차와 준비사항을 정리했습니다.`);
   const summaryKey = normalizeParagraphText(summaryConclusion);
   const bodyParagraphs = unique.filter((paragraph) => {
     const key = normalizeParagraphText(paragraph);

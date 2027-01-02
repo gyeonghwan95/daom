@@ -31,6 +31,7 @@ import { buildJsonLdForPageData } from "@/lib/pageData/json-ld";
 import type { PageData } from "@/lib/pageData/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type DiagnosisPageViewProps = {
   page: PageData;
@@ -81,7 +82,7 @@ export function DiagnosisPageView({ page, diagnosis }: DiagnosisPageViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} slug={page.slug} />
       <JsonLd data={buildJsonLdForPageData(page)} />

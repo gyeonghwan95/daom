@@ -696,14 +696,75 @@ export const UNMEASURED_PATHS: ReadonlySet<string> = new Set([
   "/채권압류추심서류준비",
 ]);
 
-export function isRankFrozen(path: string | undefined): boolean {
-  if (!path) return false;
+/**
+ * 2026-12-28 뒤에 잰 검색 결과에 새로 나온 페이지(2027-01-01 정리).
+ *
+ * 위 목록에 넣으면 2026-12-27 개편 전 화면으로 되돌아가므로 따로 둔다. 화면은 지금 것을 쓰고,
+ * 전체 쪽에 걸친 공통 신호(이동 경로 첫 칸 이름·사무소 주소 마크업)를 바꿀 때만 예전 값을 지킨다.
+ * 측정 원본: reports/naver-rank (node scripts/naver-rank/update-rank-frozen.mjs --measured 로 전체 확인)
+ */
+export const RANKED_AFTER_BASELINE_PATHS: ReadonlySet<string> = new Set([
+  // 2027-01-02 강의 검색어 측정에서 1~3위 확인
+  "/강의이력/youth-jeonse-legal-education",
+  "/강의이력/b-square-impact-scaleup-2026-09-29",
+  "/강의이력/busan-citizen-library-week-2",
+  "/강의이력/busan-citizen-library-week-3",
+  "/강의이력/busan-self-support-housing-law-2026-09-16",
+  "/강의이력/busan-self-support-jeonse-prevention",
+  "/강의이력/haeundae-youth-job-growth-cafe",
+  "/강의이력/lh-busan-ccei-life-law",
+  "/강의이력/youth-housing-contract-guide",
+  "/강의이력/youth-mistake-crime-lecture",
+  "/강의이력/youth-money-property-dispute",
+  "/강의이력/youth-life-law-basics",
+  "/강의이력/busan-citizen-library-week-1",
+  "/강의이력/busan-citizen-library-week-4",
+  "/강의이력/busan-self-support-daily-dispute-survival",
+  "/강의이력/youth-jeonse-most-sought",
+  "/강의이력/youth-jeonse-offline-session",
+  "/강의이력/haeundae-youth-space-jeonse-2026-10-02",
+  "/강의이력/busan-self-support-housing-disputes-2026-09-30",
+  "/건축주준비서류",
+  "/등기어디서하나요",
+  "/등기언제끝나나요",
+  "/등기완료기간",
+  "/등기접수",
+  "/법인등기실수모음",
+  "/법인등기체크리스트",
+  "/부동산등기실수모음",
+  "/부산상속등기전문",
+  "/사용승인후등기",
+  "/사회적협동조합과사단법인차이",
+  "/상속등기실수모음",
+  "/상속등기체크리스트",
+  "/업무사례/부산중앙동법무사",
+  "/업무사례/양산신축건물보존등기",
+  "/재개발등기기간",
+  "/집단등기실수모음",
+  "/situations/셀프등기-실수",
+  // 2027-01-01 밤 상속 측정에서 1위 확인
+  "/동구상속등기",
+  "/북부산등기소상속등기",
+]);
+
+function normalizePathKey(path: string): string {
   let key = path;
   try {
     key = decodeURIComponent(path);
   } catch {
     /* 그대로 */
   }
-  key = key.replace(/\/$/, "") || "/";
+  return key.replace(/\/$/, "") || "/";
+}
+
+export function isRankFrozen(path: string | undefined): boolean {
+  if (!path) return false;
+  const key = normalizePathKey(path);
   return RANK_FROZEN_PATHS.has(key) || UNMEASURED_PATHS.has(key) || Object.hasOwn(SIBLING_RANKED_PATHS, key);
+}
+
+/** 사이트 공통 신호를 바꿀 때 예전 값을 지킬 쪽 — 순위 잠금 쪽과, 그 뒤에 순위가 확인된 쪽 */
+export function keepsSiteSignals(path: string | undefined): boolean {
+  if (!path) return false;
+  return isRankFrozen(path) || RANKED_AFTER_BASELINE_PATHS.has(normalizePathKey(path));
 }

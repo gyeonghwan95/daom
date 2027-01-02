@@ -163,6 +163,7 @@ const highSchoolRealEstateLecture: LecturePageContent = {
     "haeundae-youth-space-jeonse-2026-10-02",
     "self-support-jeonse-prevention",
   ],
+  eventStage: "hall",
   ctaTitle: "고등학교 부동산 특강 일정을 문의하세요",
   ctaText:
     "연락처와 원하시는 내용만 적어도 가능 여부와 구성안을 안내드립니다. 학년·인원·장소·희망 날짜가 정해져 있으면 함께 적어 주세요.",

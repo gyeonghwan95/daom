@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { OfficeJsonLd } from "@/components/seo/OfficeJsonLd";
 import { ResourceChecklist } from "@/components/resources/ResourceChecklist";
 import { ResourceInquiry } from "@/components/resources/ResourceInquiry";
 import { ResourceShareActions } from "@/components/resources/ResourceShareActions";
@@ -15,6 +16,7 @@ import { resourceAssetPaths } from "@/lib/resources/asset-paths";
 import { absoluteUrl, RESOURCE_BRAND, readableUrl } from "@/lib/resources/urls";
 import { buildBreadcrumbSchema } from "@/lib/seo/json-ld";
 import { ScrollTable } from "@/components/ui/ScrollTable";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 /** 자료별 관련 실제 처리 사례(공개 사례 중 주제가 맞는 것만, 없으면 표시하지 않음) */
 const RELATED_CASES: Record<string, string[]> = {
@@ -68,8 +70,9 @@ export function ResourceGuideView({ guide }: { guide: ResourceGuide }) {
 
   return (
     <article className="content-stack break-keep" data-resource={guide.slug}>
+      <OfficeJsonLd path={path} />
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, path)} />
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(path)} />
       <PageLeadThumbnail path={path} />
 
       {/* 사이트 인쇄 CSS가 header 태그를 숨기므로 div로 둔다 */}

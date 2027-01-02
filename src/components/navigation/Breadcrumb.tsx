@@ -4,9 +4,11 @@ import { breadcrumbLabel, type BreadcrumbItem } from "@/types/breadcrumb";
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  /** 첫 칸(홈) 이름. 서버 쪽에서 homeBreadcrumbLabel(경로)로 정해 넘긴다 — 없으면 사무소 이름 */
+  homeLabel?: string;
 };
 
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ items, homeLabel }: BreadcrumbProps) {
   return (
     <nav aria-label="breadcrumb" className="mb-6 flex items-center justify-between gap-3 md:mb-8">
       <ol className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 gap-y-0 text-sm text-navy/70 md:text-base">
@@ -21,14 +23,14 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                   prefetch={false}
                   className="inline-flex min-h-8 items-center justify-center transition-colors duration-[160ms] hover:text-navy"
                 >
-                  {breadcrumbLabel(item)}
+                  {breadcrumbLabel(item, homeLabel)}
                 </Link>
               ) : (
                 <span
                   className="inline-flex min-h-8 items-center font-medium text-navy"
                   aria-current={isLast ? "page" : undefined}
                 >
-                  {breadcrumbLabel(item)}
+                  {breadcrumbLabel(item, homeLabel)}
                 </span>
               )}
               {/* 구분자는 앞 항목 끝에 — 줄이 바뀌어도 "/"가 줄 첫머리에 오지 않는다 */}

@@ -263,6 +263,66 @@
   "format": "png",
   "bytes": 128776
  },
+ "/image/강의-교육청261229-1.jpg": {
+  "width": 1600,
+  "height": 900,
+  "format": "jpeg",
+  "bytes": 167062,
+  "og": {
+   "src": "/_img/image/강의-교육청261229-1.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-교육청261229-2.jpg": {
+  "width": 1600,
+  "height": 900,
+  "format": "jpeg",
+  "bytes": 180164,
+  "og": {
+   "src": "/_img/image/강의-교육청261229-2.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-교육청261229-3.jpg": {
+  "width": 1600,
+  "height": 900,
+  "format": "jpeg",
+  "bytes": 164563,
+  "og": {
+   "src": "/_img/image/강의-교육청261229-3.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-교육청261229-4.jpg": {
+  "width": 1600,
+  "height": 900,
+  "format": "jpeg",
+  "bytes": 180582,
+  "og": {
+   "src": "/_img/image/강의-교육청261229-4.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
+ "/image/강의-교육청261229-5.jpg": {
+  "width": 1600,
+  "height": 900,
+  "format": "jpeg",
+  "bytes": 273364,
+  "og": {
+   "src": "/_img/image/강의-교육청261229-5.og.jpg",
+   "width": 1200,
+   "height": 675,
+   "format": "jpeg"
+  }
+ },
  "/image/강의-남산고261222-1.jpg": {
   "width": 1920,
   "height": 1021,
@@ -3995,6 +4055,24 @@
    "format": "jpeg"
   }
  },
+ "/image/lead/강의-교육청261229-1.jpg": {
+  "width": 1600,
+  "height": 1067,
+  "format": "jpeg",
+  "bytes": 180272
+ },
+ "/image/lead/강의-교육청261229-2.jpg": {
+  "width": 1600,
+  "height": 1067,
+  "format": "jpeg",
+  "bytes": 197961
+ },
+ "/image/lead/강의-교육청261229-3.jpg": {
+  "width": 1600,
+  "height": 1067,
+  "format": "jpeg",
+  "bytes": 179629
+ },
  "/image/lead/강의-남산고261222-1.jpg": {
   "width": 1600,
   "height": 1067,
@@ -4012,6 +4090,12 @@
   "height": 1067,
   "format": "jpeg",
   "bytes": 169415
+ },
+ "/image/lead/강의-만덕고261218-2.jpg": {
+  "width": 1600,
+  "height": 1067,
+  "format": "jpeg",
+  "bytes": 219525
  },
  "/image/lead/강의-법없이도살수없어요.jpg": {
   "width": 1600,

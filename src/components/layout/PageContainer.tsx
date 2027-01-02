@@ -11,6 +11,7 @@ import { MarginNotes } from "@/components/readability/MarginNotes";
 import { KeyLines } from "@/components/readability/KeyLines";
 import { LAWYER_MARGIN_NOTES } from "@/data/lawyer-margin-notes";
 import { getPeerPagePath } from "@/lib/internal-links/peer-context";
+import { isLecturePagePath } from "@/data/seoExperiments/lecture-targets";
 import { MySituationFocus } from "@/components/readability/MySituationFocus";
 
 export function PageContainer({
@@ -20,7 +21,8 @@ export function PageContainer({
   children: React.ReactNode;
   articleFirst?: boolean;
 }) {
-  const marginNotes = LAWYER_MARGIN_NOTES[getPeerPagePath()];
+  const path = getPeerPagePath();
+  const marginNotes = LAWYER_MARGIN_NOTES[path];
   return (
     <>
       <PageTransition>
@@ -35,7 +37,8 @@ export function PageContainer({
             </PageSectionNavLayout>
           </div>
           {/* 내 상황을 고르면 그 상황을 말하는 조건 문장·표 줄만 진해진다(해당 문장이 있는 글에만 나온다) */}
-          <MySituationFocus />
+          {/* 강의 담당자가 보는 글에는 개인 사건용 칸을 넣지 않는다 */}
+          {isLecturePagePath(path) ? null : <MySituationFocus />}
           {/* 본문 기한 문장 끝 "근거" 표시와 조문 원문 대조 렌즈(화면 준비 뒤에만 붙는다) */}
           <LawRefEnhancer />
           {/* 내 사건 정리표에 남긴 답 기준으로 본문 기한·접수처를 칠하고 "내 기준" 날짜 칩을 붙인다 */}

@@ -31,6 +31,7 @@ import { ComparisonTable } from "@/components/readability";
 import { SectionTable } from "@/components/readability/SectionTable";
 import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type TopicHubContentProps = {
   page: TopicHubPage;
@@ -160,7 +161,7 @@ export function TopicHubContent({ page }: TopicHubContentProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} slug={page.slug} />
       <JsonLd

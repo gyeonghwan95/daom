@@ -7,6 +7,7 @@ import { formatNaverBlogDate } from "@/lib/naver-blog/format";
 import type { NaverBlogPost } from "@/lib/naver-blog/types";
 import { getNaverBlogExternalPath } from "@/lib/naver-blog/urls";
 import { getBlogPostRelatedLinks } from "@/lib/topic-hubs/blog-links";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type NaverBlogExternalLayoutProps = {
   post: NaverBlogPost & { postId: string };
@@ -23,7 +24,7 @@ export function NaverBlogExternalLayout({ post }: NaverBlogExternalLayoutProps) 
   return (
     <PageContainer>
       <article className="content-stack">
-        <Breadcrumb items={breadcrumbs} />
+        <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(path)} />
         <BreadcrumbJsonLd items={breadcrumbs} currentPath={path} />
 
         <header className="mt-6 border-b border-beige-dark pb-8">

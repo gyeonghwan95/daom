@@ -70,6 +70,7 @@ import { normalizeRouteSlug } from "@/lib/seo/slug";
 import type { NationwidePageSlug } from "@/lib/nationwide";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { PageCoverBanner } from "@/components/sections/PageCoverBanner";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 // 상담 랜딩 화면은 14쪽에서만 쓰인다. 서버 컴포넌트의 next/dynamic은 코드 분리가 안 돼(Next 문서) 클라이언트 입구에서 나눈다.
 
@@ -168,7 +169,7 @@ export default async function LocalLandingPage({ params }: PageProps) {
   if (slug === "강의이력") {
     return (
       <PageContainer>
-        <Breadcrumb items={page.breadcrumbs} />
+        <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
         <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
         <PageLeadThumbnail path={page.path} />
         <JsonLd data={buildJsonLdForPageData(page)} />
@@ -323,6 +324,7 @@ export default async function LocalLandingPage({ params }: PageProps) {
             includeFaqSchema: true,
           })}
           breadcrumbJsonLd={<BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />}
+          homeLabel={homeBreadcrumbLabel(page.path)}
           visualAfterIntro={
             <ArticleVisualSlot
               path={page.path}

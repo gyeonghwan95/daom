@@ -1,6 +1,8 @@
 import { lectureGapTopicPages } from "@/lib/lectures/content-gap-topics-2026-11-10";
 import { lectureSchoolTopicPages } from "@/lib/lectures/content-school-topics-2026-11-10";
 import { lectureRegionRealEstatePages } from "@/lib/lectures/content-region-realestate-2026-11-28";
+import { lectureBigStagePages } from "@/lib/lectures/content-big-stage-2027-01-02";
+import { lectureStaffTrainingPages } from "@/lib/lectures/content-staff-training-2027-01-02";
 import { lectureHighSchoolRealEstatePages } from "@/lib/lectures/content-high-school-realestate-2026-12-07";
 import { lectureGyeongsangInvitePages } from "@/lib/lectures/content-gyeongsang-invite-2026-12-07";
 import { lectureInheritancePages } from "@/lib/lectures/content-inheritance-lecture-2026-11-28";
@@ -66,6 +68,7 @@ const baseTopicCards: LecturePageContent["topicCards"] = [
 ];
 
 const baseHistoryIds: string[] = [
+  "busan-education-office-real-estate-2026-12-29",
   "namsan-high-school-life-law-2026-12-22",
   "citizen-library-life-law",
   "self-support-jeonse-prevention",
@@ -707,7 +710,7 @@ const publicEdu: LecturePageContent = {
   relatedServiceLinks: [
     { href: "/공공기관등기업무", label: "공공기관 등기업무" },
   ],
-  historyIds: ["lh-busan-changjo-collab"],
+  historyIds: ["busan-education-office-real-estate-2026-12-29", "lh-busan-changjo-collab"],
   ctaTitle: "공공기관 교육 문의를 남겨 주세요",
   ctaText: "연락처와 원하시는 내용만 적어도 됩니다. 법정교육은 맡지 않으니, 빼고 싶은 주제가 있으면 함께 적어 주세요.",
   disclaimer: commonDisclaimer,
@@ -745,6 +748,8 @@ export const lecturePages: LecturePageContent[] = [
   ...lectureSchoolTopicPages,
   ...lectureRegionRealEstatePages,
   ...lectureHighSchoolRealEstatePages,
+  ...lectureStaffTrainingPages,
+  ...lectureBigStagePages,
   ...lectureGyeongsangInvitePages,
   ...lectureInheritancePages,
 ];

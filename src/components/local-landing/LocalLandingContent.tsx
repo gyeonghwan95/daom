@@ -15,6 +15,7 @@ import { buildFaqPageSchema, buildLandingPageArticleSchema, buildServicePageSche
 import { getServiceImage, siteImages } from "@/lib/site-images";
 import type { LocalLandingPage } from "@/types/local-landing";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type LocalLandingContentProps = {
   page: LocalLandingPage;
@@ -55,7 +56,7 @@ export function LocalLandingContent({ page }: LocalLandingContentProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd

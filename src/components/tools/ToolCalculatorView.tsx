@@ -33,6 +33,8 @@ type ToolCalculatorViewProps = {
   recommendationGroups: RecommendationGroups;
   /** 서버에서 렌더한 본문 시작 이미지(대표 썸네일 또는 표지) — 페이지별 이미지 맵·크기 표를 클라이언트 번들에 싣지 않는다 */
   lead?: ReactNode;
+  /** 서버에서 정한 이동 경로 첫 칸 이름 — 순위 잠금 목록을 클라이언트 번들에 싣지 않는다 */
+  homeLabel?: string;
 };
 
 export function ToolCalculatorView({
@@ -40,6 +42,7 @@ export function ToolCalculatorView({
   slug,
   recommendationGroups,
   lead,
+  homeLabel,
 }: ToolCalculatorViewProps) {
   const tool = getToolBySlug(slug);
   const [input, setInput] = useState<ToolCalculatorInput>({});
@@ -89,7 +92,7 @@ export function ToolCalculatorView({
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeLabel} />
       {lead}
 
       <PageHero

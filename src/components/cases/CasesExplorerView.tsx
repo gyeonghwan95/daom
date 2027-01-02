@@ -12,6 +12,7 @@ import type { PageData } from "@/lib/pageData/types";
 import type { CaseRecord } from "@/lib/cases/types";
 import { CasesExplorerGrid } from "./CasesExplorerGrid";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type CasesExplorerViewProps = {
   page: PageData;
@@ -23,7 +24,7 @@ export function CasesExplorerView({ page, cases }: CasesExplorerViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(page)} />

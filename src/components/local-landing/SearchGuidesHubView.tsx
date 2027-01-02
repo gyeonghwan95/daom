@@ -9,6 +9,7 @@ import {
 } from "@/lib/local-landing/search-intent";
 import { consultationInquiryCopy } from "@/lib/consultation-inquiry";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 export function SearchGuidesHubView() {
   const groups = getSearchGuideEntriesByCategory();
@@ -20,7 +21,7 @@ export function SearchGuidesHubView() {
   return (
     <PageContainer>
       <article className="content-stack">
-        <Breadcrumb items={breadcrumbs} />
+        <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel("/search-guides")} />
         <BreadcrumbJsonLd items={breadcrumbs} currentPath="/search-guides" />
         <PageLeadThumbnail path={"/search-guides"} />
 

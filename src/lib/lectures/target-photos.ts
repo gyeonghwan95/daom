@@ -19,8 +19,8 @@ export const targetPhotos = {
   },
   citizenWeek3: {
     src: imagePaths.lectureCitizenLibraryWeek3,
-    alt: "부산광역시립시민도서관 생활법률 특강 3회차 디지털·형사 예방 강의 현장",
-    caption: "부산광역시립시민도서관 생활법률 특강 3회차 · 디지털·형사 예방 (2026.06) 실제 현장",
+    alt: "부산광역시립시민도서관 야간 생활법률 특강에서 강의하는 안윤정 법무사",
+    caption: "부산광역시립시민도서관 4회 연속 생활법률 특강 (2026) 실제 현장",
     width: 966,
     height: 747,
   },
@@ -68,6 +68,20 @@ export const targetPhotos = {
     caption: "부산광역시 자립지원전담기관 전세사기 예방 특강 (2026.05.22) 실제 현장",
     width: 966,
     height: 725,
+  },
+  busanEducationOffice: {
+    src: imagePaths.lectureBusanEducationOffice261229Lecture,
+    alt: "부산광역시교육청 별관 중회의실에서 직원들에게 부동산 생활법률을 강의하는 안윤정 법무사",
+    caption: "부산광역시교육청 직원 부동산 특강 (2026.12.29) 실제 현장",
+    width: 1600,
+    height: 900,
+  },
+  busanEducationOfficeRoom: {
+    src: imagePaths.lectureBusanEducationOffice261229Room,
+    alt: "부산광역시교육청 회의실에 둘러앉아 부동산 특강을 듣는 직원들의 뒷모습",
+    caption: "부산광역시교육청 별관 중회의실 90분 특강 (2026.12.29)",
+    width: 1600,
+    height: 900,
   },
   namsanHigh: {
     src: imagePaths.lectureNamsanHigh261222Lecture,

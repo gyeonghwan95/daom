@@ -180,7 +180,7 @@ export function SpeakerIntroPageView({
           total={year.lectureCount}
           kicker={`2026년 출강 ${yearPhotos[0].year}–${yearPhotos[yearPhotos.length - 1].year}`}
           title="2026년, 강의실에서 보낸 한 해"
-          lead="1월 청년 전세 교육부터 12월 남산고 생활법률 특강까지, 실제 강의 현장 사진입니다. 넘겨 보시고 가운데 사진을 누르면 그날의 기록으로 이어집니다."
+          lead="1월 청년 전세 교육부터 12월 부산광역시교육청 직원 특강까지, 실제 강의 현장 사진입니다. 넘겨 보시고 가운데 사진을 누르면 그날의 기록으로 이어집니다."
           endHref="/강의이력"
           endLabel="회 확인된 2026년 출강 전체 보기"
           tickLabel="달별로 넘기기"

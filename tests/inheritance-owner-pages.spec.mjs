@@ -121,12 +121,19 @@ test("첫 화면: 답 문장 → 담당자 카드 → 선택지 → 사진 순�
 test("관련질문 칸에 뜨는 질문에 담당 쪽이 첫 문장으로 답한다(2026-12-31)", () => {
   // 네이버는 '상담 때 준비할 서류'의 답을 다옴의 다른 쪽(재산 유형 목록)에서 뽑아 갔다. 담당 쪽에 직접 답이 있어야 한다.
   const section = (id) => specialistRecoverySpec.sections.find((s) => s.id === id);
-  for (const id of ["verify", "lawyer-vs-attorney"]) {
+  for (const id of ["consult-docs", "verify", "lawyer-vs-attorney"]) {
     assert.ok(section(id).title.endsWith("?"), id);
     assert.equal(section(id).blocks[0].kind, "p", `${id}: 목록·표보다 답 문장이 먼저다`);
   }
   const scope = section("lawyer-vs-attorney").blocks[0].parts.join("");
   assert.ok(scope.includes("법무사법 제2조") && scope.includes("변호사법 제3조"));
+  // 2027-01-02: '상담 시 준비할 서류'는 첫 문장이 답이고, 두 담당 쪽이 같은 문장을 쓰지 않는다
+  const docs = section("consult-docs").blocks;
+  assert.match(docs[0].parts[0], /^신분증과, .*상담을 시작할 수 있습니다\./);
+  const ids = specialistRecoverySpec.sections.map((s) => s.id);
+  assert.ok(ids.indexOf("lawyer-vs-attorney") === ids.indexOf("verify") + 1, "차이를 묻는 답은 확인할 점 바로 뒤에 둔다");
+  const other = read("src/lib/local-landing/keyword-builder.ts");
+  for (const sentence of splitSentences(docs[0].parts[0])) assert.ok(!other.includes(sentence), sentence);
   const procedure = specialistRecoverySpec.faqs.find((f) => f.question.includes("절차는 어떻게 되나요"));
   assert.ok(procedure.answer.includes("부산가정법원에는 지원이 없습니다"), "동부·서부지원에 낸다는 틀린 안내가 검색에 떠 있다");
 

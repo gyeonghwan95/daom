@@ -1,10 +1,12 @@
+import { keepsSiteSignals } from "@/data/seo/rank-frozen-paths";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { CTASection } from "@/components/sections/CTASection";
-import { LectureInquiryForm } from "@/components/lazy/landing-islands";
+import { EventPlanner, HostScripts, LectureInquiryForm } from "@/components/lazy/landing-islands";
+import { EventStageProof } from "@/components/lectures/EventStageProof";
 import { LectureInlineCta } from "@/components/lectures/LectureInlineCta";
 import { TopicRecommendationForm } from "@/components/lazy/landing-islands";
 import { LectureTopicFinder } from "@/components/lazy/landing-islands";
@@ -49,6 +51,7 @@ import type { PageData } from "@/lib/pageData/types";
 import type { LecturePageContent } from "@/lib/lectures/types";
 import { PageLeadThumbnail, hasPageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { TextLink } from "@/components/ui/TextLink";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type LecturePageViewProps = {
   page: PageData;
@@ -69,7 +72,7 @@ export function LecturePageView({ page }: LecturePageViewProps) {
             : "lecture-page content-stack"
         }
       >
-        <Breadcrumb items={page.breadcrumbs} />
+        <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
         <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
         {isSpeakerIntro ? null : <PageLeadThumbnail path={page.path} />}
         <JsonLd
@@ -90,8 +93,18 @@ export function LecturePageView({ page }: LecturePageViewProps) {
 
   const relatedHistory = getRelatedLectureHistoryForPage(page.path, 6);
   const fallbackHistory = getLectureHistoryByIds(content.historyIds).slice(0, 3);
+  // 직접 연결된 이력이 3건보다 적으면 이 페이지가 고른 이력으로 채운다. 순위 잠금 쪽의 목록은 그대로 둔다.
   const history =
-    relatedHistory.length > 0 ? relatedHistory : fallbackHistory;
+    relatedHistory.length === 0
+      ? fallbackHistory
+      : relatedHistory.length >= 3 || keepsSiteSignals(page.path)
+        ? relatedHistory
+        : [
+            ...relatedHistory,
+            ...getLectureHistoryByIds(content.historyIds).filter(
+              (entry) => !relatedHistory.some((item) => item.id === entry.id),
+            ),
+          ].slice(0, 4);
 
   const faqSchemaPage: PageData = {
     ...page,
@@ -101,7 +114,7 @@ export function LecturePageView({ page }: LecturePageViewProps) {
 
   return (
     <article className="lecture-page content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail path={page.path} />
       <JsonLd data={buildJsonLdForPageData(faqSchemaPage)} />
@@ -738,6 +751,21 @@ function TopicLayout({
       <ProseParagraphs paragraphs={content.heroParagraphs.slice(0, 3)} />
       <SummaryGrid items={content.summaryItems.slice(0, 4)} />
 
+      {content.showHostKit ? (
+        <ContentSection id="stages" title="큰 강당부터 회의실까지, 실제로 선 무대">
+          <EventStageProof />
+        </ContentSection>
+      ) : null}
+
+      {content.eventStage ? (
+        <ContentSection id="plan" title="행사 기획안을 바로 만들어 보세요">
+          <p className="mb-4 text-sm text-navy/75">
+            자리와 주제, 시간을 고르면 결재에 올릴 수 있는 진행안 한 장이 나옵니다.
+          </p>
+          <EventPlanner stage={content.eventStage} />
+        </ContentSection>
+      ) : null}
+
       {isEnterprise ? (
         <ContentSection id="proof" title="기업 담당자가 확인할 수 있는 근거">
           <SpeakerProfile
@@ -781,6 +809,12 @@ function TopicLayout({
         secondaryLabel="강사 프로필 확인"
         secondaryHref="/강사소개"
       />
+
+      {content.showHostKit ? (
+        <ContentSection id="host-kit" title="사회자·홍보 담당자가 바로 쓰는 소개 문안">
+          <HostScripts />
+        </ContentSection>
+      ) : null}
 
       {content.modules.length ? (
         <ContentSection id="modules" title="강의에서 다루는 내용">

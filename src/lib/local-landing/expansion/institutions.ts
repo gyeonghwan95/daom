@@ -180,7 +180,7 @@ export const institutionTopics: Record<string, InstitutionTopic> = {
     address: "부산광역시 연제구 법원로 8",
     accessNote: "2021년 부산지방법원 등기국으로 통합되었습니다. 현재 별도 접수 창구가 아닙니다.",
     jurisdictionNote:
-      "중부산등기소는 2021년부터 부산지방법원 등기국으로 통합되었습니다. 동래·연제 등 기존 관할 부동산등기는 등기국에서 접수합니다. 예전 기관 이름으로 찾으신 분도 이 안내를 보시면 됩니다.",
+      "중부산등기소는 2021년부터 부산지방법원 등기국으로 통합되었습니다. 중구·서구·동구·영도구·부산진구·동래구·연제구·금정구 부동산등기는 등기국에서 접수합니다. 예전 기관 이름으로 찾으신 분도 이 안내를 보시면 됩니다.",
     relatedServiceSlugs: ["corporate-registration", "director-change"],
     practicalNotes: [
       "법인 임원변경은 결의일로부터 등기 기한을 지키는 것이 중요합니다.",

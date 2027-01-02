@@ -34,8 +34,18 @@ function mainText(html) {
 }
 
 const problems = [];
+/** 구 이름 하나로 판정하지 못하는 틀린 문장(2027-01-01에 실제로 나갔던 것) — [무늬, 바른 내용] */
+const WRONG_PATTERNS = [
+  [/일부 부동산(·법인 등기)? 관할 등기소/, "등기소 관할은 구·군 단위로 정해진다"],
+  [/(중부산|부산진|금정)등기소[^.]{0,40}(관할 등기소입니다|관할입니다|접수되는 등기소)/, "2021년 등기국으로 통합"],
+  [/(?<![가-힣])부산 소재 부동산의 등기는/, "부산 전체를 맡는 부동산등기소는 없다"],
+  [/명지(?!국제7로)[^.]{0,40}(북부산|남부산)등기소(로| 관할)/, "명지(강서구)는 서부지원 등기과"],
+];
 function check(route, text) {
   for (const sentence of text.split(/(?<=[.。!?])\s+/)) {
+    for (const [re, right] of WRONG_PATTERNS) {
+      if (re.test(sentence) && !/통합/.test(sentence)) problems.push({ route, gu: "-", right, said: sentence.match(re)[0], sentence: sentence.slice(0, 160) });
+    }
     if (!/관할/.test(sentence) || !/부동산|등기/.test(sentence)) continue;
     const gus = [...new Set([...sentence.matchAll(GU_RE)].map((m) => m[1]))];
     const offices = [...new Set([...sentence.matchAll(OFFICE_RE)].map((m) => m[1]))];

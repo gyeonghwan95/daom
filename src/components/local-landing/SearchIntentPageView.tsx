@@ -59,6 +59,7 @@ import { WorkRecordInline } from "@/components/trust/WorkRecordInline";
 import { COURT_KIND, buildHowToJsonLd, getKeywordHeading } from "@/lib/seo/keyword-headings";
 import { CourtJurisdictionBox } from "@/components/seo/CourtJurisdictionBox";
 import { getCanonicalUrl } from "@/lib/seo/metadata";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 type SearchIntentPageViewProps = {
   page: PageData;
@@ -185,7 +186,7 @@ export function SearchIntentPageView({ page }: SearchIntentPageViewProps) {
 
   return (
     <article className="content-stack">
-      <Breadcrumb items={page.breadcrumbs} />
+      <Breadcrumb items={page.breadcrumbs} homeLabel={homeBreadcrumbLabel(page.path)} />
       <BreadcrumbJsonLd items={page.breadcrumbs} currentPath={page.path} />
       <PageLeadThumbnail
         path={page.path}

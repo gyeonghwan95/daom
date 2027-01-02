@@ -3,6 +3,7 @@ import { PageSerpCarousel } from "@/components/carousel/PageSerpCarousel";
 import { PageLeadThumbnail } from "@/components/media/PageLeadThumbnail";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { OfficeJsonLd } from "@/components/seo/OfficeJsonLd";
 import {
   RESOURCE_CATEGORY_LABEL,
   RESOURCE_GUIDES,
@@ -11,6 +12,7 @@ import {
 } from "@/data/resources/guides";
 import type { ResourceCategory, ResourceGuide } from "@/data/resources/types";
 import { buildBreadcrumbSchema } from "@/lib/seo/json-ld";
+import { homeBreadcrumbLabel } from "@/lib/seo/home-breadcrumb-label";
 
 const ORDER: ResourceCategory[] = ["inheritance", "corporate", "receivable", "real-estate"];
 
@@ -44,8 +46,9 @@ export function ResourceHubView() {
   ];
   return (
     <div className="content-stack break-keep">
+      <OfficeJsonLd path="/resources" />
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs, "/resources")} />
-      <Breadcrumb items={breadcrumbs} />
+      <Breadcrumb items={breadcrumbs} homeLabel={homeBreadcrumbLabel("/resources")} />
       <PageLeadThumbnail path="/resources" />
       <div>
         <h1 className="text-[1.6rem] font-bold leading-snug tracking-tight text-navy md:text-[2rem]">

@@ -15,6 +15,7 @@ import {
   clientParseContact,
   submitQuickInquiry,
 } from "@/lib/quick-inquiry/client";
+import { EVENT_PLAN_EVENT, type EventPlanDetail } from "@/lib/lectures/event-plan";
 import { HONEYPOT_FIELD } from "@/lib/quick-inquiry/shared";
 import { PrivacyConsentLabel } from "@/components/legal/PrivacyConsentLabel";
 import { Button } from "@/components/ui/Button";
@@ -31,7 +32,9 @@ import {
 } from "@/components/ui/form";
 
 const TOPICS = [
+  "추천받고 싶습니다",
   "전세사기 예방",
+  "상속·부동산 생활법률",
   "생활법률 특강",
   "청년 생활법률",
   "창업 법률교육",
@@ -49,6 +52,9 @@ const FORMATS = [
   "세미나",
   "직원교육",
   "강연",
+  "포럼·컨퍼런스",
+  "고객 초청 행사",
+  "온라인 강의",
 ] as const;
 
 const AUDIENCES = [
@@ -59,6 +65,9 @@ const AUDIENCES = [
   "학교·대학 학생",
   "복지기관 종사자",
   "협회·단체 회원",
+  "교직원·학부모",
+  "퇴직예정자·시니어",
+  "초청 고객·가족",
   "예비창업자",
   "시민",
   "기타",
@@ -211,6 +220,20 @@ export function LectureInquiryForm({
       category: "LECTURE",
       placement: "lecture_form",
     });
+  }, []);
+
+  // 행사 기획안(EventPlanner)에서 고른 내용을 문의 내용 칸에 옮겨 적는다
+  useEffect(() => {
+    const onPlan = (event: Event) => {
+      const next = (event as CustomEvent<EventPlanDetail>).detail?.memo;
+      if (!next) return;
+      setMemo((now) => {
+        const own = now.split("[강연 기획안]")[0].trim();
+        return own ? `${own}\n\n${next}` : next;
+      });
+    };
+    window.addEventListener(EVENT_PLAN_EVENT, onPlan);
+    return () => window.removeEventListener(EVENT_PLAN_EVENT, onPlan);
   }, []);
 
   const pageMeta = useMemo(() => {
@@ -399,7 +422,7 @@ export function LectureInquiryForm({
 
         <FormField label="어떤 강의가 필요하신가요" optional>
           <TextArea
-            rows={3}
+            rows={memo.length > 120 ? 9 : 3}
             value={memo}
             onChange={(e) => setMemo(e.target.value)}
             placeholder="예: 11월 중 고2 대상 전세사기 예방 특강, 60분. 정해진 것이 적어도 됩니다."
